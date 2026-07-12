@@ -1,0 +1,3 @@
+interface:
+  display_name: "Kernel Evidence Memory"
+  short_description: "Maintains session, work, evidence, and learning artifacts without promoting unverified observations "

@@ -1,0 +1,19 @@
+{
+  "name": "mellonelay-superpowers-full-harness",
+  "description": "Modular Superpowers-based full harness for reasoning, engineering, validation, assurance, UI, and agent security.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Mellonelay"
+  },
+  "homepage": "https://github.com/Mellonelay/mellonelay-superpowers-full-harness",
+  "repository": "https://github.com/Mellonelay/mellonelay-superpowers-full-harness",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "tdd",
+    "debugging",
+    "collaboration",
+    "best-practices",
+    "workflows"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ideal State Criteria",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "state",
+      "mandatory",
+      "status",
+      "evidence"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      },
+      "mandatory": {
+        "type": "boolean"
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "passed",
+          "failed",
+          "blocked"
+        ]
+      },
+      "verifier": {
+        "type": "object"
+      },
+      "evidence": {
+        "type": "array"
+      }
+    }
+  }
+}

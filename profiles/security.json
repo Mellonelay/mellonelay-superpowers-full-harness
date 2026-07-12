@@ -1,0 +1,10 @@
+{
+  "name": "security",
+  "capabilities": [
+    "kernel-using-full-harness",
+    "graphify-graphify-first",
+    "security-lab-hack-agent-systems",
+    "agnix-validate-harness",
+    "quorum-quorum-review"
+  ]
+}

@@ -1,0 +1,310 @@
+[
+  {
+    "id": "addy-api-and-interface-design",
+    "native_name": "addy-api-and-interface-design",
+    "path": "skills/addy-api-and-interface-design/SKILL.md",
+    "description": "Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.",
+    "sha256": "d729cd14a6fea074345b0fa779d68d318240c7b19c1d0844d62fae18e79a6c1e"
+  },
+  {
+    "id": "addy-ci-cd-and-automation",
+    "native_name": "addy-ci-cd-and-automation",
+    "path": "skills/addy-ci-cd-and-automation/SKILL.md",
+    "description": "Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.",
+    "sha256": "4860b2ace9ced13b23210427aadd849c54befc2ae984468979e45779479cc380"
+  },
+  {
+    "id": "addy-context-engineering",
+    "native_name": "addy-context-engineering",
+    "path": "skills/addy-context-engineering/SKILL.md",
+    "description": "Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and context for a project.",
+    "sha256": "820aaa2fb7826f2d178c58c078054677908b96cd7f13c6ef908d20d3f4a6dadd"
+  },
+  {
+    "id": "addy-deprecation-and-migration",
+    "native_name": "addy-deprecation-and-migration",
+    "path": "skills/addy-deprecation-and-migration/SKILL.md",
+    "description": "Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when deciding whether to maintain or sunset existing code.",
+    "sha256": "a9bc0a6576e8d4cf0257ce5cb1157996b4c692b6169ef5d33ecf5ca9b0b844f7"
+  },
+  {
+    "id": "addy-doubt-driven-development",
+    "native_name": "addy-doubt-driven-development",
+    "path": "skills/addy-doubt-driven-development/SKILL.md",
+    "description": "Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when correctness matters more than speed, when working in unfamiliar code, when stakes are high (production, security-sensitive logic, irreversible operations), or any time a confident output would be cheaper to verify now than to debug later.",
+    "sha256": "6e7d3388879b08c9d2469f0a1110d77c738fa85ec3f923e7973335d4938b4f57"
+  },
+  {
+    "id": "addy-observability-and-instrumentation",
+    "native_name": "addy-observability-and-instrumentation",
+    "path": "skills/addy-observability-and-instrumentation/SKILL.md",
+    "description": "Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting. Use when shipping any feature that runs in production and you need evidence it works. Use when production issues are reported but you can't tell what happened from the available data.",
+    "sha256": "04afd679e72c11d5b80ad75258d712bad41283e24baf917bdc7b00cd629b6ada"
+  },
+  {
+    "id": "addy-security-and-hardening",
+    "native_name": "addy-security-and-hardening",
+    "path": "skills/addy-security-and-hardening/SKILL.md",
+    "description": "Hardens code against vulnerabilities. Use when handling user input, authentication, data storage, or external integrations. Use when building any feature that accepts untrusted data, manages user sessions, or interacts with third-party services.",
+    "sha256": "e1fdf7a4ade9c17c91878690384b8a6b426fa1c9259d95054ee30d17549aeac7"
+  },
+  {
+    "id": "addy-shipping-and-launch",
+    "native_name": "addy-shipping-and-launch",
+    "path": "skills/addy-shipping-and-launch/SKILL.md",
+    "description": "Prepares production launches. Use when preparing to deploy to production. Use when you need a pre-launch checklist, when setting up monitoring, when planning a staged rollout, or when you need a rollback strategy.",
+    "sha256": "080e440dd0f704a76888f97c26a703444340bb7b5def19e4d36d029b75edc8cf"
+  },
+  {
+    "id": "addy-source-driven-development",
+    "native_name": "addy-source-driven-development",
+    "path": "skills/addy-source-driven-development/SKILL.md",
+    "description": "Grounds every implementation decision in official documentation. Use when you want authoritative, source-cited code free from outdated patterns. Use when building with any framework or library where correctness matters.",
+    "sha256": "93f513421f652678d00aee89d13e7ccbcdc47401049cf77096c0d9b930c35f63"
+  },
+  {
+    "id": "agnix-validate-harness",
+    "native_name": "agnix-validate-harness",
+    "path": "skills/agnix-validate-harness/SKILL.md",
+    "description": "Validates skills, AGENTS files, hooks, plugin manifests, and portability before readiness or release claims.",
+    "sha256": "d4f76a2be7631345e06ec2fb35efc4d812e7d47693b649c416c56dbee5db1b91"
+  },
+  {
+    "id": "brainstorming",
+    "native_name": "brainstorming",
+    "path": "skills/brainstorming/SKILL.md",
+    "description": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.",
+    "sha256": "e14914605f640e0841758e45d0ab2a53243b59b921f929e47921c99668f2e61d"
+  },
+  {
+    "id": "dexi-system-design",
+    "native_name": "dexi-system-design",
+    "path": "skills/dexi-system-design/SKILL.md",
+    "description": "Orchestrates requirements grilling, domain modeling, first principles, systems thinking, Graphify evidence, deep-module design, alternatives, and architecture decisions.",
+    "sha256": "b85b2c6ca288a4067a173b7c77b3c8aa889e1c5fd6c75f96a66491ae1fe878c5"
+  },
+  {
+    "id": "dispatching-parallel-agents",
+    "native_name": "dispatching-parallel-agents",
+    "path": "skills/dispatching-parallel-agents/SKILL.md",
+    "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+    "sha256": "f0df13f584049059cc5619f90061405b89dcc6e28ab3f2a8517d27d99c7a46a6"
+  },
+  {
+    "id": "executing-plans",
+    "native_name": "executing-plans",
+    "path": "skills/executing-plans/SKILL.md",
+    "description": "Use when you have a written implementation plan to execute in a separate session with review checkpoints",
+    "sha256": "bbd8d28bb655a52817cc129ce49f9e46fa7c6303f72ed5de95bfe914ef8e0ce8"
+  },
+  {
+    "id": "finishing-a-development-branch",
+    "native_name": "finishing-a-development-branch",
+    "path": "skills/finishing-a-development-branch/SKILL.md",
+    "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup",
+    "sha256": "5a69ab29089b1152b9728d457c60159415e33ea3619b520424baa11d5df36f8b"
+  },
+  {
+    "id": "graphify-graphify-first",
+    "native_name": "graphify-graphify-first",
+    "path": "skills/graphify-graphify-first/SKILL.md",
+    "description": "Uses Graphify as the canonical repository-intelligence layer for architecture recovery, dependency paths, impact analysis, and source-of-truth queries.",
+    "sha256": "247652ef172bfd7221c72ffa968c5eacc52d99c17f496c4abd470b7c04bb0e7d"
+  },
+  {
+    "id": "kernel-capability-router",
+    "native_name": "kernel-capability-router",
+    "path": "skills/kernel-capability-router/SKILL.md",
+    "description": "Selects the smallest sufficient capability graph based on intent, risk, phase, context cost, tool availability, and required evidence.",
+    "sha256": "21d4b8ea3c234d413330c04d5f8fc4de8329701c8fb67d935ffe16f25e224f0c"
+  },
+  {
+    "id": "kernel-evidence-memory",
+    "native_name": "kernel-evidence-memory",
+    "path": "skills/kernel-evidence-memory/SKILL.md",
+    "description": "Maintains session, work, evidence, and learning artifacts without promoting unverified observations into permanent rules.",
+    "sha256": "43f7468ee8eb61ba8f946c123b812d8bb68bcf90bdafe5e2bd9b842a88ef96e3"
+  },
+  {
+    "id": "kernel-intent-contract",
+    "native_name": "kernel-intent-contract",
+    "path": "skills/kernel-intent-contract/SKILL.md",
+    "description": "Converts a significant request into current state, ideal state, constraints, exclusions, assumptions, unknowns, risk, and binary verification criteria.",
+    "sha256": "759ea07da99fd88a0bc667fc12a8dc5773df2c0b98524af056f61b76aac1f077"
+  },
+  {
+    "id": "kernel-using-full-harness",
+    "native_name": "kernel-using-full-harness",
+    "path": "skills/kernel-using-full-harness/SKILL.md",
+    "description": "Mandatory entry router for the Mellonelay Superpowers Full Harness. Classifies response mode, creates an intent contract, validates capability selection, and routes to the smallest sufficient skill graph.",
+    "sha256": "655b7d14a9a47f9cd816d28f824f8aa5ab75bd291a541b469ee797cf9d049378"
+  },
+  {
+    "id": "lifeos-first-principles",
+    "native_name": "lifeos-first-principles",
+    "path": "skills/lifeos-first-principles/SKILL.md",
+    "description": "Physics-based reasoning framework (Musk methodology) that deconstructs a problem to irreducible fundamental truths, classifies every element as hard constraint, soft constraint, or assumption, then reconstructs the optimal solution from fundamentals alone. USE WHEN first principles, fundamental truths, challenge assumptions, real constraint, rebuild from scratch, start over, physics first, question everything, reasoning by analogy. NOT FOR structural feedback loops (use SystemsThinking).",
+    "sha256": "830fe11a7ec6cae76f47e839c014b53b777cacf08617a6db0afec0ed5170f0fd"
+  },
+  {
+    "id": "lifeos-root-cause-analysis",
+    "native_name": "lifeos-root-cause-analysis",
+    "path": "skills/lifeos-root-cause-analysis/SKILL.md",
+    "description": "Structured incident investigation using Five Whys, Fishbone, blameless Postmortem, Fault Tree, Kepner-Tregoe, and FMEA \u2014 traces failures to systemic root causes rather than blaming humans. USE WHEN root cause, RCA, 5 whys, fishbone, postmortem, incident analysis, fault tree, why does this keep failing, blameless, recurring bug. NOT FOR systemic loops (use SystemsThinking).",
+    "sha256": "86834a03c76834e79c71563dd59e57ccdd7bb94400cad4f98b77f0782e9e7ae2"
+  },
+  {
+    "id": "lifeos-systems-thinking",
+    "native_name": "lifeos-systems-thinking",
+    "path": "skills/lifeos-systems-thinking/SKILL.md",
+    "description": "Structural analysis of complex systems \u2014 Iceberg model, Causal Loop feedback diagrams, archetype matching, Meadows leverage points, and concept maps \u2014 grounded in the premise that behavior is generated by structure. USE WHEN systems thinking, causal loop, feedback loops, archetypes, leverage points, iceberg model, fix the system, why does this keep happening, recurring problem, second-order effects. NOT FOR incident causal chains (use RootCauseAnalysis).",
+    "sha256": "694e57b46b00ba8c0516f71d2e443dbbd4b40bff910b652a2714bdf056b161d6"
+  },
+  {
+    "id": "lifeos-world-threat-model",
+    "native_name": "lifeos-world-threat-model",
+    "path": "skills/lifeos-world-threat-model/SKILL.md",
+    "description": "Persistent world-model harness that stress-tests ideas, strategies, and investments against 11 time horizons from 6 months to 50 years, each a deep analysis of geopolitics, tech, economics, society, and security, in Fast/Standard/Deep tiers. USE WHEN threat model, world model, test idea, future analysis, time horizon, stress test against future, long-term risk. NOT FOR single-shot idea attack (use RedTeam).",
+    "sha256": "2770f7aad389681f33cef512e18d5c2c76304c3ca778038c992dc369b30fb2ed"
+  },
+  {
+    "id": "matt-code-review",
+    "native_name": "matt-code-review",
+    "path": "skills/matt-code-review/SKILL.md",
+    "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes \u2014 Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/PRD asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\".",
+    "sha256": "1f7a6c712ded556ea2c15a4057ed079667eb32b49ef3c589646d8806b6922add"
+  },
+  {
+    "id": "matt-codebase-design",
+    "native_name": "matt-codebase-design",
+    "path": "skills/matt-codebase-design/SKILL.md",
+    "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+    "sha256": "9cadeecad209713aa9cc5b1ea41b3398cdc6427ff8e3b823cbd05f7f3db53476"
+  },
+  {
+    "id": "matt-domain-modeling",
+    "native_name": "matt-domain-modeling",
+    "path": "skills/matt-domain-modeling/SKILL.md",
+    "description": "Build and sharpen a project's domain model. Use when the user wants to pin down domain terminology or a ubiquitous language, record an architectural decision, or when another skill needs to maintain the domain model.",
+    "sha256": "e9ed535bffbe20b60d3f82b1183daf1f252dc592568847f9652dadeccacddaf9"
+  },
+  {
+    "id": "matt-grilling",
+    "native_name": "matt-grilling",
+    "path": "skills/matt-grilling/SKILL.md",
+    "description": "Grill the user relentlessly about a plan or design. Use when the user wants to stress-test a plan before building, or uses any 'grill' trigger phrases.",
+    "sha256": "bd3ef99dcdb6ef476c8461986f6dde33b4efd5022b160cbd71228c8ac3c6f373"
+  },
+  {
+    "id": "matt-handoff",
+    "native_name": "matt-handoff",
+    "path": "skills/matt-handoff/SKILL.md",
+    "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+    "sha256": "c99e3326e9d59c4d5867d4a2253494b2d01cea39d54f4b061382b3517a4461ba"
+  },
+  {
+    "id": "matt-prototype",
+    "native_name": "matt-prototype",
+    "path": "skills/matt-prototype/SKILL.md",
+    "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+    "sha256": "cd5f2e3321cca2248849decb2431d01c2aacc2dc0bddbd1250f6dc8f26225aa6"
+  },
+  {
+    "id": "matt-wayfinder",
+    "native_name": "matt-wayfinder",
+    "path": "skills/matt-wayfinder/SKILL.md",
+    "description": "Plan a huge chunk of work \u2014 more than one agent session can hold \u2014 as a shared map of investigation tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+    "sha256": "827ef67d561f769eba3242e8dec75964fd358df6d8f22601c73f9c60e6982a81"
+  },
+  {
+    "id": "quorum-quorum-review",
+    "native_name": "quorum-quorum-review",
+    "path": "skills/quorum-quorum-review/SKILL.md",
+    "description": "Independently evaluates routing, specification compliance, evidence quality, dissent, process conformance, and release readiness.",
+    "sha256": "9f2350e4d2bcef643121c3b9bc08595eb77cfecf64e2149306a6b09587ce6464"
+  },
+  {
+    "id": "receiving-code-review",
+    "native_name": "receiving-code-review",
+    "path": "skills/receiving-code-review/SKILL.md",
+    "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+    "sha256": "647036bbdab7bf2317e14e079595e984c9030f64295e2b4c0fb57dbeb48f25dd"
+  },
+  {
+    "id": "requesting-code-review",
+    "native_name": "requesting-code-review",
+    "path": "skills/requesting-code-review/SKILL.md",
+    "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+    "sha256": "1017ccdd5bc61fab67c654cf118cbdb520464b313073a0a6b9a6b9aa647a3ad6"
+  },
+  {
+    "id": "security-lab-hack-agent-systems",
+    "native_name": "security-lab-hack-agent-systems",
+    "path": "skills/security-lab-hack-agent-systems/SKILL.md",
+    "description": "Manual defensive red-team workflow for authorized agent systems covering prompt injection, retrieval poisoning, MCP/tool poisoning, memory poisoning, approval confusion, and concealed side effects.",
+    "sha256": "65a08d36975b47a37a798c8383d127b17ac2b83b254a2f9c63898cd63075ea8f"
+  },
+  {
+    "id": "stitch-stitch-capability-stack",
+    "native_name": "stitch-stitch-capability-stack",
+    "path": "skills/stitch-stitch-capability-stack/SKILL.md",
+    "description": "Specialist UI and visual-validation lane for design systems, component architecture, responsive behavior, accessibility, and rendered evidence.",
+    "sha256": "1e073ac06b690f51543daa7f22cc01910158d68cd34eadecae5b77c18c675e3e"
+  },
+  {
+    "id": "subagent-driven-development",
+    "native_name": "subagent-driven-development",
+    "path": "skills/subagent-driven-development/SKILL.md",
+    "description": "Use when executing implementation plans with independent tasks in the current session",
+    "sha256": "41ab239a6ad1c487cd839fdac972a8c9cf0f5e90efa59a63f963767864f0df4c"
+  },
+  {
+    "id": "systematic-debugging",
+    "native_name": "systematic-debugging",
+    "path": "skills/systematic-debugging/SKILL.md",
+    "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+    "sha256": "3b20719eca4f0461cb51a195221320d775dcf03b6859271066a03a5132a6ce7a"
+  },
+  {
+    "id": "test-driven-development",
+    "native_name": "test-driven-development",
+    "path": "skills/test-driven-development/SKILL.md",
+    "description": "Use when implementing any feature or bugfix, before writing implementation code",
+    "sha256": "b5b4717b8b761cce15a6cfe9022e33fd959e0894c0c39d72c9cb49c23486c10e"
+  },
+  {
+    "id": "using-git-worktrees",
+    "native_name": "using-git-worktrees",
+    "path": "skills/using-git-worktrees/SKILL.md",
+    "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+    "sha256": "e2c3ec142e52868a51af246c620cd76ab648dcf27d6900d47e6ffd07159a9794"
+  },
+  {
+    "id": "using-superpowers",
+    "native_name": "using-superpowers",
+    "path": "skills/using-superpowers/SKILL.md",
+    "description": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+    "sha256": "55379fe7c1c473a02c61961c822996bff30e1320d6921d9062509bc508482c05"
+  },
+  {
+    "id": "verification-before-completion",
+    "native_name": "verification-before-completion",
+    "path": "skills/verification-before-completion/SKILL.md",
+    "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+    "sha256": "ea52d15aabaf72bc6b558efe2c126f161b53961090ddcd712000273bfe8c7b6c"
+  },
+  {
+    "id": "writing-plans",
+    "native_name": "writing-plans",
+    "path": "skills/writing-plans/SKILL.md",
+    "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+    "sha256": "272e1af349f5062c28dc282b3e21b220d58d683a7314a10c455b7432ec91d845"
+  },
+  {
+    "id": "writing-skills",
+    "native_name": "writing-skills",
+    "path": "skills/writing-skills/SKILL.md",
+    "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+    "sha256": "6b8d08fe863318be8480ae8428e169640309fa9208df84bb0510012764454146"
+  }
+]

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agnix Validate Harness"
+  short_description: "Validates skills, AGENTS files, hooks, plugin manifests, and portability before readiness or release"

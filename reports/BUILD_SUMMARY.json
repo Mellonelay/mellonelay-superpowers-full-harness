@@ -1,0 +1,24 @@
+{
+  "name": "mellonelay-superpowers-full-harness",
+  "version": "0.1.0",
+  "generated_at": "2026-07-12T22:48:35.943942+00:00",
+  "direct_discoverable_skills": 44,
+  "agnix": {
+    "warning": 16,
+    "info": 15
+  },
+  "graphify": {
+    "nodes": 2496,
+    "edges": 0
+  },
+  "gates": {
+    "internal_smoke": "pass",
+    "codex_marketplace": "pass",
+    "codex_package": "pass",
+    "hooks_session": "pass",
+    "shell_lint": "pass",
+    "agnix_errors": 0
+  },
+  "deployment_performed": false,
+  "global_install_performed": false
+}

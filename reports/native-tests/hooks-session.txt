@@ -1,0 +1,7 @@
+SessionStart hook output tests
+  [PASS] Claude Code emits nested SessionStart additionalContext
+  [PASS] run-hook.cmd wrapper dispatches to the named session-start script
+  [PASS] Cursor emits top-level additional_context only
+  [PASS] Copilot CLI emits top-level additionalContext only
+  [PASS] SessionStart omits obsolete legacy custom-skill warning
+STATUS: PASSED

@@ -1,0 +1,212 @@
+[
+  {
+    "level": "warning",
+    "rule": "XP-003",
+    "file": ".opencode/INSTALL.md",
+    "message": "Hard-coded User-specific hidden directory path '~/.config/' may cause portability issues",
+    "classification": "accepted-upstream-compatibility"
+  },
+  {
+    "level": "warning",
+    "rule": "XP-003",
+    "file": ".opencode/INSTALL.md",
+    "message": "Hard-coded User-specific hidden directory path '~/.config/' may cause portability issues",
+    "classification": "accepted-upstream-compatibility"
+  },
+  {
+    "level": "warning",
+    "rule": "XP-003",
+    "file": ".opencode/INSTALL.md",
+    "message": "Hard-coded User-specific hidden directory path '~/.config/' may cause portability issues",
+    "classification": "accepted-upstream-compatibility"
+  },
+  {
+    "level": "warning",
+    "rule": "XP-003",
+    "file": ".opencode/INSTALL.md",
+    "message": "Hard-coded User-specific hidden directory path '~/.config/' may cause portability issues",
+    "classification": "accepted-upstream-compatibility"
+  },
+  {
+    "level": "warning",
+    "rule": "PE-004",
+    "file": "CLAUDE.md",
+    "message": "Ambiguous term 'often' creates unclear instruction",
+    "classification": "accepted-upstream-compatibility"
+  },
+  {
+    "level": "warning",
+    "rule": "PE-006",
+    "file": "CLAUDE.md",
+    "message": "Negative instruction 'Do not trawl the issue tracker and open PRs for multiple issues in a single session. Each PR requires genuine understanding of the problem, investigation of prior attempts, and human review of the complete diff. PRs that are part of an obvious batch \u2014 where an agent was pointed at the issue list and told to \"fix things\" \u2014 will be closed. If you want to contribute, pick ONE issue, understand it deeply, and submit quality work.' without positive alternative",
+    "classification": "accepted-upstream-compatibility"
+  },
+  {
+    "level": "warning",
+    "rule": "PE-001",
+    "file": "CLAUDE.md",
+    "message": "Critical keyword 'must' at 46 percent of document (40-60 percent is the 'lost in the middle' zone)",
+    "classification": "accepted-upstream-compatibility"
+  },
+  {
+    "level": "warning",
+    "rule": "PE-006",
+    "file": "CLAUDE.md",
+    "message": "Negative instruction '- Do not modify carefully-tuned content (Red Flags tables, rationalization lists, \"human partner\" language) without evidence the change is an improvement' without positive alternative",
+    "classification": "accepted-upstream-compatibility"
+  },
+  {
+    "level": "warning",
+    "rule": "GM-002",
+    "file": "GEMINI.md",
+    "message": "No markdown headers found in GEMINI.md instruction file",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "warning",
+    "rule": "GM-003",
+    "file": "GEMINI.md",
+    "message": "Missing project context section in GEMINI.md instruction file",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "warning",
+    "rule": "AS-013",
+    "file": "skills/addy-production/source-driven-development/SKILL.md",
+    "message": "File reference 'reference/react/useActionState' is deeper than one level",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "warning",
+    "rule": "AS-013",
+    "file": "skills/addy-production/source-driven-development/SKILL.md",
+    "message": "File reference 'reference/react/useActionState#usage' is deeper than one level",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "warning",
+    "rule": "XP-003",
+    "file": "skills/systematic-debugging/CREATION-LOG.md",
+    "message": "Hard-coded Claude Code path '~/.claude/' may cause portability issues",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "warning",
+    "rule": "XP-003",
+    "file": "skills/using-superpowers/references/codex-tools.md",
+    "message": "Hard-coded User-specific hidden directory path '~/.codex/' may cause portability issues",
+    "classification": "accepted-upstream-compatibility"
+  },
+  {
+    "level": "warning",
+    "rule": "AS-012",
+    "file": "skills/writing-skills/SKILL.md",
+    "message": "Skill content exceeds 500 lines (got 686)",
+    "classification": "accepted-upstream-compatibility"
+  },
+  {
+    "level": "info",
+    "rule": "VER-001",
+    "file": "",
+    "message": "No tool or spec versions pinned. Version-dependent rules will use default assumptions.",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/agent-security-lab/hack-agent-systems/SKILL.md",
+    "message": "skill uses client-specific field 'disable-model-invocation' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/lifeos-reasoning/first-principles/SKILL.md",
+    "message": "skill uses client-specific field 'version' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/lifeos-reasoning/first-principles/SKILL.md",
+    "message": "skill uses client-specific field 'effort' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/lifeos-reasoning/root-cause-analysis/SKILL.md",
+    "message": "skill uses client-specific field 'version' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/lifeos-reasoning/root-cause-analysis/SKILL.md",
+    "message": "skill uses client-specific field 'effort' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/lifeos-reasoning/root-cause-analysis/SKILL.md",
+    "message": "skill uses client-specific field 'context' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/lifeos-reasoning/systems-thinking/SKILL.md",
+    "message": "skill uses client-specific field 'version' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/lifeos-reasoning/systems-thinking/SKILL.md",
+    "message": "skill uses client-specific field 'effort' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/lifeos-reasoning/systems-thinking/SKILL.md",
+    "message": "skill uses client-specific field 'context' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/lifeos-reasoning/world-threat-model/SKILL.md",
+    "message": "skill uses client-specific field 'version' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/lifeos-reasoning/world-threat-model/SKILL.md",
+    "message": "skill uses client-specific field 'effort' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/matt-engineering/handoff/SKILL.md",
+    "message": "skill uses client-specific field 'argument-hint' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/matt-engineering/handoff/SKILL.md",
+    "message": "skill uses client-specific field 'disable-model-invocation' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  },
+  {
+    "level": "info",
+    "rule": "XP-SK-001",
+    "file": "skills/matt-engineering/wayfinder/SKILL.md",
+    "message": "skill uses client-specific field 'disable-model-invocation' which is not part of the universal Agent Skills spec",
+    "classification": "reviewed-nonblocking"
+  }
+]

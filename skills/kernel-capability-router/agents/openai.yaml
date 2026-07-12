@@ -1,0 +1,3 @@
+interface:
+  display_name: "Kernel Capability Router"
+  short_description: "Selects the smallest sufficient capability graph based on intent, risk, phase, context cost, tool av"

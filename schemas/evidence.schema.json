@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence Record",
+  "type": "object",
+  "required": [
+    "claim_id",
+    "claim",
+    "status",
+    "source",
+    "confidence"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string"
+    },
+    "claim": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "unverified",
+        "verified",
+        "refuted",
+        "blocked"
+      ]
+    },
+    "source": {
+      "type": "object"
+    },
+    "verification": {
+      "type": "object"
+    },
+    "reviewers": {
+      "type": "array"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

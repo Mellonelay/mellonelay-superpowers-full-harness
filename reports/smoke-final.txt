@@ -1,0 +1,5 @@
+{
+  "skills": 44,
+  "errors": []
+}
+HARNESS_SMOKE_PASS

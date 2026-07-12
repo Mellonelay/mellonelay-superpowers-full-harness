@@ -1,0 +1,11 @@
+{
+  "intent-and-routing": "core-kernel",
+  "repository-intelligence": "graphify-intelligence",
+  "reasoning-and-architecture": "dexi-reasoning",
+  "engineering-execution": "superpowers",
+  "static-compliance": "agnix-compliance",
+  "behavior-assurance": "quorum-assurance",
+  "visual-ui": "stitch-ui",
+  "agent-red-team": "agent-security-lab",
+  "permission-enforcement": "hooks-or-external-policy"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Intent Contract",
+  "type": "object",
+  "required": [
+    "request",
+    "response_mode",
+    "current_state",
+    "ideal_state",
+    "risk_class"
+  ],
+  "properties": {
+    "request": {
+      "type": "string"
+    },
+    "response_mode": {
+      "enum": [
+        "minimal",
+        "iteration",
+        "full"
+      ]
+    },
+    "current_state": {
+      "type": "object"
+    },
+    "ideal_state": {
+      "type": "object"
+    },
+    "constraints": {
+      "type": "array"
+    },
+    "exclusions": {
+      "type": "array"
+    },
+    "assumptions": {
+      "type": "array"
+    },
+    "unknowns": {
+      "type": "array"
+    },
+    "risk_class": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    }
+  }
+}

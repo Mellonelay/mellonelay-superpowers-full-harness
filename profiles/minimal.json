@@ -1,0 +1,7 @@
+{
+  "name": "minimal",
+  "capabilities": [
+    "kernel-using-full-harness",
+    "kernel-capability-router"
+  ]
+}

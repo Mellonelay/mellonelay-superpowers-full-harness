@@ -1,0 +1,8 @@
+Re-extracting code files in . (no LLM needed)...
+  AST extraction: 100/220 uncached files (45%) [1 workers]
+  AST extraction: 200/220 uncached files (90%) [1 workers]
+  AST extraction: 224/224 files (100%) [1 workers]
+[graphify watch] Rebuilt: 2537 nodes, 2546 edges, 230 communities
+[graphify watch] graph.json, graph.html and GRAPH_REPORT.md updated in graphify-out
+Code graph updated. For doc/paper/image changes run /graphify --update in your AI assistant.
+Tip: set GEMINI_API_KEY or GOOGLE_API_KEY to use Gemini for semantic extraction.

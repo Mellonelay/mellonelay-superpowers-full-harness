@@ -1,0 +1,3 @@
+interface:
+  display_name: "Addy Security And Hardening"
+  short_description: "Hardens code against vulnerabilities. Use when handling user input, authentication, data storage, or"

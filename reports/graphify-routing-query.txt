@@ -1,0 +1,38 @@
+Traversal: BFS depth=2 | Start: ['Architecture', 'Architecture'] | 28 nodes found
+
+NODE OpenCode Support Design [src=docs/plans/2025-11-22-opencode-support-design.md loc=L1 community=32]
+NODE Architecture [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L9 community=61]
+NODE Zero-Dependency Brainstorm Server [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L1 community=61]
+NODE Architecture [src=docs/plans/2025-11-22-opencode-support-design.md loc=L28 community=32]
+NODE OpenCode Plugin Implementation [src=docs/plans/2025-11-22-opencode-support-design.md loc=L70 community=32]
+NODE Implementation Plan [src=docs/plans/2025-11-22-opencode-support-design.md loc=L215 community=32]
+NODE Background [src=docs/plans/2025-11-22-opencode-support-design.md loc=L11 community=32]
+NODE 2026-03-11-zero-dep-brainstorm-server-design.md [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L1 community=61]
+NODE File Watching [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L73 community=61]
+NODE What Changes [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L91 community=61]
+NODE WebSocket Protocol [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L16 community=61]
+NODE High-Level Structure [src=docs/plans/2025-11-22-opencode-support-design.md loc=L30 community=32]
+NODE Motivation [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L5 community=61]
+NODE What Stays the Same [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L99 community=61]
+NODE 2025-11-22-opencode-support-design.md [src=docs/plans/2025-11-22-opencode-support-design.md loc=L1 community=32]
+NODE Error Handling [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L83 community=61]
+NODE HTTP Server [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L37 community=61]
+NODE Platform Compatibility [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L108 community=61]
+NODE Testing [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L114 community=61]
+NODE Skill Frontmatter Format [src=docs/plans/2025-11-22-opencode-support-design.md loc=L59 community=32]
+NODE Next Steps [src=docs/plans/2025-11-22-opencode-support-design.md loc=L261 community=32]
+NODE Application-Level WebSocket Messages [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L65 community=61]
+NODE Startup Sequence [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L56 community=61]
+NODE Benefits [src=docs/plans/2025-11-22-opencode-support-design.md loc=L288 community=32]
+NODE File Structure [src=docs/plans/2025-11-22-opencode-support-design.md loc=L198 community=32]
+NODE Code Reuse Strategy [src=docs/plans/2025-11-22-opencode-support-design.md loc=L44 community=32]
+NODE Configuration [src=docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md loc=L47 community=61]
+NODE Overview [src=docs/plans/2025-11-22-opencode-support-design.md loc=L7 community=32]
+EDGE Architecture --contains [EXTRACTED]--> Zero-Dependency Brainstorm Server
+EDGE Architecture --contains [EXTRACTED]--> Application-Level WebSocket Messages
+EDGE Architecture --contains [EXTRACTED]--> Configuration
+EDGE Architecture --contains [EXTRACTED]--> Error Handling
+EDGE Architecture --contains [EXTRACTED]--> File Watching
+EDGE Architecture --contains [EXTRACTED]--> HTTP Server
+EDGE Architecture --contains [EXTRACTED]--> Startup Sequence
+... (truncated — 0 more nodes cut by ~1200-token budget. Narrow with context_filter=['call'] or use get_node for a specific symbol)

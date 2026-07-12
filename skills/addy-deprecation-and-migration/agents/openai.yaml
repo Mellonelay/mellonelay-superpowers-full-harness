@@ -1,0 +1,3 @@
+interface:
+  display_name: "Addy Deprecation And Migration"
+  short_description: "Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrat"
