@@ -4,6 +4,50 @@ import argparse, hashlib, json, re, sys
 from collections import Counter
 from pathlib import Path
 
+MISSING = object()
+
+def validate_string_list_field(ledger: dict, field: str, errors: list[dict]) -> list[str]:
+    raw = ledger.get(field, MISSING)
+    if raw is MISSING:
+        errors.append({'code': f'{field}_missing'})
+        return []
+    if not isinstance(raw, list):
+        errors.append({'code': f'{field}_not_array'})
+        return []
+    values = []
+    for index, item in enumerate(raw):
+        if not isinstance(item, str):
+            errors.append({'code': f'{field}_item_not_string', 'field': field, 'index': index, 'actual_type': type(item).__name__})
+            continue
+        if not item:
+            errors.append({'code': f'{field}_item_empty', 'field': field, 'index': index})
+            continue
+        values.append(item)
+    return values
+
+def validate_evidence_entries(ledger: dict, errors: list[dict]) -> list[dict]:
+    raw_entries = ledger.get('coverage_evidence', MISSING)
+    if raw_entries is MISSING:
+        errors.append({'code': 'coverage_evidence_missing'})
+        return []
+    if not isinstance(raw_entries, list):
+        errors.append({'code': 'coverage_evidence_not_array'})
+        return []
+    entries = []
+    for index, entry in enumerate(raw_entries):
+        if not isinstance(entry, dict):
+            errors.append({'code': 'coverage_evidence_not_object', 'index': index})
+            continue
+        path = entry.get('path')
+        if not isinstance(path, str):
+            errors.append({'code': 'coverage_evidence_path_not_string', 'index': index, 'actual_type': type(path).__name__})
+            continue
+        if not path:
+            errors.append({'code': 'coverage_evidence_path_empty', 'index': index})
+            continue
+        entries.append(entry)
+    return entries
+
 def manifest_hash(paths: list[str], entries: list[dict]) -> str:
     by_path: dict[str, list[dict]] = {}
     for entry in entries:
@@ -21,25 +65,20 @@ def validate(ledger: dict) -> dict:
     errors=[]
     if not isinstance(ledger, dict):
         return {'valid':False,'claim_state':'blocked','scope_manifest_hash':None,'discovered_count':0,'read_count':0,'evidence_count':0,'errors':[{'code':'ledger_not_object'}]}
-    discovered=ledger.get('discovered_files',[]); read=ledger.get('read_files',[])
-    if not isinstance(discovered,list): errors.append({'code':'discovered_files_not_array'}); discovered=[]
-    if not isinstance(read,list): errors.append({'code':'read_files_not_array'}); read=[]
-    for key, values in [('discovered_files',discovered),('read_files',read),('unread_files',ledger.get('unread_files',[]))]:
+    discovered = validate_string_list_field(ledger, 'discovered_files', errors)
+    read = validate_string_list_field(ledger, 'read_files', errors)
+    unread = validate_string_list_field(ledger, 'unread_files', errors)
+    failures = validate_string_list_field(ledger, 'failures', errors)
+    for key, values in [('discovered_files',discovered),('read_files',read),('unread_files',unread)]:
         dup=sorted(k for k,v in Counter(values).items() if v>1)
         if dup: errors.append({'code':'duplicate_paths','field':key,'paths':dup})
-    raw_entries=ledger.get('coverage_evidence',[])
-    if not isinstance(raw_entries,list):
-        errors.append({'code':'coverage_evidence_not_array'}); raw_entries=[]
-    entries=[]
-    for index,entry in enumerate(raw_entries):
-        if not isinstance(entry,dict): errors.append({'code':'coverage_evidence_not_object','index':index})
-        else: entries.append(entry)
+    entries=validate_evidence_entries(ledger, errors)
     expected_hash=manifest_hash(discovered, entries)
     if ledger.get('scope_manifest_hash')!=expected_hash:
         errors.append({'code':'scope_manifest_hash_mismatch','expected':expected_hash,'actual':ledger.get('scope_manifest_hash')})
     if set(discovered)!=set(read): errors.append({'code':'discovered_read_set_mismatch','missing':sorted(set(discovered)-set(read)),'extra':sorted(set(read)-set(discovered))})
-    if ledger.get('unread_files'): errors.append({'code':'unread_files_present','paths':ledger['unread_files']})
-    if ledger.get('failures'): errors.append({'code':'failures_present','failures':ledger['failures']})
+    if unread: errors.append({'code':'unread_files_present','paths':unread})
+    if failures: errors.append({'code':'failures_present','failures':failures})
     counts=Counter(e.get('path') for e in entries)
     missing=sorted(set(discovered)-set(counts)); extra=sorted(set(counts)-set(discovered)); repeated=sorted(p for p,n in counts.items() if p and n!=1)
     if missing: errors.append({'code':'missing_evidence','paths':missing})
