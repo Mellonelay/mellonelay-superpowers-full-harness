@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/scope-change-request.schema.json",
+  "title": "Scope Change Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "mission_id",
+    "original_scope",
+    "proposed_scope",
+    "reason",
+    "impact",
+    "reversible",
+    "approval_state"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "original_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "proposed_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "impact": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reversible": {
+      "type": "boolean"
+    },
+    "approval_state": {
+      "enum": [
+        "pending",
+        "approved",
+        "denied"
+      ]
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_evidence_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "approval_state": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "approval_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "approver",
+          "approval_evidence_ref"
+        ]
+      }
+    }
+  ]
+}

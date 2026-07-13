@@ -1,0 +1,3 @@
+interface:
+  display_name: "Claim Verification"
+  short_description: "Verifies claims against explicit evidence and blocks unsupported completion statements."

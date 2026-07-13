@@ -4,6 +4,12 @@ Skills speak in actions ("dispatch a subagent", "create a todo", "read a file").
 
 | Action skills request | Antigravity CLI equivalent |
 |----------------------|----------------------|
+| Load a skill | Use `view_file` on the skill's `SKILL.md` with `IsSkillFile: true`; Antigravity has no separate `Skill` tool |
+| Read a file | `view_file` |
+| Create or overwrite a file | `write_to_file` |
+| Edit existing content | `replace_file_content` or `multi_replace_file_content` |
+| Search repository content | `grep_search` |
+| Run a shell command | `run_command` |
 | Dispatch a subagent (`Subagent (general-purpose):` template) | `invoke_subagent` with a built-in `TypeName` — `self` for full-capability work, `research` for read-only (see [Subagent support](#subagent-support)) |
 | Task tracking ("create a todo", "mark complete") | a **task artifact** — `write_to_file` with `IsArtifact: true` and `ArtifactType: "task"` (see [Task tracking](#task-tracking)). **Not** `manage_task`, which manages background processes. |
 

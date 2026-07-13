@@ -1,0 +1,3 @@
+interface:
+  display_name: "Instruction Integrity"
+  short_description: "Checks instruction precedence, contradictions, and mission-anchor consistency before work proceeds."

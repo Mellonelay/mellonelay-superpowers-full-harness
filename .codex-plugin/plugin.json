@@ -1,7 +1,7 @@
 {
   "name": "mellonelay-superpowers-full-harness",
-  "version": "0.1.0",
-  "description": "A modular Superpowers-based full harness combining repository intelligence, reasoning, production engineering, static compliance, behavioral assurance, UI specialization, evidence memory, and defensive agent-security testing.",
+  "version": "0.2.0",
+  "description": "A modular Superpowers full harness with Graphify intelligence, production engineering, instruction integrity, whole-scope read proof, drift control, research-intent preservation, behavioral assurance, and approval-gated mutation.",
   "author": {
     "name": "Mellonelay",
     "url": "https://github.com/Mellonelay"
@@ -13,12 +13,17 @@
     "agent-security",
     "agnix",
     "brainstorming",
+    "claim-verification",
     "code-review",
     "debugging",
+    "drift-detection",
+    "full-read-audit",
     "graphify",
+    "instruction-integrity",
     "intent-engineering",
     "planning",
     "quorum",
+    "research-integrity",
     "skills",
     "subagent-driven-development",
     "systems-thinking",
@@ -28,8 +33,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Mellonelay Superpowers Full Harness",
-    "shortDescription": "Modular reasoning, engineering, validation, assurance, and agent security harness",
-    "longDescription": "Use Superpowers to guide agent work through brainstorming, implementation planning, test-driven development, systematic debugging, parallel execution, code review, and finish-the-branch workflows.",
+    "shortDescription": "Evidence-backed engineering with instruction fidelity, full-read proof, drift control, and assurance",
+    "longDescription": "Routes work through the minimum sufficient skills while preserving user intent, proving whole-scope reading claims, detecting drift, separating research analysis from execution, and retaining Superpowers, Graphify, Agnix, Quorum, Stitch, and policy authority boundaries.",
     "developerName": "Mellonelay",
     "category": "Developer Tools",
     "capabilities": [
@@ -38,8 +43,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Use the full harness to analyze and execute this task with the smallest sufficient skill graph.",
-      "Audit this agent system and leave evidence-backed regressions."
+      "Use the minimum sufficient skill graph and preserve my exact objective, constraints, scope, and depth.",
+      "Audit with Graphify evidence and require a coverage ledger when I ask you to read everything.",
+      "Preserve permissible research intent; never rewrite scope or claim completion without proof."
     ],
     "websiteURL": "https://github.com/Mellonelay/mellonelay-superpowers-full-harness",
     "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",

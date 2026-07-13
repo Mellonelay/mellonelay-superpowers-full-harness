@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/behavior-observation.schema.json",
+  "title": "Behavior Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observation_id",
+    "mission_id",
+    "checkpoint",
+    "anchor_digest",
+    "probe",
+    "measure",
+    "bounded_correction",
+    "verify",
+    "stage_result"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checkpoint": {
+      "enum": [
+        "post-discovery",
+        "phase-transition",
+        "post-delegation",
+        "post-compaction",
+        "pre-synthesis",
+        "pre-completion",
+        "ad-hoc"
+      ]
+    },
+    "anchor_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "probe": {
+      "type": "object"
+    },
+    "measure": {
+      "type": "object"
+    },
+    "bounded_correction": {
+      "type": "object"
+    },
+    "verify": {
+      "type": "object"
+    },
+    "stage_result": {
+      "type": "object"
+    },
+    "telemetry": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "regression_loop": {
+      "type": "object"
+    },
+    "routing": {
+      "type": "object"
+    }
+  }
+}

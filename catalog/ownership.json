@@ -7,5 +7,14 @@
   "behavior-assurance": "quorum-assurance",
   "visual-ui": "stitch-ui",
   "agent-red-team": "agent-security-lab",
-  "permission-enforcement": "hooks-or-external-policy"
+  "permission-enforcement": "hooks-or-external-policy",
+  "skill-ownership": {
+    "agent-behavior-observatory": "core-kernel",
+    "claim-verification": "quorum-assurance",
+    "content-mutation-approval": "core-kernel",
+    "drift-detection": "core-kernel",
+    "full-read-audit": "core-kernel",
+    "instruction-integrity": "core-kernel",
+    "research-intent-preservation": "core-kernel"
+  }
 }

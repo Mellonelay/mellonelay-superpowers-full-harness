@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agent Behavior Observatory"
+  short_description: "Orchestrates probe-measure-correct-verify loops for read coverage, drift, scope change, and claim integrity."

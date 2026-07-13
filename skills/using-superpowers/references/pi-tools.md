@@ -4,8 +4,13 @@ Skills speak in actions ("dispatch a subagent", "create a todo", "read a file").
 
 | Action skills request | Pi equivalent |
 | --- | --- |
-| Dispatch a subagent (`Subagent (general-purpose):` template) | Use an installed subagent tool such as `subagent` from `pi-subagents` if available |
-| Task tracking ("create a todo", "mark complete") | Use an installed todo/task tool if available, otherwise track tasks in the plan or `TODO.md` |
+| Load a skill | Use Pi's `read` tool on the skill's `SKILL.md`; there is no separate `Skill` tool |
+| Read a file | `read` |
+| Create or overwrite a file | `write` |
+| Edit existing content | `edit` |
+| Run a shell command | `bash` |
+| Dispatch a subagent (`Subagent (general-purpose):` or `Task` template) | Use an installed subagent tool such as `subagent` from `pi-subagents` if available |
+| Task tracking ("create a todo", "mark complete") | Use an installed todo/task tool if available, otherwise track tasks in the plan or `TODO.md`; older instructions may call this `TodoWrite` |
 
 ## Subagents
 

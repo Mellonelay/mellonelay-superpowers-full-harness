@@ -1,0 +1,3 @@
+interface:
+  display_name: "Drift Detection"
+  short_description: "Detects instruction, scope, and objective drift during long-running work and proposes bounded correction."

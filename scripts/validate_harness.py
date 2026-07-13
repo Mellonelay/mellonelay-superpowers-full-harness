@@ -1,23 +1,165 @@
 #!/usr/bin/env python3
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
 from pathlib import Path
-import json,re,sys
-root=Path(__file__).resolve().parents[1]
-errors=[]; paths=[]
-for p in root.glob("skills/**/SKILL.md"):
- t=p.read_text(errors="ignore")
- m=re.search(r"(?m)^name:\s*[\"\']?([^\"\'\n]+)",t)
- if not m: errors.append(f"missing name: {p}"); continue
- n=m.group(1).strip()
- if n != p.parent.name: errors.append(f"name/path mismatch {n} != {p.parent.name}: {p}")
- paths.append(str(p.relative_to(root)))
-for f in [".codex-plugin/plugin.json","catalog/skills.json","catalog/ownership.json","schemas/intent-contract.schema.json","schemas/isc.schema.json","schemas/evidence.schema.json"]:
- p=root/f
- if not p.exists(): errors.append(f"missing {f}"); continue
- if p.suffix==".json":
-  try: json.loads(p.read_text())
-  except Exception as e: errors.append(f"invalid json {f}: {e}")
-cat=json.loads((root/"catalog/skills.json").read_text())
-ids=[x["id"] for x in cat]
-if len(ids)!=len(set(ids)): errors.append("duplicate qualified catalog IDs")
-print(json.dumps({"skills":len(paths),"errors":errors},indent=2))
-sys.exit(1 if errors else 0)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS_ROOT = ROOT / "skills"
+SCHEMA_FILES = [
+    "schemas/intent-contract.schema.json",
+    "schemas/isc.schema.json",
+    "schemas/evidence.schema.json",
+    "schemas/mission-anchor.schema.json",
+    "schemas/read-coverage-ledger.schema.json",
+    "schemas/behavior-observation.schema.json",
+    "schemas/scope-change-request.schema.json",
+    "schemas/content-mutation-approval.schema.json",
+]
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def skill_name(path: Path) -> str | None:
+    match = re.search(r"(?m)^name:\s*([^\n]+)$", path.read_text(errors="ignore"))
+    if not match:
+        return None
+    return match.group(1).strip().strip('"').strip("'")
+
+
+def main() -> int:
+    errors: list[str] = []
+
+    skill_files = sorted(SKILLS_ROOT.glob("*/SKILL.md"))
+    if not skill_files:
+        errors.append("no skills discovered")
+
+    catalog_path = ROOT / "catalog" / "skills.json"
+    ownership_path = ROOT / "catalog" / "ownership.json"
+
+    for required in [catalog_path, ownership_path, *[ROOT / f for f in SCHEMA_FILES]]:
+        if not required.exists():
+            errors.append(f"missing {required.relative_to(ROOT)}")
+
+    catalog = []
+    if catalog_path.exists():
+        try:
+            catalog = json.loads(catalog_path.read_text())
+        except Exception as exc:
+            errors.append(f"invalid json catalog/skills.json: {exc}")
+
+    ownership = {}
+    if ownership_path.exists():
+        try:
+            ownership = json.loads(ownership_path.read_text())
+        except Exception as exc:
+            errors.append(f"invalid json catalog/ownership.json: {exc}")
+
+    catalog_entries = [entry for entry in catalog if isinstance(entry, dict)]
+    for field in ("id", "native_name", "path"):
+        counts = Counter(entry.get(field) for entry in catalog_entries)
+        duplicates = sorted(value for value, count in counts.items() if value and count > 1)
+        if duplicates:
+            errors.append(f"duplicate catalog {field} values: {duplicates}")
+    catalog_by_path = {entry.get("path"): entry for entry in catalog_entries}
+    discovered_paths = {f"skills/{path.parent.name}/SKILL.md" for path in skill_files}
+    cataloged_paths = set(catalog_by_path)
+
+    if discovered_paths != cataloged_paths:
+        missing = sorted(discovered_paths - cataloged_paths)
+        extra = sorted(cataloged_paths - discovered_paths)
+        if missing:
+            errors.append(f"uncataloged skills: {missing}")
+        if extra:
+            errors.append(f"stale catalog entries: {extra}")
+
+    for skill_file in skill_files:
+        name = skill_name(skill_file)
+        if name != skill_file.parent.name:
+            errors.append(f"name/path mismatch {name} != {skill_file.parent.name}: {skill_file}")
+        metadata_file = skill_file.parent / "agents" / "openai.yaml"
+        if not metadata_file.exists():
+            errors.append(f"missing {metadata_file.relative_to(ROOT)}")
+        entry = catalog_by_path.get(f"skills/{skill_file.parent.name}/SKILL.md")
+        if entry:
+            if entry.get("native_name") != skill_file.parent.name:
+                errors.append(f"native_name mismatch for {skill_file.parent.name}")
+            if entry.get("sha256") != sha256(skill_file):
+                errors.append(f"sha256 mismatch for {skill_file.parent.name}")
+
+    if not isinstance(ownership.get("skill-ownership"), dict):
+        errors.append("ownership.json missing skill-ownership map")
+
+    manifest_paths = [
+        "package.json",
+        ".claude-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        ".kimi-plugin/plugin.json",
+        ".claude-plugin/marketplace.json",
+        "gemini-extension.json",
+    ]
+    manifests: dict[str, object] = {}
+    for rel in manifest_paths:
+        path = ROOT / rel
+        if not path.exists():
+            errors.append(f"missing compatibility manifest: {rel}")
+            continue
+        try:
+            manifests[rel] = json.loads(path.read_text())
+        except Exception as exc:
+            errors.append(f"invalid json {rel}: {exc}")
+    declared_versions: list[tuple[str, str]] = []
+    version_config = ROOT / ".version-bump.json"
+    if version_config.exists():
+        try:
+            cfg = json.loads(version_config.read_text())
+            configured_items = cfg.get("files", [])
+            configured_paths = {item.get("path") for item in configured_items if isinstance(item, dict)}
+            missing_version_paths = sorted(set(manifest_paths) - configured_paths)
+            if missing_version_paths:
+                errors.append(f"compatibility manifests missing from version config: {missing_version_paths}")
+            for item in configured_items:
+                rel, field = item["path"], item["field"]
+                data = manifests.get(rel)
+                if data is None:
+                    data = json.loads((ROOT / rel).read_text())
+                value = data
+                for part in field.split("."):
+                    value = value[int(part)] if isinstance(value, list) else value[part]
+                declared_versions.append((rel, str(value)))
+        except Exception as exc:
+            errors.append(f"invalid version declaration: {exc}")
+    if declared_versions and len({v for _, v in declared_versions}) != 1:
+        errors.append(f"manifest version drift: {declared_versions}")
+    package = manifests.get("package.json")
+    for rel in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".codex-plugin/plugin.json"):
+        data = manifests.get(rel)
+        if isinstance(package, dict) and isinstance(data, dict) and data.get("name") != package.get("name"):
+            errors.append(f"plugin name mismatch: {rel}")
+    marketplace = manifests.get(".claude-plugin/marketplace.json")
+    if isinstance(marketplace, dict):
+        plugins = marketplace.get("plugins")
+        if not isinstance(plugins, list) or len([x for x in plugins if isinstance(x, dict) and x.get("name") == "mellonelay-superpowers-full-harness"]) != 1:
+            errors.append("marketplace must contain exactly one full harness plugin")
+
+    for f in SCHEMA_FILES:
+        path = ROOT / f
+        try:
+            json.loads(path.read_text())
+        except Exception as exc:
+            errors.append(f"invalid json {f}: {exc}")
+
+    print(json.dumps({"skills": len(skill_files), "errors": errors}, indent=2))
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

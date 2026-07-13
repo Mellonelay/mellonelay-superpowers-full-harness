@@ -1,0 +1,3 @@
+interface:
+  display_name: "Full Read Audit"
+  short_description: "Proves or refutes claims that every discovered file was actually read with explicit coverage evidence."

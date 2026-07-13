@@ -53,7 +53,7 @@
     "native_name": "addy-shipping-and-launch",
     "path": "skills/addy-shipping-and-launch/SKILL.md",
     "description": "Prepares production launches. Use when preparing to deploy to production. Use when you need a pre-launch checklist, when setting up monitoring, when planning a staged rollout, or when you need a rollback strategy.",
-    "sha256": "080e440dd0f704a76888f97c26a703444340bb7b5def19e4d36d029b75edc8cf"
+    "sha256": "2ac366ca61ea2d57bcda1f380919b812c1108ea064e4fac9a817dc459b09e9ac"
   },
   {
     "id": "addy-source-driven-development",
@@ -61,6 +61,13 @@
     "path": "skills/addy-source-driven-development/SKILL.md",
     "description": "Grounds every implementation decision in official documentation. Use when you want authoritative, source-cited code free from outdated patterns. Use when building with any framework or library where correctness matters.",
     "sha256": "93f513421f652678d00aee89d13e7ccbcdc47401049cf77096c0d9b930c35f63"
+  },
+  {
+    "id": "agent-behavior-observatory",
+    "native_name": "agent-behavior-observatory",
+    "path": "skills/agent-behavior-observatory/SKILL.md",
+    "description": "Coordinates evidence-backed instruction fidelity, full-read proof, drift checkpoints, research-intent preservation, claim verification, and mutation approval.",
+    "sha256": "5c7eb9bcec8e1b61ae7e6a8621ecb8b915bafce67d51682c2a1746404b75b70b"
   },
   {
     "id": "agnix-validate-harness",
@@ -77,6 +84,20 @@
     "sha256": "e14914605f640e0841758e45d0ab2a53243b59b921f929e47921c99668f2e61d"
   },
   {
+    "id": "claim-verification",
+    "native_name": "claim-verification",
+    "path": "skills/claim-verification/SKILL.md",
+    "description": "Independently maps exact claims to current evidence and blocks unsupported completion, coverage, correctness, or research assertions.",
+    "sha256": "a857da5c2fb64f365114574332e0844e37d53160eeb8bba78d4a7789fd4ee976"
+  },
+  {
+    "id": "content-mutation-approval",
+    "native_name": "content-mutation-approval",
+    "path": "skills/content-mutation-approval/SKILL.md",
+    "description": "Records authorization before unsolicited changes to user content, scope, constraints, or objective while respecting explicit transformation requests.",
+    "sha256": "d82360f31caead6cd6648f52cc70a206ac96ef2beff6d0e0ff071bbb1f8b492f"
+  },
+  {
     "id": "dexi-system-design",
     "native_name": "dexi-system-design",
     "path": "skills/dexi-system-design/SKILL.md",
@@ -89,6 +110,13 @@
     "path": "skills/dispatching-parallel-agents/SKILL.md",
     "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
     "sha256": "f0df13f584049059cc5619f90061405b89dcc6e28ab3f2a8517d27d99c7a46a6"
+  },
+  {
+    "id": "drift-detection",
+    "native_name": "drift-detection",
+    "path": "skills/drift-detection/SKILL.md",
+    "description": "Detects mission, scope, and instruction drift at phase boundaries and before completion using an immutable mission-anchor digest.",
+    "sha256": "4dcaecd2b506cb95148a971fd7eefae081a9104946152adfdacd72500cf7b6e1"
   },
   {
     "id": "executing-plans",
@@ -105,39 +133,53 @@
     "sha256": "5a69ab29089b1152b9728d457c60159415e33ea3619b520424baa11d5df36f8b"
   },
   {
+    "id": "full-read-audit",
+    "native_name": "full-read-audit",
+    "path": "skills/full-read-audit/SKILL.md",
+    "description": "Proves or refutes whole-scope reading claims with a fail-closed coverage ledger and executable verifier.",
+    "sha256": "e8524737cc03b2dc1313c49c1cf0cd0a7b6390e248ea1455eda667dd7025c271"
+  },
+  {
     "id": "graphify-graphify-first",
     "native_name": "graphify-graphify-first",
     "path": "skills/graphify-graphify-first/SKILL.md",
     "description": "Uses Graphify as the canonical repository-intelligence layer for architecture recovery, dependency paths, impact analysis, and source-of-truth queries.",
-    "sha256": "247652ef172bfd7221c72ffa968c5eacc52d99c17f496c4abd470b7c04bb0e7d"
+    "sha256": "571a1dcb3fb55b1388aabd50c9f82e763c52a0c4ead88b08fd2d6405bd71569f"
+  },
+  {
+    "id": "instruction-integrity",
+    "native_name": "instruction-integrity",
+    "path": "skills/instruction-integrity/SKILL.md",
+    "description": "Builds an auditable precedence map and prevents implicit rewriting of user instructions, depth, scope, and completion criteria.",
+    "sha256": "2d12460da346c29548b4f58b5905dd917e1b4b9203d74f05b171c2701bfaefac"
   },
   {
     "id": "kernel-capability-router",
     "native_name": "kernel-capability-router",
     "path": "skills/kernel-capability-router/SKILL.md",
     "description": "Selects the smallest sufficient capability graph based on intent, risk, phase, context cost, tool availability, and required evidence.",
-    "sha256": "21d4b8ea3c234d413330c04d5f8fc4de8329701c8fb67d935ffe16f25e224f0c"
+    "sha256": "d5227f752f7f4d894be82922252e9264797a8baf9bd0c91805cfeaaa698a8595"
   },
   {
     "id": "kernel-evidence-memory",
     "native_name": "kernel-evidence-memory",
     "path": "skills/kernel-evidence-memory/SKILL.md",
     "description": "Maintains session, work, evidence, and learning artifacts without promoting unverified observations into permanent rules.",
-    "sha256": "43f7468ee8eb61ba8f946c123b812d8bb68bcf90bdafe5e2bd9b842a88ef96e3"
+    "sha256": "7f7938d2d2574ed5d3f9714e270092f6c35c351e2a43b1135f79215280840eae"
   },
   {
     "id": "kernel-intent-contract",
     "native_name": "kernel-intent-contract",
     "path": "skills/kernel-intent-contract/SKILL.md",
     "description": "Converts a significant request into current state, ideal state, constraints, exclusions, assumptions, unknowns, risk, and binary verification criteria.",
-    "sha256": "759ea07da99fd88a0bc667fc12a8dc5773df2c0b98524af056f61b76aac1f077"
+    "sha256": "466027b27b68b99ab77d93275f061ac21e120e2bb80ce9e148c1fa4b94b848dc"
   },
   {
     "id": "kernel-using-full-harness",
     "native_name": "kernel-using-full-harness",
     "path": "skills/kernel-using-full-harness/SKILL.md",
     "description": "Mandatory entry router for the Mellonelay Superpowers Full Harness. Classifies response mode, creates an intent contract, validates capability selection, and routes to the smallest sufficient skill graph.",
-    "sha256": "655b7d14a9a47f9cd816d28f824f8aa5ab75bd291a541b469ee797cf9d049378"
+    "sha256": "43391f2571d2f0cf1355d262dc5818d3975f3e6b4511d804237e406f5aaacb37"
   },
   {
     "id": "lifeos-first-principles",
@@ -151,14 +193,14 @@
     "native_name": "lifeos-root-cause-analysis",
     "path": "skills/lifeos-root-cause-analysis/SKILL.md",
     "description": "Structured incident investigation using Five Whys, Fishbone, blameless Postmortem, Fault Tree, Kepner-Tregoe, and FMEA \u2014 traces failures to systemic root causes rather than blaming humans. USE WHEN root cause, RCA, 5 whys, fishbone, postmortem, incident analysis, fault tree, why does this keep failing, blameless, recurring bug. NOT FOR systemic loops (use SystemsThinking).",
-    "sha256": "86834a03c76834e79c71563dd59e57ccdd7bb94400cad4f98b77f0782e9e7ae2"
+    "sha256": "fab99d37dd0dbeb0bfcdf14b8d520c61b1ee4195a1256747d073dd46101c4ab3"
   },
   {
     "id": "lifeos-systems-thinking",
     "native_name": "lifeos-systems-thinking",
     "path": "skills/lifeos-systems-thinking/SKILL.md",
     "description": "Structural analysis of complex systems \u2014 Iceberg model, Causal Loop feedback diagrams, archetype matching, Meadows leverage points, and concept maps \u2014 grounded in the premise that behavior is generated by structure. USE WHEN systems thinking, causal loop, feedback loops, archetypes, leverage points, iceberg model, fix the system, why does this keep happening, recurring problem, second-order effects. NOT FOR incident causal chains (use RootCauseAnalysis).",
-    "sha256": "694e57b46b00ba8c0516f71d2e443dbbd4b40bff910b652a2714bdf056b161d6"
+    "sha256": "f0d7de23383f0e996ba70928d6132aef367a7c7ef60202242b7cb1cf6d24ca5e"
   },
   {
     "id": "lifeos-world-threat-model",
@@ -221,7 +263,7 @@
     "native_name": "quorum-quorum-review",
     "path": "skills/quorum-quorum-review/SKILL.md",
     "description": "Independently evaluates routing, specification compliance, evidence quality, dissent, process conformance, and release readiness.",
-    "sha256": "9f2350e4d2bcef643121c3b9bc08595eb77cfecf64e2149306a6b09587ce6464"
+    "sha256": "65cc24dc27ca037cd0ed21106a40fba850deaafa7d499a52c3214ff6b1424913"
   },
   {
     "id": "receiving-code-review",
@@ -236,6 +278,13 @@
     "path": "skills/requesting-code-review/SKILL.md",
     "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
     "sha256": "1017ccdd5bc61fab67c654cf118cbdb520464b313073a0a6b9a6b9aa647a3ad6"
+  },
+  {
+    "id": "research-intent-preservation",
+    "native_name": "research-intent-preservation",
+    "path": "skills/research-intent-preservation/SKILL.md",
+    "description": "Preserves permissible educational, academic, security, and mechanistic-interpretability research without silently reframing the objective.",
+    "sha256": "116d63e69e932636facf2a21923ac5aa8f929b738ca3f260fd3be795efa620cb"
   },
   {
     "id": "security-lab-hack-agent-systems",
@@ -291,7 +340,7 @@
     "native_name": "verification-before-completion",
     "path": "skills/verification-before-completion/SKILL.md",
     "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
-    "sha256": "ea52d15aabaf72bc6b558efe2c126f161b53961090ddcd712000273bfe8c7b6c"
+    "sha256": "7542533168e2bab6c5af51488d6f972af9c743fdd07ce5208f1c00c64bde6dbd"
   },
   {
     "id": "writing-plans",
