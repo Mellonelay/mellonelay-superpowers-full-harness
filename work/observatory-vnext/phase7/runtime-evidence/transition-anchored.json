@@ -1,0 +1,14 @@
+{
+  "actor": "user",
+  "evidence_refs": [],
+  "from_state": "created",
+  "metadata": {},
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "previous_record_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "reason": "Approved mission anchor loaded",
+  "record_hash": "1a69098035a0fcb128631aafa0857112e12dbb193262f4a7243a8bcea83366db",
+  "timestamp": "2026-07-13T12:07:45+00:00",
+  "to_state": "anchored",
+  "transition_id": "f73863c1-eb61-4059-927b-70012c6e1d74",
+  "workflow_id": "phase7-test"
+}

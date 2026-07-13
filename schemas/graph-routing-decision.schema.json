@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/graph-routing-decision.schema.json",
+  "title": "Scoped Graph Routing Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "mission_id",
+    "graph_path",
+    "graph_digest",
+    "decision",
+    "proof_class",
+    "selected_node_ids",
+    "traversed_edges",
+    "suggested_commands",
+    "required_followups",
+    "limitations",
+    "generated_at"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "graph_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "graph_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "decision": {
+      "enum": [
+        "targeted_structural_query",
+        "structural_advisory_only",
+        "blocked_broad_update",
+        "unsupported_operation"
+      ]
+    },
+    "proof_class": {
+      "const": "structural"
+    },
+    "selected_node_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "traversed_edges": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "suggested_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_followups": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

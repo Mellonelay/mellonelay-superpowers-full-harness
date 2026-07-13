@@ -1,0 +1,2893 @@
+{
+  "decision": "targeted_structural_query",
+  "generated_at": "2026-07-13T12:27:22+00:00",
+  "graph_digest": "d6c5efe347c73082a9e5da5c74806393866bae4488d171f67cc988aaf431fb91",
+  "graph_path": "graphify-out/graph.json",
+  "limitations": [
+    "graph evidence is structural and cannot prove runtime behavior or semantic reading"
+  ],
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "proof_class": "structural",
+  "request_id": "phase7-runtime-paths",
+  "required_followups": [],
+  "selected_node_ids": [
+    "runtime_observatory_adjudication",
+    "runtime_observatory_adjudication_invariantfinding",
+    "runtime_observatory_adjudication_adjudicationrecord",
+    "runtime_observatory_adjudication_adjudicationrecord_to_dict",
+    "runtime_observatory_adjudication_adjudicator",
+    "runtime_observatory_adjudication_adjudicator_adjudicate",
+    "runtime_observatory_adjudication_rationale_49",
+    "runtime_observatory_approval_gate",
+    "runtime_observatory_approval_gate_mutationrequest",
+    "runtime_observatory_approval_gate_mutationrequest_from_dict",
+    "runtime_observatory_approval_gate_approvalcontract",
+    "runtime_observatory_approval_gate_approvalcontract_from_dict",
+    "runtime_observatory_approval_gate_approvaldecision",
+    "runtime_observatory_approval_gate_approvaldecision_to_dict",
+    "runtime_observatory_approval_gate_approvalgate",
+    "runtime_observatory_approval_gate_approvalgate_evaluate",
+    "runtime_observatory_approval_gate_approvalgate_matches",
+    "runtime_observatory_approval_gate_approvalgate_authority_failures",
+    "runtime_observatory_approval_gate_approvalgate_decision",
+    "runtime_observatory_approval_gate_rationale_111",
+    "runtime_observatory_recovery",
+    "runtime_observatory_recovery_recoveryreport",
+    "runtime_observatory_recovery_recoveryreport_to_dict",
+    "runtime_observatory_recovery_mission_anchor_digest",
+    "runtime_observatory_recovery_recoveryengine",
+    "runtime_observatory_recovery_recoveryengine_recover",
+    "runtime_observatory_recovery_recoveryengine_report",
+    "runtime_observatory_recovery_rationale_38",
+    "runtime_observatory_schema_registry",
+    "runtime_observatory_schema_registry_schemaregistry",
+    "runtime_observatory_schema_registry_schemaregistry_init",
+    "runtime_observatory_schema_registry_schemaregistry_validate",
+    "runtime_observatory_schema_registry_schemaregistry_resolve_ref",
+    "runtime_observatory_schema_registry_rationale_12",
+    "runtime_observatory_state_machine",
+    "runtime_observatory_state_machine_transitionrecord",
+    "runtime_observatory_state_machine_transitionrecord_unsigned",
+    "runtime_observatory_state_machine_transitionrecord_to_dict",
+    "runtime_observatory_state_machine_durablestatemachine",
+    "runtime_observatory_state_machine_durablestatemachine_init",
+    "runtime_observatory_state_machine_durablestatemachine_records",
+    "runtime_observatory_state_machine_durablestatemachine_replay",
+    "runtime_observatory_state_machine_durablestatemachine_current_state",
+    "runtime_observatory_state_machine_durablestatemachine_transition",
+    "runtime_observatory_state_machine_rationale_93",
+    "runtime_observatory_init",
+    "dataclasses",
+    "typing",
+    "runtime_observatory_common",
+    "runtime_observatory_evidence",
+    "runtime_observatory_models",
+    "runtime_observatory_cli",
+    "tests_observatory_test_durable_runtime",
+    "tests_observatory_test_runtime_schema_contracts",
+    "runtime_observatory_common_contracterror",
+    "runtime_observatory_common_digest_json",
+    "runtime_observatory_common_utc_now",
+    "runtime_observatory_evidence_evidencerecord",
+    "runtime_observatory_evidence_invariantrequirement",
+    "runtime_observatory_evidence_evidence_satisfies",
+    "runtime_observatory_models_actorkind",
+    "runtime_observatory_models_evidenceresult",
+    "runtime_observatory_models_verdict",
+    "runtime_observatory_main",
+    "argparse",
+    "json",
+    "runtime_observatory_common_observatoryerror"
+  ],
+  "suggested_commands": [
+    "graphify explain ApprovalGate --graph graphify-out/graph.json",
+    "graphify explain SchemaRegistry --graph graphify-out/graph.json",
+    "graphify explain DurableStateMachine --graph graphify-out/graph.json",
+    "graphify path ApprovalGate SchemaRegistry --graph graphify-out/graph.json",
+    "graphify query 'Trace the deterministic Phase 7 approval, schema validation, recovery, and adjudication runtime surface.' --graph graphify-out/graph.json --budget 1600"
+  ],
+  "traversed_edges": [
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_adjudication"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_adjudication",
+      "target": "dataclasses"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_adjudication",
+      "target": "typing"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_common"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_evidence"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_models"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_adjudication_invariantfinding"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_adjudication_adjudicationrecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_adjudication_adjudicator"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_adjudication"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_adjudication"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_adjudication"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "re_exports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_adjudication"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_common_digest_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_evidence_evidence_satisfies"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_models_evidenceresult"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_adjudication",
+      "target": "runtime_observatory_models_verdict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_adjudication_invariantfinding"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_invariantfinding",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_invariantfinding",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_invariantfinding",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_invariantfinding",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_invariantfinding",
+      "target": "runtime_observatory_models_evidenceresult"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_invariantfinding",
+      "target": "runtime_observatory_models_verdict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_adjudication_adjudicationrecord",
+      "target": "runtime_observatory_adjudication_adjudicationrecord_to_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_adjudication_adjudicationrecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_adjudication_adjudicationrecord"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicationrecord",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicationrecord",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicationrecord",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicationrecord",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicationrecord",
+      "target": "runtime_observatory_models_evidenceresult"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicationrecord",
+      "target": "runtime_observatory_models_verdict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_adjudication_adjudicationrecord_to_dict",
+      "target": "runtime_observatory_adjudication_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_adjudication_adjudicator",
+      "target": "runtime_observatory_adjudication_adjudicator_adjudicate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "rationale_for",
+      "source": "runtime_observatory_adjudication_rationale_49",
+      "target": "runtime_observatory_adjudication_adjudicator"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_adjudication_adjudicator"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_adjudication_adjudicator"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_adjudication_adjudicator"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_adjudication_adjudicator"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_cli_main",
+      "target": "runtime_observatory_adjudication_adjudicator"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_durable_runtime_test_evidence_and_adjudication",
+      "target": "runtime_observatory_adjudication_adjudicator"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_runtime_schema_contracts_main",
+      "target": "runtime_observatory_adjudication_adjudicator"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicator",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicator",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicator",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicator",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicator",
+      "target": "runtime_observatory_models_evidenceresult"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_adjudication_adjudicator",
+      "target": "runtime_observatory_models_verdict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_adjudication_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_evidence_evidence_satisfies"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_common_digest_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_evidence_invariantrequirement_from_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_adjudication_adjudicator_adjudicate",
+      "target": "runtime_observatory_evidence_evidencerecord_from_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_approval_gate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_approval_gate",
+      "target": "fnmatch"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_approval_gate",
+      "target": "dataclasses"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_approval_gate",
+      "target": "typing"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_common"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_models"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_approval_gate_mutationrequest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_approval_gate_approvalcontract"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_approval_gate_approvaldecision"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_approval_gate_approvalgate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_approval_gate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_approval_gate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_approval_gate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "re_exports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_approval_gate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_common_digest_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_common_parse_timestamp"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_models_approvaloutcome"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_models_approvalstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_approval_gate",
+      "target": "runtime_observatory_models_constrainteffect"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_approval_gate_mutationrequest",
+      "target": "runtime_observatory_approval_gate_mutationrequest_from_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_mutationrequest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_matches",
+      "target": "runtime_observatory_approval_gate_mutationrequest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_authority_failures",
+      "target": "runtime_observatory_approval_gate_mutationrequest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_decision",
+      "target": "runtime_observatory_approval_gate_mutationrequest"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_mutationrequest"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_mutationrequest",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_mutationrequest",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_mutationrequest",
+      "target": "runtime_observatory_models_approvaloutcome"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_mutationrequest",
+      "target": "runtime_observatory_models_approvalstate"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_mutationrequest",
+      "target": "runtime_observatory_models_constrainteffect"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_mutationrequest_from_dict",
+      "target": "runtime_observatory_approval_gate_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_mutationrequest_from_dict",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_mutationrequest_from_dict",
+      "target": "runtime_observatory_models_constrainteffect"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_mutationrequest_from_dict",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_mutationrequest_from_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_approval_gate_approvalcontract",
+      "target": "runtime_observatory_approval_gate_approvalcontract_from_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_approvalcontract"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_matches",
+      "target": "runtime_observatory_approval_gate_approvalcontract"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_authority_failures",
+      "target": "runtime_observatory_approval_gate_approvalcontract"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_approvalcontract"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvalcontract",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvalcontract",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvalcontract",
+      "target": "runtime_observatory_models_approvaloutcome"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvalcontract",
+      "target": "runtime_observatory_models_approvalstate"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvalcontract",
+      "target": "runtime_observatory_models_constrainteffect"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalcontract_from_dict",
+      "target": "runtime_observatory_approval_gate_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalcontract_from_dict",
+      "target": "runtime_observatory_models_approvalstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalcontract_from_dict",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalcontract_from_dict",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_approvalcontract_from_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_approval_gate_approvaldecision",
+      "target": "runtime_observatory_approval_gate_approvaldecision_to_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_approvaldecision"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_decision",
+      "target": "runtime_observatory_approval_gate_approvaldecision"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalgate_decision",
+      "target": "runtime_observatory_approval_gate_approvaldecision"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvaldecision",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvaldecision",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvaldecision",
+      "target": "runtime_observatory_models_approvaloutcome"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvaldecision",
+      "target": "runtime_observatory_models_approvalstate"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvaldecision",
+      "target": "runtime_observatory_models_constrainteffect"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvaldecision_to_dict",
+      "target": "runtime_observatory_approval_gate_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_approval_gate_approvalgate",
+      "target": "runtime_observatory_approval_gate_approvalgate_evaluate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_approval_gate_approvalgate",
+      "target": "runtime_observatory_approval_gate_approvalgate_matches"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_approval_gate_approvalgate",
+      "target": "runtime_observatory_approval_gate_approvalgate_authority_failures"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_approval_gate_approvalgate",
+      "target": "runtime_observatory_approval_gate_approvalgate_decision"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "rationale_for",
+      "source": "runtime_observatory_approval_gate_rationale_111",
+      "target": "runtime_observatory_approval_gate_approvalgate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_approval_gate_approvalgate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_approval_gate_approvalgate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_approval_gate_approvalgate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_approval_gate_approvalgate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_cli_main",
+      "target": "runtime_observatory_approval_gate_approvalgate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_durable_runtime_test_approval_gate",
+      "target": "runtime_observatory_approval_gate_approvalgate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_durable_runtime_test_end_to_end",
+      "target": "runtime_observatory_approval_gate_approvalgate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_runtime_schema_contracts_main",
+      "target": "runtime_observatory_approval_gate_approvalgate"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvalgate",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvalgate",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvalgate",
+      "target": "runtime_observatory_models_approvaloutcome"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvalgate",
+      "target": "runtime_observatory_models_approvalstate"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_approval_gate_approvalgate",
+      "target": "runtime_observatory_models_constrainteffect"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_approvalgate_decision"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_approvalgate_matches"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_approval_gate_approvalgate_authority_failures"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalgate_evaluate",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalgate_matches",
+      "target": "runtime_observatory_common_parse_timestamp"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_approval_gate_approvalgate_decision",
+      "target": "runtime_observatory_models_approvaloutcome"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_approval_gate_approvalgate_decision",
+      "target": "runtime_observatory_common_digest_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_recovery"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_recovery"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_recovery",
+      "target": "dataclasses"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_recovery",
+      "target": "pathlib"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_recovery",
+      "target": "typing"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_common"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_models"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_state_machine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_recovery_recoveryreport"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_recovery_mission_anchor_digest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_recovery_recoveryengine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_recovery"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_recovery"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "re_exports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_recovery"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_common_digest_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_common_digest_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_common_load_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_models_driftstatus"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_recovery",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_recovery_recoveryreport",
+      "target": "runtime_observatory_recovery_recoveryreport_to_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_recovery_recoveryengine_recover",
+      "target": "runtime_observatory_recovery_recoveryreport"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_recovery_recoveryengine_report",
+      "target": "runtime_observatory_recovery_recoveryreport"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_recovery_recoveryengine_report",
+      "target": "runtime_observatory_recovery_recoveryreport"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_recovery_recoveryreport",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_recovery_recoveryreport",
+      "target": "runtime_observatory_models_driftstatus"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_recovery_recoveryreport",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_recovery_recoveryreport",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_recovery_recoveryreport_to_dict",
+      "target": "runtime_observatory_recovery_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_recovery_mission_anchor_digest",
+      "target": "runtime_observatory_recovery_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_recovery_recoveryengine_recover",
+      "target": "runtime_observatory_recovery_mission_anchor_digest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_recovery_mission_anchor_digest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_recovery_mission_anchor_digest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_recovery_mission_anchor_digest",
+      "target": "runtime_observatory_common_digest_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_durable_runtime_test_recovery",
+      "target": "runtime_observatory_recovery_mission_anchor_digest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_runtime_schema_contracts_main",
+      "target": "runtime_observatory_recovery_mission_anchor_digest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_recovery_recoveryengine",
+      "target": "runtime_observatory_recovery_recoveryengine_recover"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_recovery_recoveryengine",
+      "target": "runtime_observatory_recovery_recoveryengine_report"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "rationale_for",
+      "source": "runtime_observatory_recovery_rationale_38",
+      "target": "runtime_observatory_recovery_recoveryengine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_recovery_recoveryengine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_recovery_recoveryengine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_recovery_recoveryengine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_recovery_recoveryengine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_cli_main",
+      "target": "runtime_observatory_recovery_recoveryengine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_durable_runtime_test_recovery",
+      "target": "runtime_observatory_recovery_recoveryengine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_runtime_schema_contracts_main",
+      "target": "runtime_observatory_recovery_recoveryengine"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_recovery_recoveryengine",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_recovery_recoveryengine",
+      "target": "runtime_observatory_models_driftstatus"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_recovery_recoveryengine",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_recovery_recoveryengine",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_recovery_recoveryengine_recover",
+      "target": "runtime_observatory_recovery_py_path"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_recovery_recoveryengine_recover",
+      "target": "runtime_observatory_recovery_py_path"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_recovery_recoveryengine_recover",
+      "target": "runtime_observatory_recovery_recoveryengine_report"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_recovery_recoveryengine_recover",
+      "target": "runtime_observatory_common_load_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_recovery_recoveryengine_recover",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_recovery_recoveryengine_recover",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_recovery_recoveryengine_recover",
+      "target": "runtime_observatory_common_digest_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_recovery_recoveryengine_report",
+      "target": "runtime_observatory_models_driftstatus"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_recovery_recoveryengine_report",
+      "target": "runtime_observatory_recovery_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_recovery_recoveryengine_report",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_schema_registry"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_schema_registry",
+      "target": "json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_schema_registry",
+      "target": "re"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_schema_registry",
+      "target": "pathlib"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_schema_registry",
+      "target": "typing"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_schema_registry",
+      "target": "runtime_observatory_common"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_schema_registry",
+      "target": "runtime_observatory_schema_registry_schemaregistry"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_schema_registry",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_schema_registry",
+      "target": "runtime_observatory_common_load_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_schema_registry_schemaregistry",
+      "target": "runtime_observatory_schema_registry_schemaregistry_init"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_schema_registry_schemaregistry",
+      "target": "runtime_observatory_schema_registry_schemaregistry_validate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_schema_registry_schemaregistry",
+      "target": "runtime_observatory_schema_registry_schemaregistry_resolve_ref"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "rationale_for",
+      "source": "runtime_observatory_schema_registry_rationale_12",
+      "target": "runtime_observatory_schema_registry_schemaregistry"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_schema_registry_schemaregistry"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_cli_main",
+      "target": "runtime_observatory_schema_registry_schemaregistry"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_schema_registry_schemaregistry",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_schema_registry_schemaregistry_init",
+      "target": "runtime_observatory_schema_registry_py_path"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_schema_registry_schemaregistry_init",
+      "target": "runtime_observatory_schema_registry_py_path"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_schema_registry_schemaregistry_validate",
+      "target": "runtime_observatory_schema_registry_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_schema_registry_schemaregistry_validate",
+      "target": "runtime_observatory_schema_registry_schemaregistry_resolve_ref"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_schema_registry_schemaregistry_validate",
+      "target": "runtime_observatory_common_load_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_schema_registry_schemaregistry_validate",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_schema_registry_schemaregistry_resolve_ref",
+      "target": "runtime_observatory_schema_registry_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_schema_registry_schemaregistry_resolve_ref",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_state_machine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_state_machine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_state_machine",
+      "target": "json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_state_machine",
+      "target": "os"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_state_machine",
+      "target": "uuid"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_state_machine",
+      "target": "dataclasses"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_state_machine",
+      "target": "pathlib"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_state_machine",
+      "target": "typing"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_state_machine",
+      "target": "runtime_observatory_common"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_state_machine",
+      "target": "runtime_observatory_models"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_state_machine",
+      "target": "runtime_observatory_state_machine_transitionrecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_state_machine",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_state_machine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_state_machine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "re_exports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_state_machine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_state_machine",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_state_machine",
+      "target": "runtime_observatory_common_digest_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_state_machine",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_state_machine",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_state_machine_transitionrecord",
+      "target": "runtime_observatory_state_machine_transitionrecord_unsigned"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_state_machine_transitionrecord",
+      "target": "runtime_observatory_state_machine_transitionrecord_to_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_transition",
+      "target": "runtime_observatory_state_machine_transitionrecord"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_state_machine_transitionrecord",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_state_machine_transitionrecord",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_state_machine_transitionrecord_unsigned",
+      "target": "runtime_observatory_state_machine_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_transitionrecord_to_dict",
+      "target": "runtime_observatory_state_machine_transitionrecord_unsigned"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_transition",
+      "target": "runtime_observatory_state_machine_transitionrecord_unsigned"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_state_machine_transitionrecord_to_dict",
+      "target": "runtime_observatory_state_machine_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_state_machine_durablestatemachine",
+      "target": "runtime_observatory_state_machine_durablestatemachine_init"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_state_machine_durablestatemachine",
+      "target": "runtime_observatory_state_machine_durablestatemachine_records"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_state_machine_durablestatemachine",
+      "target": "runtime_observatory_state_machine_durablestatemachine_replay"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_state_machine_durablestatemachine",
+      "target": "runtime_observatory_state_machine_durablestatemachine_current_state"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_state_machine_durablestatemachine",
+      "target": "runtime_observatory_state_machine_durablestatemachine_transition"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "rationale_for",
+      "source": "runtime_observatory_state_machine_rationale_93",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_cli_main",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_durable_runtime_test_state_machine",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_durable_runtime_test_recovery",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_durable_runtime_test_end_to_end",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_runtime_schema_contracts_main",
+      "target": "runtime_observatory_state_machine_durablestatemachine"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_state_machine_durablestatemachine",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_state_machine_durablestatemachine",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_state_machine_durablestatemachine_init",
+      "target": "runtime_observatory_state_machine_py_path"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_init",
+      "target": "runtime_observatory_state_machine_py_path"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_state_machine_durablestatemachine_records",
+      "target": "runtime_observatory_state_machine_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_replay",
+      "target": "runtime_observatory_state_machine_durablestatemachine_records"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_records",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_state_machine_durablestatemachine_replay",
+      "target": "runtime_observatory_state_machine_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_replay",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_current_state",
+      "target": "runtime_observatory_state_machine_durablestatemachine_replay"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_transition",
+      "target": "runtime_observatory_state_machine_durablestatemachine_replay"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_replay",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_replay",
+      "target": "runtime_observatory_common_digest_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_state_machine_durablestatemachine_current_state",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_current_state",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_state_machine_durablestatemachine_transition",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_state_machine_durablestatemachine_transition",
+      "target": "runtime_observatory_state_machine_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_transition",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_transition",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_transition",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_state_machine_durablestatemachine_transition",
+      "target": "runtime_observatory_common_digest_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_evidence"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_graph_router"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "rationale_for",
+      "source": "runtime_observatory_init_rationale_1",
+      "target": "runtime_observatory_init"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "re_exports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_evidence"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "re_exports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_graph_router"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_graph_router_graphsnapshot"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_init",
+      "target": "runtime_observatory_graph_router_scopedgraphrouter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_evidence",
+      "target": "dataclasses"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_graph_router",
+      "target": "dataclasses"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_cli",
+      "target": "typing"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_common",
+      "target": "typing"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_evidence",
+      "target": "typing"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_graph_router",
+      "target": "typing"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "typing"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_common"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_common",
+      "target": "hashlib"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_common",
+      "target": "json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_common",
+      "target": "os"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_common",
+      "target": "tempfile"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_common",
+      "target": "datetime"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_common",
+      "target": "pathlib"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_common",
+      "target": "runtime_observatory_common_observatoryerror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_common",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_common",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_common",
+      "target": "runtime_observatory_common_canonical_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_common",
+      "target": "runtime_observatory_common_digest_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_common",
+      "target": "runtime_observatory_common_digest_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_common",
+      "target": "runtime_observatory_common_load_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_common",
+      "target": "runtime_observatory_common_atomic_write_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_common",
+      "target": "runtime_observatory_common_parse_timestamp"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_evidence",
+      "target": "runtime_observatory_common"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_graph_router",
+      "target": "runtime_observatory_common"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_common"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_common"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_evidence",
+      "target": "re"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_evidence",
+      "target": "datetime"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_evidence",
+      "target": "runtime_observatory_models"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_evidence",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_evidence",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_evidence",
+      "target": "runtime_observatory_evidence_evidence_satisfies"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_evidence"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_evidence"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_evidence",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_evidence",
+      "target": "runtime_observatory_common_parse_timestamp"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_evidence",
+      "target": "runtime_observatory_models_evidenceresult"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_evidence",
+      "target": "runtime_observatory_models_proofclass"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_models",
+      "target": "enum"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_models",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_models",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_models",
+      "target": "runtime_observatory_models_approvalstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_models",
+      "target": "runtime_observatory_models_approvaloutcome"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_models",
+      "target": "runtime_observatory_models_constrainteffect"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_models",
+      "target": "runtime_observatory_models_proofclass"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_models",
+      "target": "runtime_observatory_models_evidenceresult"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_models",
+      "target": "runtime_observatory_models_driftstatus"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_models",
+      "target": "runtime_observatory_models_verdict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_models"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_main",
+      "target": "runtime_observatory_cli"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "argparse"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "sys"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_cli",
+      "target": "pathlib"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_graph_router"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_cli_emit"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_cli_parser"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_cli_main"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "scripts_observatory_runtime",
+      "target": "runtime_observatory_cli"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_common_atomic_write_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_common_load_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_graph_router_graphsnapshot"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_cli",
+      "target": "runtime_observatory_graph_router_scopedgraphrouter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "hashlib"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tempfile"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "sys"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "pathlib"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_graph_router"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_write_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_test_state_machine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_approval_request"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_approval_contract"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_test_approval_gate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_runtime_evidence"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_test_evidence_and_adjudication"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_test_graph_router"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_test_recovery"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_test_end_to_end"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "tests_observatory_test_durable_runtime_main"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_common_digest_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_evidence_evidence_satisfies"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_graph_router_graphsnapshot"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_graph_router_scopedgraphrouter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_models_actorkind"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_models_approvaloutcome"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_models_driftstatus"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_models_verdict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_durable_runtime",
+      "target": "runtime_observatory_models_workflowstate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "re"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "sys"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "tempfile"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "pathlib"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports_from",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_graph_router"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "tests_observatory_test_runtime_schema_contracts_resolve_ref"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "tests_observatory_test_runtime_schema_contracts_validate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "tests_observatory_test_runtime_schema_contracts_schema"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "tests_observatory_test_runtime_schema_contracts_assert_valid"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "tests_observatory_test_runtime_schema_contracts_validate_shipped_examples"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "contains",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "tests_observatory_test_runtime_schema_contracts_main"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_common_digest_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_graph_router_graphsnapshot"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "tests_observatory_test_runtime_schema_contracts",
+      "target": "runtime_observatory_graph_router_scopedgraphrouter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "source": "runtime_observatory_common_contracterror",
+      "target": "runtime_observatory_common_observatoryerror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_common_load_json",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_common_parse_timestamp",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "rationale_for",
+      "source": "runtime_observatory_common_rationale_17",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_graph_router",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_cli_main",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_evidence_evidencerecord",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_evidence_invariantrequirement",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_graph_router_graphroutingrequest",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_graph_router_routingdecision",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_graph_router_graphsnapshot",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_graph_router_scopedgraphrouter",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_evidence_evidencerecord_from_dict",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_evidence_evidencerecord_validate",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_evidence_invariantrequirement_from_dict",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_graph_router_graphroutingrequest_from_dict",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_graph_router_graphsnapshot_init",
+      "target": "runtime_observatory_common_contracterror"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_common_digest_json",
+      "target": "runtime_observatory_common_py_any"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_common_digest_json",
+      "target": "runtime_observatory_common_canonical_json"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "imports",
+      "source": "runtime_observatory_graph_router",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_graph_router_scopedgraphrouter_route",
+      "target": "runtime_observatory_common_utc_now"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_evidence_evidencerecord",
+      "target": "runtime_observatory_evidence_evidencerecord_from_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_evidence_evidencerecord",
+      "target": "runtime_observatory_evidence_evidencerecord_validate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_evidence_evidencerecord",
+      "target": "runtime_observatory_evidence_evidencerecord_to_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_evidence_evidence_satisfies",
+      "target": "runtime_observatory_evidence_evidencerecord"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_evidence_evidencerecord",
+      "target": "runtime_observatory_models_evidenceresult"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_evidence_evidencerecord",
+      "target": "runtime_observatory_models_proofclass"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "method",
+      "source": "runtime_observatory_evidence_invariantrequirement",
+      "target": "runtime_observatory_evidence_invariantrequirement_from_dict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "source": "runtime_observatory_evidence_evidence_satisfies",
+      "target": "runtime_observatory_evidence_invariantrequirement"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_evidence_invariantrequirement",
+      "target": "runtime_observatory_models_evidenceresult"
+    },
+    {
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "source": "runtime_observatory_evidence_invariantrequirement",
+      "target": "runtime_observatory_models_proofclass"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "rationale_for",
+      "source": "runtime_observatory_evidence_rationale_104",
+      "target": "runtime_observatory_evidence_evidence_satisfies"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_evidence_evidence_satisfies",
+      "target": "runtime_observatory_common_parse_timestamp"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "tests_observatory_test_durable_runtime_test_evidence_and_adjudication",
+      "target": "runtime_observatory_evidence_evidence_satisfies"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "source": "runtime_observatory_models_actorkind",
+      "target": "str"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "source": "runtime_observatory_models_actorkind",
+      "target": "enum"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "source": "runtime_observatory_models_evidenceresult",
+      "target": "str"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "source": "runtime_observatory_models_evidenceresult",
+      "target": "enum"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "source": "runtime_observatory_evidence_evidencerecord_from_dict",
+      "target": "runtime_observatory_models_evidenceresult"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "source": "runtime_observatory_models_verdict",
+      "target": "str"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "source": "runtime_observatory_models_verdict",
+      "target": "enum"
+    }
+  ]
+}

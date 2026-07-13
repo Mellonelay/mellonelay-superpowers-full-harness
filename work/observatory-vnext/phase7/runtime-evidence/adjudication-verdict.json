@@ -1,0 +1,21 @@
+{
+  "adjudication_id": "44ccffb2eb0583171d8e45b4365bb216254d854221c86b196f702a68703307c9",
+  "claim_id": "phase7-runtime-tests-pass",
+  "dissent": [],
+  "executor": "phase7-test-executor",
+  "findings": [
+    {
+      "critical": true,
+      "evidence_ids": [
+        "phase7-runtime-suite-evidence"
+      ],
+      "invariant_id": "runtime-suite",
+      "reasons": [],
+      "status": "pass"
+    }
+  ],
+  "generated_at": "2026-07-13T12:08:14+00:00",
+  "reviewer": "phase7-quorum-test",
+  "reviewer_kind": "quorum",
+  "verdict": "verified"
+}

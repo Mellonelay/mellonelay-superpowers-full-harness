@@ -1,0 +1,12 @@
+{
+  "request_id": "graph-001",
+  "mission_id": "mission-001",
+  "operation": "impact_analysis",
+  "query": "Trace approval and recovery control paths.",
+  "target_symbols": ["ApprovalGate", "SchemaRegistry", "RecoveryEngine"],
+  "target_paths": ["runtime/observatory/approval_gate.py"],
+  "max_nodes": 40,
+  "max_depth": 2,
+  "allow_broad_update": false,
+  "request_broad_update": false
+}

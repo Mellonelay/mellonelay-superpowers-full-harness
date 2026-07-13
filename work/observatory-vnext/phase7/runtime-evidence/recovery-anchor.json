@@ -1,0 +1,18 @@
+{
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "request": "Implement and test Phase 7 without merge, deployment, release, or replacement.",
+  "objective": "Verify the additive Hybrid Durable Observatory runtime.",
+  "constraints": [
+    "No merge",
+    "No deployment",
+    "No release",
+    "No architecture replacement"
+  ],
+  "exclusions": [
+    "Production activation"
+  ],
+  "approval_gates": [
+    "Any production activation or release action"
+  ],
+  "anchor_digest": "3d08c07b1068a594efa230d2cd102abdb12a0263e6587939deb91ef95b4c85bb"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "approval_id": "phase7-preauth",
+    "request_id": "phase7-mutation-test",
+    "mission_id": "observatory-vnext-evidence-architecture",
+    "state": "preauthorized",
+    "authorization_basis": "explicit_transformation_request",
+    "reviewer": "user",
+    "reviewer_kind": "user",
+    "allowed_operations": ["content_mutation"],
+    "allowed_targets": ["requirements.md"],
+    "evidence_ref": "test:preauthorization"
+  }
+]

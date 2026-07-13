@@ -1,0 +1,622 @@
+{
+  "file_count": 122,
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "7f3c705da9211d37081af2c13f97d813276939fe3aa34afd65dc814b875fcdc8",
+      "size_bytes": 734
+    },
+    {
+      "path": "README.md",
+      "sha256": "d816316809a3116ec27da24b046293b7d9852cd9b8cb0feb5449423552e7843f",
+      "size_bytes": 5191
+    },
+    {
+      "path": "catalog/ownership.json",
+      "sha256": "40be38f2476abc17979eba30f9cd35d2bdf899d110dbb23397193a08aadbda56",
+      "size_bytes": 790
+    },
+    {
+      "path": "docs/architecture/AGENT_BEHAVIOR_OBSERVATORY.md",
+      "sha256": "a39af158db8d21ba8ba78aaf9f5b4f3370dd22252568e029b49f8d0dd049292c",
+      "size_bytes": 2885
+    },
+    {
+      "path": "docs/architecture/AUTHORITY.md",
+      "sha256": "068dae751a5460cbdf5b5a124f6636c5a633a38e50b76a393018b478afeee93b",
+      "size_bytes": 938
+    },
+    {
+      "path": "docs/architecture/HYBRID_DURABLE_OBSERVATORY.md",
+      "sha256": "afc8b0a9703cd600fae9b3c00dbbc971fd1cae2b8c31ab8c7ad0cd4d71617fde",
+      "size_bytes": 3328
+    },
+    {
+      "path": "docs/architecture/HYBRID_DURABLE_OBSERVATORY_OPERATIONS.md",
+      "sha256": "f8f35504ea75885b2aad4db62a376283f13352838a48bfcab8c593bed7ffb8d6",
+      "size_bytes": 14134
+    },
+    {
+      "path": "runtime/__init__.py",
+      "sha256": "91da7001e84c7ccf2a29d7d5d56baab9df7d7934ba3186ef614d4f636c02b441",
+      "size_bytes": 53
+    },
+    {
+      "path": "runtime/observatory/README.md",
+      "sha256": "c1649d6493900ed6c69a176fe4000ce6a0e8b3f5e8a37ee01981a30f6e48a5e9",
+      "size_bytes": 27857
+    },
+    {
+      "path": "runtime/observatory/__init__.py",
+      "sha256": "5642635000ddfb46bba6e6276d349de414fe93b822cb58c349d6a25bd24795ca",
+      "size_bytes": 602
+    },
+    {
+      "path": "runtime/observatory/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "size_bytes": 48
+    },
+    {
+      "path": "runtime/observatory/adjudication.py",
+      "sha256": "0cfbe290a673ee9f7132b575e27550c2dc0bba81e6b939e50185ba129dfc5b02",
+      "size_bytes": 5563
+    },
+    {
+      "path": "runtime/observatory/approval_gate.py",
+      "sha256": "5e67c964f772b7a32c7c3bf363a83c53fc9964a530dc1ad9ac7e95b889487e8c",
+      "size_bytes": 8620
+    },
+    {
+      "path": "runtime/observatory/cli.py",
+      "sha256": "808d641bf6d04a8b9dfe3480f644664e6fae59986c059e71076b5934fd84be52",
+      "size_bytes": 6248
+    },
+    {
+      "path": "runtime/observatory/common.py",
+      "sha256": "b8585c114145c7dea318a99f40ad72d7b232637ad5e474b0f59a33a1f28d1302",
+      "size_bytes": 2109
+    },
+    {
+      "path": "runtime/observatory/evidence.py",
+      "sha256": "55ec67e13b5f46460e49a454efa085b39bf7cdcac2482a62d6aea5f7c6cb15a5",
+      "size_bytes": 4474
+    },
+    {
+      "path": "runtime/observatory/examples/README.md",
+      "sha256": "80922345e5078dee50346e0dd7c52e4ed48c169aac468f785382118d0196e453",
+      "size_bytes": 416
+    },
+    {
+      "path": "runtime/observatory/examples/adjudication-case.json",
+      "sha256": "35a3a915ec9db5773b228e88a4572bc8f0f347d2a89e13584c8380332c9dd17b",
+      "size_bytes": 345
+    },
+    {
+      "path": "runtime/observatory/examples/approval-contracts.json",
+      "sha256": "0c7a2bde0926051887e2ec2d5b7a511612bb3696b15b2a41116ac66e6db2a8dc",
+      "size_bytes": 388
+    },
+    {
+      "path": "runtime/observatory/examples/graph-routing-request.json",
+      "sha256": "c8ad518bd7ef93fa009138cbfd77d05b841bb2f54ba8ae6731b55dd2ca20c98a",
+      "size_bytes": 389
+    },
+    {
+      "path": "runtime/observatory/examples/mutation-request.json",
+      "sha256": "519943eed8d82f75f09207b34eafa8c6f03d1acb8807423e09667cc7a7ba43bb",
+      "size_bytes": 320
+    },
+    {
+      "path": "runtime/observatory/graph_router.py",
+      "sha256": "62692bc170908c53d505b5747f164e0cf044ad76dfcf8a461d6b3ddfaa0d5432",
+      "size_bytes": 10118
+    },
+    {
+      "path": "runtime/observatory/models.py",
+      "sha256": "e6b4f862412c00bcca8411206eb4c8536b64920d0b3fda822214624eec35a9af",
+      "size_bytes": 1957
+    },
+    {
+      "path": "runtime/observatory/recovery.py",
+      "sha256": "435a94a931ee63fc0776e2c9a5d9b274c338326f2c23c17fb46f531f0ce83056",
+      "size_bytes": 7176
+    },
+    {
+      "path": "runtime/observatory/schema_registry.py",
+      "sha256": "7dc3a39e598d74d33f68fd7f098ea9ee6f0c2a5d5439e016a9b9ba827da523f9",
+      "size_bytes": 5202
+    },
+    {
+      "path": "runtime/observatory/state_machine.py",
+      "sha256": "91d9b6338120b04f07e857ad928112533dd8375421cdad27f55a3dd810f2256d",
+      "size_bytes": 9041
+    },
+    {
+      "path": "schemas/adjudication-case.schema.json",
+      "sha256": "7212ec3a33c4149fa8170a9fa1ceb913ff547d43dd74dceb2684e6fa08d7fc66",
+      "size_bytes": 1784
+    },
+    {
+      "path": "schemas/adjudication-verdict.schema.json",
+      "sha256": "6398afbcf857350e7a869bb80fca9093a7f2ad413e30281a5a899fa462f89a2b",
+      "size_bytes": 2153
+    },
+    {
+      "path": "schemas/approval-contract.schema.json",
+      "sha256": "8384519279848e92bba13e508ef56ae39ef54b96a982af5155523dfc80fa2846",
+      "size_bytes": 1717
+    },
+    {
+      "path": "schemas/approval-decision.schema.json",
+      "sha256": "300cbefbe7f1d5a7dcd8004728de527fbcb589971efdb282adc20dc0ee933ecd",
+      "size_bytes": 1084
+    },
+    {
+      "path": "schemas/behavior-observation.schema.json",
+      "sha256": "1a98e4f030aa25625cbd6024b5bd2d43ecbd3ea83798a65ed074abf230aac647",
+      "size_bytes": 1349
+    },
+    {
+      "path": "schemas/content-mutation-approval.schema.json",
+      "sha256": "3471a1b088c732d3cb20d2d7c0098a3f3951ac240fbcaf223caaf9ec8520d1bb",
+      "size_bytes": 2322
+    },
+    {
+      "path": "schemas/evidence.schema.json",
+      "sha256": "62fb0ec50a0aad870f8079a7226a36bb7ef049870aaf0578b2b43f0194eb7836",
+      "size_bytes": 1991
+    },
+    {
+      "path": "schemas/graph-routing-decision.schema.json",
+      "sha256": "589829fa71d4b89aebc997c41b5b73ba35acc18fc5c1c99518ff1193edc9ec26",
+      "size_bytes": 1773
+    },
+    {
+      "path": "schemas/graph-routing-request.schema.json",
+      "sha256": "539457ea43cc7d26defed6893f2561796b675e7b2692e7aaf206fcd3640e8ea4",
+      "size_bytes": 1347
+    },
+    {
+      "path": "schemas/intent-contract.schema.json",
+      "sha256": "ecc6a701e844c4b7af75b6d9ee7d6cfb3748bd5fe8476afef2489aab1ced9f7a",
+      "size_bytes": 824
+    },
+    {
+      "path": "schemas/isc.schema.json",
+      "sha256": "cbf83834cf70bccbad20c6a27398b399081146b49d367280ccdf58c217f45fa5",
+      "size_bytes": 684
+    },
+    {
+      "path": "schemas/mission-anchor.schema.json",
+      "sha256": "c8251b3aefb15fde8d6e74b1f29448fb7fd93859686456bd221b946bc774d1ef",
+      "size_bytes": 1573
+    },
+    {
+      "path": "schemas/mutation-request.schema.json",
+      "sha256": "b59d593a13c689c27207ad0c01c588a31bef9e570bcc8a71be506ad75c44786a",
+      "size_bytes": 1440
+    },
+    {
+      "path": "schemas/read-coverage-ledger.schema.json",
+      "sha256": "ba16f0190cb1061ea95fb04ac9e0660ca053b4e7d6b004aabc79e1d8954d5765",
+      "size_bytes": 5356
+    },
+    {
+      "path": "schemas/recovery-checkpoint.schema.json",
+      "sha256": "55b1f7b27659f1690508eb84ba61645327094d272796b23fa535646076fb8db3",
+      "size_bytes": 1485
+    },
+    {
+      "path": "schemas/recovery-report.schema.json",
+      "sha256": "5c42a2e62f38d76e0c658847741c11ad869606bc78ef3b0fe71eb7228508dad0",
+      "size_bytes": 1259
+    },
+    {
+      "path": "schemas/scope-change-request.schema.json",
+      "sha256": "ef0820a391e436745abd82dd1ca236644399d28d412663fa8c06fb56fe836f0c",
+      "size_bytes": 1796
+    },
+    {
+      "path": "schemas/workflow-state.schema.json",
+      "sha256": "92382e50e31951acbaa6d94a1624806e8e10b033f0cd26423f82a3b6544dae15",
+      "size_bytes": 1134
+    },
+    {
+      "path": "schemas/workflow-transition.schema.json",
+      "sha256": "fa0933d26cfc4ad9d293909810aada2051abc91968729e2baa4c62d677067615",
+      "size_bytes": 1876
+    },
+    {
+      "path": "scripts/observatory_runtime.py",
+      "sha256": "7b3e4b9734a7eb2b2e428e553e7535ff71c730cf93ad3d22347594b5f227b6c2",
+      "size_bytes": 303
+    },
+    {
+      "path": "scripts/package-codex-plugin.sh",
+      "sha256": "cc5ebb190e2fcebf5bd3401bb1a080e58a426daf0d23c66dd853b4bf4716b6e4",
+      "size_bytes": 10261
+    },
+    {
+      "path": "scripts/smoke.sh",
+      "sha256": "630f8098580609663e8885ffcc5156b720487f546d7d126fdc84a7eeafc515e7",
+      "size_bytes": 263
+    },
+    {
+      "path": "scripts/validate_harness.py",
+      "sha256": "5f4481312accfc12c953360607cc4ae74cf57041c7d5c1e004ff8e64e115bae4",
+      "size_bytes": 7881
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-duplicate-path.json",
+      "sha256": "0f66f24ca0c54f8681f4dfd876b86c6f105aed97b51b69ca3b647d2b54f5e830",
+      "size_bytes": 2309
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-falsey-nonlist-fields.json",
+      "sha256": "fdc307177b1ef7d8f44e477ea7ff7efac41703abb252556b77b2656782682c9e",
+      "size_bytes": 2277
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-freeform-source-id.json",
+      "sha256": "07ee737e11d5214d995090ab9b883c353d565fd3fbc9cdb54ce23d9d34058335",
+      "size_bytes": 2219
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-image-metadata-only.json",
+      "sha256": "db47e656bba7827bd86cb40bcb0d6e5c2c33fb2fd57638b5b7afa25dbaf48d10",
+      "size_bytes": 2266
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-incomplete-byte-line.json",
+      "sha256": "81944b22e46cbb1e0d3aa80f97fba12efcd365904e79180654be6b58869621cd",
+      "size_bytes": 2276
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-missing-evidence.json",
+      "sha256": "af84813fde25b75d78d8d42440d1b4fdb96407814f79dee319e25b4201b8cfa9",
+      "size_bytes": 1648
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-nonobject-evidence.json",
+      "sha256": "25320f29342e193a0dfab9def660a2130c01db4c056dd78808ead6f9eb1de5b6",
+      "size_bytes": 1668
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-nonstring-path-entry.json",
+      "sha256": "6c2bef42ceee8f6c5f33943165623aa8991304154e782015f0acc78638cd4237",
+      "size_bytes": 2247
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-not-structurally-parsed.json",
+      "sha256": "276e736a6dc7f478772e8353021e32e8c2f812af33bd6326031c02586c93ed05",
+      "size_bytes": 2278
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-partial-scan.json",
+      "sha256": "a9939ec0f9e712e5f7e390f510aa6b44fd100f89c71d326d23d0a72f35169f36",
+      "size_bytes": 2253
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-short-digest.json",
+      "sha256": "40d8efb5695017eef2cc77817c1c97e045ed929b4c70d09fe39d74a74cfcebb7",
+      "size_bytes": 2219
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-stale-content-identity.json",
+      "sha256": "eaf2e68c078558c49b1bae793bd1f4f304eb05c0ca92efac05b156e98c4a337a",
+      "size_bytes": 2277
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-status-media-mismatch.json",
+      "sha256": "21c8ca53e374e5b21625cba23fa791220fee50bcf357be0b59e7044818120944",
+      "size_bytes": 2276
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-structural-only.json",
+      "sha256": "02df5701021b62037a79b5d5c869841a6754e4f1f4fbdaf48f0538bb8a5bb459",
+      "size_bytes": 2280
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-unhashable-path-entry.json",
+      "sha256": "9d813bdb2b8664c00aa61bc07411805061eabcfad892820aca41e99f021050e0",
+      "size_bytes": 2299
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-unsupported-media.json",
+      "sha256": "49b1b90d51dd0426fcd48ecce6e207338e84cf66ff07e67b8f4771c2a13400e1",
+      "size_bytes": 2280
+    },
+    {
+      "path": "tests/observatory/fixtures/invalid-zero-coverage.json",
+      "sha256": "d07467e5cc8b8c7379ca6fa3b6e86edece5c862c69e8686218d35981416e47f8",
+      "size_bytes": 2271
+    },
+    {
+      "path": "tests/observatory/fixtures/valid-full-read.json",
+      "sha256": "eb78f66014a466bf57df950224013cb6eecfe796cd083eb9fdd640e7741ed0a2",
+      "size_bytes": 2277
+    },
+    {
+      "path": "tests/observatory/run-tests.sh",
+      "sha256": "50b80515f6cc99e9cd0ab80955d833a841cd978f0343c71a54f9c2b2256e435a",
+      "size_bytes": 394
+    },
+    {
+      "path": "tests/observatory/test_agent_behavior_observatory.py",
+      "sha256": "8bda3dab5bed12e83fc8c6aa94b5b0b3d1774c2873cf6953b7d7b5a7fc7eebca",
+      "size_bytes": 7282
+    },
+    {
+      "path": "tests/observatory/test_durable_runtime.py",
+      "sha256": "6a0f4c513db040519ed7a1692fe0842f8f859d7b78a2c1e9e610c5dbb7217a59",
+      "size_bytes": 12632
+    },
+    {
+      "path": "tests/observatory/test_read_coverage_verifier.py",
+      "sha256": "e2e990b144b6685c7f2d4e445b8375b604ab5084ee17586e1c93b449da079923",
+      "size_bytes": 1299
+    },
+    {
+      "path": "tests/observatory/test_runtime_schema_contracts.py",
+      "sha256": "2fc9d64221e49e89d1ad54e69a3ab25308708ae28584e0c20b0045d3cb95888f",
+      "size_bytes": 9288
+    },
+    {
+      "path": "graphify-out/graph.json",
+      "sha256": "d6c5efe347c73082a9e5da5c74806393866bae4488d171f67cc988aaf431fb91",
+      "size_bytes": 3242748
+    },
+    {
+      "path": "graphify-out/manifest.json",
+      "sha256": "253671db4ac21529d605b6b7864f5edfc244d2859e2bb0fdd0aac37a4414871b",
+      "size_bytes": 86272
+    },
+    {
+      "path": "work/observatory-vnext/INTENT.yaml",
+      "sha256": "d1d23e70d5fb21bee787a8fadc039c4ffbc5080fd4f80e09d1ee7eabb07d355f",
+      "size_bytes": 739
+    },
+    {
+      "path": "work/observatory-vnext/PROGRAM_STATUS.json",
+      "sha256": "ef761e68a71daa91f2f80a9c317ff46de0e22e541ac6a4ecc1b59dae1a5bad4e",
+      "size_bytes": 2164
+    },
+    {
+      "path": "work/observatory-vnext/phase7/GRAPH_VERIFICATION.json",
+      "sha256": "316bcadfe6197c1a9d6602ffb278aa44b1d8800e68e5d9a9eb3458664916fd13",
+      "size_bytes": 295
+    },
+    {
+      "path": "work/observatory-vnext/phase7/IMPLEMENTATION_PLAN.md",
+      "sha256": "e029c2506e6706f38271f09c59af36b3aeb89e49c969411a5dbc82736f801cf0",
+      "size_bytes": 1227
+    },
+    {
+      "path": "work/observatory-vnext/phase7/PACKAGE_VERIFICATION.json",
+      "sha256": "008df93439ca5415e74d1eeae4746c260bf799f15942df6123cffe13aefdf8e1",
+      "size_bytes": 1108
+    },
+    {
+      "path": "work/observatory-vnext/phase7/PHASE7_ACCEPTANCE.md",
+      "sha256": "8a281164565a4c5697b36024fd88c0bb68d4a7af1a3e6aee0c0350d58accf2ea",
+      "size_bytes": 1236
+    },
+    {
+      "path": "work/observatory-vnext/phase7/PHASE7_AUTHORIZATION.json",
+      "sha256": "58bf3230b6dc7d80c6e8932c58986c984d41947c046b26eb68bdafb706def138",
+      "size_bytes": 1375
+    },
+    {
+      "path": "work/observatory-vnext/phase7/PHASE7_VERIFICATION.json",
+      "sha256": "9760a85dae619dc45aa8167db4204d87673787af29abef8f3ab062adfe7eb245",
+      "size_bytes": 6811
+    },
+    {
+      "path": "work/observatory-vnext/phase7/RUNTIME_METRICS.json",
+      "sha256": "a1772397fb232b6ffbf20d509352f6e27902ce8a2a572191a451c8cd6daf5141",
+      "size_bytes": 1705
+    },
+    {
+      "path": "work/observatory-vnext/phase7/SECURITY_SCAN.json",
+      "sha256": "c8b43277ca7f9bb90c50ad4cb64e00abecb874de44a808907f2734388ce678dd",
+      "size_bytes": 85
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/adjudication.log",
+      "sha256": "6399333a194f29ed260474ca66145cabd6406c0737bef95b7e5b110d0bc383fb",
+      "size_bytes": 540
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/agnix-phase7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/agnix-status.log",
+      "sha256": "2ae29490dad2be95a11015abedbc9d55adffa980e018652940d4e9a0849f3387",
+      "size_bytes": 11
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/approval-allowed.log",
+      "sha256": "c49c9ccf362e8b581e84e11f9895a448da6da1fc80ce556380fc9bc2cb460f8a",
+      "size_bytes": 366
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/approval-blocked.log",
+      "sha256": "97bd34fbdc054d66470101371166071211a0c7b481364f7e2bd230a1f34fae79",
+      "size_bytes": 415
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/git-diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/graphify-scoped-paths.log",
+      "sha256": "922b6217b5198f0bd39f27dfd45a721b4abb73dea6a2dd48b2010356f152b70e",
+      "size_bytes": 1919
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/graphify-update-final.log",
+      "sha256": "2a6e477ca7f53c30bbe53736efbfa131a2da0cf929c1dbc4b9c23338a94dc3b8",
+      "size_bytes": 735
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/graphify-update.log",
+      "sha256": "d0094a978cf70cb4472aa14ef0b0f583ae0073ee1bb20941868c44b50655405f",
+      "size_bytes": 733
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/observatory-tests.log",
+      "sha256": "c1da0d664a6a11d939d5529fbf5ae6e4055cf4045cdd65828266d7b1dac8f514",
+      "size_bytes": 135
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/package-codex.log",
+      "sha256": "1a8030d0b9642daf3e5c97fb50ce7efcd5f3a93b5b970c067c22a1cc1c0cb2aa",
+      "size_bytes": 181
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/package-contents.log",
+      "sha256": "bd79b359a9b4c60e6cad1c60352c5dd191ad6b6e2259ab1073cb8be8cd5c6507",
+      "size_bytes": 23352
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/recovery.log",
+      "sha256": "56dc6fe15db1d993f28cf2340092a1406fa1423346519af94e5510fe120b5e7f",
+      "size_bytes": 402
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/scoped-graph-route.log",
+      "sha256": "5302ebdb699c56672cb19e925ee25d23497013e70202910cd15c85806e5706b1",
+      "size_bytes": 95350
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/shell-lint.log",
+      "sha256": "ca9390b29a3fc2ccdb034300d6f6ed0dc0ef6551cb651445b971efc3b78a1cad",
+      "size_bytes": 22
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/smoke.log",
+      "sha256": "2235f0623f641f2d45a2b70dc9d49578e72a65e155b6b81006917b24bbbf8e2d",
+      "size_bytes": 206
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/transition-anchored.log",
+      "sha256": "780c6b53b3e604247d63ca22ba6c84e7ed443749ef8ac7c12e03fe98456ac3b2",
+      "size_bytes": 535
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/transition-discovered.log",
+      "sha256": "eea917f2515cf3ee72b683f09422a42649133955f988d3469837428ff00be390",
+      "size_bytes": 536
+    },
+    {
+      "path": "work/observatory-vnext/phase7/logs/validate-harness.log",
+      "sha256": "ddf1fb4f243cb333c1542aa2d249cf800b84f465d6bea8c0c2e3b23a072e649b",
+      "size_bytes": 52
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/adjudication-case.json",
+      "sha256": "60767f34bba0bbe64878400f418f6bd24c8cef7697475535796b005351be6f09",
+      "size_bytes": 383
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/adjudication-evidence.json",
+      "sha256": "025cffd8ae96dcf1f987c18191416fa34a37156353f33ec46eb3eac656f0ab94",
+      "size_bytes": 631
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/adjudication-verdict.json",
+      "sha256": "6399333a194f29ed260474ca66145cabd6406c0737bef95b7e5b110d0bc383fb",
+      "size_bytes": 540
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/agnix-phase7.json",
+      "sha256": "d1c5bf33650f2acb69a702aa97e13b61d186d70c28b5608768b8db1f02bb8595",
+      "size_bytes": 18301
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/approval-allowed-decision.json",
+      "sha256": "c49c9ccf362e8b581e84e11f9895a448da6da1fc80ce556380fc9bc2cb460f8a",
+      "size_bytes": 366
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/approval-blocked-decision.json",
+      "sha256": "97bd34fbdc054d66470101371166071211a0c7b481364f7e2bd230a1f34fae79",
+      "size_bytes": 415
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/approval-preauthorized.json",
+      "sha256": "6e2fbdd0ab10a161dabd85b61305a9f64daddad44b11bea85ca3d8616eb45c01",
+      "size_bytes": 433
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/approval-separate-user.json",
+      "sha256": "ee53f6fcc7688e348e2b0da509b39fad1da62a6203c3ed76fee7cd210d304881",
+      "size_bytes": 430
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/graph-route-decision.json",
+      "sha256": "5302ebdb699c56672cb19e925ee25d23497013e70202910cd15c85806e5706b1",
+      "size_bytes": 95350
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/graph-route-request.json",
+      "sha256": "6ba31da24ea7e73ce76612c391557c687458ae3293965d0f816321eabf61f1c2",
+      "size_bytes": 732
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/mutation-constraint-change.json",
+      "sha256": "9fb9e2b87e8ee827a74b7f03ef5a9f89ff3d0a62ff2f4b1dd0291837d5f83d3b",
+      "size_bytes": 321
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/recovery-anchor.json",
+      "sha256": "215cc8291d7c1ed46600b612392666cdcbe2f4b8ba1f684bea6d096f7ee68fa4",
+      "size_bytes": 559
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/recovery-checkpoint.json",
+      "sha256": "e10e51a98d77f46346ccf7acda186036981d2fa69473bc6b6e8dbce78097b7af",
+      "size_bytes": 508
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/recovery-report.json",
+      "sha256": "56dc6fe15db1d993f28cf2340092a1406fa1423346519af94e5510fe120b5e7f",
+      "size_bytes": 402
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/runtime-node-index.json",
+      "sha256": "4c96f07e0a616ed98cc266c3487dd1fa3ab92d5ab3d68801df4735fde200ed35",
+      "size_bytes": 1141
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/transition-anchored.json",
+      "sha256": "780c6b53b3e604247d63ca22ba6c84e7ed443749ef8ac7c12e03fe98456ac3b2",
+      "size_bytes": 535
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/transition-discovered.json",
+      "sha256": "eea917f2515cf3ee72b683f09422a42649133955f988d3469837428ff00be390",
+      "size_bytes": 536
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/workflow-journal.jsonl",
+      "sha256": "9d2f651c8c4ba4db8ac80c7a3212d1c85a6662a06d26d34f1fa15843ef5b7ae4",
+      "size_bytes": 1019
+    },
+    {
+      "path": "work/observatory-vnext/phase7/runtime-evidence/workspace/requirements.md",
+      "sha256": "f84eb09769b0c260554143ab4cdce07dc31ff42b5e04f3f00bf92c8262fc32c5",
+      "size_bytes": 32
+    }
+  ],
+  "generated_at": "2026-07-13T12:30:11+00:00",
+  "hash_algorithm": "sha256",
+  "manifest_excludes": [
+    "work/observatory-vnext/phase7/IMPLEMENTATION_MANIFEST.json"
+  ],
+  "scope": "Phase 7 implementation, documentation, tests, Graphify snapshot, and evidence",
+  "total_size_bytes": 3834985
+}

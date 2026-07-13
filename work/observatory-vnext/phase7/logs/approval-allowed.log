@@ -1,0 +1,11 @@
+{
+  "decision_id": "e5cd946ab31274cbc1e8df40f1cb44fadbb05e5333c42ec6ad8f50d6a06d2758",
+  "evaluated_at": "2026-07-13T12:07:19+00:00",
+  "matched_approval_id": "phase7-separate-approval",
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "outcome": "allow",
+  "reason_codes": [
+    "approval_contract_matched"
+  ],
+  "request_id": "phase7-mutation-test"
+}

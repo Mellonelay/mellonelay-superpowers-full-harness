@@ -1,0 +1,20 @@
+[
+  {
+    "evidence_id": "phase7-runtime-suite-evidence",
+    "claim_id": "phase7-runtime-tests-pass",
+    "proof_class": "runtime_verified",
+    "result": "pass",
+    "source_uri": "command://bash-tests-observatory-run-tests",
+    "source_digest": "6a0f4c513db040519ed7a1692fe0842f8f859d7b78a2c1e9e610c5dbb7217a59",
+    "observed_at": "2026-07-13T12:08:13+00:00",
+    "producer": "phase7-test-executor",
+    "scope": [
+      "tests/observatory/test_durable_runtime.py"
+    ],
+    "command": "bash tests/observatory/run-tests.sh",
+    "exit_code": 0,
+    "details": {
+      "output": "DURABLE_OBSERVATORY_RUNTIME_PASS"
+    }
+  }
+]

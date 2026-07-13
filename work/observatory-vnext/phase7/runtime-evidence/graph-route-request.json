@@ -1,0 +1,24 @@
+{
+  "request_id": "phase7-runtime-paths",
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "operation": "impact_analysis",
+  "query": "Trace the deterministic Phase 7 approval, schema validation, recovery, and adjudication runtime surface.",
+  "target_symbols": [
+    "ApprovalGate",
+    "SchemaRegistry",
+    "DurableStateMachine",
+    "RecoveryEngine",
+    "Adjudicator"
+  ],
+  "target_paths": [
+    "runtime/observatory/approval_gate.py",
+    "runtime/observatory/schema_registry.py",
+    "runtime/observatory/state_machine.py",
+    "runtime/observatory/recovery.py",
+    "runtime/observatory/adjudication.py"
+  ],
+  "max_nodes": 80,
+  "max_depth": 2,
+  "allow_broad_update": false,
+  "request_broad_update": false
+}

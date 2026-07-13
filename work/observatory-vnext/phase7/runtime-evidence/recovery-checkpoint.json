@@ -1,0 +1,16 @@
+{
+  "checkpoint_id": "phase7-test-checkpoint",
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "anchor_digest": "3d08c07b1068a594efa230d2cd102abdb12a0263e6587939deb91ef95b4c85bb",
+  "workflow_id": "phase7-test",
+  "workflow_state": "discovered",
+  "tracked_files": [
+    {
+      "path": "requirements.md",
+      "sha256": "f84eb09769b0c260554143ab4cdce07dc31ff42b5e04f3f00bf92c8262fc32c5",
+      "protected": true,
+      "required": true
+    }
+  ],
+  "created_at": "2026-07-13T12:07:46+00:00"
+}

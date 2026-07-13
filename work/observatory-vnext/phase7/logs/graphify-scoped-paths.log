@@ -1,0 +1,51 @@
+=== APPROVAL GATE ===
+Node: ApprovalGate
+  ID:        runtime_observatory_approval_gate_approvalgate
+  Source:    runtime/observatory/approval_gate.py L110
+  Type:      code
+  Community:
+  Degree:    19
+
+Connections (19):
+  --> ContractError [uses] [INFERRED]
+  <-- test_durable_runtime.py [imports] [EXTRACTED]
+  <-- test_runtime_schema_contracts.py [imports] [EXTRACTED]
+  <-- cli.py [imports] [EXTRACTED]
+  <-- approval_gate.py [contains] [EXTRACTED]
+  <-- __init__.py [imports] [EXTRACTED]
+  --> ActorKind [uses] [INFERRED]
+  <-- main() [calls] [EXTRACTED]
+  --> .evaluate() [method] [EXTRACTED]
+  <-- main() [calls] [EXTRACTED]
+  --> ApprovalOutcome [uses] [INFERRED]
+  --> ApprovalState [uses] [INFERRED]
+  --> ConstraintEffect [uses] [INFERRED]
+  --> ._decision() [method] [EXTRACTED]
+  <-- test_end_to_end() [calls] [EXTRACTED]
+  --> ._matches() [method] [EXTRACTED]
+  <-- test_approval_gate() [calls] [EXTRACTED]
+  --> ._authority_failures() [method] [EXTRACTED]
+  <-- Fail-closed authorization for consequential mutations. [rationale_for] [EXTRACTED]
+=== SCHEMA REGISTRY ===
+Node: SchemaRegistry
+  ID:        runtime_observatory_schema_registry_schemaregistry
+  Source:    runtime/observatory/schema_registry.py L11
+  Type:      code
+  Community:
+  Degree:    8
+
+Connections (8):
+  --> ContractError [uses] [INFERRED]
+  <-- cli.py [imports] [EXTRACTED]
+  <-- main() [calls] [EXTRACTED]
+  <-- schema_registry.py [contains] [EXTRACTED]
+  --> .validate() [method] [EXTRACTED]
+  --> ._resolve_ref() [method] [EXTRACTED]
+  --> .__init__() [method] [EXTRACTED]
+  <-- Narrow Draft 2020-12 validator for shipped Observatory contracts. [rationale_for] [EXTRACTED]
+=== REGISTRY TO GATE PATH ===
+Shortest path (2 hops):
+  SchemaRegistry <--imports [EXTRACTED]-- cli.py --imports [EXTRACTED]--> ApprovalGate
+=== STATE TO RECOVERY PATH ===
+Shortest path (1 hops):
+  DurableStateMachine <--uses [INFERRED]-- RecoveryEngine

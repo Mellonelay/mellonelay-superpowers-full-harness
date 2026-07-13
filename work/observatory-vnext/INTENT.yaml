@@ -4,9 +4,10 @@ baseline_commit: 856d29b9a0c7bce0f8acc447a373cebc63e09844
 objective: >-
   Audit and fully utilize the retained Graphify research corpus, validate the Agent Behavior Observatory architecture, compare competing designs, and establish a Plugin Eval baseline through Phase 6 without implementing or replacing the architecture.
 mode: research-and-architecture-audit
-phases_authorized: [0, 1, 2, 3, 4, 5, 6]
-implementation_authorized: false
+phases_authorized: [0, 1, 2, 3, 4, 5, 6, 7]
+implementation_authorized: true
 merge_authorized: false
 deploy_authorized: false
 architecture_replacement_authorized: false
 mission_anchor: work/observatory-vnext/mission-anchor.json
+phase7_authorization: work/observatory-vnext/phase7/PHASE7_AUTHORIZATION.json

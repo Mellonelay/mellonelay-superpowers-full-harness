@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/graph-routing-request.schema.json",
+  "title": "Scoped Graph Routing Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "mission_id",
+    "operation"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "enum": [
+        "architecture_recovery",
+        "dependency_path",
+        "impact_analysis",
+        "source_query",
+        "runtime_claim",
+        "whole_scope_claim"
+      ]
+    },
+    "query": {
+      "type": "string"
+    },
+    "target_symbols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "target_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "max_nodes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "max_depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "allow_broad_update": {
+      "type": "boolean"
+    },
+    "request_broad_update": {
+      "type": "boolean"
+    }
+  }
+}

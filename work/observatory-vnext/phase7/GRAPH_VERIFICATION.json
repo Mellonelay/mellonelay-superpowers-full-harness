@@ -1,0 +1,10 @@
+{
+  "sha256": "d6c5efe347c73082a9e5da5c74806393866bae4488d171f67cc988aaf431fb91",
+  "nodes": 4834,
+  "edges": 4883,
+  "runtime_control_nodes": 6,
+  "route_selected_nodes": 67,
+  "route_traversed_edges": 467,
+  "route_decision": "targeted_structural_query",
+  "route_proof_class": "structural"
+}

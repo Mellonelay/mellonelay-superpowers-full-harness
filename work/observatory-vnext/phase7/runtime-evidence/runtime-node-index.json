@@ -1,0 +1,38 @@
+[
+  {
+    "id": "runtime_observatory_adjudication_adjudicator",
+    "label": "Adjudicator",
+    "source_file": "runtime/observatory/adjudication.py",
+    "source_location": "L48"
+  },
+  {
+    "id": "runtime_observatory_approval_gate_approvalgate",
+    "label": "ApprovalGate",
+    "source_file": "runtime/observatory/approval_gate.py",
+    "source_location": "L110"
+  },
+  {
+    "id": "runtime_observatory_graph_router_scopedgraphrouter",
+    "label": "ScopedGraphRouter",
+    "source_file": "runtime/observatory/graph_router.py",
+    "source_location": "L155"
+  },
+  {
+    "id": "runtime_observatory_recovery_recoveryengine",
+    "label": "RecoveryEngine",
+    "source_file": "runtime/observatory/recovery.py",
+    "source_location": "L37"
+  },
+  {
+    "id": "runtime_observatory_schema_registry_schemaregistry",
+    "label": "SchemaRegistry",
+    "source_file": "runtime/observatory/schema_registry.py",
+    "source_location": "L11"
+  },
+  {
+    "id": "runtime_observatory_state_machine_durablestatemachine",
+    "label": "DurableStateMachine",
+    "source_file": "runtime/observatory/state_machine.py",
+    "source_location": "L92"
+  }
+]

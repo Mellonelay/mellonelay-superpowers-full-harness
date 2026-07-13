@@ -11,17 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = ROOT / "skills"
-SCHEMA_FILES = [
-    "schemas/intent-contract.schema.json",
-    "schemas/isc.schema.json",
-    "schemas/evidence.schema.json",
-    "schemas/mission-anchor.schema.json",
-    "schemas/read-coverage-ledger.schema.json",
-    "schemas/behavior-observation.schema.json",
-    "schemas/scope-change-request.schema.json",
-    "schemas/content-mutation-approval.schema.json",
-]
-
+SCHEMA_FILES = sorted(
+    str(path.relative_to(ROOT)) for path in (ROOT / "schemas").glob("*.schema.json")
+)
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -157,7 +149,38 @@ def main() -> int:
         except Exception as exc:
             errors.append(f"invalid json {f}: {exc}")
 
-    print(json.dumps({"skills": len(skill_files), "errors": errors}, indent=2))
+    runtime_files = [
+        "runtime/observatory/state_machine.py",
+        "runtime/observatory/approval_gate.py",
+        "runtime/observatory/evidence.py",
+        "runtime/observatory/graph_router.py",
+        "runtime/observatory/recovery.py",
+        "runtime/observatory/adjudication.py",
+        "runtime/observatory/cli.py",
+        "runtime/observatory/schema_registry.py",
+        "runtime/observatory/README.md",
+        "docs/architecture/HYBRID_DURABLE_OBSERVATORY.md",
+        "docs/architecture/HYBRID_DURABLE_OBSERVATORY_OPERATIONS.md",
+        "scripts/observatory_runtime.py",
+        "tests/observatory/test_durable_runtime.py",
+    ]
+    for rel in runtime_files:
+        path = ROOT / rel
+        if not path.exists():
+            errors.append(f"missing durable observatory runtime file: {rel}")
+            continue
+        if path.suffix == ".py":
+            try:
+                compile(path.read_text(), str(path), "exec")
+            except SyntaxError as exc:
+                errors.append(f"invalid Python {rel}: {exc}")
+
+    package_script = (ROOT / "scripts/package-codex-plugin.sh").read_text(errors="ignore")
+    for required_payload in ("runtime", "schemas", "scripts/observatory_runtime.py"):
+        if required_payload not in package_script:
+            errors.append(f"Codex package script omits Phase 7 payload: {required_payload}")
+
+    print(json.dumps({"skills": len(skill_files), "schemas": len(SCHEMA_FILES), "errors": errors}, indent=2))
     return 1 if errors else 0
 
 

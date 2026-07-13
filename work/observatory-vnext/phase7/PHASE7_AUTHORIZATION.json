@@ -1,0 +1,29 @@
+{
+  "request_id": "phase7-hybrid-durable-observatory-implementation",
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "original_scope": [
+    "Audit and architecture research through Phase 6",
+    "No runtime implementation"
+  ],
+  "proposed_scope": [
+    "Implement the deterministic workflow state machine",
+    "Implement the approval gate",
+    "Implement typed evidence contracts",
+    "Implement the scoped Graphify router",
+    "Implement the recovery layer",
+    "Implement independent semantic adjudication",
+    "Add and run tests for the approved components"
+  ],
+  "reason": "The user explicitly approved Phase 7 implementation.",
+  "impact": "Adds an optional repository-side runtime, schemas, CLI, tests, and future package payload without activating or deploying it.",
+  "reversible": true,
+  "approval_state": "approved",
+  "approver": "user",
+  "approval_evidence_ref": "chat:2026-07-13-phase7-approval",
+  "evidence": [
+    {
+      "type": "user_authorization",
+      "text": "Approve Phase 7 implementation of the Hybrid Durable Observatory on the existing feature branch. Implement and test the deterministic state machine, approval gate, typed evidence contracts, scoped Graphify router, recovery layer, and semantic adjudication. Do not merge, deploy, release, or replace the current architecture without my separate approval."
+    }
+  ]
+}

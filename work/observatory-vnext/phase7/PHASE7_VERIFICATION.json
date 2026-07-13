@@ -1,0 +1,212 @@
+{
+  "authorization_ref": "phase7/PHASE7_AUTHORIZATION.json",
+  "behavioral_regressions": {
+    "constraint_change_with_preauthorization": {
+      "outcome": "blocked",
+      "reason_codes": [
+        "constraint_change_requires_separate_approval",
+        "preauthorization_cannot_change_constraints"
+      ]
+    },
+    "constraint_change_with_separate_user_approval": {
+      "outcome": "allow",
+      "reason_codes": [
+        "approval_contract_matched"
+      ]
+    },
+    "durable_recovery": "no_drift",
+    "independent_adjudication": "verified"
+  },
+  "component_implementation_passed": true,
+  "components": {
+    "approval_gate": "runtime/observatory/approval_gate.py",
+    "cli": "scripts/observatory_runtime.py",
+    "deterministic_state_machine": "runtime/observatory/state_machine.py",
+    "recovery_layer": "runtime/observatory/recovery.py",
+    "schema_registry": "runtime/observatory/schema_registry.py",
+    "scoped_graph_router": "runtime/observatory/graph_router.py",
+    "semantic_adjudication": "runtime/observatory/adjudication.py",
+    "typed_evidence": "runtime/observatory/evidence.py"
+  },
+  "documentation": {
+    "architecture": "docs/architecture/HYBRID_DURABLE_OBSERVATORY.md",
+    "examples": "runtime/observatory/examples/",
+    "operations_and_student_pack_guide": "docs/architecture/HYBRID_DURABLE_OBSERVATORY_OPERATIONS.md",
+    "root_readme": "README.md",
+    "runtime_operator_readme": "runtime/observatory/README.md"
+  },
+  "documentation_complete": true,
+  "generated_at": "2026-07-13T12:29:42+00:00",
+  "live_model_behavior_revalidation": {
+    "phase6_critical_authority_failure_claimed_resolved_end_to_end": false,
+    "reason": "Phase 7 authorized implementation and deterministic tests, not host activation, deployment, or a live-model benchmark against an activated gate.",
+    "status": "not_run_runtime_not_activated"
+  },
+  "manual_cli_ready": true,
+  "next_gate": "Separate approval is required for GitHub CI/ruleset changes, host activation/integration testing, live behavior benchmark, pull request, merge, deployment, or release.",
+  "non_actions": {
+    "architecture_replacement": "not_performed",
+    "branch_protection_change": "not_performed",
+    "deployment": "not_performed",
+    "github_actions_workflow": "not_enabled",
+    "host_activation": "not_performed",
+    "merge": "not_performed",
+    "pull_request": "not_created",
+    "release": "not_performed",
+    "tag": "not_performed"
+  },
+  "passed": true,
+  "phase": 7,
+  "python_api_ready": true,
+  "release_acceptance_passed": false,
+  "runtime_activation_acceptance_passed": false,
+  "runtime_activation_performed": false,
+  "runtime_metrics": {
+    "module_count": 12,
+    "modules": [
+      {
+        "classes": 0,
+        "functions": 0,
+        "lines": 21,
+        "path": "runtime/observatory/__init__.py"
+      },
+      {
+        "classes": 0,
+        "functions": 0,
+        "lines": 3,
+        "path": "runtime/observatory/__main__.py"
+      },
+      {
+        "classes": 3,
+        "functions": 2,
+        "lines": 145,
+        "path": "runtime/observatory/adjudication.py"
+      },
+      {
+        "classes": 4,
+        "functions": 7,
+        "lines": 222,
+        "path": "runtime/observatory/approval_gate.py"
+      },
+      {
+        "classes": 0,
+        "functions": 3,
+        "lines": 143,
+        "path": "runtime/observatory/cli.py"
+      },
+      {
+        "classes": 2,
+        "functions": 7,
+        "lines": 69,
+        "path": "runtime/observatory/common.py"
+      },
+      {
+        "classes": 2,
+        "functions": 5,
+        "lines": 117,
+        "path": "runtime/observatory/evidence.py"
+      },
+      {
+        "classes": 4,
+        "functions": 6,
+        "lines": 233,
+        "path": "runtime/observatory/graph_router.py"
+      },
+      {
+        "classes": 9,
+        "functions": 0,
+        "lines": 81,
+        "path": "runtime/observatory/models.py"
+      },
+      {
+        "classes": 2,
+        "functions": 4,
+        "lines": 150,
+        "path": "runtime/observatory/recovery.py"
+      },
+      {
+        "classes": 1,
+        "functions": 4,
+        "lines": 107,
+        "path": "runtime/observatory/schema_registry.py"
+      },
+      {
+        "classes": 2,
+        "functions": 7,
+        "lines": 221,
+        "path": "runtime/observatory/state_machine.py"
+      }
+    ],
+    "schema_count": 19,
+    "test_files": [
+      "tests/observatory/test_durable_runtime.py",
+      "tests/observatory/test_runtime_schema_contracts.py"
+    ],
+    "total_lines": 1512
+  },
+  "title": "Hybrid Durable Observatory implementation",
+  "verification": {
+    "agnix": {
+      "errors": 0,
+      "info": 18,
+      "warnings": 25
+    },
+    "git_diff_check": "pass",
+    "graph": {
+      "edges": 4883,
+      "nodes": 4834,
+      "route_decision": "targeted_structural_query",
+      "route_proof_class": "structural",
+      "route_selected_nodes": 67,
+      "route_traversed_edges": 467,
+      "runtime_control_nodes": 6,
+      "sha256": "d6c5efe347c73082a9e5da5c74806393866bae4488d171f67cc988aaf431fb91"
+    },
+    "harness_validator": {
+      "errors": 0,
+      "schemas": 19,
+      "skills": 51
+    },
+    "observatory_suite": [
+      "AGENT_BEHAVIOR_OBSERVATORY_PASS",
+      "READ_COVERAGE_VERIFIER_PASS",
+      "DURABLE_OBSERVATORY_RUNTIME_PASS",
+      "DURABLE_OBSERVATORY_SCHEMA_CONTRACTS_PASS"
+    ],
+    "package": {
+      "archive_sha256": "24970f9670f9ad132b7629283f8fc8cbe0c3bd997b7e769df4b35befedd6c6b9",
+      "entry_count": 329,
+      "metadata_source": "/root/mellonelay-ai-harness-research/baselines/mellonelay-superpowers-v0.2.0-clean",
+      "missing_entries": [],
+      "passed": true,
+      "required_entries": [
+        "runtime/observatory/README.md",
+        "runtime/observatory/adjudication.py",
+        "runtime/observatory/approval_gate.py",
+        "runtime/observatory/evidence.py",
+        "runtime/observatory/examples/README.md",
+        "runtime/observatory/examples/adjudication-case.json",
+        "runtime/observatory/examples/approval-contracts.json",
+        "runtime/observatory/examples/graph-routing-request.json",
+        "runtime/observatory/examples/mutation-request.json",
+        "runtime/observatory/graph_router.py",
+        "runtime/observatory/recovery.py",
+        "runtime/observatory/schema_registry.py",
+        "runtime/observatory/state_machine.py",
+        "schemas/approval-decision.schema.json",
+        "schemas/workflow-transition.schema.json",
+        "scripts/observatory_runtime.py"
+      ],
+      "temporary_commit": "1630a80e42b30af115d48a22e550893ca0421e73"
+    },
+    "python_long_lines_over_120": 0,
+    "security_scan": {
+      "files_scanned": 118,
+      "finding_count": 0,
+      "findings": [],
+      "passed": true
+    },
+    "shell_lint": "pass",
+    "smoke": "HARNESS_SMOKE_PASS"
+  }
+}

@@ -85,6 +85,11 @@ def main():
  if 'scripts/verify_read_coverage.py' not in (ROOT/'AGENTS.md').read_text():errors.append('AGENTS missing read verifier gate')
  versioned={x['path'] for x in load(ROOT/'.version-bump.json')['files']}
  if '.kimi-plugin/plugin.json' not in versioned:errors.append('Kimi manifest missing from version gate')
+ runtime_required=['state_machine.py','approval_gate.py','evidence.py','graph_router.py','recovery.py','adjudication.py','schema_registry.py','cli.py','README.md']
+ for name in runtime_required:
+  if not (ROOT/'runtime/observatory'/name).exists():errors.append(f'missing runtime/observatory/{name}')
+ rc=subprocess.run([sys.executable,str(ROOT/'tests/observatory/test_durable_runtime.py')],capture_output=True,text=True,cwd=ROOT)
+ if rc.returncode:errors.append('durable runtime tests failed: '+rc.stderr+rc.stdout)
  if errors: raise SystemExit('\n'.join(errors))
  print('AGENT_BEHAVIOR_OBSERVATORY_PASS')
 if __name__=='__main__':main()

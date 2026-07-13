@@ -1,0 +1,11 @@
+{
+  "anchor_digest": "3d08c07b1068a594efa230d2cd102abdb12a0263e6587939deb91ef95b4c85bb",
+  "current_state": "discovered",
+  "deltas": [],
+  "expected_state": "discovered",
+  "generated_at": "2026-07-13T12:07:46+00:00",
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "required_action": "resume only the next authorized transition",
+  "status": "no_drift",
+  "workflow_id": "phase7-test"
+}

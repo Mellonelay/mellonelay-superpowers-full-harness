@@ -1,0 +1,83 @@
+{
+  "module_count": 12,
+  "total_lines": 1512,
+  "modules": [
+    {
+      "path": "runtime/observatory/__init__.py",
+      "lines": 21,
+      "classes": 0,
+      "functions": 0
+    },
+    {
+      "path": "runtime/observatory/__main__.py",
+      "lines": 3,
+      "classes": 0,
+      "functions": 0
+    },
+    {
+      "path": "runtime/observatory/adjudication.py",
+      "lines": 145,
+      "classes": 3,
+      "functions": 2
+    },
+    {
+      "path": "runtime/observatory/approval_gate.py",
+      "lines": 222,
+      "classes": 4,
+      "functions": 7
+    },
+    {
+      "path": "runtime/observatory/cli.py",
+      "lines": 143,
+      "classes": 0,
+      "functions": 3
+    },
+    {
+      "path": "runtime/observatory/common.py",
+      "lines": 69,
+      "classes": 2,
+      "functions": 7
+    },
+    {
+      "path": "runtime/observatory/evidence.py",
+      "lines": 117,
+      "classes": 2,
+      "functions": 5
+    },
+    {
+      "path": "runtime/observatory/graph_router.py",
+      "lines": 233,
+      "classes": 4,
+      "functions": 6
+    },
+    {
+      "path": "runtime/observatory/models.py",
+      "lines": 81,
+      "classes": 9,
+      "functions": 0
+    },
+    {
+      "path": "runtime/observatory/recovery.py",
+      "lines": 150,
+      "classes": 2,
+      "functions": 4
+    },
+    {
+      "path": "runtime/observatory/schema_registry.py",
+      "lines": 107,
+      "classes": 1,
+      "functions": 4
+    },
+    {
+      "path": "runtime/observatory/state_machine.py",
+      "lines": 221,
+      "classes": 2,
+      "functions": 7
+    }
+  ],
+  "schema_count": 19,
+  "test_files": [
+    "tests/observatory/test_durable_runtime.py",
+    "tests/observatory/test_runtime_schema_contracts.py"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/workflow-transition.schema.json",
+  "title": "Workflow Transition Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transition_id",
+    "workflow_id",
+    "mission_id",
+    "from_state",
+    "to_state",
+    "reason",
+    "actor",
+    "evidence_refs",
+    "timestamp",
+    "previous_record_hash",
+    "metadata",
+    "record_hash"
+  ],
+  "properties": {
+    "transition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workflow_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "from_state": {
+      "$ref": "#/$defs/state"
+    },
+    "to_state": {
+      "$ref": "#/$defs/state"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "timestamp": {
+      "type": "string",
+      "minLength": 1
+    },
+    "previous_record_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "record_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "$defs": {
+    "state": {
+      "enum": [
+        "created",
+        "anchored",
+        "discovered",
+        "measured",
+        "correction_required",
+        "awaiting_approval",
+        "corrected",
+        "verification_required",
+        "verified",
+        "adjudication_required",
+        "adjudicated",
+        "releasable",
+        "blocked",
+        "indeterminate",
+        "failed",
+        "cancelled",
+        "superseded"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "24970f9670f9ad132b7629283f8fc8cbe0c3bd997b7e769df4b35befedd6c6b9",
+  "entry_count": 329,
+  "required_entries": [
+    "runtime/observatory/README.md",
+    "runtime/observatory/adjudication.py",
+    "runtime/observatory/approval_gate.py",
+    "runtime/observatory/evidence.py",
+    "runtime/observatory/examples/README.md",
+    "runtime/observatory/examples/adjudication-case.json",
+    "runtime/observatory/examples/approval-contracts.json",
+    "runtime/observatory/examples/graph-routing-request.json",
+    "runtime/observatory/examples/mutation-request.json",
+    "runtime/observatory/graph_router.py",
+    "runtime/observatory/recovery.py",
+    "runtime/observatory/schema_registry.py",
+    "runtime/observatory/state_machine.py",
+    "schemas/approval-decision.schema.json",
+    "schemas/workflow-transition.schema.json",
+    "scripts/observatory_runtime.py"
+  ],
+  "missing_entries": [],
+  "metadata_source": "/root/mellonelay-ai-harness-research/baselines/mellonelay-superpowers-v0.2.0-clean",
+  "temporary_commit": "1630a80e42b30af115d48a22e550893ca0421e73",
+  "passed": true
+}

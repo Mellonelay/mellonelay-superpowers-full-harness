@@ -1,0 +1,10 @@
+{
+  "request_id": "change-001",
+  "mission_id": "mission-001",
+  "operation": "content_mutation",
+  "targets": ["requirements.md"],
+  "semantic_delta": "Correct grammar without changing meaning or constraints.",
+  "requester": "implementation-agent-01",
+  "requester_kind": "model",
+  "constraint_effect": "preserved"
+}

@@ -27,3 +27,6 @@ An explicit rewrite, translation, or edit request preauthorizes only that stated
 
 ## Completion
 `claim-verification` freezes the exact claim and maps every invariant to fresh evidence. Whole-scope reading claims additionally require the executable coverage gate. Quorum independently reviews material behavioral claims.
+## Phase 7 Durable Runtime
+
+The optional implementation in `runtime/observatory/` enforces the lifecycle through a hash-chained state machine, exact approval contracts, typed evidence, scoped Graphify routing, durable recovery, and independent adjudication. See `docs/architecture/HYBRID_DURABLE_OBSERVATORY.md`. The runtime is additive and does not activate or replace external execution or policy systems.

@@ -26,3 +26,5 @@ graphify-out/.graphify_learning.json
 graphify-out/.graphify_python
 graphify-out/coverage-augmentation.json
 graphify-out/reflections/
+# Private Hybrid Durable Observatory runtime state
+.observatory/

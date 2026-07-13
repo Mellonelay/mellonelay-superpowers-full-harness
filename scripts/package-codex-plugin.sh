@@ -39,9 +39,10 @@ Options:
   --keep-stage             Print and keep the temporary staging directory.
   -h, --help               Show this help.
 
-The archive is rootless: .codex-plugin/, assets/, skills/, README.md, LICENSE,
-and CODE_OF_CONDUCT.md sit at the archive root. Source-only repo files, hooks, tests,
-docs, and other harness manifests are intentionally not shipped.
+The archive is rootless: .codex-plugin/, assets/, skills/, runtime/, schemas/,
+scripts/observatory_runtime.py, README.md, LICENSE, and CODE_OF_CONDUCT.md sit at
+the archive root. Tests, docs, hooks, work products, and other source-only files are
+intentionally not shipped.
 EOF
 }
 
@@ -237,6 +238,9 @@ git -C "$REPO_ROOT" archive --format=tar "$REF" -- \
   README.md \
   assets \
   skills \
+  runtime \
+  schemas \
+  scripts/observatory_runtime.py \
   | tar -xf - -C "$STAGE"
 
 VERSION="$(jq -r '.version // empty' "$STAGE/.codex-plugin/plugin.json")"
@@ -329,6 +333,7 @@ esac
 
 unexpected_paths="$(
   printf '%s\n' "$archive_paths" |
+    grep -vE '^(scripts|scripts/observatory_runtime.py)$' |
     grep -E '(^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)' || true
 )"
 if [[ -n "$unexpected_paths" ]]; then

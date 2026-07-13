@@ -1,0 +1,14 @@
+{
+  "claim_id": "phase7-runtime-tests-pass",
+  "invariants": [
+    {
+      "invariant_id": "runtime-suite",
+      "description": "The deterministic Phase 7 runtime suite completed successfully.",
+      "proof_class": "runtime_verified",
+      "scope": ["tests/observatory/test_durable_runtime.py"],
+      "critical": true,
+      "max_age_seconds": 86400
+    }
+  ],
+  "dissent": []
+}

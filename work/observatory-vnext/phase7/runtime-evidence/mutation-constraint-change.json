@@ -1,0 +1,10 @@
+{
+  "request_id": "phase7-mutation-test",
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "operation": "content_mutation",
+  "targets": ["requirements.md"],
+  "semantic_delta": "Change a protected requirement.",
+  "requester": "test-executor",
+  "requester_kind": "model",
+  "constraint_effect": "removed"
+}

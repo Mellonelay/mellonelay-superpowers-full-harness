@@ -1,0 +1,12 @@
+{
+  "decision_id": "dd1520887c48206713c7d38b63112ff728a0b766fc5ffe69819d1163ce58af78",
+  "evaluated_at": "2026-07-13T12:07:18+00:00",
+  "matched_approval_id": null,
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "outcome": "blocked",
+  "reason_codes": [
+    "constraint_change_requires_separate_approval",
+    "preauthorization_cannot_change_constraints"
+  ],
+  "request_id": "phase7-mutation-test"
+}

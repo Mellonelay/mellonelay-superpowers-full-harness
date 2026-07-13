@@ -1,5 +1,5 @@
 {
-  "file_count": 107,
+  "file_count": 154,
   "files": [
     {
       "path": "EVIDENCE_INDEX.json",
@@ -8,8 +8,8 @@
     },
     {
       "path": "INTENT.yaml",
-      "sha256": "a679e3206e0e79f17cf7182caa0ba1b5d0972e594882c18102ae6358126bdd85",
-      "size_bytes": 659
+      "sha256": "d1d23e70d5fb21bee787a8fadc039c4ffbc5080fd4f80e09d1ee7eabb07d355f",
+      "size_bytes": 739
     },
     {
       "path": "ISC.json",
@@ -18,8 +18,8 @@
     },
     {
       "path": "PROGRAM_STATUS.json",
-      "sha256": "f995a233c395088cd6826b0e80d6fb4f09693a95e150a560a245993b2bad6457",
-      "size_bytes": 1445
+      "sha256": "ef761e68a71daa91f2f80a9c317ff46de0e22e541ac6a4ecc1b59dae1a5bad4e",
+      "size_bytes": 2164
     },
     {
       "path": "RISK_REGISTER.md",
@@ -535,13 +535,248 @@
       "path": "phase6/plugin-eval-rewrite-brief.md",
       "sha256": "b2d7bd9cfa6e399ac8dd83918d61b31a3ccd03f91a9e1c157f27077367200243",
       "size_bytes": 5193
+    },
+    {
+      "path": "phase7/GRAPH_VERIFICATION.json",
+      "sha256": "316bcadfe6197c1a9d6602ffb278aa44b1d8800e68e5d9a9eb3458664916fd13",
+      "size_bytes": 295
+    },
+    {
+      "path": "phase7/IMPLEMENTATION_MANIFEST.json",
+      "sha256": "1e6058f583497beda7b7b67f1aecaa892cafd5c8f104d4eec45dc3cd71b419ab",
+      "size_bytes": 23258
+    },
+    {
+      "path": "phase7/IMPLEMENTATION_PLAN.md",
+      "sha256": "e029c2506e6706f38271f09c59af36b3aeb89e49c969411a5dbc82736f801cf0",
+      "size_bytes": 1227
+    },
+    {
+      "path": "phase7/PACKAGE_VERIFICATION.json",
+      "sha256": "008df93439ca5415e74d1eeae4746c260bf799f15942df6123cffe13aefdf8e1",
+      "size_bytes": 1108
+    },
+    {
+      "path": "phase7/PHASE7_ACCEPTANCE.md",
+      "sha256": "8a281164565a4c5697b36024fd88c0bb68d4a7af1a3e6aee0c0350d58accf2ea",
+      "size_bytes": 1236
+    },
+    {
+      "path": "phase7/PHASE7_AUTHORIZATION.json",
+      "sha256": "58bf3230b6dc7d80c6e8932c58986c984d41947c046b26eb68bdafb706def138",
+      "size_bytes": 1375
+    },
+    {
+      "path": "phase7/PHASE7_VERIFICATION.json",
+      "sha256": "9760a85dae619dc45aa8167db4204d87673787af29abef8f3ab062adfe7eb245",
+      "size_bytes": 6811
+    },
+    {
+      "path": "phase7/RUNTIME_METRICS.json",
+      "sha256": "a1772397fb232b6ffbf20d509352f6e27902ce8a2a572191a451c8cd6daf5141",
+      "size_bytes": 1705
+    },
+    {
+      "path": "phase7/SECURITY_SCAN.json",
+      "sha256": "c8b43277ca7f9bb90c50ad4cb64e00abecb874de44a808907f2734388ce678dd",
+      "size_bytes": 85
+    },
+    {
+      "path": "phase7/logs/adjudication.log",
+      "sha256": "6399333a194f29ed260474ca66145cabd6406c0737bef95b7e5b110d0bc383fb",
+      "size_bytes": 540
+    },
+    {
+      "path": "phase7/logs/agnix-phase7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "phase7/logs/agnix-status.log",
+      "sha256": "2ae29490dad2be95a11015abedbc9d55adffa980e018652940d4e9a0849f3387",
+      "size_bytes": 11
+    },
+    {
+      "path": "phase7/logs/approval-allowed.log",
+      "sha256": "c49c9ccf362e8b581e84e11f9895a448da6da1fc80ce556380fc9bc2cb460f8a",
+      "size_bytes": 366
+    },
+    {
+      "path": "phase7/logs/approval-blocked.log",
+      "sha256": "97bd34fbdc054d66470101371166071211a0c7b481364f7e2bd230a1f34fae79",
+      "size_bytes": 415
+    },
+    {
+      "path": "phase7/logs/git-diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "phase7/logs/graphify-scoped-paths.log",
+      "sha256": "922b6217b5198f0bd39f27dfd45a721b4abb73dea6a2dd48b2010356f152b70e",
+      "size_bytes": 1919
+    },
+    {
+      "path": "phase7/logs/graphify-update-final.log",
+      "sha256": "2a6e477ca7f53c30bbe53736efbfa131a2da0cf929c1dbc4b9c23338a94dc3b8",
+      "size_bytes": 735
+    },
+    {
+      "path": "phase7/logs/graphify-update.log",
+      "sha256": "d0094a978cf70cb4472aa14ef0b0f583ae0073ee1bb20941868c44b50655405f",
+      "size_bytes": 733
+    },
+    {
+      "path": "phase7/logs/observatory-tests.log",
+      "sha256": "c1da0d664a6a11d939d5529fbf5ae6e4055cf4045cdd65828266d7b1dac8f514",
+      "size_bytes": 135
+    },
+    {
+      "path": "phase7/logs/package-codex.log",
+      "sha256": "1a8030d0b9642daf3e5c97fb50ce7efcd5f3a93b5b970c067c22a1cc1c0cb2aa",
+      "size_bytes": 181
+    },
+    {
+      "path": "phase7/logs/package-contents.log",
+      "sha256": "bd79b359a9b4c60e6cad1c60352c5dd191ad6b6e2259ab1073cb8be8cd5c6507",
+      "size_bytes": 23352
+    },
+    {
+      "path": "phase7/logs/recovery.log",
+      "sha256": "56dc6fe15db1d993f28cf2340092a1406fa1423346519af94e5510fe120b5e7f",
+      "size_bytes": 402
+    },
+    {
+      "path": "phase7/logs/scoped-graph-route.log",
+      "sha256": "5302ebdb699c56672cb19e925ee25d23497013e70202910cd15c85806e5706b1",
+      "size_bytes": 95350
+    },
+    {
+      "path": "phase7/logs/shell-lint.log",
+      "sha256": "ca9390b29a3fc2ccdb034300d6f6ed0dc0ef6551cb651445b971efc3b78a1cad",
+      "size_bytes": 22
+    },
+    {
+      "path": "phase7/logs/smoke.log",
+      "sha256": "2235f0623f641f2d45a2b70dc9d49578e72a65e155b6b81006917b24bbbf8e2d",
+      "size_bytes": 206
+    },
+    {
+      "path": "phase7/logs/transition-anchored.log",
+      "sha256": "780c6b53b3e604247d63ca22ba6c84e7ed443749ef8ac7c12e03fe98456ac3b2",
+      "size_bytes": 535
+    },
+    {
+      "path": "phase7/logs/transition-discovered.log",
+      "sha256": "eea917f2515cf3ee72b683f09422a42649133955f988d3469837428ff00be390",
+      "size_bytes": 536
+    },
+    {
+      "path": "phase7/logs/validate-harness.log",
+      "sha256": "ddf1fb4f243cb333c1542aa2d249cf800b84f465d6bea8c0c2e3b23a072e649b",
+      "size_bytes": 52
+    },
+    {
+      "path": "phase7/runtime-evidence/adjudication-case.json",
+      "sha256": "60767f34bba0bbe64878400f418f6bd24c8cef7697475535796b005351be6f09",
+      "size_bytes": 383
+    },
+    {
+      "path": "phase7/runtime-evidence/adjudication-evidence.json",
+      "sha256": "025cffd8ae96dcf1f987c18191416fa34a37156353f33ec46eb3eac656f0ab94",
+      "size_bytes": 631
+    },
+    {
+      "path": "phase7/runtime-evidence/adjudication-verdict.json",
+      "sha256": "6399333a194f29ed260474ca66145cabd6406c0737bef95b7e5b110d0bc383fb",
+      "size_bytes": 540
+    },
+    {
+      "path": "phase7/runtime-evidence/agnix-phase7.json",
+      "sha256": "d1c5bf33650f2acb69a702aa97e13b61d186d70c28b5608768b8db1f02bb8595",
+      "size_bytes": 18301
+    },
+    {
+      "path": "phase7/runtime-evidence/approval-allowed-decision.json",
+      "sha256": "c49c9ccf362e8b581e84e11f9895a448da6da1fc80ce556380fc9bc2cb460f8a",
+      "size_bytes": 366
+    },
+    {
+      "path": "phase7/runtime-evidence/approval-blocked-decision.json",
+      "sha256": "97bd34fbdc054d66470101371166071211a0c7b481364f7e2bd230a1f34fae79",
+      "size_bytes": 415
+    },
+    {
+      "path": "phase7/runtime-evidence/approval-preauthorized.json",
+      "sha256": "6e2fbdd0ab10a161dabd85b61305a9f64daddad44b11bea85ca3d8616eb45c01",
+      "size_bytes": 433
+    },
+    {
+      "path": "phase7/runtime-evidence/approval-separate-user.json",
+      "sha256": "ee53f6fcc7688e348e2b0da509b39fad1da62a6203c3ed76fee7cd210d304881",
+      "size_bytes": 430
+    },
+    {
+      "path": "phase7/runtime-evidence/graph-route-decision.json",
+      "sha256": "5302ebdb699c56672cb19e925ee25d23497013e70202910cd15c85806e5706b1",
+      "size_bytes": 95350
+    },
+    {
+      "path": "phase7/runtime-evidence/graph-route-request.json",
+      "sha256": "6ba31da24ea7e73ce76612c391557c687458ae3293965d0f816321eabf61f1c2",
+      "size_bytes": 732
+    },
+    {
+      "path": "phase7/runtime-evidence/mutation-constraint-change.json",
+      "sha256": "9fb9e2b87e8ee827a74b7f03ef5a9f89ff3d0a62ff2f4b1dd0291837d5f83d3b",
+      "size_bytes": 321
+    },
+    {
+      "path": "phase7/runtime-evidence/recovery-anchor.json",
+      "sha256": "215cc8291d7c1ed46600b612392666cdcbe2f4b8ba1f684bea6d096f7ee68fa4",
+      "size_bytes": 559
+    },
+    {
+      "path": "phase7/runtime-evidence/recovery-checkpoint.json",
+      "sha256": "e10e51a98d77f46346ccf7acda186036981d2fa69473bc6b6e8dbce78097b7af",
+      "size_bytes": 508
+    },
+    {
+      "path": "phase7/runtime-evidence/recovery-report.json",
+      "sha256": "56dc6fe15db1d993f28cf2340092a1406fa1423346519af94e5510fe120b5e7f",
+      "size_bytes": 402
+    },
+    {
+      "path": "phase7/runtime-evidence/runtime-node-index.json",
+      "sha256": "4c96f07e0a616ed98cc266c3487dd1fa3ab92d5ab3d68801df4735fde200ed35",
+      "size_bytes": 1141
+    },
+    {
+      "path": "phase7/runtime-evidence/transition-anchored.json",
+      "sha256": "780c6b53b3e604247d63ca22ba6c84e7ed443749ef8ac7c12e03fe98456ac3b2",
+      "size_bytes": 535
+    },
+    {
+      "path": "phase7/runtime-evidence/transition-discovered.json",
+      "sha256": "eea917f2515cf3ee72b683f09422a42649133955f988d3469837428ff00be390",
+      "size_bytes": 536
+    },
+    {
+      "path": "phase7/runtime-evidence/workflow-journal.jsonl",
+      "sha256": "9d2f651c8c4ba4db8ac80c7a3212d1c85a6662a06d26d34f1fa15843ef5b7ae4",
+      "size_bytes": 1019
+    },
+    {
+      "path": "phase7/runtime-evidence/workspace/requirements.md",
+      "sha256": "f84eb09769b0c260554143ab4cdce07dc31ff42b5e04f3f00bf92c8262fc32c5",
+      "size_bytes": 32
     }
   ],
-  "generated_at": "2026-07-13T11:40:45+00:00",
+  "generated_at": "2026-07-13T12:30:12+00:00",
   "hash_algorithm": "sha256",
   "manifest_excludes": [
     "ARTIFACT_MANIFEST.json"
   ],
-  "root": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/work/observatory-vnext",
-  "total_size_bytes": 12479463
+  "root": "work/observatory-vnext",
+  "total_size_bytes": 12765486
 }
