@@ -15,8 +15,13 @@ on:
         type: choice
         options:
           - none
+          - create
           - status
           - approve
+      jules_task:
+        description: Bounded Jules task for create
+        required: false
+        type: string
       jules_session_id:
         description: Jules session ID for status or approve
         required: false
@@ -119,17 +124,56 @@ jobs:
       - name: Validate controlled request
         env:
           OPERATION: ${{ inputs.jules_operation }}
+          TASK: ${{ inputs.jules_task }}
           SESSION_ID: ${{ inputs.jules_session_id }}
         run: |
           set -euo pipefail
           test "$GITHUB_ACTOR" = "Mellonelay"
           case "$OPERATION" in
-            status|approve) ;;
+            create) test -n "$TASK" ;;
+            status|approve) [[ "$SESSION_ID" =~ ^[0-9]+$ ]] ;;
             *) exit 2 ;;
           esac
-          [[ "$SESSION_ID" =~ ^[0-9]+$ ]]
+
+      - name: Create plan-gated Jules session
+        if: inputs.jules_operation == 'create'
+        env:
+          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          TASK: ${{ inputs.jules_task }}
+        run: |
+          set -euo pipefail
+          jq -n \
+            --arg prompt "$TASK" \
+            --arg source "sources/github/$GITHUB_REPOSITORY" \
+            '{
+              prompt: $prompt,
+              sourceContext: {
+                source: $source,
+                githubRepoContext: {
+                  startingBranch: "feat/hybrid-durable-observatory-runtime"
+                }
+              },
+              requirePlanApproval: true,
+              title: "Phase 8 remediation re-review"
+            }' > /tmp/jules-request.json
+          response=$(curl --fail-with-body --silent --show-error \
+            'https://jules.googleapis.com/v1alpha/sessions' \
+            -X POST \
+            -H 'Content-Type: application/json' \
+            -H "X-Goog-Api-Key: $JULES_API_KEY" \
+            -d @/tmp/jules-request.json)
+          session_id=$(jq -er '.id' <<<"$response")
+          echo "JULES_SESSION_ID=$session_id"
+          {
+            echo "## Jules session created"
+            echo "- ID: $session_id"
+            echo "- Branch: feat/hybrid-durable-observatory-runtime"
+            echo "- Plan approval required: true"
+            echo "- Automatic PR: disabled"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify Jules session scope
+        if: inputs.jules_operation == 'status' || inputs.jules_operation == 'approve'
         id: scope
         env:
           JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
