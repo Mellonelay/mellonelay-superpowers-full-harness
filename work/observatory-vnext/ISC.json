@@ -1,0 +1,54 @@
+{
+  "criteria": [
+    {
+      "evidence": "work/observatory-vnext/baseline.json",
+      "id": "P0_BASELINE_FROZEN",
+      "mandatory": true,
+      "verified_state": "v0.2.0 baseline commit, tag, graph hashes, tool versions, and test results are recorded immutably.",
+      "verifier": "work/observatory-vnext/phase0-verify.sh"
+    },
+    {
+      "evidence": "work/observatory-vnext/phase1/",
+      "id": "P1_CORPUS_INVENTORIED",
+      "mandatory": true,
+      "verified_state": "Every retained graph and analysis artifact is inventoried with hashes and evidence class.",
+      "verifier": "phase-1 generated validation"
+    },
+    {
+      "evidence": "work/observatory-vnext/phase2/",
+      "id": "P2_DEEP_MINING_COMPLETE",
+      "mandatory": true,
+      "verified_state": "Centrality, bridges, communities, conflicts, orphans, test paths, and unused evidence are analyzed.",
+      "verifier": "phase-2 generated validation"
+    },
+    {
+      "evidence": "work/observatory-vnext/phase3/",
+      "id": "P3_INTEGRATION_GRAPH_REVIEWED",
+      "mandatory": true,
+      "verified_state": "Cross-repository integration edges are explicit, evidence-backed, and reviewed; inferred edges are non-authoritative by default.",
+      "verifier": "phase-3 generated validation"
+    },
+    {
+      "evidence": "work/observatory-vnext/phase4/",
+      "id": "P4_EXTERNAL_EVIDENCE_CLASSIFIED",
+      "mandatory": true,
+      "verified_state": "Official SDK capabilities and academic evidence are classified with contradictions recorded.",
+      "verifier": "phase-4 evidence register validation"
+    },
+    {
+      "evidence": "work/observatory-vnext/phase5/",
+      "id": "P5_ALTERNATIVES_COMPARED",
+      "mandatory": true,
+      "verified_state": "At least three architectures are compared against common evidence-backed criteria with no implementation.",
+      "verifier": "phase-5 decision matrix validation"
+    },
+    {
+      "evidence": "work/observatory-vnext/phase6/",
+      "id": "P6_PLUGIN_EVAL_BASELINED",
+      "mandatory": true,
+      "verified_state": "A deterministic custom metric pack and v0.2.0 baseline report exist with stable metric IDs and thresholds.",
+      "verifier": "plugin-eval analyze with metric pack"
+    }
+  ],
+  "mission_id": "observatory-vnext-evidence-architecture"
+}

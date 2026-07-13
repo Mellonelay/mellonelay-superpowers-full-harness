@@ -1,0 +1,879 @@
+{
+  "artifact_count": 109,
+  "artifacts": [
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T03:30:33.150763+00:00",
+      "path": "cross-repo/graphify-out/.graphify_labels.json",
+      "sha256": "e48e25939e9f5904eb88a4c316fb8f7c8e0afae01f66d6993ad5f48dc952f8c5",
+      "size_bytes": 120027
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T03:30:33.207763+00:00",
+      "path": "cross-repo/graphify-out/.graphify_labels.json.sig",
+      "sha256": "7a8cbfc50fb80026624e25c668781b37104085788cd89505b3605e15b1d18b80",
+      "size_bytes": 90422
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T03:22:11.673061+00:00",
+      "path": "cross-repo/graphify-out/.graphify_python",
+      "sha256": "c49d77956239705a498c8401214ff49149603afda9a2ec609c8cd42627fce840",
+      "size_bytes": 58
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T03:29:26.036005+00:00",
+      "path": "cross-repo/graphify-out/2026-07-13/.graphify_labels.json",
+      "sha256": "adb2fc9f9bbb87a4a5f210a6ac01d661c0c5c53811cbee273f52fbd1203ba8ca",
+      "size_bytes": 118272
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T03:30:32.426755+00:00",
+      "path": "cross-repo/graphify-out/2026-07-13/GRAPH_REPORT.md",
+      "sha256": "095c813b6461c59a01cf736c40fd05a1b65e79d7ae5d690b23774d3136e1bcb5",
+      "size_bytes": 815367
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T03:29:45.096226+00:00",
+      "path": "cross-repo/graphify-out/2026-07-13/graph.json",
+      "sha256": "34aacda715bce5d60ceebf18b95511170c4bef40a4f8fa3ea9ce518d5cde6658",
+      "size_bytes": 42956609
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T03:30:32.426755+00:00",
+      "path": "cross-repo/graphify-out/GRAPH_REPORT.md",
+      "sha256": "095c813b6461c59a01cf736c40fd05a1b65e79d7ae5d690b23774d3136e1bcb5",
+      "size_bytes": 815367
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T03:29:45.096226+00:00",
+      "path": "cross-repo/graphify-out/graph.json",
+      "sha256": "34aacda715bce5d60ceebf18b95511170c4bef40a4f8fa3ea9ce518d5cde6658",
+      "size_bytes": 42956609
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T03:30:33.542767+00:00",
+      "path": "graphs/cross-repo-graph.json",
+      "sha256": "34aacda715bce5d60ceebf18b95511170c4bef40a4f8fa3ea9ce518d5cde6658",
+      "size_bytes": 42956609
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T08:47:10.749120+00:00",
+      "path": "graphs/harness-combined-candidate.json",
+      "sha256": "37c7d8f3049db20c099085e927a239426f3afe548514d9d26bcc8425bfbd961c",
+      "size_bytes": 3835993
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T08:47:12.598130+00:00",
+      "path": "graphs/harness-combined-diagnose.json",
+      "sha256": "b102d0fda29f356cd64f46368f5f4f63f0d6629bd03c2afc73e3d1dc9a158a62",
+      "size_bytes": 2842
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T08:48:56.830677+00:00",
+      "path": "graphs/harness-combined-final.json",
+      "sha256": "fb7de5c2f478f69421fd35864a001e99971cce9f09e9f7a750b2680427503313",
+      "size_bytes": 3843765
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T05:50:17.673203+00:00",
+      "path": "model-test-gpt-oss/graphify-out/.graphify_analysis.json",
+      "sha256": "3acab6faf14cc3db00c51a65b7b920b29d2a9139e8cb4684de0372e2578118d3",
+      "size_bytes": 1506
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T05:50:17.673203+00:00",
+      "path": "model-test-gpt-oss/graphify-out/.graphify_semantic_marker",
+      "sha256": "ae20fab214338a32f9bd522ca6023bc4518bd2f1eea2358d3a450b8fc38f5c65",
+      "size_bytes": 23
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T05:50:17.673203+00:00",
+      "path": "model-test-gpt-oss/graphify-out/graph.json",
+      "sha256": "50f89b5b2427d7bdca6796413687b6dbbe0ae219a7e0cce3f0ded16725df6789",
+      "size_bytes": 8650
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T05:50:17.674203+00:00",
+      "path": "model-test-gpt-oss/graphify-out/manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "size_bytes": 2
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T07:01:52.262865+00:00",
+      "path": "model-test-nemotron/graphify-out/.graphify_analysis.json",
+      "sha256": "9d70cff666924ea2f4ccd727bb36aeacca1b33cc98d402ab26585f84f91995ce",
+      "size_bytes": 2146
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T07:01:52.261865+00:00",
+      "path": "model-test-nemotron/graphify-out/.graphify_semantic_marker",
+      "sha256": "f7791f23af8d8db48db87a18306dc7bd8d922bbbfb8b2979519c5028c4b37677",
+      "size_bytes": 23
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T07:01:52.261865+00:00",
+      "path": "model-test-nemotron/graphify-out/graph.json",
+      "sha256": "118cc51779a82da6ba8fafe47815de7dc019cd2ae9ac2ef6b19afa88aeb4cb8f",
+      "size_bytes": 10191
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T07:01:52.263865+00:00",
+      "path": "model-test-nemotron/graphify-out/manifest.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "size_bytes": 2
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T03:30:33.589768+00:00",
+      "path": "reports/CROSS_REPO_GRAPH_REPORT.md",
+      "sha256": "095c813b6461c59a01cf736c40fd05a1b65e79d7ae5d690b23774d3136e1bcb5",
+      "size_bytes": 815367
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T03:25:10.266797+00:00",
+      "path": "reports/GRAPH_ANALYSIS.md",
+      "sha256": "e7995f1f932489e366bc3c1f0f0087b5d6b362f721bb7777cab521d653d36898",
+      "size_bytes": 332096
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T03:26:05.161018+00:00",
+      "path": "reports/graph-analysis.json",
+      "sha256": "fdb51d093c6dfd6062732190c791f317c64b10648af313e06d9bff12ed2e9b7d",
+      "size_bytes": 77836
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T03:25:36.180901+00:00",
+      "path": "reports/obliteratus-multigraph.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T03:22:03.647027+00:00",
+      "path": "reports/structural-graphs-summary.json",
+      "sha256": "4273b34023f97e5ef0f90d6c70d0cb6a8d955b99ac6c1937a07726cf2bd941a2",
+      "size_bytes": 1838
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T03:19:17.340312+00:00",
+      "path": "repos/LifeOS/graphify-out/.graphify_detect.json",
+      "sha256": "42ea1af4b6ee60411022af0e665079302b514af7e505bfebe64d8a39243138c8",
+      "size_bytes": 189028
+    },
+    {
+      "backup": false,
+      "evidence_class": "extraction_runtime_state",
+      "mtime_utc": "2026-07-13T03:20:57.177745+00:00",
+      "path": "repos/LifeOS/graphify-out/.graphify_extract.json",
+      "sha256": "06d663e05d72b67319fa49f1d12d883feafa1c9f1b078804566ca6240af46a3f",
+      "size_bytes": 12780073
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T03:28:13.910529+00:00",
+      "path": "repos/LifeOS/graphify-out/.graphify_labels.json",
+      "sha256": "636756e84cd3ce092f4ff5f042cdba2d5324cd2f5c5ee6bff975e7f851fb22c9",
+      "size_bytes": 41157
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T03:28:13.942529+00:00",
+      "path": "repos/LifeOS/graphify-out/.graphify_labels.json.sig",
+      "sha256": "8799422e6656797a07ea64fb78b23098f8b6d199cd71c62dccdf250db15d220d",
+      "size_bytes": 42822
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T03:21:08.471793+00:00",
+      "path": "repos/LifeOS/graphify-out/.graphify_python",
+      "sha256": "c49d77956239705a498c8401214ff49149603afda9a2ec609c8cd42627fce840",
+      "size_bytes": 58
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T03:21:08.471793+00:00",
+      "path": "repos/LifeOS/graphify-out/.graphify_root",
+      "sha256": "93a47d323f129ae20e6212fe9c268e011d04293b1d0ce3061574ad65d8aa79cc",
+      "size_bytes": 49
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T03:28:13.329527+00:00",
+      "path": "repos/LifeOS/graphify-out/GRAPH_REPORT.md",
+      "sha256": "7eb709471d0ccea8eb8f433070b8f27676a60ea8d37feeb525f0a0cf642cf9de",
+      "size_bytes": 339825
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T03:27:05.993261+00:00",
+      "path": "repos/LifeOS/graphify-out/coverage-augmentation.json",
+      "sha256": "31b6c097a1b45a4643a4b7be2f20a599e77f4973fd95d6cd966b71655153bfa3",
+      "size_bytes": 68
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T03:27:05.960260+00:00",
+      "path": "repos/LifeOS/graphify-out/graph.json",
+      "sha256": "e4ec1d5e32e81ed4f9dc7cf67c7fd0e453c6eb38595599a17e053b495a571b00",
+      "size_bytes": 17004223
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T03:21:09.469798+00:00",
+      "path": "repos/LifeOS/graphify-out/manifest.json",
+      "sha256": "c3447e4e3f43ad23e433a358882f7b79bb902f16baf4946cf03765044bfc277f",
+      "size_bytes": 288968
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T06:21:45.160140+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/.graphify_analysis.json",
+      "sha256": "2430f4f9501410b4392aa8822321b46619c2300cc5dcf553acc41fa34955d159",
+      "size_bytes": 232730
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T06:21:45.652151+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/.graphify_labels.json",
+      "sha256": "3f8fd76c95883d89533f152129dc47f5224984696b4580bd079bae700336cf54",
+      "size_bytes": 5210
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T06:21:45.659151+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/.graphify_labels.json.sig",
+      "sha256": "81d403dcd53191c2448a85037271de47bbbbe06f341ffd1a9c7bcb72a656bfa0",
+      "size_bytes": 4129
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T06:20:57.792002+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/.graphify_semantic_marker",
+      "sha256": "e604517404562d7ebd9ea8d3ebe90f674bd85ffeff58f5d3436f8d968b15de1d",
+      "size_bytes": 24
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T06:20:57.798003+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/2026-07-13/.graphify_analysis.json",
+      "sha256": "01dbbc8f53e957bc6003c9400bf9ff6cf49fd0b5593998a4c855dd363a3a52f7",
+      "size_bytes": 229245
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T06:20:57.792002+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/2026-07-13/.graphify_semantic_marker",
+      "sha256": "e604517404562d7ebd9ea8d3ebe90f674bd85ffeff58f5d3436f8d968b15de1d",
+      "size_bytes": 24
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T06:21:45.146139+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/2026-07-13/GRAPH_REPORT.md",
+      "sha256": "2b4685ced1929fa5884a36b08ef292be0445a98c683e444a65a4d7b8098a27c0",
+      "size_bytes": 58973
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T06:20:57.785002+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/2026-07-13/graph.json",
+      "sha256": "2e72d6019e4472daace852f0010bd26e5b6726a80729622924dbff33aaba4907",
+      "size_bytes": 4067300
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T06:20:57.840004+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/2026-07-13/manifest.json",
+      "sha256": "2a6ed1eab028fd7cf32aab4eac5b0f703b38bbc2184d44859d54ee4c2ab1447b",
+      "size_bytes": 24985
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T06:21:45.146139+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/GRAPH_REPORT.md",
+      "sha256": "2b4685ced1929fa5884a36b08ef292be0445a98c683e444a65a4d7b8098a27c0",
+      "size_bytes": 58973
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T06:21:45.887156+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/graph.html",
+      "sha256": "5c85c8778520fbc4fc6aefa6eb3bb0d93d0e43dd6dd0de80a700900dba15e2f5",
+      "size_bytes": 3733680
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T06:21:45.635151+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/graph.json",
+      "sha256": "77fd7239e66a7049b2dfad50fb9582a38836a799fd9e9ad7c1331f7b09a1bfbb",
+      "size_bytes": 4251230
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T06:20:57.840004+00:00",
+      "path": "repos/OBLITERATUS/graphify-out/manifest.json",
+      "sha256": "2a6ed1eab028fd7cf32aab4eac5b0f703b38bbc2184d44859d54ee4c2ab1447b",
+      "size_bytes": 24985
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T06:12:11.982467+00:00",
+      "path": "repos/agent-skills/graphify-out/.graphify_analysis.json",
+      "sha256": "bfaf2e733287a9819f7e72ee7efac8f369936bd22d0621474b6e770dcd2c5236",
+      "size_bytes": 12765
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T06:12:12.007467+00:00",
+      "path": "repos/agent-skills/graphify-out/.graphify_labels.json",
+      "sha256": "60c3d8d8e1694187abba999a2022b641edd8c576c9cf024e550e6da26063dcab",
+      "size_bytes": 1178
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T06:12:12.008467+00:00",
+      "path": "repos/agent-skills/graphify-out/.graphify_labels.json.sig",
+      "sha256": "ebd8c0f1702e8f5a89a14d7bb5f0d3f77cfe1d04931b0a035342628ce2004cf9",
+      "size_bytes": 978
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T06:11:48.051435+00:00",
+      "path": "repos/agent-skills/graphify-out/.graphify_semantic_marker",
+      "sha256": "27851928bd067adee49d64100d63e9c16b598c35bc3357d202998daa8fbd1521",
+      "size_bytes": 24
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T06:11:48.052435+00:00",
+      "path": "repos/agent-skills/graphify-out/2026-07-13/.graphify_analysis.json",
+      "sha256": "af6ed5bb57578e4d2f80f1a335e0f1719f39d32b389361867661aa5b1bc97a86",
+      "size_bytes": 11571
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T06:11:48.051435+00:00",
+      "path": "repos/agent-skills/graphify-out/2026-07-13/.graphify_semantic_marker",
+      "sha256": "27851928bd067adee49d64100d63e9c16b598c35bc3357d202998daa8fbd1521",
+      "size_bytes": 24
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T06:12:11.978467+00:00",
+      "path": "repos/agent-skills/graphify-out/2026-07-13/GRAPH_REPORT.md",
+      "sha256": "2e6fcc168118e4aacbc7e90727572f2331d134b08128446a283267580f4ceaeb",
+      "size_bytes": 8281
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T06:11:48.050436+00:00",
+      "path": "repos/agent-skills/graphify-out/2026-07-13/graph.json",
+      "sha256": "b0605914de0ce55d64862355a21c4d3f1b1504c7ca8ecb35a7b9ed59e4568ee7",
+      "size_bytes": 121970
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T06:11:48.063436+00:00",
+      "path": "repos/agent-skills/graphify-out/2026-07-13/manifest.json",
+      "sha256": "f66fe395b942da3985807c5405fdc9da7fac276bf19aa6ee5b69cc6a29c5929e",
+      "size_bytes": 7519
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T06:12:11.978467+00:00",
+      "path": "repos/agent-skills/graphify-out/GRAPH_REPORT.md",
+      "sha256": "2e6fcc168118e4aacbc7e90727572f2331d134b08128446a283267580f4ceaeb",
+      "size_bytes": 8281
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T06:12:12.017467+00:00",
+      "path": "repos/agent-skills/graphify-out/graph.html",
+      "sha256": "493691b6415b339a993837e857df49842a71c998d2fff46aa583f1f9185642a2",
+      "size_bytes": 132326
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T06:12:12.006467+00:00",
+      "path": "repos/agent-skills/graphify-out/graph.json",
+      "sha256": "39ad942ab794e4b62542b085e1afbef1c74377b6bbb67cf9bf2cb4e2954cffa0",
+      "size_bytes": 130739
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T06:11:48.063436+00:00",
+      "path": "repos/agent-skills/graphify-out/manifest.json",
+      "sha256": "f66fe395b942da3985807c5405fdc9da7fac276bf19aa6ee5b69cc6a29c5929e",
+      "size_bytes": 7519
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T03:17:29.904829+00:00",
+      "path": "repos/graphify/graphify-out/.graphify_detect.json",
+      "sha256": "5d545683c39fd27a8c9c126b24b6846c60fd9fb55350e0cb031021a6c500a6ef",
+      "size_bytes": 73262
+    },
+    {
+      "backup": false,
+      "evidence_class": "extraction_runtime_state",
+      "mtime_utc": "2026-07-13T03:18:19.263053+00:00",
+      "path": "repos/graphify/graphify-out/.graphify_extract.json",
+      "sha256": "9f73ccc33a7e5bf1cd685ec3401725f832baa10b703aafe13981d551c1561ebd",
+      "size_bytes": 8029796
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T03:27:47.159424+00:00",
+      "path": "repos/graphify/graphify-out/.graphify_labels.json",
+      "sha256": "ed6d26316f9fb4f75f409ad3017f3dd6692de679df0dddb704d72b2d3849a64d",
+      "size_bytes": 22948
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T03:27:47.177424+00:00",
+      "path": "repos/graphify/graphify-out/.graphify_labels.json.sig",
+      "sha256": "782cc4fc554318c7481cebe20de829b517cd6a74982439d99c8adf8827ca8575",
+      "size_bytes": 24865
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T03:18:22.003065+00:00",
+      "path": "repos/graphify/graphify-out/.graphify_python",
+      "sha256": "c49d77956239705a498c8401214ff49149603afda9a2ec609c8cd42627fce840",
+      "size_bytes": 58
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T03:18:22.004065+00:00",
+      "path": "repos/graphify/graphify-out/.graphify_root",
+      "sha256": "70fd5a6cb6785127d70af149a7b26ce7b052c09fbd8ca7319e2c2399e9f39644",
+      "size_bytes": 51
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T03:27:46.933423+00:00",
+      "path": "repos/graphify/graphify-out/GRAPH_REPORT.md",
+      "sha256": "a3eae87f537d47e76400b72456dde3b46be0eb355677086532fdc22d52cdd4f3",
+      "size_bytes": 239193
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T03:27:00.748240+00:00",
+      "path": "repos/graphify/graphify-out/coverage-augmentation.json",
+      "sha256": "204eff8176ebd7f9412d9846c5506b265c22bfb299adc21c159fdf47d08cb11f",
+      "size_bytes": 69
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T03:27:00.727240+00:00",
+      "path": "repos/graphify/graphify-out/graph.json",
+      "sha256": "c31ea535d3004047725dd2fdc93cdf9d73287c64d18a456aa54d84020b843dad",
+      "size_bytes": 11217155
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T03:18:22.188066+00:00",
+      "path": "repos/graphify/graphify-out/manifest.json",
+      "sha256": "9e7950341d0eaad700d3d47e1a78053720cde40b19aa40fb5ecbd0016758395b",
+      "size_bytes": 115550
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T05:55:14.902429+00:00",
+      "path": "repos/hack-your-agent/graphify-out/.graphify_analysis.json",
+      "sha256": "3fa2c7dccd36a1e5d93849b856d7e4ac71793df72e35412599d8b8d1fe524187",
+      "size_bytes": 6242
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T05:55:14.917429+00:00",
+      "path": "repos/hack-your-agent/graphify-out/.graphify_labels.json",
+      "sha256": "ce0225203c63c35e548aad20c1780f95f58e8cf53bfc3bb161ddb7b9d17413f6",
+      "size_bytes": 305
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T05:55:14.918429+00:00",
+      "path": "repos/hack-your-agent/graphify-out/.graphify_labels.json.sig",
+      "sha256": "8bb9f70b584148749ada2b3fe28021358aeb837f53739b8befed46ba6abd8f9e",
+      "size_bytes": 328
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T05:55:03.663391+00:00",
+      "path": "repos/hack-your-agent/graphify-out/.graphify_semantic_marker",
+      "sha256": "939367d8f4372aa695219418f20b379930b04a39f928e70517f0a1b38f8d1a7f",
+      "size_bytes": 23
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T05:55:03.664391+00:00",
+      "path": "repos/hack-your-agent/graphify-out/2026-07-13/.graphify_analysis.json",
+      "sha256": "41f8e82eb561b0ea17cae9cbd878c414008a07c6429b3b5eaed31a82c7c19e18",
+      "size_bytes": 6011
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T05:55:03.663391+00:00",
+      "path": "repos/hack-your-agent/graphify-out/2026-07-13/.graphify_semantic_marker",
+      "sha256": "939367d8f4372aa695219418f20b379930b04a39f928e70517f0a1b38f8d1a7f",
+      "size_bytes": 23
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T05:55:14.899429+00:00",
+      "path": "repos/hack-your-agent/graphify-out/2026-07-13/GRAPH_REPORT.md",
+      "sha256": "a9f5f247185b064d208d5285a3c1048e734f65e2fbccb39294abca71dda90f4a",
+      "size_bytes": 3380
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T05:55:03.663391+00:00",
+      "path": "repos/hack-your-agent/graphify-out/2026-07-13/graph.json",
+      "sha256": "54c869f3779ccba8c8ef09b991c8fae1214f2012861b4cbe2784f2ee7d6369ed",
+      "size_bytes": 43597
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T05:55:03.671391+00:00",
+      "path": "repos/hack-your-agent/graphify-out/2026-07-13/manifest.json",
+      "sha256": "3f5e16b097c0714c30dc1013091650c5d4ddf8537ca947f47ecc6acbda2dc842",
+      "size_bytes": 1600
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T05:55:14.899429+00:00",
+      "path": "repos/hack-your-agent/graphify-out/GRAPH_REPORT.md",
+      "sha256": "a9f5f247185b064d208d5285a3c1048e734f65e2fbccb39294abca71dda90f4a",
+      "size_bytes": 3380
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T05:55:14.921429+00:00",
+      "path": "repos/hack-your-agent/graphify-out/graph.html",
+      "sha256": "db092395dad9bc7b914a605f97aa68f265895a3c5dc716f39e033abd94d0cc61",
+      "size_bytes": 55886
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T05:55:14.916429+00:00",
+      "path": "repos/hack-your-agent/graphify-out/graph.json",
+      "sha256": "7174e66f437bbf60c713ce86cf4c462814ebe3944b5015784294f143f14a97da",
+      "size_bytes": 45899
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T05:55:03.671391+00:00",
+      "path": "repos/hack-your-agent/graphify-out/manifest.json",
+      "sha256": "3f5e16b097c0714c30dc1013091650c5d4ddf8537ca947f47ecc6acbda2dc842",
+      "size_bytes": 1600
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T09:02:13.881924+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/.graphify_labels.json",
+      "sha256": "ac55d2d76c3177dda771169741a651e5334561a7dc16cd8fb14829349f797102",
+      "size_bytes": 29896
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T08:59:18.067295+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/.graphify_root",
+      "sha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+      "size_bytes": 1
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T07:35:32.661987+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/2026-07-13/.graphify_analysis.json",
+      "sha256": "0c7980c2ef992c826a1181b8e599ff0d4db06ccb6b4b7ee984cf32c499abf78f",
+      "size_bytes": 63321
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T08:53:54.348034+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/2026-07-13/.graphify_labels.json",
+      "sha256": "b6d8310d32b444d2a450aa8349cda3548b37dcbb6d2f3c37cac9430268d381c2",
+      "size_bytes": 29150
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T07:35:32.658987+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/2026-07-13/.graphify_semantic_marker",
+      "sha256": "d3f89b8ec7c5daea854c2e6c8b45e194ef1925d36eb6171c4d0e65b64e5023f1",
+      "size_bytes": 24
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T08:53:54.189033+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/2026-07-13/GRAPH_REPORT.md",
+      "sha256": "0af42692032290afe10897af736624a53c6d1dc38dd1d613b390a30cd73ce48c",
+      "size_bytes": 100763
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T08:53:56.648044+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/2026-07-13/graph.json",
+      "sha256": "21d0fe3c0bc3af6751c7e28858297ddf039b92ec46a24067674239004a59331c",
+      "size_bytes": 4006772
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T07:35:32.696987+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/2026-07-13/manifest.json",
+      "sha256": "1962e2bfc8a172a827573452d7847e56528a87a0003feb0f01aa0a11bf8d8e02",
+      "size_bytes": 21857
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T09:02:13.882924+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/GRAPH_REPORT.md",
+      "sha256": "f100eb0ca6c2b2ba6deffc483e410a27705fcf14c3247933996aced806bb87df",
+      "size_bytes": 90638
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T08:59:18.356296+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/graph.html",
+      "sha256": "acde5ef12064eb8d58707547701834a9c25814a6b6bceb6989f47ee6576a9222",
+      "size_bytes": 2721272
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T09:02:13.893924+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/graph.json",
+      "sha256": "f14bf789d8d023abf93b08c092893ec24a1e1ab00d8966a19df452b467bbce6c",
+      "size_bytes": 2681507
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T09:02:13.894924+00:00",
+      "path": "repos/mellonelay-superpowers-full-harness/graphify-out/manifest.json",
+      "sha256": "7321db12078e22730f205f0a6ef681a38617e697b2fa23067513680e0770ff16",
+      "size_bytes": 61123
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T07:06:08.135964+00:00",
+      "path": "repos/skills/graphify-out/.graphify_analysis.json",
+      "sha256": "fef7692ad7acd41cf3d7bbe1b60707fb72c1fd0e02ec48446fce877182adda51",
+      "size_bytes": 8002
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T07:06:08.150964+00:00",
+      "path": "repos/skills/graphify-out/.graphify_labels.json",
+      "sha256": "1dd5baa4fc1eae25b14a00207ebffb52c5590d80e0036f4be298219cc51b286b",
+      "size_bytes": 435
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_labels",
+      "mtime_utc": "2026-07-13T07:06:08.151964+00:00",
+      "path": "repos/skills/graphify-out/.graphify_labels.json.sig",
+      "sha256": "273e27c4b4d01ddcc1264c92a4ef731faae30b0fa92f588f5d754cc091708036",
+      "size_bytes": 354
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T07:05:46.976014+00:00",
+      "path": "repos/skills/graphify-out/.graphify_semantic_marker",
+      "sha256": "406d23272ee92e71a2c5c52059bdf3c60215d25d16585391144af10b3993e5e7",
+      "size_bytes": 24
+    },
+    {
+      "backup": false,
+      "evidence_class": "community_or_cluster_analysis",
+      "mtime_utc": "2026-07-13T07:05:46.977014+00:00",
+      "path": "repos/skills/graphify-out/2026-07-13/.graphify_analysis.json",
+      "sha256": "bd3a88a015822831b02b1e36e8e7982e0043c8161af446ab438a48f2ba51e0ea",
+      "size_bytes": 7299
+    },
+    {
+      "backup": false,
+      "evidence_class": "semantic_extraction_cache",
+      "mtime_utc": "2026-07-13T07:05:46.976014+00:00",
+      "path": "repos/skills/graphify-out/2026-07-13/.graphify_semantic_marker",
+      "sha256": "406d23272ee92e71a2c5c52059bdf3c60215d25d16585391144af10b3993e5e7",
+      "size_bytes": 24
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T07:06:08.132964+00:00",
+      "path": "repos/skills/graphify-out/2026-07-13/GRAPH_REPORT.md",
+      "sha256": "4f1a38dd2f4f05fa7b89a7e5d31cacf72f473427b6cdac854f06bd576db0f934",
+      "size_bytes": 4748
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T07:05:46.976014+00:00",
+      "path": "repos/skills/graphify-out/2026-07-13/graph.json",
+      "sha256": "3e89c06a06e25ff699af49a9c2d175e633145672f2ede8eb7c685ec2c7396e1f",
+      "size_bytes": 59948
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T07:05:46.982014+00:00",
+      "path": "repos/skills/graphify-out/2026-07-13/manifest.json",
+      "sha256": "07f65def6b2173c259977ccdf7809a73661aa80dacdecc623a9c81bbf82b2230",
+      "size_bytes": 1500
+    },
+    {
+      "backup": false,
+      "evidence_class": "narrative_report",
+      "mtime_utc": "2026-07-13T07:06:08.132964+00:00",
+      "path": "repos/skills/graphify-out/GRAPH_REPORT.md",
+      "sha256": "4f1a38dd2f4f05fa7b89a7e5d31cacf72f473427b6cdac854f06bd576db0f934",
+      "size_bytes": 4748
+    },
+    {
+      "backup": false,
+      "evidence_class": "other_graphify_artifact",
+      "mtime_utc": "2026-07-13T07:06:08.155964+00:00",
+      "path": "repos/skills/graphify-out/graph.html",
+      "sha256": "5ce4dff1da232f472518d9ce06e7d8f1311aab5808164ee13f34c188c8b53bd7",
+      "size_bytes": 69740
+    },
+    {
+      "backup": false,
+      "evidence_class": "structural_graph",
+      "mtime_utc": "2026-07-13T07:06:08.149964+00:00",
+      "path": "repos/skills/graphify-out/graph.json",
+      "sha256": "c1c53783a03a9d79c8d05d20ef3fea7e547930d3ba5fe4c4c11bba3455f44c60",
+      "size_bytes": 64229
+    },
+    {
+      "backup": false,
+      "evidence_class": "corpus_inventory",
+      "mtime_utc": "2026-07-13T07:05:46.982014+00:00",
+      "path": "repos/skills/graphify-out/manifest.json",
+      "sha256": "07f65def6b2173c259977ccdf7809a73661aa80dacdecc623a9c81bbf82b2230",
+      "size_bytes": 1500
+    }
+  ],
+  "generated_at": "2026-07-13T10:26:51+00:00",
+  "research_root": "/root/mellonelay-ai-harness-research"
+}

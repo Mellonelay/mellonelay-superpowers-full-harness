@@ -1,0 +1,70 @@
+{
+  "captured_at": "2026-07-13T10:20:38.274897+00:00",
+  "gates": [
+    {
+      "gate": "agnix",
+      "log": "work/observatory-vnext/phase0-tests/agnix.log",
+      "bytes": 18301
+    },
+    {
+      "gate": "antigravity",
+      "log": "work/observatory-vnext/phase0-tests/antigravity.log",
+      "bytes": 348
+    },
+    {
+      "gate": "codex-marketplace",
+      "log": "work/observatory-vnext/phase0-tests/codex-marketplace.log",
+      "bytes": 38
+    },
+    {
+      "gate": "codex-package",
+      "log": "work/observatory-vnext/phase0-tests/codex-package.log",
+      "bytes": 1452
+    },
+    {
+      "gate": "hooks",
+      "log": "work/observatory-vnext/phase0-tests/hooks.log",
+      "bytes": 367
+    },
+    {
+      "gate": "kimi",
+      "log": "work/observatory-vnext/phase0-tests/kimi.log",
+      "bytes": 32
+    },
+    {
+      "gate": "observatory",
+      "log": "work/observatory-vnext/phase0-tests/observatory.log",
+      "bytes": 60
+    },
+    {
+      "gate": "opencode",
+      "log": "work/observatory-vnext/phase0-tests/opencode.log",
+      "bytes": 762
+    },
+    {
+      "gate": "phase0-artifacts",
+      "log": "work/observatory-vnext/phase0-tests/phase0-artifacts.log",
+      "bytes": 27
+    },
+    {
+      "gate": "pi",
+      "log": "work/observatory-vnext/phase0-tests/pi.log",
+      "bytes": 1354
+    },
+    {
+      "gate": "shell-lint",
+      "log": "work/observatory-vnext/phase0-tests/shell-lint.log",
+      "bytes": 49
+    },
+    {
+      "gate": "smoke",
+      "log": "work/observatory-vnext/phase0-tests/smoke.log",
+      "bytes": 54
+    },
+    {
+      "gate": "validate-harness",
+      "log": "work/observatory-vnext/phase0-tests/validate-harness.log",
+      "bytes": 35
+    }
+  ]
+}

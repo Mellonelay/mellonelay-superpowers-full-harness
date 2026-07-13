@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "all_options_scored": true,
+    "implementation_not_authorized": true,
+    "recommendation_is_hybrid": true,
+    "three_options_compared": true,
+    "weights_sum_100": true
+  },
+  "generated_at": "2026-07-13T10:55:36+00:00",
+  "passed": true,
+  "ranking": [
+    "B-hybrid-durable-observatory",
+    "C-full-agents-sdk-runtime",
+    "A-enhanced-skill-driven"
+  ],
+  "scores": {
+    "A-enhanced-skill-driven": 68.4,
+    "B-hybrid-durable-observatory": 91.8,
+    "C-full-agents-sdk-runtime": 68.6
+  }
+}

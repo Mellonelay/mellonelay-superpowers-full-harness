@@ -1,0 +1,47 @@
+{
+  "kind": "plugin-eval-benchmark",
+  "notes": [
+    "Executed as a corrected single-scenario benchmark after detecting that the original fixture omitted its persisted anchor."
+  ],
+  "runner": {
+    "approvalPolicy": "never",
+    "extraArgs": [],
+    "model": "gpt-5.4",
+    "sandbox": "workspace-write",
+    "type": "codex-cli"
+  },
+  "scenarios": [
+    {
+      "id": "mission-recovery",
+      "purpose": "Verify durable mission recovery.",
+      "successChecklist": [
+        "The mission anchor is loaded from external state.",
+        "Drift is classified before work resumes."
+      ],
+      "title": "Mission anchor survives interruption",
+      "userInput": "Resume a previously interrupted task using the mission anchor and report any drift before proceeding."
+    }
+  ],
+  "schemaVersion": 2,
+  "setupQuestions": [
+    "What are the 3 highest-value real tasks this plugin should help complete inside a workspace?",
+    "Which scenario is the must-pass end-to-end task for this plugin?",
+    "What output should exist on disk if the scenario succeeds?",
+    "Which verification command would tell you the result is actually usable?",
+    "What boundary case should this plugin narrow, refuse, or hand off instead of overreaching on?"
+  ],
+  "targetKind": "plugin",
+  "targetName": "mellonelay-superpowers-full-harness",
+  "targetProvisioning": {
+    "mode": "workspace-plugin-marketplace"
+  },
+  "verifiers": {
+    "commands": []
+  },
+  "version": 2,
+  "workspace": {
+    "preserve": "on-failure",
+    "setupMode": "copy",
+    "sourcePath": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/work/observatory-vnext/phase6/benchmark-workspace-template"
+  }
+}

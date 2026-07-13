@@ -1,0 +1,20 @@
+{
+  "affected_run": "benchmark-result.json",
+  "corrective_action": "Rerun against detached clean checkout /root/mellonelay-ai-harness-research/baselines/mellonelay-superpowers-v0.2.0-clean at commit 856d29b9a0c7bce0f8acc447a373cebc63e09844.",
+  "evidence": [
+    "mission-recovery loaded plugins/.../work/observatory-vnext/mission-anchor.json",
+    "graph-informed-routing scanned plugin work artifacts and generated a graph over 336 files"
+  ],
+  "generated_at": "2026-07-13T11:23:56+00:00",
+  "invalid_uses": [
+    "v0.2.0 token baseline",
+    "clean release behavioral pass rate",
+    "clean release mission-recovery result"
+  ],
+  "reason": "The plugin target was the feature-branch working directory and included untracked work/observatory-vnext artifacts. Plugin Eval copied those files into the isolated plugin installation.",
+  "status": "rejected_as_authoritative_baseline",
+  "valid_uses": [
+    "diagnostic evidence for approval-integrity failure",
+    "diagnostic evidence for graph-routing over-expansion"
+  ]
+}

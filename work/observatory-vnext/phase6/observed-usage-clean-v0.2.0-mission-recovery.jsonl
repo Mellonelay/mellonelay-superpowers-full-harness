@@ -1,0 +1,1 @@
+{"id":"mellonelay-superpowers-v0.2.0-clean-mission-recovery","usage":{"input_tokens":194459,"cached_input_tokens":166784,"output_tokens":2993,"reasoning_output_tokens":492},"metadata":{"scenario":"Mission anchor survives interruption","scenario_id":"mission-recovery","benchmark_target_name":"mellonelay-superpowers-v0.2.0-clean","benchmark_target_kind":"plugin"}}

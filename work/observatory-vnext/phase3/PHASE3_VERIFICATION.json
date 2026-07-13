@@ -1,0 +1,14 @@
+{
+  "accepted_edges": 14,
+  "checks": {
+    "accepted_edges_have_two_evidence_refs": true,
+    "accepted_edges_present": true,
+    "accepted_edges_reviewed": true,
+    "base_union_not_misclassified": true,
+    "cross_repo_only": true,
+    "no_proposed_authoritative": true
+  },
+  "generated_at": "2026-07-13T10:49:45+00:00",
+  "passed": true,
+  "proposed_edges": 200
+}

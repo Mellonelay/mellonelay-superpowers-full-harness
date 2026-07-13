@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "authoritative": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_refs": {
+            "minItems": 2
+          },
+          "status": {
+            "const": "accepted"
+          }
+        },
+        "required": [
+          "reviewer",
+          "decision_ref"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "authoritative": {
+      "type": "boolean"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "decision_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "edge_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "rationale": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "relation": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "reviewer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "source_repo": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "accepted",
+        "rejected",
+        "deferred"
+      ]
+    },
+    "target": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "target_repo": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "transfer_boundary": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "edge_id",
+    "source",
+    "target",
+    "source_repo",
+    "target_repo",
+    "relation",
+    "rationale",
+    "transfer_boundary",
+    "confidence",
+    "status",
+    "authoritative",
+    "evidence_refs"
+  ],
+  "title": "Cross Repository Integration Edge",
+  "type": "object"
+}

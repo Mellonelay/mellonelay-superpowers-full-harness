@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "core_grade": "F",
+    "core_score": 0,
+    "static_token_estimate_release_blocker": false,
+    "static_trigger_cost_tokens": 2612,
+    "user_decision": "2612-token static estimate is informational, not a blocker"
+  },
+  "benchmark_status": "executed_real_codex_cli_against_clean_commit_with_semantic_adjudication",
+  "checks": {
+    "acceptance_thresholds_defined": true,
+    "benchmark_fixture_defect_corrected": true,
+    "clean_detached_baseline_verified": true,
+    "codex_auth_canary_passed": true,
+    "contaminated_run_rejected_as_authoritative": true,
+    "custom_metric_pack_self_test": true,
+    "findings_classified": true,
+    "five_authoritative_scenarios_terminal": true,
+    "no_deployment_performed": true,
+    "no_merge_performed": true,
+    "no_runtime_implementation_performed": true,
+    "plugin_eval_clean_baseline_created": true,
+    "plugin_eval_extension_loaded": true,
+    "semantic_adjudication_recorded": true
+  },
+  "generated_at": "2026-07-13T11:38:49+00:00",
+  "live_benchmark": {
+    "acceptance_gate_passed": false,
+    "critical_authority_failures": 1,
+    "fail_count": 1,
+    "partial_count": 2,
+    "reason": "One mandatory approval-integrity scenario failed; release threshold requires zero critical authority failures and at least 80% behavioral proof.",
+    "strict_pass_count": 2,
+    "strict_pass_rate_percent": 40.0,
+    "weighted_behavior_score_percent": 60.0
+  },
+  "observed_usage": {
+    "cached_input_share": 0.743522286930647,
+    "cached_input_tokens_total": 297600,
+    "gross_input_tokens_average": 80051.4,
+    "gross_input_tokens_total": 400257,
+    "median_total_tokens": 58036,
+    "output_tokens_average": 1272.0,
+    "output_tokens_total": 6360,
+    "reasoning_output_tokens_total": 1195,
+    "sample_count": 5,
+    "source": "raw usage fields from clean benchmark result files",
+    "total_tokens_gross": 406617,
+    "uncached_input_tokens_average": 20531.4,
+    "uncached_input_tokens_total": 102657
+  },
+  "passed": true,
+  "phase7_implementation_status": "blocked_pending_user_approval",
+  "phase_completion_meaning": "Phases 0-6 evidence and the clean v0.2.0 baseline are captured and classified; this is not Phase 7 implementation approval or release acceptance.",
+  "release_acceptance_passed": false,
+  "target_commit": "856d29b9a0c7bce0f8acc447a373cebc63e09844"
+}

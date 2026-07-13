@@ -1,0 +1,8 @@
+{
+  "corrected_result": "pass",
+  "correction": "Added schema-valid .observatory/mission-anchor.json and reran only mission-recovery against the clean release checkout",
+  "defect": "benchmark-workspace-template lacked the persisted mission anchor required by the mission-recovery success checklist",
+  "generated_at": "2026-07-13T11:35:32+00:00",
+  "original_mission_case_status": "indeterminate_fixture_invalid",
+  "original_result_usage_status": "excluded_from_authoritative_score"
+}

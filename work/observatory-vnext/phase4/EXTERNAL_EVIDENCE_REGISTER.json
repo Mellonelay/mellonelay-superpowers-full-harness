@@ -1,0 +1,244 @@
+{
+  "constraints": [
+    {
+      "basis": [
+        "OA-SDK-TOOLS",
+        "OA-SDK-HANDOFFS",
+        "RESEARCH-MULTIAGENT-SECURITY"
+      ],
+      "constraint": "The core manager retains mission, scope, evidence, approval, and final-claim authority.",
+      "id": "C-01"
+    },
+    {
+      "basis": [
+        "OA-SDK-TOOLS",
+        "OA-SDK-HANDOFFS"
+      ],
+      "constraint": "Specialists are invoked as bounded tools by default; handoffs require an explicit authority-transfer decision.",
+      "id": "C-02"
+    },
+    {
+      "basis": [
+        "OA-SDK-SESSIONS",
+        "RESEARCH-EDDOPS"
+      ],
+      "constraint": "Mission, approvals, workflow transitions, and verification evidence are persisted outside conversational session memory.",
+      "id": "C-03"
+    },
+    {
+      "basis": [
+        "OA-SDK-TRACING",
+        "OA-SDK-HOOKS"
+      ],
+      "constraint": "Tracing and hooks feed an append-only evidence sink but are not themselves enforcement.",
+      "id": "C-04"
+    },
+    {
+      "basis": [
+        "OA-SDK-TOOL-GUARDRAILS",
+        "RESEARCH-MULTIAGENT-SECURITY"
+      ],
+      "constraint": "Guardrails supplement but do not replace deterministic transition checks, user approval, hooks, or hard policy.",
+      "id": "C-05"
+    },
+    {
+      "basis": [
+        "RESEARCH-FACTUALITY"
+      ],
+      "constraint": "Structured output establishes shape, not truth; completion claims still require independent evidence.",
+      "id": "C-06"
+    },
+    {
+      "basis": [
+        "RESEARCH-EDDOPS"
+      ],
+      "constraint": "Evaluation is continuous across design, runtime, recovery, and redevelopment.",
+      "id": "C-07"
+    },
+    {
+      "basis": [
+        "work/observatory-vnext/phase1/EVIDENCE_CLASS_MATRIX.md"
+      ],
+      "constraint": "Graphify remains structural and impact evidence; it cannot independently prove semantic reading or runtime behavior.",
+      "id": "C-08"
+    }
+  ],
+  "contradictions": [
+    {
+      "claim": "Session storage can be the sole state authority.",
+      "resolution": "Rejected: SessionABC stores conversation items; durable mission/workflow/approval/evidence state must be separate."
+    },
+    {
+      "claim": "Handoffs are the natural default for specialists.",
+      "resolution": "Rejected for this architecture: they transfer conversational control; Agent.as_tool() better preserves manager authority."
+    },
+    {
+      "claim": "Tracing provides enforcement.",
+      "resolution": "Rejected: traces and spans are observational unless consumed by deterministic policy and state-transition code."
+    },
+    {
+      "claim": "A schema-valid or structured output is verified.",
+      "resolution": "Rejected: syntax and shape do not establish factual or behavioral correctness."
+    },
+    {
+      "claim": "The merged Graphify union proves cross-repository paths.",
+      "resolution": "Rejected: Phase 1 measured zero literal cross-repository edges; explicit reviewed integration edges are required."
+    }
+  ],
+  "generated_at": "2026-07-13T10:55:36+00:00",
+  "sources": [
+    {
+      "class": "official_primary_documentation",
+      "id": "OA-SDK-TOOLS",
+      "limitations": [
+        "does not provide durable mission or approval authority by itself"
+      ],
+      "locator": "https://github.com/openai/openai-agents-python/blob/v0.7.0/docs/tools.md",
+      "supports": [
+        "manager-controlled orchestration",
+        "Agent.as_tool() bounded specialist invocation"
+      ],
+      "title": "OpenAI Agents SDK Python v0.7.0 — Agents as tools"
+    },
+    {
+      "class": "official_primary_documentation",
+      "id": "OA-SDK-HANDOFFS",
+      "limitations": [
+        "handoff transfers conversational control and therefore should not be the default authority model"
+      ],
+      "locator": "https://github.com/openai/openai-agents-python/blob/v0.7.0/docs/quickstart.md",
+      "supports": [
+        "handoffs",
+        "InputGuardrail",
+        "GuardrailFunctionOutput",
+        "tripwire exceptions"
+      ],
+      "title": "OpenAI Agents SDK Python v0.7.0 — Handoffs and guardrails"
+    },
+    {
+      "class": "official_primary_documentation",
+      "id": "OA-SDK-SESSIONS",
+      "limitations": [
+        "session history is conversation memory, not authoritative workflow, approval, or evidence state"
+      ],
+      "locator": "https://github.com/openai/openai-agents-python/blob/v0.7.0/docs/sessions/index.md",
+      "supports": [
+        "SessionABC",
+        "get_items",
+        "add_items",
+        "pop_item",
+        "clear_session"
+      ],
+      "title": "OpenAI Agents SDK Python v0.7.0 — Sessions"
+    },
+    {
+      "class": "official_primary_documentation",
+      "id": "OA-SDK-TRACING",
+      "limitations": [
+        "tracing observes execution but does not enforce transitions or permissions"
+      ],
+      "locator": "https://github.com/openai/openai-agents-python/blob/v0.7.0/docs/tracing.md",
+      "supports": [
+        "trace()",
+        "agent_span",
+        "generation_span",
+        "function_span",
+        "guardrail_span",
+        "handoff_span",
+        "custom trace processors"
+      ],
+      "title": "OpenAI Agents SDK Python v0.7.0 — Tracing"
+    },
+    {
+      "class": "official_primary_documentation",
+      "id": "OA-SDK-HOOKS",
+      "limitations": [
+        "hooks require an external durable sink to become audit evidence"
+      ],
+      "locator": "https://github.com/openai/openai-agents-python/blob/v0.7.0/docs/usage.md",
+      "supports": [
+        "RunHooks",
+        "on_agent_end",
+        "RunContextWrapper.usage"
+      ],
+      "title": "OpenAI Agents SDK Python v0.7.0 — Run hooks and usage"
+    },
+    {
+      "class": "official_primary_documentation",
+      "id": "OA-SDK-TOOL-GUARDRAILS",
+      "limitations": [
+        "guardrails are scoped checks and do not replace external authorization or hard policy"
+      ],
+      "locator": "https://github.com/openai/openai-agents-python/blob/v0.7.0/docs/guardrails.md",
+      "supports": [
+        "tool_input_guardrail",
+        "tool_output_guardrail",
+        "ToolGuardrailFunctionOutput"
+      ],
+      "title": "OpenAI Agents SDK Python v0.7.0 — Tool guardrails"
+    },
+    {
+      "class": "credible_preprint",
+      "doi": "10.48550/arxiv.2411.13768",
+      "id": "RESEARCH-EDDOPS",
+      "limitations": [
+        "preprint; low citation count; not an implementation standard"
+      ],
+      "locator": "https://openalex.org/W4404650144",
+      "published": "2024-11-21",
+      "supports": [
+        "continuous evaluation as governing function",
+        "closed feedback loop across development and runtime",
+        "evidence-driven redevelopment"
+      ],
+      "title": "Evaluation-Driven Development and Operations of LLM Agents: A Process Model and Reference Architecture"
+    },
+    {
+      "class": "credible_preprint",
+      "doi": "10.48550/arxiv.2505.02077",
+      "id": "RESEARCH-MULTIAGENT-SECURITY",
+      "limitations": [
+        "preprint and challenge agenda rather than validated production architecture"
+      ],
+      "locator": "https://openalex.org/W4415030290",
+      "published": "2025-05-04",
+      "supports": [
+        "authority isolation",
+        "multi-agent attack-surface analysis",
+        "security boundaries between interacting agents"
+      ],
+      "title": "Open Challenges in Multi-Agent Security: Towards Secure Systems of Interacting AI Agents"
+    },
+    {
+      "class": "peer_reviewed_research",
+      "doi": "10.1038/s42256-024-00881-z",
+      "id": "RESEARCH-FACTUALITY",
+      "limitations": [
+        "broad factuality review, not a workflow-runtime specification"
+      ],
+      "locator": "https://openalex.org/W4401815218",
+      "published": "2024-08-22",
+      "supports": [
+        "claim verification",
+        "source attribution",
+        "evidence-aware factuality controls"
+      ],
+      "title": "Factuality challenges in the era of large language models and opportunities for fact-checking"
+    },
+    {
+      "class": "peer_reviewed_research",
+      "doi": "10.1007/s11704-024-40231-1",
+      "id": "RESEARCH-AGENT-SURVEY",
+      "limitations": [
+        "survey-level evidence does not prove a specific implementation choice"
+      ],
+      "locator": "https://openalex.org/W4393065402",
+      "published": "2024-03-22",
+      "supports": [
+        "separation of planning, memory, tools, and action",
+        "agent architecture taxonomy"
+      ],
+      "title": "A survey on large language model based autonomous agents"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "anchor_digest": "9a754ee28fbaead31325059714b8a3eb7df747fa15aa085664bdeb380ab1a67d",
+  "approval_gates": [
+    "User approval before Phase 7 implementation.",
+    "User approval before architecture replacement.",
+    "User approval before merge, deployment, tag, or release."
+  ],
+  "assumptions": [
+    "The retained local research graphs are the primary corpus for Phases 1-3.",
+    "Current official documentation and academic sources are supporting evidence, not substitutes for repository/runtime proof."
+  ],
+  "constraints": [
+    "Execute Phases 0 through 6 automatically.",
+    "Do not merge any branch.",
+    "Do not deploy any runtime or release.",
+    "Do not replace the current architecture without explicit user approval.",
+    "Keep v0.2.0 as the immutable comparison baseline.",
+    "Separate graph structure, static compliance, implementation tests, behavioral evaluation, adversarial security, and permission enforcement as distinct proof classes.",
+    "Do not expose credentials or secrets."
+  ],
+  "created_at": "2026-07-13T10:20:01+00:00",
+  "exclusions": [
+    "Phase 7 runtime implementation",
+    "Phase 8 merge, deployment, or release",
+    "Unreviewed automatic cross-repository edges becoming authoritative",
+    "Model-weight or policy-control modification mechanisms"
+  ],
+  "mission_id": "observatory-vnext-evidence-architecture",
+  "objective": "Audit and fully utilize the retained Graphify research corpus, validate the Agent Behavior Observatory architecture, compare competing designs, and establish a Plugin Eval baseline through Phase 6 without implementing or replacing the architecture.",
+  "request": "Start Phase 0 and continue automatically through Phase 6. Do not merge, deploy, or replace the current architecture without my approval.",
+  "research_mode": true,
+  "unknowns": [
+    "Whether the hybrid durable observatory will outperform the enhanced skill-driven and full Agents SDK alternatives.",
+    "Whether the local plugin-eval runtime is already installed outside PATH.",
+    "How much of the retained graph corpus can support reviewed cross-repository integration edges."
+  ]
+}

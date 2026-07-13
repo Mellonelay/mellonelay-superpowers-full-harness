@@ -1,0 +1,7 @@
+=== Antigravity integration tests ===
+
+>>> /root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/tests/antigravity/test-antigravity-tools.sh
+test-antigravity-tools: checking Antigravity tool mapping
+PASS: Antigravity tool mapping valid (view_file skill-load, agy tools, SKILL.md link)
+
+=== All Antigravity tests passed ===

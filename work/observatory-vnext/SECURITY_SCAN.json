@@ -1,0 +1,18 @@
+{
+  "files_scanned": 107,
+  "findings": [],
+  "generated_at": "2026-07-13T11:39:25+00:00",
+  "note": "No matched secret values are stored in this report.",
+  "passed": true,
+  "patterns_checked": [
+    "aws_access_key",
+    "explicit_secret_assignment",
+    "github_token",
+    "jwt_like",
+    "openai_or_generic_sk",
+    "openrouter_key",
+    "pem_private_key"
+  ],
+  "root": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/work/observatory-vnext",
+  "skipped": []
+}

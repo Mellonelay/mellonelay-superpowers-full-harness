@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "id": "baseline-release",
+      "ref": "856d29b9a0c7bce0f8acc447a373cebc63e09844",
+      "tag": "v0.2.0",
+      "type": "git"
+    },
+    {
+      "id": "baseline-graph",
+      "path": "graphify-out/graph.json",
+      "sha256": "f14bf789d8d023abf93b08c092893ec24a1e1ab00d8966a19df452b467bbce6c",
+      "type": "graph_structure"
+    },
+    {
+      "id": "baseline-graph-report",
+      "path": "graphify-out/GRAPH_REPORT.md",
+      "sha256": "f100eb0ca6c2b2ba6deffc483e410a27705fcf14c3247933996aced806bb87df",
+      "type": "graph_structure"
+    },
+    {
+      "id": "user-authorization",
+      "text": "Start Phase 0 and continue automatically through Phase 6. Do not merge, deploy, or replace the current architecture without my approval.",
+      "type": "approval"
+    }
+  ],
+  "mission_id": "observatory-vnext-evidence-architecture"
+}

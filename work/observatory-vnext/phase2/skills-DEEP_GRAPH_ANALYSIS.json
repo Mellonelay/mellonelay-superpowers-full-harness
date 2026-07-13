@@ -1,0 +1,5238 @@
+{
+  "approximation": {
+    "betweenness_sample_k": 83,
+    "seed": 20260713
+  },
+  "articulation_points": [
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 18,
+      "id": "skills_in_progress_wizard_template",
+      "label": "template.sh",
+      "score": 18.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 10,
+      "id": "changeset_config",
+      "label": "config.json",
+      "score": 10.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 9,
+      "id": "package",
+      "label": "package.json",
+      "score": 9.0,
+      "source_file": "package.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 7,
+      "id": "skills_in_progress_readme",
+      "label": "README: In Progress",
+      "score": 7.0,
+      "source_file": "skills/in-progress/README.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 4,
+      "id": "skills_misc_readme",
+      "label": "README: Misc",
+      "score": 4.0,
+      "source_file": "skills/misc/README.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 3,
+      "id": "changeset_config_privatepackages",
+      "label": "privatePackages",
+      "score": 3.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 3,
+      "id": "package_devdependencies",
+      "label": "devDependencies",
+      "score": 3.0,
+      "source_file": "package.json",
+      "source_location": "L15"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_repository",
+      "label": "repository",
+      "score": 3.0,
+      "source_file": "package.json",
+      "source_location": "L6"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_scripts",
+      "label": "scripts",
+      "score": 3.0,
+      "source_file": "package.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 2,
+      "id": "changeset_config_changelog",
+      "label": "changelog",
+      "score": 2.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 2.0,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_cli",
+      "label": "@changesets/cli",
+      "score": 2.0,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 2,
+      "id": "skills_engineering_tdd_SKILL",
+      "label": "Test-Driven Development Skill",
+      "score": 2.0,
+      "source_file": "skills/engineering/tdd/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 2,
+      "id": "skills_personal_README",
+      "label": "Personal Skills README",
+      "score": 2.0,
+      "source_file": "skills/personal/README.md",
+      "source_location": null
+    }
+  ],
+  "articulation_points_count": 14,
+  "authority_concentration": {
+    "top_10_degree_share": 0.4230769230769231,
+    "top_1_node_degree_share": 0.0989010989010989,
+    "top_1_percent_degree_share": 0.0989010989010989
+  },
+  "bridges": [
+    {
+      "source": "changeset_config",
+      "target": "changeset_config_access"
+    },
+    {
+      "source": "changeset_config",
+      "target": "changeset_config_basebranch"
+    },
+    {
+      "source": "changeset_config",
+      "target": "changeset_config_changelog"
+    },
+    {
+      "source": "changeset_config",
+      "target": "changeset_config_commit"
+    },
+    {
+      "source": "changeset_config",
+      "target": "changeset_config_fixed"
+    },
+    {
+      "source": "changeset_config",
+      "target": "changeset_config_ignore"
+    },
+    {
+      "source": "changeset_config",
+      "target": "changeset_config_linked"
+    },
+    {
+      "source": "changeset_config",
+      "target": "changeset_config_privatepackages"
+    },
+    {
+      "source": "changeset_config",
+      "target": "changeset_config_schema"
+    },
+    {
+      "source": "changeset_config",
+      "target": "changeset_config_updateinternaldependencies"
+    },
+    {
+      "source": "changeset_config_changelog",
+      "target": "ref_changesets_changelog_github"
+    },
+    {
+      "source": "changeset_config_privatepackages",
+      "target": "changeset_config_privatepackages_tag"
+    },
+    {
+      "source": "changeset_config_privatepackages",
+      "target": "changeset_config_privatepackages_version"
+    },
+    {
+      "source": "package",
+      "target": "package_description"
+    },
+    {
+      "source": "package",
+      "target": "package_devdependencies"
+    },
+    {
+      "source": "package",
+      "target": "package_license"
+    },
+    {
+      "source": "package",
+      "target": "package_name"
+    },
+    {
+      "source": "package",
+      "target": "package_packagemanager"
+    },
+    {
+      "source": "package",
+      "target": "package_private"
+    },
+    {
+      "source": "package",
+      "target": "package_repository"
+    },
+    {
+      "source": "package",
+      "target": "package_scripts"
+    },
+    {
+      "source": "package",
+      "target": "package_version"
+    },
+    {
+      "source": "package_repository",
+      "target": "package_repository_type"
+    },
+    {
+      "source": "package_repository",
+      "target": "package_repository_url"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_changeset"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_version"
+    },
+    {
+      "source": "package_devdependencies",
+      "target": "package_devdependencies_changesets_changelog_github"
+    },
+    {
+      "source": "package_devdependencies",
+      "target": "package_devdependencies_changesets_cli"
+    },
+    {
+      "source": "package_devdependencies_changesets_changelog_github",
+      "target": "changesets_changelog_github"
+    },
+    {
+      "source": "package_devdependencies_changesets_cli",
+      "target": "changesets_cli"
+    },
+    {
+      "source": "scripts_link_skills",
+      "target": "scripts_link_skills_sh__entry"
+    },
+    {
+      "source": "scripts_list_skills",
+      "target": "scripts_list_skills_sh__entry"
+    },
+    {
+      "source": "skills_in_progress_wizard_template",
+      "target": "skills_in_progress_wizard_template_confirm"
+    },
+    {
+      "source": "skills_in_progress_wizard_template",
+      "target": "skills_in_progress_wizard_template_existing"
+    },
+    {
+      "source": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git",
+      "target": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git_sh__entry"
+    },
+    {
+      "source": "skills_engineering_tdd_SKILL",
+      "target": "skills_engineering_tdd_mocking"
+    },
+    {
+      "source": "skills_engineering_tdd_SKILL",
+      "target": "skills_engineering_tdd_tests"
+    },
+    {
+      "source": "skills_in_progress_readme",
+      "target": "skills_in_progress_claude_handoff_skill"
+    },
+    {
+      "source": "skills_in_progress_readme",
+      "target": "skills_in_progress_loop_me_skill"
+    },
+    {
+      "source": "skills_in_progress_readme",
+      "target": "skills_in_progress_setup_ts_deep_modules_skill"
+    },
+    {
+      "source": "skills_in_progress_readme",
+      "target": "skills_in_progress_wizard_skill"
+    },
+    {
+      "source": "skills_in_progress_readme",
+      "target": "skills_in_progress_writing_beats_skill"
+    },
+    {
+      "source": "skills_in_progress_readme",
+      "target": "skills_in_progress_writing_fragments_skill"
+    },
+    {
+      "source": "skills_in_progress_readme",
+      "target": "skills_in_progress_writing_shape_skill"
+    },
+    {
+      "source": "skills_misc_readme",
+      "target": "skills_misc_git_guardrails_claude_code_skill"
+    },
+    {
+      "source": "skills_misc_readme",
+      "target": "skills_misc_migrate_to_shoehorn_skill"
+    },
+    {
+      "source": "skills_misc_readme",
+      "target": "skills_misc_scaffold_exercises_skill"
+    },
+    {
+      "source": "skills_misc_readme",
+      "target": "skills_misc_setup_pre_commit_skill"
+    },
+    {
+      "source": "skills_personal_README",
+      "target": "skills_personal_edit-article_edit-article"
+    },
+    {
+      "source": "skills_personal_README",
+      "target": "skills_personal_obsidian-vault_obsidian-vault"
+    },
+    {
+      "source": "skills_productivity_README",
+      "target": "skills_productivity_grill-me_grill-me"
+    }
+  ],
+  "bridges_count": 51,
+  "communities": [
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.21637426900584794,
+      "community": "0",
+      "hubs": [
+        {
+          "degree": 18,
+          "id": "skills_in_progress_wizard_template",
+          "label": "template.sh",
+          "source_file": "skills/in-progress/wizard/template.sh"
+        },
+        {
+          "degree": 11,
+          "id": "skills_in_progress_wizard_template_sh__entry",
+          "label": "template.sh script",
+          "source_file": "skills/in-progress/wizard/template.sh"
+        },
+        {
+          "degree": 5,
+          "id": "skills_in_progress_wizard_template_warn",
+          "label": "warn()",
+          "source_file": "skills/in-progress/wizard/template.sh"
+        },
+        {
+          "degree": 5,
+          "id": "skills_in_progress_wizard_template_finish",
+          "label": "finish()",
+          "source_file": "skills/in-progress/wizard/template.sh"
+        },
+        {
+          "degree": 4,
+          "id": "skills_in_progress_wizard_template_clear",
+          "label": "_clear()",
+          "source_file": "skills/in-progress/wizard/template.sh"
+        },
+        {
+          "degree": 4,
+          "id": "skills_in_progress_wizard_template_banner",
+          "label": "banner()",
+          "source_file": "skills/in-progress/wizard/template.sh"
+        },
+        {
+          "degree": 3,
+          "id": "skills_in_progress_wizard_template_stage",
+          "label": "stage()",
+          "source_file": "skills/in-progress/wizard/template.sh"
+        },
+        {
+          "degree": 3,
+          "id": "skills_in_progress_wizard_template_open_url",
+          "label": "open_url()",
+          "source_file": "skills/in-progress/wizard/template.sh"
+        }
+      ],
+      "internal_edges": 37,
+      "name": "Interactive Prompt Utilities",
+      "size": 19
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.14285714285714285,
+      "community": "1",
+      "hubs": [
+        {
+          "degree": 10,
+          "id": "changeset_config",
+          "label": "config.json",
+          "source_file": ".changeset/config.json"
+        },
+        {
+          "degree": 3,
+          "id": "changeset_config_privatepackages",
+          "label": "privatePackages",
+          "source_file": ".changeset/config.json"
+        },
+        {
+          "degree": 2,
+          "id": "changeset_config_changelog",
+          "label": "changelog",
+          "source_file": ".changeset/config.json"
+        },
+        {
+          "degree": 1,
+          "id": "changeset_config_schema",
+          "label": "$schema",
+          "source_file": ".changeset/config.json"
+        },
+        {
+          "degree": 1,
+          "id": "ref_changesets_changelog_github",
+          "label": "@changesets/changelog-github",
+          "source_file": ".changeset/config.json"
+        },
+        {
+          "degree": 1,
+          "id": "changeset_config_commit",
+          "label": "commit",
+          "source_file": ".changeset/config.json"
+        },
+        {
+          "degree": 1,
+          "id": "changeset_config_privatepackages_version",
+          "label": "version",
+          "source_file": ".changeset/config.json"
+        },
+        {
+          "degree": 1,
+          "id": "changeset_config_privatepackages_tag",
+          "label": "tag",
+          "source_file": ".changeset/config.json"
+        }
+      ],
+      "internal_edges": 13,
+      "name": "Package Configuration Settings",
+      "size": 14
+    },
+    {
+      "boundary_edges": 1,
+      "cohesion": 0.15384615384615385,
+      "community": "2",
+      "hubs": [
+        {
+          "degree": 9,
+          "id": "package",
+          "label": "package.json",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 3,
+          "id": "package_repository",
+          "label": "repository",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 3,
+          "id": "package_scripts",
+          "label": "scripts",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 1,
+          "id": "package_name",
+          "label": "name",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 1,
+          "id": "package_version",
+          "label": "version",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 1,
+          "id": "package_private",
+          "label": "private",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 1,
+          "id": "package_description",
+          "label": "description",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 1,
+          "id": "package_repository_type",
+          "label": "type",
+          "source_file": "package.json"
+        }
+      ],
+      "internal_edges": 12,
+      "name": "Repository Metadata",
+      "size": 13
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.25,
+      "community": "3",
+      "hubs": [
+        {
+          "degree": 7,
+          "id": "skills_in_progress_readme",
+          "label": "README: In Progress",
+          "source_file": "skills/in-progress/README.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_in_progress_loop_me_skill",
+          "label": "Skill: loop-me",
+          "source_file": "skills/in-progress/loop-me/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_in_progress_wizard_skill",
+          "label": "Skill: wizard",
+          "source_file": "skills/in-progress/wizard/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_in_progress_writing_beats_skill",
+          "label": "Skill: writing-beats",
+          "source_file": "skills/in-progress/writing-beats/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_in_progress_writing_fragments_skill",
+          "label": "Skill: writing-fragments",
+          "source_file": "skills/in-progress/writing-fragments/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_in_progress_writing_shape_skill",
+          "label": "Skill: writing-shape",
+          "source_file": "skills/in-progress/writing-shape/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_in_progress_claude_handoff_skill",
+          "label": "Skill: claude-handoff",
+          "source_file": "skills/in-progress/claude-handoff/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_in_progress_setup_ts_deep_modules_skill",
+          "label": "Skill: setup-ts-deep-modules",
+          "source_file": "skills/in-progress/setup-ts-deep-modules/SKILL.md"
+        }
+      ],
+      "internal_edges": 7,
+      "name": "Writing Skill Modules",
+      "size": 8
+    },
+    {
+      "boundary_edges": 1,
+      "cohesion": 0.4,
+      "community": "4",
+      "hubs": [
+        {
+          "degree": 3,
+          "id": "package_devdependencies",
+          "label": "devDependencies",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 2,
+          "id": "package_devdependencies_changesets_changelog_github",
+          "label": "@changesets/changelog-github",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 2,
+          "id": "package_devdependencies_changesets_cli",
+          "label": "@changesets/cli",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 1,
+          "id": "changesets_changelog_github",
+          "label": "@changesets/changelog-github",
+          "source_file": "package.json"
+        },
+        {
+          "degree": 1,
+          "id": "changesets_cli",
+          "label": "@changesets/cli",
+          "source_file": "package.json"
+        }
+      ],
+      "internal_edges": 4,
+      "name": "Changeset Tooling",
+      "size": 5
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.4,
+      "community": "5",
+      "hubs": [
+        {
+          "degree": 4,
+          "id": "skills_misc_readme",
+          "label": "README: Misc",
+          "source_file": "skills/misc/README.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_misc_git_guardrails_claude_code_skill",
+          "label": "Skill: git-guardrails-claude-code",
+          "source_file": "skills/misc/git-guardrails-claude-code/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_misc_migrate_to_shoehorn_skill",
+          "label": "Skill: migrate-to-shoehorn",
+          "source_file": "skills/misc/migrate-to-shoehorn/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_misc_scaffold_exercises_skill",
+          "label": "Skill: scaffold-exercises",
+          "source_file": "skills/misc/scaffold-exercises/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_misc_setup_pre_commit_skill",
+          "label": "Skill: setup-pre-commit",
+          "source_file": "skills/misc/setup-pre-commit/SKILL.md"
+        }
+      ],
+      "internal_edges": 4,
+      "name": "Miscellaneous Skills",
+      "size": 5
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.8333333333333334,
+      "community": "6",
+      "hubs": [
+        {
+          "degree": 3,
+          "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template",
+          "label": "hitl-loop.template.sh",
+          "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh"
+        },
+        {
+          "degree": 3,
+          "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_sh__entry",
+          "label": "hitl-loop.template.sh script",
+          "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh"
+        },
+        {
+          "degree": 2,
+          "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_step",
+          "label": "step()",
+          "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh"
+        },
+        {
+          "degree": 2,
+          "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_capture",
+          "label": "capture()",
+          "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh"
+        }
+      ],
+      "internal_edges": 5,
+      "name": "Human-in-the-Loop Loop",
+      "size": 4
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.6666666666666666,
+      "community": "7",
+      "hubs": [
+        {
+          "degree": 2,
+          "id": "skills_engineering_tdd_SKILL",
+          "label": "Test-Driven Development Skill",
+          "source_file": "skills/engineering/tdd/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_engineering_tdd_tests",
+          "label": "Good and Bad Tests",
+          "source_file": "skills/engineering/tdd/tests.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_engineering_tdd_mocking",
+          "label": "When to Mock",
+          "source_file": "skills/engineering/tdd/mocking.md"
+        }
+      ],
+      "internal_edges": 2,
+      "name": "Test-Driven Development",
+      "size": 3
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.6666666666666666,
+      "community": "8",
+      "hubs": [
+        {
+          "degree": 2,
+          "id": "skills_personal_README",
+          "label": "Personal Skills README",
+          "source_file": "skills/personal/README.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_personal_edit-article_edit-article",
+          "label": "edit-article Skill",
+          "source_file": "skills/personal/edit-article/SKILL.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_personal_obsidian-vault_obsidian-vault",
+          "label": "obsidian-vault Skill",
+          "source_file": "skills/personal/obsidian-vault/SKILL.md"
+        }
+      ],
+      "internal_edges": 2,
+      "name": "Personal Skill Modules",
+      "size": 3
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 1.0,
+      "community": "9",
+      "hubs": [
+        {
+          "degree": 1,
+          "id": "scripts_link_skills",
+          "label": "link-skills.sh",
+          "source_file": "scripts/link-skills.sh"
+        },
+        {
+          "degree": 1,
+          "id": "scripts_link_skills_sh__entry",
+          "label": "link-skills.sh script",
+          "source_file": "scripts/link-skills.sh"
+        }
+      ],
+      "internal_edges": 1,
+      "name": "Skill Linking Script",
+      "size": 2
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 1.0,
+      "community": "10",
+      "hubs": [
+        {
+          "degree": 1,
+          "id": "scripts_list_skills",
+          "label": "list-skills.sh",
+          "source_file": "scripts/list-skills.sh"
+        },
+        {
+          "degree": 1,
+          "id": "scripts_list_skills_sh__entry",
+          "label": "list-skills.sh script",
+          "source_file": "scripts/list-skills.sh"
+        }
+      ],
+      "internal_edges": 1,
+      "name": "Skill Listing Script",
+      "size": 2
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 1.0,
+      "community": "11",
+      "hubs": [
+        {
+          "degree": 1,
+          "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git",
+          "label": "block-dangerous-git.sh",
+          "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh"
+        },
+        {
+          "degree": 1,
+          "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git_sh__entry",
+          "label": "block-dangerous-git.sh script",
+          "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh"
+        }
+      ],
+      "internal_edges": 1,
+      "name": "Dangerous Git Blocker",
+      "size": 2
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 1.0,
+      "community": "12",
+      "hubs": [
+        {
+          "degree": 1,
+          "id": "skills_productivity_README",
+          "label": "Productivity Skills README",
+          "source_file": "skills/productivity/README.md"
+        },
+        {
+          "degree": 1,
+          "id": "skills_productivity_grill-me_grill-me",
+          "label": "grill-me Skill",
+          "source_file": "skills/productivity/grill-me/SKILL.md"
+        }
+      ],
+      "internal_edges": 1,
+      "name": "Productivity Skill",
+      "size": 2
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.0,
+      "community": "13",
+      "hubs": [
+        {
+          "degree": 0,
+          "id": "skills_engineering_to-spec_SKILL",
+          "label": "to-spec Skill",
+          "source_file": "skills/engineering/to-spec/SKILL.md"
+        }
+      ],
+      "internal_edges": 0,
+      "name": "Specification Generation",
+      "size": 1
+    }
+  ],
+  "community_boundary_nodes": [
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 3,
+      "id": "package_devdependencies",
+      "label": "devDependencies",
+      "score": 0.3333333333333333,
+      "source_file": "package.json",
+      "source_location": "L15"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 9,
+      "id": "package",
+      "label": "package.json",
+      "score": 0.1111111111111111,
+      "source_file": "package.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 18,
+      "id": "skills_in_progress_wizard_template",
+      "label": "template.sh",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 11,
+      "id": "skills_in_progress_wizard_template_sh__entry",
+      "label": "template.sh script",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 10,
+      "id": "changeset_config",
+      "label": "config.json",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 7,
+      "id": "skills_in_progress_readme",
+      "label": "README: In Progress",
+      "score": 0.0,
+      "source_file": "skills/in-progress/README.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_warn",
+      "label": "warn()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L69"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_finish",
+      "label": "finish()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L176"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_clear",
+      "label": "_clear()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L35"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_banner",
+      "label": "banner()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L41"
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 4,
+      "id": "skills_misc_readme",
+      "label": "README: Misc",
+      "score": 0.0,
+      "source_file": "skills/misc/README.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 3,
+      "id": "changeset_config_privatepackages",
+      "label": "privatePackages",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_repository",
+      "label": "repository",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L6"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_scripts",
+      "label": "scripts",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template",
+      "label": "hitl-loop.template.sh",
+      "score": 0.0,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_sh__entry",
+      "label": "hitl-loop.template.sh script",
+      "score": 0.0,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_stage",
+      "label": "stage()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L54"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_open_url",
+      "label": "open_url()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L72"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_set_secret",
+      "label": "set_secret()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L149"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 2,
+      "id": "changeset_config_changelog",
+      "label": "changelog",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_cli",
+      "label": "@changesets/cli",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 2,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_step",
+      "label": "step()",
+      "score": 0.0,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L17"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 2,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_capture",
+      "label": "capture()",
+      "score": 0.0,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L22"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_say",
+      "label": "say()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L65"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_step",
+      "label": "step()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L67"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_note",
+      "label": "note()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L68"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_pause",
+      "label": "pause()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L84"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_ask",
+      "label": "ask()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L106"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_ask_secret",
+      "label": "ask_secret()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L120"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_write_env",
+      "label": "write_env()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L136"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_set_var",
+      "label": "set_var()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L163"
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 2,
+      "id": "skills_engineering_tdd_SKILL",
+      "label": "Test-Driven Development Skill",
+      "score": 0.0,
+      "source_file": "skills/engineering/tdd/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 2,
+      "id": "skills_personal_README",
+      "label": "Personal Skills README",
+      "score": 0.0,
+      "source_file": "skills/personal/README.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_schema",
+      "label": "$schema",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L2"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "ref_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_commit",
+      "label": "commit",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L7"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_privatepackages_version",
+      "label": "version",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_privatepackages_tag",
+      "label": "tag",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_fixed",
+      "label": "fixed",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L9"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_linked",
+      "label": "linked",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L10"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_access",
+      "label": "access",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_basebranch",
+      "label": "baseBranch",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L12"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_updateinternaldependencies",
+      "label": "updateInternalDependencies",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L13"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_ignore",
+      "label": "ignore",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L14"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_name",
+      "label": "name",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L2"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_version",
+      "label": "version",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_private",
+      "label": "private",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L4"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_description",
+      "label": "description",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L5"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_repository_type",
+      "label": "type",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L7"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_repository_url",
+      "label": "url",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_license",
+      "label": "license",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L10"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_scripts_changeset",
+      "label": "changeset",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L12"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_scripts_version",
+      "label": "version",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L13"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 1,
+      "id": "changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 1,
+      "id": "changesets_cli",
+      "label": "@changesets/cli",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_packagemanager",
+      "label": "packageManager",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L19"
+    },
+    {
+      "community": 9,
+      "community_name": "Skill Linking Script",
+      "degree": 1,
+      "id": "scripts_link_skills",
+      "label": "link-skills.sh",
+      "score": 0.0,
+      "source_file": "scripts/link-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 9,
+      "community_name": "Skill Linking Script",
+      "degree": 1,
+      "id": "scripts_link_skills_sh__entry",
+      "label": "link-skills.sh script",
+      "score": 0.0,
+      "source_file": "scripts/link-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 10,
+      "community_name": "Skill Listing Script",
+      "degree": 1,
+      "id": "scripts_list_skills",
+      "label": "list-skills.sh",
+      "score": 0.0,
+      "source_file": "scripts/list-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 10,
+      "community_name": "Skill Listing Script",
+      "degree": 1,
+      "id": "scripts_list_skills_sh__entry",
+      "label": "list-skills.sh script",
+      "score": 0.0,
+      "source_file": "scripts/list-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_template_confirm",
+      "label": "confirm()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L90"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_template_existing",
+      "label": "_existing()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L98"
+    },
+    {
+      "community": 11,
+      "community_name": "Dangerous Git Blocker",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git",
+      "label": "block-dangerous-git.sh",
+      "score": 0.0,
+      "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 11,
+      "community_name": "Dangerous Git Blocker",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git_sh__entry",
+      "label": "block-dangerous-git.sh script",
+      "score": 0.0,
+      "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 1,
+      "id": "skills_engineering_tdd_tests",
+      "label": "Good and Bad Tests",
+      "score": 0.0,
+      "source_file": "skills/engineering/tdd/tests.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 1,
+      "id": "skills_engineering_tdd_mocking",
+      "label": "When to Mock",
+      "score": 0.0,
+      "source_file": "skills/engineering/tdd/mocking.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_loop_me_skill",
+      "label": "Skill: loop-me",
+      "score": 0.0,
+      "source_file": "skills/in-progress/loop-me/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_skill",
+      "label": "Skill: wizard",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_beats_skill",
+      "label": "Skill: writing-beats",
+      "score": 0.0,
+      "source_file": "skills/in-progress/writing-beats/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_fragments_skill",
+      "label": "Skill: writing-fragments",
+      "score": 0.0,
+      "source_file": "skills/in-progress/writing-fragments/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_shape_skill",
+      "label": "Skill: writing-shape",
+      "score": 0.0,
+      "source_file": "skills/in-progress/writing-shape/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_claude_handoff_skill",
+      "label": "Skill: claude-handoff",
+      "score": 0.0,
+      "source_file": "skills/in-progress/claude-handoff/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_setup_ts_deep_modules_skill",
+      "label": "Skill: setup-ts-deep-modules",
+      "score": 0.0,
+      "source_file": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_skill",
+      "label": "Skill: git-guardrails-claude-code",
+      "score": 0.0,
+      "source_file": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_migrate_to_shoehorn_skill",
+      "label": "Skill: migrate-to-shoehorn",
+      "score": 0.0,
+      "source_file": "skills/misc/migrate-to-shoehorn/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_scaffold_exercises_skill",
+      "label": "Skill: scaffold-exercises",
+      "score": 0.0,
+      "source_file": "skills/misc/scaffold-exercises/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_setup_pre_commit_skill",
+      "label": "Skill: setup-pre-commit",
+      "score": 0.0,
+      "source_file": "skills/misc/setup-pre-commit/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 1,
+      "id": "skills_personal_edit-article_edit-article",
+      "label": "edit-article Skill",
+      "score": 0.0,
+      "source_file": "skills/personal/edit-article/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 1,
+      "id": "skills_personal_obsidian-vault_obsidian-vault",
+      "label": "obsidian-vault Skill",
+      "score": 0.0,
+      "source_file": "skills/personal/obsidian-vault/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Productivity Skill",
+      "degree": 1,
+      "id": "skills_productivity_README",
+      "label": "Productivity Skills README",
+      "score": 0.0,
+      "source_file": "skills/productivity/README.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Productivity Skill",
+      "degree": 1,
+      "id": "skills_productivity_grill-me_grill-me",
+      "label": "grill-me Skill",
+      "score": 0.0,
+      "source_file": "skills/productivity/grill-me/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 13,
+      "community_name": "Specification Generation",
+      "degree": 0,
+      "id": "skills_engineering_to-spec_SKILL",
+      "label": "to-spec Skill",
+      "score": 0.0,
+      "source_file": "skills/engineering/to-spec/SKILL.md",
+      "source_location": null
+    }
+  ],
+  "components": 13,
+  "duplicate_labels": [
+    {
+      "count": 3,
+      "label": "changesets changelog github",
+      "nodes": [
+        "ref_changesets_changelog_github",
+        "package_devdependencies_changesets_changelog_github",
+        "changesets_changelog_github"
+      ]
+    },
+    {
+      "count": 3,
+      "label": "version",
+      "nodes": [
+        "changeset_config_privatepackages_version",
+        "package_version",
+        "package_scripts_version"
+      ]
+    },
+    {
+      "count": 2,
+      "label": "changesets cli",
+      "nodes": [
+        "package_devdependencies_changesets_cli",
+        "changesets_cli"
+      ]
+    },
+    {
+      "count": 2,
+      "label": "step",
+      "nodes": [
+        "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_step",
+        "skills_in_progress_wizard_template_step"
+      ]
+    }
+  ],
+  "edges": 91,
+  "impact_radius": [
+    {
+      "degree": 18,
+      "id": "skills_in_progress_wizard_template",
+      "label": "template.sh",
+      "radius_1": 18,
+      "radius_2": 18,
+      "source_file": "skills/in-progress/wizard/template.sh"
+    },
+    {
+      "degree": 11,
+      "id": "skills_in_progress_wizard_template_sh__entry",
+      "label": "template.sh script",
+      "radius_1": 11,
+      "radius_2": 18,
+      "source_file": "skills/in-progress/wizard/template.sh"
+    },
+    {
+      "degree": 10,
+      "id": "changeset_config",
+      "label": "config.json",
+      "radius_1": 10,
+      "radius_2": 13,
+      "source_file": ".changeset/config.json"
+    },
+    {
+      "degree": 9,
+      "id": "package",
+      "label": "package.json",
+      "radius_1": 9,
+      "radius_2": 15,
+      "source_file": "package.json"
+    },
+    {
+      "degree": 7,
+      "id": "skills_in_progress_readme",
+      "label": "README: In Progress",
+      "radius_1": 7,
+      "radius_2": 7,
+      "source_file": "skills/in-progress/README.md"
+    },
+    {
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_warn",
+      "label": "warn()",
+      "radius_1": 5,
+      "radius_2": 18,
+      "source_file": "skills/in-progress/wizard/template.sh"
+    },
+    {
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_finish",
+      "label": "finish()",
+      "radius_1": 5,
+      "radius_2": 18,
+      "source_file": "skills/in-progress/wizard/template.sh"
+    },
+    {
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_clear",
+      "label": "_clear()",
+      "radius_1": 4,
+      "radius_2": 18,
+      "source_file": "skills/in-progress/wizard/template.sh"
+    },
+    {
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_banner",
+      "label": "banner()",
+      "radius_1": 4,
+      "radius_2": 18,
+      "source_file": "skills/in-progress/wizard/template.sh"
+    },
+    {
+      "degree": 4,
+      "id": "skills_misc_readme",
+      "label": "README: Misc",
+      "radius_1": 4,
+      "radius_2": 4,
+      "source_file": "skills/misc/README.md"
+    },
+    {
+      "degree": 3,
+      "id": "changeset_config_privatepackages",
+      "label": "privatePackages",
+      "radius_1": 3,
+      "radius_2": 12,
+      "source_file": ".changeset/config.json"
+    },
+    {
+      "degree": 3,
+      "id": "package_repository",
+      "label": "repository",
+      "radius_1": 3,
+      "radius_2": 11,
+      "source_file": "package.json"
+    },
+    {
+      "degree": 3,
+      "id": "package_scripts",
+      "label": "scripts",
+      "radius_1": 3,
+      "radius_2": 11,
+      "source_file": "package.json"
+    },
+    {
+      "degree": 3,
+      "id": "package_devdependencies",
+      "label": "devDependencies",
+      "radius_1": 3,
+      "radius_2": 13,
+      "source_file": "package.json"
+    },
+    {
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template",
+      "label": "hitl-loop.template.sh",
+      "radius_1": 3,
+      "radius_2": 3,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh"
+    },
+    {
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_sh__entry",
+      "label": "hitl-loop.template.sh script",
+      "radius_1": 3,
+      "radius_2": 3,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh"
+    },
+    {
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_stage",
+      "label": "stage()",
+      "radius_1": 3,
+      "radius_2": 18,
+      "source_file": "skills/in-progress/wizard/template.sh"
+    },
+    {
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_open_url",
+      "label": "open_url()",
+      "radius_1": 3,
+      "radius_2": 18,
+      "source_file": "skills/in-progress/wizard/template.sh"
+    },
+    {
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_set_secret",
+      "label": "set_secret()",
+      "radius_1": 3,
+      "radius_2": 18,
+      "source_file": "skills/in-progress/wizard/template.sh"
+    },
+    {
+      "degree": 2,
+      "id": "changeset_config_changelog",
+      "label": "changelog",
+      "radius_1": 2,
+      "radius_2": 11,
+      "source_file": ".changeset/config.json"
+    }
+  ],
+  "isolates": [
+    "skills_engineering_to-spec_SKILL"
+  ],
+  "isolates_count": 1,
+  "largest_component": 19,
+  "nodes": 83,
+  "repository": "skills",
+  "test_to_implementation_edges": [],
+  "test_to_implementation_edges_count": 0,
+  "top_betweenness_approx": [
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 9,
+      "id": "package",
+      "label": "package.json",
+      "score": 0.036133694670280034,
+      "source_file": "package.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 18,
+      "id": "skills_in_progress_wizard_template",
+      "label": "template.sh",
+      "score": 0.031466425775368866,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 10,
+      "id": "changeset_config",
+      "label": "config.json",
+      "score": 0.022282445046672688,
+      "source_file": ".changeset/config.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 3,
+      "id": "package_devdependencies",
+      "label": "devDependencies",
+      "score": 0.016862390846130684,
+      "source_file": "package.json",
+      "source_location": "L15"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_repository",
+      "label": "repository",
+      "score": 0.009334537789822343,
+      "source_file": "package.json",
+      "source_location": "L6"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_scripts",
+      "label": "scripts",
+      "score": 0.009334537789822343,
+      "source_file": "package.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 3,
+      "id": "changeset_config_privatepackages",
+      "label": "privatePackages",
+      "score": 0.006925624811803674,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 11,
+      "id": "skills_in_progress_wizard_template_sh__entry",
+      "label": "template.sh script",
+      "score": 0.006473953628425173,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 7,
+      "id": "skills_in_progress_readme",
+      "label": "README: In Progress",
+      "score": 0.006323396567299007,
+      "source_file": "skills/in-progress/README.md",
+      "source_location": null
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 0.004817825956037338,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_cli",
+      "label": "@changesets/cli",
+      "score": 0.004817825956037338,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 2,
+      "id": "changeset_config_changelog",
+      "label": "changelog",
+      "score": 0.003613369467028004,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 4,
+      "id": "skills_misc_readme",
+      "label": "README: Misc",
+      "score": 0.001806684733514002,
+      "source_file": "skills/misc/README.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_warn",
+      "label": "warn()",
+      "score": 0.0007527853056308341,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L69"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_finish",
+      "label": "finish()",
+      "score": 0.0007527853056308341,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L176"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_banner",
+      "label": "banner()",
+      "score": 0.00037639265281541704,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L41"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_clear",
+      "label": "_clear()",
+      "score": 0.00030111412225233364,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L35"
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 2,
+      "id": "skills_engineering_tdd_SKILL",
+      "label": "Test-Driven Development Skill",
+      "score": 0.00030111412225233364,
+      "source_file": "skills/engineering/tdd/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 2,
+      "id": "skills_personal_README",
+      "label": "Personal Skills README",
+      "score": 0.00030111412225233364,
+      "source_file": "skills/personal/README.md",
+      "source_location": null
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template",
+      "label": "hitl-loop.template.sh",
+      "score": 0.00015055706112616682,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_sh__entry",
+      "label": "hitl-loop.template.sh script",
+      "score": 0.00015055706112616682,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_stage",
+      "label": "stage()",
+      "score": 7.527853056308341e-05,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L54"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_open_url",
+      "label": "open_url()",
+      "score": 7.527853056308341e-05,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L72"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_set_secret",
+      "label": "set_secret()",
+      "score": 7.527853056308341e-05,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L149"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 2,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_step",
+      "label": "step()",
+      "score": 0.0,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L17"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 2,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_capture",
+      "label": "capture()",
+      "score": 0.0,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L22"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_say",
+      "label": "say()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L65"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_step",
+      "label": "step()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L67"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_note",
+      "label": "note()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L68"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_pause",
+      "label": "pause()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L84"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_ask",
+      "label": "ask()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L106"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_ask_secret",
+      "label": "ask_secret()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L120"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_write_env",
+      "label": "write_env()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L136"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_set_var",
+      "label": "set_var()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L163"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_schema",
+      "label": "$schema",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L2"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "ref_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_commit",
+      "label": "commit",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L7"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_privatepackages_version",
+      "label": "version",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_privatepackages_tag",
+      "label": "tag",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_fixed",
+      "label": "fixed",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L9"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_linked",
+      "label": "linked",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L10"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_access",
+      "label": "access",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_basebranch",
+      "label": "baseBranch",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L12"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_updateinternaldependencies",
+      "label": "updateInternalDependencies",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L13"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_ignore",
+      "label": "ignore",
+      "score": 0.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L14"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_name",
+      "label": "name",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L2"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_version",
+      "label": "version",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_private",
+      "label": "private",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L4"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_description",
+      "label": "description",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L5"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_repository_type",
+      "label": "type",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L7"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_repository_url",
+      "label": "url",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_license",
+      "label": "license",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L10"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_scripts_changeset",
+      "label": "changeset",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L12"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_scripts_version",
+      "label": "version",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L13"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 1,
+      "id": "changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 1,
+      "id": "changesets_cli",
+      "label": "@changesets/cli",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_packagemanager",
+      "label": "packageManager",
+      "score": 0.0,
+      "source_file": "package.json",
+      "source_location": "L19"
+    },
+    {
+      "community": 9,
+      "community_name": "Skill Linking Script",
+      "degree": 1,
+      "id": "scripts_link_skills",
+      "label": "link-skills.sh",
+      "score": 0.0,
+      "source_file": "scripts/link-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 9,
+      "community_name": "Skill Linking Script",
+      "degree": 1,
+      "id": "scripts_link_skills_sh__entry",
+      "label": "link-skills.sh script",
+      "score": 0.0,
+      "source_file": "scripts/link-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 10,
+      "community_name": "Skill Listing Script",
+      "degree": 1,
+      "id": "scripts_list_skills",
+      "label": "list-skills.sh",
+      "score": 0.0,
+      "source_file": "scripts/list-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 10,
+      "community_name": "Skill Listing Script",
+      "degree": 1,
+      "id": "scripts_list_skills_sh__entry",
+      "label": "list-skills.sh script",
+      "score": 0.0,
+      "source_file": "scripts/list-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_template_confirm",
+      "label": "confirm()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L90"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_template_existing",
+      "label": "_existing()",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L98"
+    },
+    {
+      "community": 11,
+      "community_name": "Dangerous Git Blocker",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git",
+      "label": "block-dangerous-git.sh",
+      "score": 0.0,
+      "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 11,
+      "community_name": "Dangerous Git Blocker",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git_sh__entry",
+      "label": "block-dangerous-git.sh script",
+      "score": 0.0,
+      "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 1,
+      "id": "skills_engineering_tdd_tests",
+      "label": "Good and Bad Tests",
+      "score": 0.0,
+      "source_file": "skills/engineering/tdd/tests.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 1,
+      "id": "skills_engineering_tdd_mocking",
+      "label": "When to Mock",
+      "score": 0.0,
+      "source_file": "skills/engineering/tdd/mocking.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_loop_me_skill",
+      "label": "Skill: loop-me",
+      "score": 0.0,
+      "source_file": "skills/in-progress/loop-me/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_skill",
+      "label": "Skill: wizard",
+      "score": 0.0,
+      "source_file": "skills/in-progress/wizard/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_beats_skill",
+      "label": "Skill: writing-beats",
+      "score": 0.0,
+      "source_file": "skills/in-progress/writing-beats/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_fragments_skill",
+      "label": "Skill: writing-fragments",
+      "score": 0.0,
+      "source_file": "skills/in-progress/writing-fragments/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_shape_skill",
+      "label": "Skill: writing-shape",
+      "score": 0.0,
+      "source_file": "skills/in-progress/writing-shape/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_claude_handoff_skill",
+      "label": "Skill: claude-handoff",
+      "score": 0.0,
+      "source_file": "skills/in-progress/claude-handoff/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_setup_ts_deep_modules_skill",
+      "label": "Skill: setup-ts-deep-modules",
+      "score": 0.0,
+      "source_file": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_skill",
+      "label": "Skill: git-guardrails-claude-code",
+      "score": 0.0,
+      "source_file": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_migrate_to_shoehorn_skill",
+      "label": "Skill: migrate-to-shoehorn",
+      "score": 0.0,
+      "source_file": "skills/misc/migrate-to-shoehorn/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_scaffold_exercises_skill",
+      "label": "Skill: scaffold-exercises",
+      "score": 0.0,
+      "source_file": "skills/misc/scaffold-exercises/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_setup_pre_commit_skill",
+      "label": "Skill: setup-pre-commit",
+      "score": 0.0,
+      "source_file": "skills/misc/setup-pre-commit/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 1,
+      "id": "skills_personal_edit-article_edit-article",
+      "label": "edit-article Skill",
+      "score": 0.0,
+      "source_file": "skills/personal/edit-article/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 1,
+      "id": "skills_personal_obsidian-vault_obsidian-vault",
+      "label": "obsidian-vault Skill",
+      "score": 0.0,
+      "source_file": "skills/personal/obsidian-vault/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Productivity Skill",
+      "degree": 1,
+      "id": "skills_productivity_README",
+      "label": "Productivity Skills README",
+      "score": 0.0,
+      "source_file": "skills/productivity/README.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Productivity Skill",
+      "degree": 1,
+      "id": "skills_productivity_grill-me_grill-me",
+      "label": "grill-me Skill",
+      "score": 0.0,
+      "source_file": "skills/productivity/grill-me/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 13,
+      "community_name": "Specification Generation",
+      "degree": 0,
+      "id": "skills_engineering_to-spec_SKILL",
+      "label": "to-spec Skill",
+      "score": 0.0,
+      "source_file": "skills/engineering/to-spec/SKILL.md",
+      "source_location": null
+    }
+  ],
+  "top_degree": [
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 18,
+      "id": "skills_in_progress_wizard_template",
+      "label": "template.sh",
+      "score": 18.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 11,
+      "id": "skills_in_progress_wizard_template_sh__entry",
+      "label": "template.sh script",
+      "score": 11.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 10,
+      "id": "changeset_config",
+      "label": "config.json",
+      "score": 10.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 9,
+      "id": "package",
+      "label": "package.json",
+      "score": 9.0,
+      "source_file": "package.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 7,
+      "id": "skills_in_progress_readme",
+      "label": "README: In Progress",
+      "score": 7.0,
+      "source_file": "skills/in-progress/README.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_warn",
+      "label": "warn()",
+      "score": 5.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L69"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_finish",
+      "label": "finish()",
+      "score": 5.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L176"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_clear",
+      "label": "_clear()",
+      "score": 4.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L35"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_banner",
+      "label": "banner()",
+      "score": 4.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L41"
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 4,
+      "id": "skills_misc_readme",
+      "label": "README: Misc",
+      "score": 4.0,
+      "source_file": "skills/misc/README.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 3,
+      "id": "changeset_config_privatepackages",
+      "label": "privatePackages",
+      "score": 3.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_repository",
+      "label": "repository",
+      "score": 3.0,
+      "source_file": "package.json",
+      "source_location": "L6"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_scripts",
+      "label": "scripts",
+      "score": 3.0,
+      "source_file": "package.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 3,
+      "id": "package_devdependencies",
+      "label": "devDependencies",
+      "score": 3.0,
+      "source_file": "package.json",
+      "source_location": "L15"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template",
+      "label": "hitl-loop.template.sh",
+      "score": 3.0,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_sh__entry",
+      "label": "hitl-loop.template.sh script",
+      "score": 3.0,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_stage",
+      "label": "stage()",
+      "score": 3.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L54"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_open_url",
+      "label": "open_url()",
+      "score": 3.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L72"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_set_secret",
+      "label": "set_secret()",
+      "score": 3.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L149"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 2,
+      "id": "changeset_config_changelog",
+      "label": "changelog",
+      "score": 2.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 2.0,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_cli",
+      "label": "@changesets/cli",
+      "score": 2.0,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 2,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_step",
+      "label": "step()",
+      "score": 2.0,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L17"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 2,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_capture",
+      "label": "capture()",
+      "score": 2.0,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L22"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_say",
+      "label": "say()",
+      "score": 2.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L65"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_step",
+      "label": "step()",
+      "score": 2.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L67"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_note",
+      "label": "note()",
+      "score": 2.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L68"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_pause",
+      "label": "pause()",
+      "score": 2.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L84"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_ask",
+      "label": "ask()",
+      "score": 2.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L106"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_ask_secret",
+      "label": "ask_secret()",
+      "score": 2.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L120"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_write_env",
+      "label": "write_env()",
+      "score": 2.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L136"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_set_var",
+      "label": "set_var()",
+      "score": 2.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L163"
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 2,
+      "id": "skills_engineering_tdd_SKILL",
+      "label": "Test-Driven Development Skill",
+      "score": 2.0,
+      "source_file": "skills/engineering/tdd/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 2,
+      "id": "skills_personal_README",
+      "label": "Personal Skills README",
+      "score": 2.0,
+      "source_file": "skills/personal/README.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_schema",
+      "label": "$schema",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L2"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "ref_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_commit",
+      "label": "commit",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L7"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_privatepackages_version",
+      "label": "version",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_privatepackages_tag",
+      "label": "tag",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_fixed",
+      "label": "fixed",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L9"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_linked",
+      "label": "linked",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L10"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_access",
+      "label": "access",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_basebranch",
+      "label": "baseBranch",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L12"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_updateinternaldependencies",
+      "label": "updateInternalDependencies",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L13"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_ignore",
+      "label": "ignore",
+      "score": 1.0,
+      "source_file": ".changeset/config.json",
+      "source_location": "L14"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_name",
+      "label": "name",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L2"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_version",
+      "label": "version",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_private",
+      "label": "private",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L4"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_description",
+      "label": "description",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L5"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_repository_type",
+      "label": "type",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L7"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_repository_url",
+      "label": "url",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_license",
+      "label": "license",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L10"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_scripts_changeset",
+      "label": "changeset",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L12"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_scripts_version",
+      "label": "version",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L13"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 1,
+      "id": "changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 1,
+      "id": "changesets_cli",
+      "label": "@changesets/cli",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_packagemanager",
+      "label": "packageManager",
+      "score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L19"
+    },
+    {
+      "community": 9,
+      "community_name": "Skill Linking Script",
+      "degree": 1,
+      "id": "scripts_link_skills",
+      "label": "link-skills.sh",
+      "score": 1.0,
+      "source_file": "scripts/link-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 9,
+      "community_name": "Skill Linking Script",
+      "degree": 1,
+      "id": "scripts_link_skills_sh__entry",
+      "label": "link-skills.sh script",
+      "score": 1.0,
+      "source_file": "scripts/link-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 10,
+      "community_name": "Skill Listing Script",
+      "degree": 1,
+      "id": "scripts_list_skills",
+      "label": "list-skills.sh",
+      "score": 1.0,
+      "source_file": "scripts/list-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 10,
+      "community_name": "Skill Listing Script",
+      "degree": 1,
+      "id": "scripts_list_skills_sh__entry",
+      "label": "list-skills.sh script",
+      "score": 1.0,
+      "source_file": "scripts/list-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_template_confirm",
+      "label": "confirm()",
+      "score": 1.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L90"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_template_existing",
+      "label": "_existing()",
+      "score": 1.0,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L98"
+    },
+    {
+      "community": 11,
+      "community_name": "Dangerous Git Blocker",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git",
+      "label": "block-dangerous-git.sh",
+      "score": 1.0,
+      "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 11,
+      "community_name": "Dangerous Git Blocker",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git_sh__entry",
+      "label": "block-dangerous-git.sh script",
+      "score": 1.0,
+      "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 1,
+      "id": "skills_engineering_tdd_tests",
+      "label": "Good and Bad Tests",
+      "score": 1.0,
+      "source_file": "skills/engineering/tdd/tests.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 1,
+      "id": "skills_engineering_tdd_mocking",
+      "label": "When to Mock",
+      "score": 1.0,
+      "source_file": "skills/engineering/tdd/mocking.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_loop_me_skill",
+      "label": "Skill: loop-me",
+      "score": 1.0,
+      "source_file": "skills/in-progress/loop-me/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_skill",
+      "label": "Skill: wizard",
+      "score": 1.0,
+      "source_file": "skills/in-progress/wizard/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_beats_skill",
+      "label": "Skill: writing-beats",
+      "score": 1.0,
+      "source_file": "skills/in-progress/writing-beats/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_fragments_skill",
+      "label": "Skill: writing-fragments",
+      "score": 1.0,
+      "source_file": "skills/in-progress/writing-fragments/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_shape_skill",
+      "label": "Skill: writing-shape",
+      "score": 1.0,
+      "source_file": "skills/in-progress/writing-shape/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_claude_handoff_skill",
+      "label": "Skill: claude-handoff",
+      "score": 1.0,
+      "source_file": "skills/in-progress/claude-handoff/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_setup_ts_deep_modules_skill",
+      "label": "Skill: setup-ts-deep-modules",
+      "score": 1.0,
+      "source_file": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_skill",
+      "label": "Skill: git-guardrails-claude-code",
+      "score": 1.0,
+      "source_file": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_migrate_to_shoehorn_skill",
+      "label": "Skill: migrate-to-shoehorn",
+      "score": 1.0,
+      "source_file": "skills/misc/migrate-to-shoehorn/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_scaffold_exercises_skill",
+      "label": "Skill: scaffold-exercises",
+      "score": 1.0,
+      "source_file": "skills/misc/scaffold-exercises/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_setup_pre_commit_skill",
+      "label": "Skill: setup-pre-commit",
+      "score": 1.0,
+      "source_file": "skills/misc/setup-pre-commit/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 1,
+      "id": "skills_personal_edit-article_edit-article",
+      "label": "edit-article Skill",
+      "score": 1.0,
+      "source_file": "skills/personal/edit-article/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 1,
+      "id": "skills_personal_obsidian-vault_obsidian-vault",
+      "label": "obsidian-vault Skill",
+      "score": 1.0,
+      "source_file": "skills/personal/obsidian-vault/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Productivity Skill",
+      "degree": 1,
+      "id": "skills_productivity_README",
+      "label": "Productivity Skills README",
+      "score": 1.0,
+      "source_file": "skills/productivity/README.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Productivity Skill",
+      "degree": 1,
+      "id": "skills_productivity_grill-me_grill-me",
+      "label": "grill-me Skill",
+      "score": 1.0,
+      "source_file": "skills/productivity/grill-me/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 13,
+      "community_name": "Specification Generation",
+      "degree": 0,
+      "id": "skills_engineering_to-spec_SKILL",
+      "label": "to-spec Skill",
+      "score": 0.0,
+      "source_file": "skills/engineering/to-spec/SKILL.md",
+      "source_location": null
+    }
+  ],
+  "top_eigenvector": [
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 18,
+      "id": "skills_in_progress_wizard_template",
+      "label": "template.sh",
+      "score": 0.5544766118802866,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 11,
+      "id": "skills_in_progress_wizard_template_sh__entry",
+      "label": "template.sh script",
+      "score": 0.40865025278011446,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_finish",
+      "label": "finish()",
+      "score": 0.257002100314437,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L176"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_warn",
+      "label": "warn()",
+      "score": 0.22526867227107275,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L69"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_banner",
+      "label": "banner()",
+      "score": 0.2180774322286978,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L41"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_clear",
+      "label": "_clear()",
+      "score": 0.20584463828546493,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L35"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_open_url",
+      "label": "open_url()",
+      "score": 0.1995553232763844,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L72"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_set_secret",
+      "label": "set_secret()",
+      "score": 0.1995553232763844,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L149"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_stage",
+      "label": "stage()",
+      "score": 0.19629364038054686,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L54"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_say",
+      "label": "say()",
+      "score": 0.1617282183640936,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L65"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_step",
+      "label": "step()",
+      "score": 0.1617282183640936,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L67"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_ask",
+      "label": "ask()",
+      "score": 0.1617282183640936,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L106"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_ask_secret",
+      "label": "ask_secret()",
+      "score": 0.1617282183640936,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L120"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_write_env",
+      "label": "write_env()",
+      "score": 0.1617282183640936,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L136"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_note",
+      "label": "note()",
+      "score": 0.13626346742187845,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L68"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_set_var",
+      "label": "set_var()",
+      "score": 0.13093479181535506,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L163"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_pause",
+      "label": "pause()",
+      "score": 0.12972723899161817,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L84"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_template_confirm",
+      "label": "confirm()",
+      "score": 0.09310768690306423,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L90"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_template_existing",
+      "label": "_existing()",
+      "score": 0.09310768690306423,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L98"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 10,
+      "id": "changeset_config",
+      "label": "config.json",
+      "score": 1.2703714783360603e-06,
+      "source_file": ".changeset/config.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 9,
+      "id": "package",
+      "label": "package.json",
+      "score": 7.732647198482709e-07,
+      "source_file": "package.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 3,
+      "id": "changeset_config_privatepackages",
+      "label": "privatePackages",
+      "score": 4.895755853618154e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 2,
+      "id": "changeset_config_changelog",
+      "label": "changelog",
+      "score": 4.371955059471305e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_schema",
+      "label": "$schema",
+      "score": 3.9494055564651125e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L2"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_commit",
+      "label": "commit",
+      "score": 3.9494055564651125e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L7"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_fixed",
+      "label": "fixed",
+      "score": 3.9494055564651125e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L9"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_linked",
+      "label": "linked",
+      "score": 3.9494055564651125e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L10"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_access",
+      "label": "access",
+      "score": 3.9494055564651125e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_basebranch",
+      "label": "baseBranch",
+      "score": 3.9494055564651125e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L12"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_updateinternaldependencies",
+      "label": "updateInternalDependencies",
+      "score": 3.9494055564651125e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L13"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_ignore",
+      "label": "ignore",
+      "score": 3.9494055564651125e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L14"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 3,
+      "id": "package_devdependencies",
+      "label": "devDependencies",
+      "score": 3.1949378603004106e-07,
+      "source_file": "package.json",
+      "source_location": "L15"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_repository",
+      "label": "repository",
+      "score": 3.101960555170072e-07,
+      "source_file": "package.json",
+      "source_location": "L6"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_scripts",
+      "label": "scripts",
+      "score": 3.101960555170072e-07,
+      "source_file": "package.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_name",
+      "label": "name",
+      "score": 2.4693145297471546e-07,
+      "source_file": "package.json",
+      "source_location": "L2"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_version",
+      "label": "version",
+      "score": 2.4693145297471546e-07,
+      "source_file": "package.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_private",
+      "label": "private",
+      "score": 2.4693145297471546e-07,
+      "source_file": "package.json",
+      "source_location": "L4"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_description",
+      "label": "description",
+      "score": 2.4693145297471546e-07,
+      "source_file": "package.json",
+      "source_location": "L5"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_license",
+      "label": "license",
+      "score": 2.4693145297471546e-07,
+      "source_file": "package.json",
+      "source_location": "L10"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_packagemanager",
+      "label": "packageManager",
+      "score": 2.4693145297471546e-07,
+      "source_file": "package.json",
+      "source_location": "L19"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_privatepackages_version",
+      "label": "version",
+      "score": 1.5220214623910533e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_privatepackages_tag",
+      "label": "tag",
+      "score": 1.5220214623910533e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "ref_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 1.3591789331492886e-07,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 1.136127093581014e-07,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_cli",
+      "label": "@changesets/cli",
+      "score": 1.136127093581014e-07,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_repository_type",
+      "label": "type",
+      "score": 9.905669883931999e-08,
+      "source_file": "package.json",
+      "source_location": "L7"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_repository_url",
+      "label": "url",
+      "score": 9.905669883931999e-08,
+      "source_file": "package.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_scripts_changeset",
+      "label": "changeset",
+      "score": 9.905669883931999e-08,
+      "source_file": "package.json",
+      "source_location": "L12"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_scripts_version",
+      "label": "version",
+      "score": 9.905669883931999e-08,
+      "source_file": "package.json",
+      "source_location": "L13"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 1,
+      "id": "changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 3.628116652766284e-08,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 1,
+      "id": "changesets_cli",
+      "label": "@changesets/cli",
+      "score": 3.628116652766284e-08,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 7,
+      "id": "skills_in_progress_readme",
+      "label": "README: In Progress",
+      "score": 2.404063716428203e-08,
+      "source_file": "skills/in-progress/README.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_loop_me_skill",
+      "label": "Skill: loop-me",
+      "score": 9.086506765174484e-09,
+      "source_file": "skills/in-progress/loop-me/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_skill",
+      "label": "Skill: wizard",
+      "score": 9.086506765174484e-09,
+      "source_file": "skills/in-progress/wizard/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_beats_skill",
+      "label": "Skill: writing-beats",
+      "score": 9.086506765174484e-09,
+      "source_file": "skills/in-progress/writing-beats/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_fragments_skill",
+      "label": "Skill: writing-fragments",
+      "score": 9.086506765174484e-09,
+      "source_file": "skills/in-progress/writing-fragments/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_shape_skill",
+      "label": "Skill: writing-shape",
+      "score": 9.086506765174484e-09,
+      "source_file": "skills/in-progress/writing-shape/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_claude_handoff_skill",
+      "label": "Skill: claude-handoff",
+      "score": 9.086506765174484e-09,
+      "source_file": "skills/in-progress/claude-handoff/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_setup_ts_deep_modules_skill",
+      "label": "Skill: setup-ts-deep-modules",
+      "score": 9.086506765174484e-09,
+      "source_file": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template",
+      "label": "hitl-loop.template.sh",
+      "score": 7.947640703754684e-09,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_sh__entry",
+      "label": "hitl-loop.template.sh script",
+      "score": 7.947640703754684e-09,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 2,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_step",
+      "label": "step()",
+      "score": 6.205330348071039e-09,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L17"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 2,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_capture",
+      "label": "capture()",
+      "score": 6.205330348071039e-09,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L22"
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 4,
+      "id": "skills_misc_readme",
+      "label": "README: Misc",
+      "score": 1.244427942090346e-10,
+      "source_file": "skills/misc/README.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_skill",
+      "label": "Skill: git-guardrails-claude-code",
+      "score": 6.222139710453361e-11,
+      "source_file": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_migrate_to_shoehorn_skill",
+      "label": "Skill: migrate-to-shoehorn",
+      "score": 6.222139710453361e-11,
+      "source_file": "skills/misc/migrate-to-shoehorn/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_scaffold_exercises_skill",
+      "label": "Skill: scaffold-exercises",
+      "score": 6.222139710453361e-11,
+      "source_file": "skills/misc/scaffold-exercises/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_setup_pre_commit_skill",
+      "label": "Skill: setup-pre-commit",
+      "score": 6.222139710453361e-11,
+      "source_file": "skills/misc/setup-pre-commit/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 2,
+      "id": "skills_engineering_tdd_SKILL",
+      "label": "Test-Driven Development Skill",
+      "score": 3.5289002359960633e-13,
+      "source_file": "skills/engineering/tdd/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 2,
+      "id": "skills_personal_README",
+      "label": "Personal Skills README",
+      "score": 3.5289002359960633e-13,
+      "source_file": "skills/personal/README.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 1,
+      "id": "skills_engineering_tdd_tests",
+      "label": "Good and Bad Tests",
+      "score": 2.495309287003624e-13,
+      "source_file": "skills/engineering/tdd/tests.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 1,
+      "id": "skills_engineering_tdd_mocking",
+      "label": "When to Mock",
+      "score": 2.495309287003624e-13,
+      "source_file": "skills/engineering/tdd/mocking.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 1,
+      "id": "skills_personal_edit-article_edit-article",
+      "label": "edit-article Skill",
+      "score": 2.495309287003624e-13,
+      "source_file": "skills/personal/edit-article/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 1,
+      "id": "skills_personal_obsidian-vault_obsidian-vault",
+      "label": "obsidian-vault Skill",
+      "score": 2.495309287003624e-13,
+      "source_file": "skills/personal/obsidian-vault/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 9,
+      "community_name": "Skill Linking Script",
+      "degree": 1,
+      "id": "scripts_link_skills",
+      "label": "link-skills.sh",
+      "score": 2.1903108756518422e-15,
+      "source_file": "scripts/link-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 9,
+      "community_name": "Skill Linking Script",
+      "degree": 1,
+      "id": "scripts_link_skills_sh__entry",
+      "label": "link-skills.sh script",
+      "score": 2.1903108756518422e-15,
+      "source_file": "scripts/link-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 10,
+      "community_name": "Skill Listing Script",
+      "degree": 1,
+      "id": "scripts_list_skills",
+      "label": "list-skills.sh",
+      "score": 2.1903108756518422e-15,
+      "source_file": "scripts/list-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 10,
+      "community_name": "Skill Listing Script",
+      "degree": 1,
+      "id": "scripts_list_skills_sh__entry",
+      "label": "list-skills.sh script",
+      "score": 2.1903108756518422e-15,
+      "source_file": "scripts/list-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 11,
+      "community_name": "Dangerous Git Blocker",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git",
+      "label": "block-dangerous-git.sh",
+      "score": 2.1903108756518422e-15,
+      "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 11,
+      "community_name": "Dangerous Git Blocker",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git_sh__entry",
+      "label": "block-dangerous-git.sh script",
+      "score": 2.1903108756518422e-15,
+      "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 12,
+      "community_name": "Productivity Skill",
+      "degree": 1,
+      "id": "skills_productivity_README",
+      "label": "Productivity Skills README",
+      "score": 2.1903108756518422e-15,
+      "source_file": "skills/productivity/README.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Productivity Skill",
+      "degree": 1,
+      "id": "skills_productivity_grill-me_grill-me",
+      "label": "grill-me Skill",
+      "score": 2.1903108756518422e-15,
+      "source_file": "skills/productivity/grill-me/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 13,
+      "community_name": "Specification Generation",
+      "degree": 0,
+      "id": "skills_engineering_to-spec_SKILL",
+      "label": "to-spec Skill",
+      "score": 3.263817542272571e-23,
+      "source_file": "skills/engineering/to-spec/SKILL.md",
+      "source_location": null
+    }
+  ],
+  "top_pagerank": [
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 10,
+      "id": "changeset_config",
+      "label": "config.json",
+      "score": 0.060143573890192384,
+      "source_file": ".changeset/config.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 18,
+      "id": "skills_in_progress_wizard_template",
+      "label": "template.sh",
+      "score": 0.053235847677589467,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 9,
+      "id": "package",
+      "label": "package.json",
+      "score": 0.052140249295707555,
+      "source_file": "package.json",
+      "source_location": "L1"
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 7,
+      "id": "skills_in_progress_readme",
+      "label": "README: In Progress",
+      "score": 0.04573045400149914,
+      "source_file": "skills/in-progress/README.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 11,
+      "id": "skills_in_progress_wizard_template_sh__entry",
+      "label": "template.sh script",
+      "score": 0.031934747765554536,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 4,
+      "id": "skills_misc_readme",
+      "label": "README: Misc",
+      "score": 0.028951654267943733,
+      "source_file": "skills/misc/README.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 3,
+      "id": "changeset_config_privatepackages",
+      "label": "privatePackages",
+      "score": 0.019374038157330208,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_repository",
+      "label": "repository",
+      "score": 0.019011632641244693,
+      "source_file": "package.json",
+      "source_location": "L6"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 3,
+      "id": "package_scripts",
+      "label": "scripts",
+      "score": 0.019011632641244693,
+      "source_file": "package.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 3,
+      "id": "package_devdependencies",
+      "label": "devDependencies",
+      "score": 0.018051560070615102,
+      "source_file": "package.json",
+      "source_location": "L15"
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 2,
+      "id": "skills_engineering_tdd_SKILL",
+      "label": "Test-Driven Development Skill",
+      "score": 0.01776578777890678,
+      "source_file": "skills/engineering/tdd/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 2,
+      "id": "skills_personal_README",
+      "label": "Personal Skills README",
+      "score": 0.01776578777890678,
+      "source_file": "skills/personal/README.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_warn",
+      "label": "warn()",
+      "score": 0.015120633646466293,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L69"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 5,
+      "id": "skills_in_progress_wizard_template_finish",
+      "label": "finish()",
+      "score": 0.014880417066328911,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L176"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template",
+      "label": "hitl-loop.template.sh",
+      "score": 0.014374328226777689,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 3,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_sh__entry",
+      "label": "hitl-loop.template.sh script",
+      "score": 0.014374328226777689,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 0.013295617784812714,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 2,
+      "id": "package_devdependencies_changesets_cli",
+      "label": "@changesets/cli",
+      "score": 0.013295617784812714,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 2,
+      "id": "changeset_config_changelog",
+      "label": "changelog",
+      "score": 0.013291852579783546,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_banner",
+      "label": "banner()",
+      "score": 0.012350174332820202,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L41"
+    },
+    {
+      "community": 9,
+      "community_name": "Skill Linking Script",
+      "degree": 1,
+      "id": "scripts_link_skills",
+      "label": "link-skills.sh",
+      "score": 0.012172854534388315,
+      "source_file": "scripts/link-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 9,
+      "community_name": "Skill Linking Script",
+      "degree": 1,
+      "id": "scripts_link_skills_sh__entry",
+      "label": "link-skills.sh script",
+      "score": 0.012172854534388315,
+      "source_file": "scripts/link-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 10,
+      "community_name": "Skill Listing Script",
+      "degree": 1,
+      "id": "scripts_list_skills",
+      "label": "list-skills.sh",
+      "score": 0.012172854534388315,
+      "source_file": "scripts/list-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 10,
+      "community_name": "Skill Listing Script",
+      "degree": 1,
+      "id": "scripts_list_skills_sh__entry",
+      "label": "list-skills.sh script",
+      "score": 0.012172854534388315,
+      "source_file": "scripts/list-skills.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 11,
+      "community_name": "Dangerous Git Blocker",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git",
+      "label": "block-dangerous-git.sh",
+      "score": 0.012172854534388315,
+      "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 11,
+      "community_name": "Dangerous Git Blocker",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_scripts_block_dangerous_git_sh__entry",
+      "label": "block-dangerous-git.sh script",
+      "score": 0.012172854534388315,
+      "source_file": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "source_location": "L1"
+    },
+    {
+      "community": 12,
+      "community_name": "Productivity Skill",
+      "degree": 1,
+      "id": "skills_productivity_README",
+      "label": "Productivity Skills README",
+      "score": 0.012172854534388315,
+      "source_file": "skills/productivity/README.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Productivity Skill",
+      "degree": 1,
+      "id": "skills_productivity_grill-me_grill-me",
+      "label": "grill-me Skill",
+      "score": 0.012172854534388315,
+      "source_file": "skills/productivity/grill-me/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 4,
+      "id": "skills_in_progress_wizard_template_clear",
+      "label": "_clear()",
+      "score": 0.012154529813708476,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L35"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 2,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_step",
+      "label": "step()",
+      "score": 0.009971380841998938,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L17"
+    },
+    {
+      "community": 6,
+      "community_name": "Human-in-the-Loop Loop",
+      "degree": 2,
+      "id": "skills_engineering_diagnosing_bugs_scripts_hitl_loop_template_capture",
+      "label": "capture()",
+      "score": 0.009971380841998938,
+      "source_file": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "source_location": "L22"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_stage",
+      "label": "stage()",
+      "score": 0.009390365849401833,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L54"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_open_url",
+      "label": "open_url()",
+      "score": 0.009378035983888052,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L72"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 3,
+      "id": "skills_in_progress_wizard_template_set_secret",
+      "label": "set_secret()",
+      "score": 0.009378035983888052,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L149"
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 1,
+      "id": "skills_engineering_tdd_tests",
+      "label": "Good and Bad Tests",
+      "score": 0.009376387912129077,
+      "source_file": "skills/engineering/tdd/tests.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Test-Driven Development",
+      "degree": 1,
+      "id": "skills_engineering_tdd_mocking",
+      "label": "When to Mock",
+      "score": 0.009376387912129077,
+      "source_file": "skills/engineering/tdd/mocking.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 1,
+      "id": "skills_personal_edit-article_edit-article",
+      "label": "edit-article Skill",
+      "score": 0.009376387912129077,
+      "source_file": "skills/personal/edit-article/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Personal Skill Modules",
+      "degree": 1,
+      "id": "skills_personal_obsidian-vault_obsidian-vault",
+      "label": "obsidian-vault Skill",
+      "score": 0.009376387912129077,
+      "source_file": "skills/personal/obsidian-vault/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_git_guardrails_claude_code_skill",
+      "label": "Skill: git-guardrails-claude-code",
+      "score": 0.007978154600999463,
+      "source_file": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_migrate_to_shoehorn_skill",
+      "label": "Skill: migrate-to-shoehorn",
+      "score": 0.007978154600999463,
+      "source_file": "skills/misc/migrate-to-shoehorn/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_scaffold_exercises_skill",
+      "label": "Skill: scaffold-exercises",
+      "score": 0.007978154600999463,
+      "source_file": "skills/misc/scaffold-exercises/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 5,
+      "community_name": "Miscellaneous Skills",
+      "degree": 1,
+      "id": "skills_misc_setup_pre_commit_skill",
+      "label": "Skill: setup-pre-commit",
+      "score": 0.007978154600999463,
+      "source_file": "skills/misc/setup-pre-commit/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 1,
+      "id": "changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 0.0074765657038496506,
+      "source_file": "package.json",
+      "source_location": "L16"
+    },
+    {
+      "community": 4,
+      "community_name": "Changeset Tooling",
+      "degree": 1,
+      "id": "changesets_cli",
+      "label": "@changesets/cli",
+      "score": 0.0074765657038496506,
+      "source_file": "package.json",
+      "source_location": "L17"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "ref_changesets_changelog_github",
+      "label": "@changesets/changelog-github",
+      "score": 0.007474965594933534,
+      "source_file": ".changeset/config.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_loop_me_skill",
+      "label": "Skill: loop-me",
+      "score": 0.007378911753372481,
+      "source_file": "skills/in-progress/loop-me/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_skill",
+      "label": "Skill: wizard",
+      "score": 0.007378911753372481,
+      "source_file": "skills/in-progress/wizard/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_beats_skill",
+      "label": "Skill: writing-beats",
+      "score": 0.007378911753372481,
+      "source_file": "skills/in-progress/writing-beats/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_fragments_skill",
+      "label": "Skill: writing-fragments",
+      "score": 0.007378911753372481,
+      "source_file": "skills/in-progress/writing-fragments/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_writing_shape_skill",
+      "label": "Skill: writing-shape",
+      "score": 0.007378911753372481,
+      "source_file": "skills/in-progress/writing-shape/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_claude_handoff_skill",
+      "label": "Skill: claude-handoff",
+      "score": 0.007378911753372481,
+      "source_file": "skills/in-progress/claude-handoff/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Writing Skill Modules",
+      "degree": 1,
+      "id": "skills_in_progress_setup_ts_deep_modules_skill",
+      "label": "Skill: setup-ts-deep-modules",
+      "score": 0.007378911753372481,
+      "source_file": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_privatepackages_version",
+      "label": "version",
+      "score": 0.007315239059769085,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_privatepackages_tag",
+      "label": "tag",
+      "score": 0.007315239059769085,
+      "source_file": ".changeset/config.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_repository_type",
+      "label": "type",
+      "score": 0.00721255746336477,
+      "source_file": "package.json",
+      "source_location": "L7"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_repository_url",
+      "label": "url",
+      "score": 0.00721255746336477,
+      "source_file": "package.json",
+      "source_location": "L8"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_scripts_changeset",
+      "label": "changeset",
+      "score": 0.00721255746336477,
+      "source_file": "package.json",
+      "source_location": "L12"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_scripts_version",
+      "label": "version",
+      "score": 0.00721255746336477,
+      "source_file": "package.json",
+      "source_location": "L13"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_pause",
+      "label": "pause()",
+      "score": 0.006964255255102043,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L84"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_schema",
+      "label": "$schema",
+      "score": 0.006938131892457322,
+      "source_file": ".changeset/config.json",
+      "source_location": "L2"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_commit",
+      "label": "commit",
+      "score": 0.006938131892457322,
+      "source_file": ".changeset/config.json",
+      "source_location": "L7"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_fixed",
+      "label": "fixed",
+      "score": 0.006938131892457322,
+      "source_file": ".changeset/config.json",
+      "source_location": "L9"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_linked",
+      "label": "linked",
+      "score": 0.006938131892457322,
+      "source_file": ".changeset/config.json",
+      "source_location": "L10"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_access",
+      "label": "access",
+      "score": 0.006938131892457322,
+      "source_file": ".changeset/config.json",
+      "source_location": "L11"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_basebranch",
+      "label": "baseBranch",
+      "score": 0.006938131892457322,
+      "source_file": ".changeset/config.json",
+      "source_location": "L12"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_updateinternaldependencies",
+      "label": "updateInternalDependencies",
+      "score": 0.006938131892457322,
+      "source_file": ".changeset/config.json",
+      "source_location": "L13"
+    },
+    {
+      "community": 1,
+      "community_name": "Package Configuration Settings",
+      "degree": 1,
+      "id": "changeset_config_ignore",
+      "label": "ignore",
+      "score": 0.006938131892457322,
+      "source_file": ".changeset/config.json",
+      "source_location": "L14"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_set_var",
+      "label": "set_var()",
+      "score": 0.00691035092927702,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L163"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_note",
+      "label": "note()",
+      "score": 0.006869514110653664,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L68"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_say",
+      "label": "say()",
+      "score": 0.006807528263988782,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L65"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_step",
+      "label": "step()",
+      "score": 0.006807528263988782,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L67"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_ask",
+      "label": "ask()",
+      "score": 0.006807528263988782,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L106"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_ask_secret",
+      "label": "ask_secret()",
+      "score": 0.006807528263988782,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L120"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 2,
+      "id": "skills_in_progress_wizard_template_write_env",
+      "label": "write_env()",
+      "score": 0.006807528263988782,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L136"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_name",
+      "label": "name",
+      "score": 0.006750285023232296,
+      "source_file": "package.json",
+      "source_location": "L2"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_version",
+      "label": "version",
+      "score": 0.006750285023232296,
+      "source_file": "package.json",
+      "source_location": "L3"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_private",
+      "label": "private",
+      "score": 0.006750285023232296,
+      "source_file": "package.json",
+      "source_location": "L4"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_description",
+      "label": "description",
+      "score": 0.006750285023232296,
+      "source_file": "package.json",
+      "source_location": "L5"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_license",
+      "label": "license",
+      "score": 0.006750285023232296,
+      "source_file": "package.json",
+      "source_location": "L10"
+    },
+    {
+      "community": 2,
+      "community_name": "Repository Metadata",
+      "degree": 1,
+      "id": "package_packagemanager",
+      "label": "packageManager",
+      "score": 0.006750285023232296,
+      "source_file": "package.json",
+      "source_location": "L19"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_template_confirm",
+      "label": "confirm()",
+      "score": 0.00433984320937775,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L90"
+    },
+    {
+      "community": 0,
+      "community_name": "Interactive Prompt Utilities",
+      "degree": 1,
+      "id": "skills_in_progress_wizard_template_existing",
+      "label": "_existing()",
+      "score": 0.00433984320937775,
+      "source_file": "skills/in-progress/wizard/template.sh",
+      "source_location": "L98"
+    },
+    {
+      "community": 13,
+      "community_name": "Specification Generation",
+      "degree": 0,
+      "id": "skills_engineering_to-spec_SKILL",
+      "label": "to-spec Skill",
+      "score": 0.0018259281801582474,
+      "source_file": "skills/engineering/to-spec/SKILL.md",
+      "source_location": null
+    }
+  ]
+}

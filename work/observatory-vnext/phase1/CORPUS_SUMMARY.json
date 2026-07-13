@@ -1,0 +1,194 @@
+{
+  "canonical_repositories": [
+    {
+      "communities": 1495,
+      "confidence": {
+        "EXTRACTED": 23210,
+        "INFERRED": 209
+      },
+      "dangling_edges": 0,
+      "directed": false,
+      "edges": 23419,
+      "file_types": {
+        "code": 7996,
+        "concept": 309,
+        "document": 10313,
+        "image": 36,
+        "rationale": 7
+      },
+      "graph_path": "repos/LifeOS/graphify-out/graph.json",
+      "nodes": 18661,
+      "origins": {
+        "ast": 18275,
+        "unknown": 386
+      },
+      "repository": "LifeOS",
+      "sha256": "e4ec1d5e32e81ed4f9dc7cf67c7fd0e453c6eb38595599a17e053b495a571b00",
+      "source_files": 1633
+    },
+    {
+      "communities": 157,
+      "confidence": {
+        "EXTRACTED": 6650,
+        "INFERRED": 979
+      },
+      "dangling_edges": 0,
+      "directed": false,
+      "edges": 7629,
+      "file_types": {
+        "code": 2280,
+        "concept": 23,
+        "document": 42,
+        "rationale": 1273
+      },
+      "graph_path": "repos/OBLITERATUS/graphify-out/graph.json",
+      "nodes": 3618,
+      "origins": {
+        "ast": 3551,
+        "unknown": 67
+      },
+      "repository": "OBLITERATUS",
+      "sha256": "77fd7239e66a7049b2dfad50fb9582a38836a799fd9e9ad7c1331f7b09a1bfbb",
+      "source_files": 147
+    },
+    {
+      "communities": 38,
+      "confidence": {
+        "EXTRACTED": 182,
+        "INFERRED": 3
+      },
+      "dangling_edges": 0,
+      "directed": false,
+      "edges": 185,
+      "file_types": {
+        "code": 125,
+        "concept": 10,
+        "document": 39
+      },
+      "graph_path": "repos/agent-skills/graphify-out/graph.json",
+      "nodes": 174,
+      "origins": {
+        "ast": 87,
+        "unknown": 87
+      },
+      "repository": "agent-skills",
+      "sha256": "39ad942ab794e4b62542b085e1afbef1c74377b6bbb67cf9bf2cb4e2954cffa0",
+      "source_files": 64
+    },
+    {
+      "communities": 922,
+      "confidence": {
+        "EXTRACTED": 18211,
+        "INFERRED": 639
+      },
+      "dangling_edges": 0,
+      "directed": false,
+      "edges": 18850,
+      "file_types": {
+        "code": 5866,
+        "concept": 60,
+        "document": 2861,
+        "image": 5,
+        "rationale": 2246
+      },
+      "graph_path": "repos/graphify/graphify-out/graph.json",
+      "nodes": 11038,
+      "origins": {
+        "ast": 10980,
+        "unknown": 58
+      },
+      "repository": "graphify",
+      "sha256": "c31ea535d3004047725dd2fdc93cdf9d73287c64d18a456aa54d84020b843dad",
+      "source_files": 720
+    },
+    {
+      "communities": 13,
+      "confidence": {
+        "EXTRACTED": 86
+      },
+      "dangling_edges": 0,
+      "directed": false,
+      "edges": 86,
+      "file_types": {
+        "code": 35,
+        "document": 18
+      },
+      "graph_path": "repos/hack-your-agent/graphify-out/graph.json",
+      "nodes": 53,
+      "origins": {
+        "ast": 35,
+        "unknown": 18
+      },
+      "repository": "hack-your-agent",
+      "sha256": "7174e66f437bbf60c713ce86cf4c462814ebe3944b5015784294f143f14a97da",
+      "source_files": 24
+    },
+    {
+      "communities": 822,
+      "confidence": {
+        "EXTRACTED": 3198,
+        "INFERRED": 5
+      },
+      "dangling_edges": 0,
+      "directed": false,
+      "edges": 3203,
+      "file_types": {
+        "code": 762,
+        "concept": 624,
+        "document": 2307,
+        "image": 2,
+        "rationale": 3
+      },
+      "graph_path": "repos/mellonelay-superpowers-full-harness/graphify-out/graph.json",
+      "nodes": 3698,
+      "origins": {
+        "ast": 2994,
+        "unknown": 704
+      },
+      "repository": "mellonelay-superpowers-full-harness",
+      "sha256": "f14bf789d8d023abf93b08c092893ec24a1e1ab00d8966a19df452b467bbce6c",
+      "source_files": 332
+    },
+    {
+      "communities": 14,
+      "confidence": {
+        "EXTRACTED": 91
+      },
+      "dangling_edges": 0,
+      "directed": false,
+      "edges": 91,
+      "file_types": {
+        "code": 62,
+        "concept": 3,
+        "document": 18
+      },
+      "graph_path": "repos/skills/graphify-out/graph.json",
+      "nodes": 83,
+      "origins": {
+        "ast": 61,
+        "unknown": 22
+      },
+      "repository": "skills",
+      "sha256": "c1c53783a03a9d79c8d05d20ef3fea7e547930d3ba5fe4c4c11bba3455f44c60",
+      "source_files": 29
+    }
+  ],
+  "generated_at": "2026-07-13T10:26:51+00:00",
+  "merged_graph": {
+    "classification": "namespaced_union",
+    "edges": 55629,
+    "literal_cross_repository_edges": 0,
+    "nodes": 39406,
+    "path": "graphs/cross-repo-graph.json",
+    "repo_node_counts": {
+      "LifeOS": 18661,
+      "OBLITERATUS": 4319,
+      "agent-skills": 1232,
+      "graphify": 11038,
+      "hack-your-agent": 308,
+      "mellonelay-superpowers-full-harness": 3109,
+      "skills": 739
+    },
+    "sha256": "34aacda715bce5d60ceebf18b95511170c4bef40a4f8fa3ea9ce518d5cde6658"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "decision_status": "recommendation_only_user_approval_required_before_phase7",
+  "evidence_basis": [
+    "phase1/CORPUS_SUMMARY.json",
+    "phase2/PHASE2_VERIFICATION.json",
+    "phase2/HARNESS_AUTHORITY_AND_ENFORCEMENT_AUDIT.json",
+    "phase3/PHASE3_VERIFICATION.json",
+    "phase4/EXTERNAL_EVIDENCE_REGISTER.json"
+  ],
+  "generated_at": "2026-07-13T10:55:36+00:00",
+  "options": {
+    "A-enhanced-skill-driven": {
+      "scores": {
+        "client_portability": 5,
+        "context_efficiency": 4,
+        "current_plugin_compatibility": 5,
+        "dependency_resilience": 5,
+        "deterministic_enforcement": 2,
+        "evidence_provenance": 3,
+        "graph_utilization": 3,
+        "implementation_simplicity": 5,
+        "migration_safety": 5,
+        "mission_fidelity": 3,
+        "recovery_and_replay": 2,
+        "reviewer_independence": 3
+      },
+      "weighted_score_100": 68.4
+    },
+    "B-hybrid-durable-observatory": {
+      "scores": {
+        "client_portability": 4,
+        "context_efficiency": 4,
+        "current_plugin_compatibility": 4,
+        "dependency_resilience": 4,
+        "deterministic_enforcement": 5,
+        "evidence_provenance": 5,
+        "graph_utilization": 5,
+        "implementation_simplicity": 3,
+        "migration_safety": 4,
+        "mission_fidelity": 5,
+        "recovery_and_replay": 5,
+        "reviewer_independence": 5
+      },
+      "weighted_score_100": 91.8
+    },
+    "C-full-agents-sdk-runtime": {
+      "scores": {
+        "client_portability": 2,
+        "context_efficiency": 3,
+        "current_plugin_compatibility": 2,
+        "dependency_resilience": 2,
+        "deterministic_enforcement": 4,
+        "evidence_provenance": 5,
+        "graph_utilization": 4,
+        "implementation_simplicity": 2,
+        "migration_safety": 1,
+        "mission_fidelity": 4,
+        "recovery_and_replay": 4,
+        "reviewer_independence": 4
+      },
+      "weighted_score_100": 68.6
+    }
+  },
+  "ranking": [
+    "B-hybrid-durable-observatory",
+    "C-full-agents-sdk-runtime",
+    "A-enhanced-skill-driven"
+  ],
+  "recommendation": "B-hybrid-durable-observatory",
+  "scale": "1-5, where 5 is strongest",
+  "weights": {
+    "client_portability": 9,
+    "context_efficiency": 4,
+    "current_plugin_compatibility": 8,
+    "dependency_resilience": 5,
+    "deterministic_enforcement": 14,
+    "evidence_provenance": 12,
+    "graph_utilization": 9,
+    "implementation_simplicity": 6,
+    "migration_safety": 3,
+    "mission_fidelity": 14,
+    "recovery_and_replay": 10,
+    "reviewer_independence": 6
+  }
+}

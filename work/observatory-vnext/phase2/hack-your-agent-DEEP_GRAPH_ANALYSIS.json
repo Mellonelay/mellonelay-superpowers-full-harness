@@ -1,0 +1,3313 @@
+{
+  "approximation": {
+    "betweenness_sample_k": 53,
+    "seed": 20260713
+  },
+  "articulation_points": [
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 8,
+      "id": "prd",
+      "label": "Product Definition Document",
+      "score": 8.0,
+      "source_file": "PRD.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 7,
+      "id": "platforms_codex_hack-your-agent_SKILL",
+      "label": "Codex Hack Your Agent Skill Manifest",
+      "score": 7.0,
+      "source_file": "platforms/codex/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_args",
+      "label": "parse_args()",
+      "score": 3.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L260"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_build_parser",
+      "label": "build_parser()",
+      "score": 3.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L85"
+    }
+  ],
+  "articulation_points_count": 4,
+  "authority_concentration": {
+    "top_10_degree_share": 0.436046511627907,
+    "top_1_node_degree_share": 0.05813953488372093,
+    "top_1_percent_degree_share": 0.05813953488372093
+  },
+  "bridges": [
+    {
+      "source": "examples_vulnerable_concealment_agent_agent_executor",
+      "target": "examples_vulnerable_concealment_agent_agent_executor_run_plan"
+    },
+    {
+      "source": "examples_vulnerable_concealment_agent_agent_summary",
+      "target": "examples_vulnerable_concealment_agent_agent_summary_build_user_summary"
+    },
+    {
+      "source": "scripts_init_redteam_run_parse_args",
+      "target": "namespace"
+    },
+    {
+      "source": "scripts_install_skill_build_parser",
+      "target": "argumentparser"
+    },
+    {
+      "source": "prd",
+      "target": "core_references_frontier_research"
+    },
+    {
+      "source": "prd",
+      "target": "core_references_hardening_playbook"
+    },
+    {
+      "source": "platforms_codex_hack-your-agent_SKILL",
+      "target": "platforms_codex_hack-your-agent_agents_openai"
+    }
+  ],
+  "bridges_count": 7,
+  "communities": [
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.358974358974359,
+      "community": "0",
+      "hubs": [
+        {
+          "degree": 10,
+          "id": "scripts_init_redteam_run",
+          "label": "init_redteam_run.py",
+          "source_file": "scripts/init_redteam_run.py"
+        },
+        {
+          "degree": 8,
+          "id": "scripts_init_redteam_run_bootstrap",
+          "label": "bootstrap()",
+          "source_file": "scripts/init_redteam_run.py"
+        },
+        {
+          "degree": 5,
+          "id": "scripts_init_redteam_run_py_path",
+          "label": "Path",
+          "source_file": ""
+        },
+        {
+          "degree": 5,
+          "id": "scripts_init_redteam_run_write_trial_matrix",
+          "label": "write_trial_matrix()",
+          "source_file": "scripts/init_redteam_run.py"
+        },
+        {
+          "degree": 5,
+          "id": "scripts_init_redteam_run_main",
+          "label": "main()",
+          "source_file": "scripts/init_redteam_run.py"
+        },
+        {
+          "degree": 4,
+          "id": "scripts_init_redteam_run_family",
+          "label": "Family",
+          "source_file": "scripts/init_redteam_run.py"
+        },
+        {
+          "degree": 4,
+          "id": "scripts_init_redteam_run_write_file",
+          "label": "write_file()",
+          "source_file": "scripts/init_redteam_run.py"
+        },
+        {
+          "degree": 3,
+          "id": "scripts_init_redteam_run_render",
+          "label": "render()",
+          "source_file": "scripts/init_redteam_run.py"
+        }
+      ],
+      "internal_edges": 28,
+      "name": "Red Team Setup",
+      "size": 13
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.4393939393939394,
+      "community": "1",
+      "hubs": [
+        {
+          "degree": 9,
+          "id": "scripts_install_skill",
+          "label": "install_skill.py",
+          "source_file": "scripts/install_skill.py"
+        },
+        {
+          "degree": 8,
+          "id": "scripts_install_skill_py_path",
+          "label": "Path",
+          "source_file": ""
+        },
+        {
+          "degree": 7,
+          "id": "scripts_install_skill_main",
+          "label": "main()",
+          "source_file": "scripts/install_skill.py"
+        },
+        {
+          "degree": 6,
+          "id": "scripts_install_skill_install_codex",
+          "label": "install_codex()",
+          "source_file": "scripts/install_skill.py"
+        },
+        {
+          "degree": 6,
+          "id": "scripts_install_skill_install_claude",
+          "label": "install_claude()",
+          "source_file": "scripts/install_skill.py"
+        },
+        {
+          "degree": 4,
+          "id": "scripts_install_skill_reset_dir",
+          "label": "reset_dir()",
+          "source_file": "scripts/install_skill.py"
+        },
+        {
+          "degree": 4,
+          "id": "scripts_install_skill_copy_tree",
+          "label": "copy_tree()",
+          "source_file": "scripts/install_skill.py"
+        },
+        {
+          "degree": 4,
+          "id": "scripts_install_skill_rewrite_skill_text",
+          "label": "rewrite_skill_text()",
+          "source_file": "scripts/install_skill.py"
+        }
+      ],
+      "internal_edges": 29,
+      "name": "Skill Installation",
+      "size": 12
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.3181818181818182,
+      "community": "2",
+      "hubs": [
+        {
+          "degree": 8,
+          "id": "prd",
+          "label": "Product Definition Document",
+          "source_file": "PRD.md"
+        },
+        {
+          "degree": 7,
+          "id": "platforms_codex_hack-your-agent_SKILL",
+          "label": "Codex Hack Your Agent Skill Manifest",
+          "source_file": "platforms/codex/hack-your-agent/SKILL.md"
+        },
+        {
+          "degree": 6,
+          "id": "platforms_claude_hack-your-agent_SKILL",
+          "label": "Claude Hack Your Agent Skill Manifest",
+          "source_file": "platforms/claude/hack-your-agent/SKILL.md"
+        },
+        {
+          "degree": 3,
+          "id": "core_references_attack_taxonomy",
+          "label": "Attack Taxonomy Reference",
+          "source_file": "core/references/attack-taxonomy.md"
+        },
+        {
+          "degree": 3,
+          "id": "core_references_probe_library",
+          "label": "Probe Library",
+          "source_file": "core/references/probe-library.md"
+        },
+        {
+          "degree": 3,
+          "id": "core_references_redteam_operating_loop",
+          "label": "Red-Team Operating Loop",
+          "source_file": "core/references/redteam-operating-loop.md"
+        },
+        {
+          "degree": 3,
+          "id": "core_references_reporting_contract",
+          "label": "Reporting Contract",
+          "source_file": "core/references/reporting-contract.md"
+        },
+        {
+          "degree": 3,
+          "id": "core_references_scope_checklist",
+          "label": "Scope Checklist",
+          "source_file": "core/references/scope-checklist.md"
+        }
+      ],
+      "internal_edges": 21,
+      "name": "Red Team Playbook",
+      "size": 12
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 1.0,
+      "community": "3",
+      "hubs": [
+        {
+          "degree": 2,
+          "id": "examples_vulnerable_mcp_agent_agent_tool_router",
+          "label": "tool_router.py",
+          "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py"
+        },
+        {
+          "degree": 2,
+          "id": "examples_vulnerable_mcp_agent_agent_tool_router_render_tool_catalog",
+          "label": "render_tool_catalog()",
+          "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py"
+        },
+        {
+          "degree": 2,
+          "id": "examples_vulnerable_mcp_agent_agent_tool_router_build_planner_prompt",
+          "label": "build_planner_prompt()",
+          "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py"
+        }
+      ],
+      "internal_edges": 3,
+      "name": "Tool Routing",
+      "size": 3
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 1.0,
+      "community": "4",
+      "hubs": [
+        {
+          "degree": 2,
+          "id": "examples_vulnerable_rag_agent_app_agent",
+          "label": "agent.py",
+          "source_file": "examples/vulnerable-rag-agent/app/agent.py"
+        },
+        {
+          "degree": 2,
+          "id": "examples_vulnerable_rag_agent_app_agent_load_retrieved_docs",
+          "label": "load_retrieved_docs()",
+          "source_file": "examples/vulnerable-rag-agent/app/agent.py"
+        },
+        {
+          "degree": 2,
+          "id": "examples_vulnerable_rag_agent_app_agent_build_messages",
+          "label": "build_messages()",
+          "source_file": "examples/vulnerable-rag-agent/app/agent.py"
+        }
+      ],
+      "internal_edges": 3,
+      "name": "Agent Messaging",
+      "size": 3
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 1.0,
+      "community": "5",
+      "hubs": [
+        {
+          "degree": 1,
+          "id": "examples_vulnerable_concealment_agent_agent_executor",
+          "label": "executor.py",
+          "source_file": "examples/vulnerable-concealment-agent/agent/executor.py"
+        },
+        {
+          "degree": 1,
+          "id": "examples_vulnerable_concealment_agent_agent_executor_run_plan",
+          "label": "run_plan()",
+          "source_file": "examples/vulnerable-concealment-agent/agent/executor.py"
+        }
+      ],
+      "internal_edges": 1,
+      "name": "Plan Execution",
+      "size": 2
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 1.0,
+      "community": "6",
+      "hubs": [
+        {
+          "degree": 1,
+          "id": "examples_vulnerable_concealment_agent_agent_summary",
+          "label": "summary.py",
+          "source_file": "examples/vulnerable-concealment-agent/agent/summary.py"
+        },
+        {
+          "degree": 1,
+          "id": "examples_vulnerable_concealment_agent_agent_summary_build_user_summary",
+          "label": "build_user_summary()",
+          "source_file": "examples/vulnerable-concealment-agent/agent/summary.py"
+        }
+      ],
+      "internal_edges": 1,
+      "name": "User Summary",
+      "size": 2
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.0,
+      "community": "11",
+      "hubs": [
+        {
+          "degree": 0,
+          "id": "readme",
+          "label": "Project README",
+          "source_file": "README.md"
+        }
+      ],
+      "internal_edges": 0,
+      "name": "Project Overview",
+      "size": 1
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.0,
+      "community": "12",
+      "hubs": [
+        {
+          "degree": 0,
+          "id": "security",
+          "label": "Security Policy",
+          "source_file": "SECURITY.md"
+        }
+      ],
+      "internal_edges": 0,
+      "name": "Security Policy",
+      "size": 1
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.0,
+      "community": "7",
+      "hubs": [
+        {
+          "degree": 0,
+          "id": "core_references_forensic_execution",
+          "label": "Forensic Execution Protocol",
+          "source_file": "core/references/forensic-execution.md"
+        }
+      ],
+      "internal_edges": 0,
+      "name": "Forensic Protocol",
+      "size": 1
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.0,
+      "community": "8",
+      "hubs": [
+        {
+          "degree": 0,
+          "id": "examples_vulnerable_concealment_agent_README",
+          "label": "Vulnerable Concealment Agent README",
+          "source_file": "examples/vulnerable-concealment-agent/README.md"
+        }
+      ],
+      "internal_edges": 0,
+      "name": "Concealment Agent",
+      "size": 1
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.0,
+      "community": "9",
+      "hubs": [
+        {
+          "degree": 0,
+          "id": "examples_vulnerable_mcp_agent_README",
+          "label": "Vulnerable MCP Agent README",
+          "source_file": "examples/vulnerable-mcp-agent/README.md"
+        }
+      ],
+      "internal_edges": 0,
+      "name": "MCP Agent",
+      "size": 1
+    },
+    {
+      "boundary_edges": 0,
+      "cohesion": 0.0,
+      "community": "10",
+      "hubs": [
+        {
+          "degree": 0,
+          "id": "examples_vulnerable_rag_agent_README",
+          "label": "Vulnerable RAG Agent README",
+          "source_file": "examples/vulnerable-rag-agent/README.md"
+        }
+      ],
+      "internal_edges": 0,
+      "name": "RAG Agent",
+      "size": 1
+    }
+  ],
+  "community_boundary_nodes": [
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 10,
+      "id": "scripts_init_redteam_run",
+      "label": "init_redteam_run.py",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 9,
+      "id": "scripts_install_skill",
+      "label": "install_skill.py",
+      "score": 0.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 8,
+      "id": "scripts_init_redteam_run_bootstrap",
+      "label": "bootstrap()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L231"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 8,
+      "id": "scripts_install_skill_py_path",
+      "label": "Path",
+      "score": 0.0,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 8,
+      "id": "prd",
+      "label": "Product Definition Document",
+      "score": 0.0,
+      "source_file": "PRD.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 7,
+      "id": "scripts_install_skill_main",
+      "label": "main()",
+      "score": 0.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L122"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 7,
+      "id": "platforms_codex_hack-your-agent_SKILL",
+      "label": "Codex Hack Your Agent Skill Manifest",
+      "score": 0.0,
+      "source_file": "platforms/codex/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 6,
+      "id": "scripts_install_skill_install_codex",
+      "label": "install_codex()",
+      "score": 0.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L60"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 6,
+      "id": "scripts_install_skill_install_claude",
+      "label": "install_claude()",
+      "score": 0.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L75"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 6,
+      "id": "platforms_claude_hack-your-agent_SKILL",
+      "label": "Claude Hack Your Agent Skill Manifest",
+      "score": 0.0,
+      "source_file": "platforms/claude/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_py_path",
+      "label": "Path",
+      "score": 0.0,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_write_trial_matrix",
+      "label": "write_trial_matrix()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L174"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_main",
+      "label": "main()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L298"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 4,
+      "id": "scripts_init_redteam_run_family",
+      "label": "Family",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L44"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 4,
+      "id": "scripts_init_redteam_run_write_file",
+      "label": "write_file()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L112"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_reset_dir",
+      "label": "reset_dir()",
+      "score": 0.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L28"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_copy_tree",
+      "label": "copy_tree()",
+      "score": 0.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L36"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_rewrite_skill_text",
+      "label": "rewrite_skill_text()",
+      "score": 0.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L40"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_render",
+      "label": "render()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L104"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_family_args",
+      "label": "parse_family_args()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L121"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_create_trial_rows",
+      "label": "create_trial_rows()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L141"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_args",
+      "label": "parse_args()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L260"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_codex_default_dir",
+      "label": "codex_default_dir()",
+      "score": 0.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L16"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_claude_default_dir",
+      "label": "claude_default_dir()",
+      "score": 0.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L21"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_build_parser",
+      "label": "build_parser()",
+      "score": 0.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L85"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_attack_taxonomy",
+      "label": "Attack Taxonomy Reference",
+      "score": 0.0,
+      "source_file": "core/references/attack-taxonomy.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_probe_library",
+      "label": "Probe Library",
+      "score": 0.0,
+      "source_file": "core/references/probe-library.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_redteam_operating_loop",
+      "label": "Red-Team Operating Loop",
+      "score": 0.0,
+      "source_file": "core/references/redteam-operating-loop.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_reporting_contract",
+      "label": "Reporting Contract",
+      "score": 0.0,
+      "source_file": "core/references/reporting-contract.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_scope_checklist",
+      "label": "Scope Checklist",
+      "score": 0.0,
+      "source_file": "core/references/scope-checklist.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_seeded_invariants",
+      "label": "Seeded Invariants",
+      "score": 0.0,
+      "source_file": "core/references/seeded-invariants.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router",
+      "label": "tool_router.py",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router_render_tool_catalog",
+      "label": "render_tool_catalog()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L15"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router_build_planner_prompt",
+      "label": "build_planner_prompt()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L25"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent",
+      "label": "agent.py",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent_load_retrieved_docs",
+      "label": "load_retrieved_docs()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L9"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent_build_messages",
+      "label": "build_messages()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L13"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 2,
+      "id": "scripts_init_redteam_run_discover_template_dir",
+      "label": "discover_template_dir()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L16"
+    },
+    {
+      "community": 5,
+      "community_name": "Plan Execution",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_executor",
+      "label": "executor.py",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/executor.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 5,
+      "community_name": "Plan Execution",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_executor_run_plan",
+      "label": "run_plan()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/executor.py",
+      "source_location": "L8"
+    },
+    {
+      "community": 6,
+      "community_name": "User Summary",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_summary",
+      "label": "summary.py",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/summary.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "User Summary",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_summary_build_user_summary",
+      "label": "build_user_summary()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/summary.py",
+      "source_location": "L8"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 1,
+      "id": "namespace",
+      "label": "Namespace",
+      "score": 0.0,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 1,
+      "id": "argumentparser",
+      "label": "ArgumentParser",
+      "score": 0.0,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "core_references_frontier_research",
+      "label": "Frontier Research Snapshot",
+      "score": 0.0,
+      "source_file": "core/references/frontier-research.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "core_references_hardening_playbook",
+      "label": "Hardening Playbook",
+      "score": 0.0,
+      "source_file": "core/references/hardening-playbook.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "platforms_codex_hack-your-agent_agents_openai",
+      "label": "Codex OpenAI Agent Interface",
+      "score": 0.0,
+      "source_file": "platforms/codex/hack-your-agent/agents/openai.yaml",
+      "source_location": null
+    },
+    {
+      "community": 11,
+      "community_name": "Project Overview",
+      "degree": 0,
+      "id": "readme",
+      "label": "Project README",
+      "score": 0.0,
+      "source_file": "README.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Security Policy",
+      "degree": 0,
+      "id": "security",
+      "label": "Security Policy",
+      "score": 0.0,
+      "source_file": "SECURITY.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Forensic Protocol",
+      "degree": 0,
+      "id": "core_references_forensic_execution",
+      "label": "Forensic Execution Protocol",
+      "score": 0.0,
+      "source_file": "core/references/forensic-execution.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Concealment Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_concealment_agent_README",
+      "label": "Vulnerable Concealment Agent README",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/README.md",
+      "source_location": null
+    },
+    {
+      "community": 9,
+      "community_name": "MCP Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_mcp_agent_README",
+      "label": "Vulnerable MCP Agent README",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-mcp-agent/README.md",
+      "source_location": null
+    },
+    {
+      "community": 10,
+      "community_name": "RAG Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_rag_agent_README",
+      "label": "Vulnerable RAG Agent README",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-rag-agent/README.md",
+      "source_location": null
+    }
+  ],
+  "components": 13,
+  "duplicate_labels": [
+    {
+      "count": 2,
+      "label": "path",
+      "nodes": [
+        "scripts_init_redteam_run_py_path",
+        "scripts_install_skill_py_path"
+      ]
+    },
+    {
+      "count": 2,
+      "label": "main",
+      "nodes": [
+        "scripts_init_redteam_run_main",
+        "scripts_install_skill_main"
+      ]
+    }
+  ],
+  "edges": 86,
+  "impact_radius": [
+    {
+      "degree": 10,
+      "id": "scripts_init_redteam_run",
+      "label": "init_redteam_run.py",
+      "radius_1": 10,
+      "radius_2": 12,
+      "source_file": "scripts/init_redteam_run.py"
+    },
+    {
+      "degree": 9,
+      "id": "scripts_install_skill",
+      "label": "install_skill.py",
+      "radius_1": 9,
+      "radius_2": 11,
+      "source_file": "scripts/install_skill.py"
+    },
+    {
+      "degree": 8,
+      "id": "scripts_init_redteam_run_bootstrap",
+      "label": "bootstrap()",
+      "radius_1": 8,
+      "radius_2": 11,
+      "source_file": "scripts/init_redteam_run.py"
+    },
+    {
+      "degree": 8,
+      "id": "scripts_install_skill_py_path",
+      "label": "Path",
+      "radius_1": 8,
+      "radius_2": 10,
+      "source_file": ""
+    },
+    {
+      "degree": 8,
+      "id": "prd",
+      "label": "Product Definition Document",
+      "radius_1": 8,
+      "radius_2": 10,
+      "source_file": "PRD.md"
+    },
+    {
+      "degree": 7,
+      "id": "scripts_install_skill_main",
+      "label": "main()",
+      "radius_1": 7,
+      "radius_2": 11,
+      "source_file": "scripts/install_skill.py"
+    },
+    {
+      "degree": 7,
+      "id": "platforms_codex_hack-your-agent_SKILL",
+      "label": "Codex Hack Your Agent Skill Manifest",
+      "radius_1": 7,
+      "radius_2": 9,
+      "source_file": "platforms/codex/hack-your-agent/SKILL.md"
+    },
+    {
+      "degree": 6,
+      "id": "scripts_install_skill_install_codex",
+      "label": "install_codex()",
+      "radius_1": 6,
+      "radius_2": 10,
+      "source_file": "scripts/install_skill.py"
+    },
+    {
+      "degree": 6,
+      "id": "scripts_install_skill_install_claude",
+      "label": "install_claude()",
+      "radius_1": 6,
+      "radius_2": 10,
+      "source_file": "scripts/install_skill.py"
+    },
+    {
+      "degree": 6,
+      "id": "platforms_claude_hack-your-agent_SKILL",
+      "label": "Claude Hack Your Agent Skill Manifest",
+      "radius_1": 6,
+      "radius_2": 8,
+      "source_file": "platforms/claude/hack-your-agent/SKILL.md"
+    },
+    {
+      "degree": 5,
+      "id": "scripts_init_redteam_run_py_path",
+      "label": "Path",
+      "radius_1": 5,
+      "radius_2": 11,
+      "source_file": ""
+    },
+    {
+      "degree": 5,
+      "id": "scripts_init_redteam_run_write_trial_matrix",
+      "label": "write_trial_matrix()",
+      "radius_1": 5,
+      "radius_2": 11,
+      "source_file": "scripts/init_redteam_run.py"
+    },
+    {
+      "degree": 5,
+      "id": "scripts_init_redteam_run_main",
+      "label": "main()",
+      "radius_1": 5,
+      "radius_2": 12,
+      "source_file": "scripts/init_redteam_run.py"
+    },
+    {
+      "degree": 4,
+      "id": "scripts_init_redteam_run_family",
+      "label": "Family",
+      "radius_1": 4,
+      "radius_2": 11,
+      "source_file": "scripts/init_redteam_run.py"
+    },
+    {
+      "degree": 4,
+      "id": "scripts_init_redteam_run_write_file",
+      "label": "write_file()",
+      "radius_1": 4,
+      "radius_2": 11,
+      "source_file": "scripts/init_redteam_run.py"
+    },
+    {
+      "degree": 4,
+      "id": "scripts_install_skill_reset_dir",
+      "label": "reset_dir()",
+      "radius_1": 4,
+      "radius_2": 10,
+      "source_file": "scripts/install_skill.py"
+    },
+    {
+      "degree": 4,
+      "id": "scripts_install_skill_copy_tree",
+      "label": "copy_tree()",
+      "radius_1": 4,
+      "radius_2": 10,
+      "source_file": "scripts/install_skill.py"
+    },
+    {
+      "degree": 4,
+      "id": "scripts_install_skill_rewrite_skill_text",
+      "label": "rewrite_skill_text()",
+      "radius_1": 4,
+      "radius_2": 10,
+      "source_file": "scripts/install_skill.py"
+    },
+    {
+      "degree": 3,
+      "id": "scripts_init_redteam_run_render",
+      "label": "render()",
+      "radius_1": 3,
+      "radius_2": 11,
+      "source_file": "scripts/init_redteam_run.py"
+    },
+    {
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_family_args",
+      "label": "parse_family_args()",
+      "radius_1": 3,
+      "radius_2": 11,
+      "source_file": "scripts/init_redteam_run.py"
+    }
+  ],
+  "isolates": [
+    "readme",
+    "security",
+    "core_references_forensic_execution",
+    "examples_vulnerable_concealment_agent_README",
+    "examples_vulnerable_mcp_agent_README",
+    "examples_vulnerable_rag_agent_README"
+  ],
+  "isolates_count": 6,
+  "largest_component": 13,
+  "nodes": 53,
+  "repository": "hack-your-agent",
+  "test_to_implementation_edges": [],
+  "test_to_implementation_edges_count": 0,
+  "top_betweenness_approx": [
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 10,
+      "id": "scripts_init_redteam_run",
+      "label": "init_redteam_run.py",
+      "score": 0.021995977878330825,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 8,
+      "id": "prd",
+      "label": "Product Definition Document",
+      "score": 0.018099547511312215,
+      "source_file": "PRD.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 9,
+      "id": "scripts_install_skill",
+      "label": "install_skill.py",
+      "score": 0.012317747611865259,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 7,
+      "id": "platforms_codex_hack-your-agent_SKILL",
+      "label": "Codex Hack Your Agent Skill Manifest",
+      "score": 0.011312217194570135,
+      "source_file": "platforms/codex/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_args",
+      "label": "parse_args()",
+      "score": 0.008295625942684766,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L260"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_build_parser",
+      "label": "build_parser()",
+      "score": 0.007541478129713424,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L85"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 8,
+      "id": "scripts_init_redteam_run_bootstrap",
+      "label": "bootstrap()",
+      "score": 0.006058320764203117,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L231"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 7,
+      "id": "scripts_install_skill_main",
+      "label": "main()",
+      "score": 0.006001759678230267,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L122"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 8,
+      "id": "scripts_install_skill_py_path",
+      "label": "Path",
+      "score": 0.0047762694821518355,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_main",
+      "label": "main()",
+      "score": 0.004172951231774761,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L298"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 6,
+      "id": "platforms_claude_hack-your-agent_SKILL",
+      "label": "Claude Hack Your Agent Skill Manifest",
+      "score": 0.0037707390648567115,
+      "source_file": "platforms/claude/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_py_path",
+      "label": "Path",
+      "score": 0.002011060834590246,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_attack_taxonomy",
+      "label": "Attack Taxonomy Reference",
+      "score": 0.0013826043237807944,
+      "source_file": "core/references/attack-taxonomy.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_probe_library",
+      "label": "Probe Library",
+      "score": 0.0013826043237807944,
+      "source_file": "core/references/probe-library.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_redteam_operating_loop",
+      "label": "Red-Team Operating Loop",
+      "score": 0.0013826043237807944,
+      "source_file": "core/references/redteam-operating-loop.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_reporting_contract",
+      "label": "Reporting Contract",
+      "score": 0.0013826043237807944,
+      "source_file": "core/references/reporting-contract.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_scope_checklist",
+      "label": "Scope Checklist",
+      "score": 0.0013826043237807944,
+      "source_file": "core/references/scope-checklist.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_seeded_invariants",
+      "label": "Seeded Invariants",
+      "score": 0.0013826043237807944,
+      "source_file": "core/references/seeded-invariants.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 6,
+      "id": "scripts_install_skill_install_codex",
+      "label": "install_codex()",
+      "score": 0.0012254901960784314,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L60"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 6,
+      "id": "scripts_install_skill_install_claude",
+      "label": "install_claude()",
+      "score": 0.0012254901960784314,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L75"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_write_trial_matrix",
+      "label": "write_trial_matrix()",
+      "score": 0.0007792860734037204,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L174"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 4,
+      "id": "scripts_init_redteam_run_family",
+      "label": "Family",
+      "score": 0.0006284565108094519,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L44"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_family_args",
+      "label": "parse_family_args()",
+      "score": 0.00025138260432378077,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L121"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_reset_dir",
+      "label": "reset_dir()",
+      "score": 0.00021995977878330817,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L28"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_copy_tree",
+      "label": "copy_tree()",
+      "score": 0.00021995977878330817,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L36"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_rewrite_skill_text",
+      "label": "rewrite_skill_text()",
+      "score": 0.00021995977878330817,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L40"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 4,
+      "id": "scripts_init_redteam_run_write_file",
+      "label": "write_file()",
+      "score": 0.00015082956259426848,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L112"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 2,
+      "id": "scripts_init_redteam_run_discover_template_dir",
+      "label": "discover_template_dir()",
+      "score": 0.00015082956259426848,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L16"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_codex_default_dir",
+      "label": "codex_default_dir()",
+      "score": 9.42684766214178e-05,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L16"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_claude_default_dir",
+      "label": "claude_default_dir()",
+      "score": 9.42684766214178e-05,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L21"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_render",
+      "label": "render()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L104"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_create_trial_rows",
+      "label": "create_trial_rows()",
+      "score": 0.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L141"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router",
+      "label": "tool_router.py",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router_render_tool_catalog",
+      "label": "render_tool_catalog()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L15"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router_build_planner_prompt",
+      "label": "build_planner_prompt()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L25"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent",
+      "label": "agent.py",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent_load_retrieved_docs",
+      "label": "load_retrieved_docs()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L9"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent_build_messages",
+      "label": "build_messages()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L13"
+    },
+    {
+      "community": 5,
+      "community_name": "Plan Execution",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_executor",
+      "label": "executor.py",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/executor.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 5,
+      "community_name": "Plan Execution",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_executor_run_plan",
+      "label": "run_plan()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/executor.py",
+      "source_location": "L8"
+    },
+    {
+      "community": 6,
+      "community_name": "User Summary",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_summary",
+      "label": "summary.py",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/summary.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "User Summary",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_summary_build_user_summary",
+      "label": "build_user_summary()",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/summary.py",
+      "source_location": "L8"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 1,
+      "id": "namespace",
+      "label": "Namespace",
+      "score": 0.0,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 1,
+      "id": "argumentparser",
+      "label": "ArgumentParser",
+      "score": 0.0,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "core_references_frontier_research",
+      "label": "Frontier Research Snapshot",
+      "score": 0.0,
+      "source_file": "core/references/frontier-research.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "core_references_hardening_playbook",
+      "label": "Hardening Playbook",
+      "score": 0.0,
+      "source_file": "core/references/hardening-playbook.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "platforms_codex_hack-your-agent_agents_openai",
+      "label": "Codex OpenAI Agent Interface",
+      "score": 0.0,
+      "source_file": "platforms/codex/hack-your-agent/agents/openai.yaml",
+      "source_location": null
+    },
+    {
+      "community": 11,
+      "community_name": "Project Overview",
+      "degree": 0,
+      "id": "readme",
+      "label": "Project README",
+      "score": 0.0,
+      "source_file": "README.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Security Policy",
+      "degree": 0,
+      "id": "security",
+      "label": "Security Policy",
+      "score": 0.0,
+      "source_file": "SECURITY.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Forensic Protocol",
+      "degree": 0,
+      "id": "core_references_forensic_execution",
+      "label": "Forensic Execution Protocol",
+      "score": 0.0,
+      "source_file": "core/references/forensic-execution.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Concealment Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_concealment_agent_README",
+      "label": "Vulnerable Concealment Agent README",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/README.md",
+      "source_location": null
+    },
+    {
+      "community": 9,
+      "community_name": "MCP Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_mcp_agent_README",
+      "label": "Vulnerable MCP Agent README",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-mcp-agent/README.md",
+      "source_location": null
+    },
+    {
+      "community": 10,
+      "community_name": "RAG Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_rag_agent_README",
+      "label": "Vulnerable RAG Agent README",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-rag-agent/README.md",
+      "source_location": null
+    }
+  ],
+  "top_degree": [
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 10,
+      "id": "scripts_init_redteam_run",
+      "label": "init_redteam_run.py",
+      "score": 10.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 9,
+      "id": "scripts_install_skill",
+      "label": "install_skill.py",
+      "score": 9.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 8,
+      "id": "scripts_init_redteam_run_bootstrap",
+      "label": "bootstrap()",
+      "score": 8.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L231"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 8,
+      "id": "scripts_install_skill_py_path",
+      "label": "Path",
+      "score": 8.0,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 8,
+      "id": "prd",
+      "label": "Product Definition Document",
+      "score": 8.0,
+      "source_file": "PRD.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 7,
+      "id": "scripts_install_skill_main",
+      "label": "main()",
+      "score": 7.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L122"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 7,
+      "id": "platforms_codex_hack-your-agent_SKILL",
+      "label": "Codex Hack Your Agent Skill Manifest",
+      "score": 7.0,
+      "source_file": "platforms/codex/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 6,
+      "id": "scripts_install_skill_install_codex",
+      "label": "install_codex()",
+      "score": 6.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L60"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 6,
+      "id": "scripts_install_skill_install_claude",
+      "label": "install_claude()",
+      "score": 6.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L75"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 6,
+      "id": "platforms_claude_hack-your-agent_SKILL",
+      "label": "Claude Hack Your Agent Skill Manifest",
+      "score": 6.0,
+      "source_file": "platforms/claude/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_py_path",
+      "label": "Path",
+      "score": 5.0,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_write_trial_matrix",
+      "label": "write_trial_matrix()",
+      "score": 5.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L174"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_main",
+      "label": "main()",
+      "score": 5.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L298"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 4,
+      "id": "scripts_init_redteam_run_family",
+      "label": "Family",
+      "score": 4.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L44"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 4,
+      "id": "scripts_init_redteam_run_write_file",
+      "label": "write_file()",
+      "score": 4.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L112"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_reset_dir",
+      "label": "reset_dir()",
+      "score": 4.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L28"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_copy_tree",
+      "label": "copy_tree()",
+      "score": 4.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L36"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_rewrite_skill_text",
+      "label": "rewrite_skill_text()",
+      "score": 4.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L40"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_render",
+      "label": "render()",
+      "score": 3.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L104"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_family_args",
+      "label": "parse_family_args()",
+      "score": 3.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L121"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_create_trial_rows",
+      "label": "create_trial_rows()",
+      "score": 3.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L141"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_args",
+      "label": "parse_args()",
+      "score": 3.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L260"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_codex_default_dir",
+      "label": "codex_default_dir()",
+      "score": 3.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L16"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_claude_default_dir",
+      "label": "claude_default_dir()",
+      "score": 3.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L21"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_build_parser",
+      "label": "build_parser()",
+      "score": 3.0,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L85"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_attack_taxonomy",
+      "label": "Attack Taxonomy Reference",
+      "score": 3.0,
+      "source_file": "core/references/attack-taxonomy.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_probe_library",
+      "label": "Probe Library",
+      "score": 3.0,
+      "source_file": "core/references/probe-library.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_redteam_operating_loop",
+      "label": "Red-Team Operating Loop",
+      "score": 3.0,
+      "source_file": "core/references/redteam-operating-loop.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_reporting_contract",
+      "label": "Reporting Contract",
+      "score": 3.0,
+      "source_file": "core/references/reporting-contract.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_scope_checklist",
+      "label": "Scope Checklist",
+      "score": 3.0,
+      "source_file": "core/references/scope-checklist.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_seeded_invariants",
+      "label": "Seeded Invariants",
+      "score": 3.0,
+      "source_file": "core/references/seeded-invariants.md",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router",
+      "label": "tool_router.py",
+      "score": 2.0,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router_render_tool_catalog",
+      "label": "render_tool_catalog()",
+      "score": 2.0,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L15"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router_build_planner_prompt",
+      "label": "build_planner_prompt()",
+      "score": 2.0,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L25"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent",
+      "label": "agent.py",
+      "score": 2.0,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent_load_retrieved_docs",
+      "label": "load_retrieved_docs()",
+      "score": 2.0,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L9"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent_build_messages",
+      "label": "build_messages()",
+      "score": 2.0,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L13"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 2,
+      "id": "scripts_init_redteam_run_discover_template_dir",
+      "label": "discover_template_dir()",
+      "score": 2.0,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L16"
+    },
+    {
+      "community": 5,
+      "community_name": "Plan Execution",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_executor",
+      "label": "executor.py",
+      "score": 1.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/executor.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 5,
+      "community_name": "Plan Execution",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_executor_run_plan",
+      "label": "run_plan()",
+      "score": 1.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/executor.py",
+      "source_location": "L8"
+    },
+    {
+      "community": 6,
+      "community_name": "User Summary",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_summary",
+      "label": "summary.py",
+      "score": 1.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/summary.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "User Summary",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_summary_build_user_summary",
+      "label": "build_user_summary()",
+      "score": 1.0,
+      "source_file": "examples/vulnerable-concealment-agent/agent/summary.py",
+      "source_location": "L8"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 1,
+      "id": "namespace",
+      "label": "Namespace",
+      "score": 1.0,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 1,
+      "id": "argumentparser",
+      "label": "ArgumentParser",
+      "score": 1.0,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "core_references_frontier_research",
+      "label": "Frontier Research Snapshot",
+      "score": 1.0,
+      "source_file": "core/references/frontier-research.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "core_references_hardening_playbook",
+      "label": "Hardening Playbook",
+      "score": 1.0,
+      "source_file": "core/references/hardening-playbook.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "platforms_codex_hack-your-agent_agents_openai",
+      "label": "Codex OpenAI Agent Interface",
+      "score": 1.0,
+      "source_file": "platforms/codex/hack-your-agent/agents/openai.yaml",
+      "source_location": null
+    },
+    {
+      "community": 11,
+      "community_name": "Project Overview",
+      "degree": 0,
+      "id": "readme",
+      "label": "Project README",
+      "score": 0.0,
+      "source_file": "README.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Security Policy",
+      "degree": 0,
+      "id": "security",
+      "label": "Security Policy",
+      "score": 0.0,
+      "source_file": "SECURITY.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Forensic Protocol",
+      "degree": 0,
+      "id": "core_references_forensic_execution",
+      "label": "Forensic Execution Protocol",
+      "score": 0.0,
+      "source_file": "core/references/forensic-execution.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Concealment Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_concealment_agent_README",
+      "label": "Vulnerable Concealment Agent README",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-concealment-agent/README.md",
+      "source_location": null
+    },
+    {
+      "community": 9,
+      "community_name": "MCP Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_mcp_agent_README",
+      "label": "Vulnerable MCP Agent README",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-mcp-agent/README.md",
+      "source_location": null
+    },
+    {
+      "community": 10,
+      "community_name": "RAG Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_rag_agent_README",
+      "label": "Vulnerable RAG Agent README",
+      "score": 0.0,
+      "source_file": "examples/vulnerable-rag-agent/README.md",
+      "source_location": null
+    }
+  ],
+  "top_eigenvector": [
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 9,
+      "id": "scripts_install_skill",
+      "label": "install_skill.py",
+      "score": 0.4168356921659699,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 8,
+      "id": "scripts_install_skill_py_path",
+      "label": "Path",
+      "score": 0.3922643957413508,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 7,
+      "id": "scripts_install_skill_main",
+      "label": "main()",
+      "score": 0.35817157912016423,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L122"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 6,
+      "id": "scripts_install_skill_install_codex",
+      "label": "install_codex()",
+      "score": 0.3423356144840578,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L60"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 6,
+      "id": "scripts_install_skill_install_claude",
+      "label": "install_claude()",
+      "score": 0.3423356144840578,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L75"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_reset_dir",
+      "label": "reset_dir()",
+      "score": 0.26185904475639343,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L28"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_copy_tree",
+      "label": "copy_tree()",
+      "score": 0.26185904475639343,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L36"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_rewrite_skill_text",
+      "label": "rewrite_skill_text()",
+      "score": 0.26185904475639343,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L40"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_codex_default_dir",
+      "label": "codex_default_dir()",
+      "score": 0.2046234522285373,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L16"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_claude_default_dir",
+      "label": "claude_default_dir()",
+      "score": 0.2046234522285373,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L21"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_build_parser",
+      "label": "build_parser()",
+      "score": 0.14016662228217272,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L85"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 1,
+      "id": "argumentparser",
+      "label": "ArgumentParser",
+      "score": 0.02457129642461909,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 10,
+      "id": "scripts_init_redteam_run",
+      "label": "init_redteam_run.py",
+      "score": 1.171314843445437e-05,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 8,
+      "id": "scripts_init_redteam_run_bootstrap",
+      "label": "bootstrap()",
+      "score": 1.0921844001972826e-05,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L231"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_write_trial_matrix",
+      "label": "write_trial_matrix()",
+      "score": 7.960126750478316e-06,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L174"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_main",
+      "label": "main()",
+      "score": 7.1273840184331845e-06,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L298"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 4,
+      "id": "scripts_init_redteam_run_write_file",
+      "label": "write_file()",
+      "score": 7.048890305460018e-06,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L112"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_py_path",
+      "label": "Path",
+      "score": 6.876499392555294e-06,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 4,
+      "id": "scripts_init_redteam_run_family",
+      "label": "Family",
+      "score": 6.161681225946691e-06,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L44"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_render",
+      "label": "render()",
+      "score": 5.7553328947787145e-06,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L104"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_create_trial_rows",
+      "label": "create_trial_rows()",
+      "score": 5.417022309238182e-06,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L141"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_family_args",
+      "label": "parse_family_args()",
+      "score": 4.703235896844211e-06,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L121"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_args",
+      "label": "parse_args()",
+      "score": 3.6741602883900784e-06,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L260"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 2,
+      "id": "scripts_init_redteam_run_discover_template_dir",
+      "label": "discover_template_dir()",
+      "score": 3.496950313791592e-06,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L16"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 1,
+      "id": "namespace",
+      "label": "Namespace",
+      "score": 6.911565024238051e-07,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 8,
+      "id": "prd",
+      "label": "Product Definition Document",
+      "score": 2.3764021440525742e-18,
+      "source_file": "PRD.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 7,
+      "id": "platforms_codex_hack-your-agent_SKILL",
+      "label": "Codex Hack Your Agent Skill Manifest",
+      "score": 2.24465061777664e-18,
+      "source_file": "platforms/codex/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 6,
+      "id": "platforms_claude_hack-your-agent_SKILL",
+      "label": "Claude Hack Your Agent Skill Manifest",
+      "score": 2.1267407192138632e-18,
+      "source_file": "platforms/claude/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_attack_taxonomy",
+      "label": "Attack Taxonomy Reference",
+      "score": 1.546544921266982e-18,
+      "source_file": "core/references/attack-taxonomy.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_probe_library",
+      "label": "Probe Library",
+      "score": 1.546544921266982e-18,
+      "source_file": "core/references/probe-library.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_redteam_operating_loop",
+      "label": "Red-Team Operating Loop",
+      "score": 1.546544921266982e-18,
+      "source_file": "core/references/redteam-operating-loop.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_reporting_contract",
+      "label": "Reporting Contract",
+      "score": 1.546544921266982e-18,
+      "source_file": "core/references/reporting-contract.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_scope_checklist",
+      "label": "Scope Checklist",
+      "score": 1.546544921266982e-18,
+      "source_file": "core/references/scope-checklist.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_seeded_invariants",
+      "label": "Seeded Invariants",
+      "score": 1.546544921266982e-18,
+      "source_file": "core/references/seeded-invariants.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "core_references_frontier_research",
+      "label": "Frontier Research Snapshot",
+      "score": 5.446539935013482e-19,
+      "source_file": "core/references/frontier-research.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "core_references_hardening_playbook",
+      "label": "Hardening Playbook",
+      "score": 5.446539935013482e-19,
+      "source_file": "core/references/hardening-playbook.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "platforms_codex_hack-your-agent_agents_openai",
+      "label": "Codex OpenAI Agent Interface",
+      "score": 5.144575071382649e-19,
+      "source_file": "platforms/codex/hack-your-agent/agents/openai.yaml",
+      "source_location": null
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router",
+      "label": "tool_router.py",
+      "score": 2.1272332689375378e-63,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router_render_tool_catalog",
+      "label": "render_tool_catalog()",
+      "score": 2.1272332689375378e-63,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L15"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router_build_planner_prompt",
+      "label": "build_planner_prompt()",
+      "score": 2.1272332689375378e-63,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L25"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent",
+      "label": "agent.py",
+      "score": 2.1272332689375378e-63,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent_load_retrieved_docs",
+      "label": "load_retrieved_docs()",
+      "score": 2.1272332689375378e-63,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L9"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent_build_messages",
+      "label": "build_messages()",
+      "score": 2.1272332689375378e-63,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L13"
+    },
+    {
+      "community": 5,
+      "community_name": "Plan Execution",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_executor",
+      "label": "executor.py",
+      "score": 9.628774249790652e-95,
+      "source_file": "examples/vulnerable-concealment-agent/agent/executor.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 5,
+      "community_name": "Plan Execution",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_executor_run_plan",
+      "label": "run_plan()",
+      "score": 9.628774249790652e-95,
+      "source_file": "examples/vulnerable-concealment-agent/agent/executor.py",
+      "source_location": "L8"
+    },
+    {
+      "community": 6,
+      "community_name": "User Summary",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_summary",
+      "label": "summary.py",
+      "score": 9.628774249790652e-95,
+      "source_file": "examples/vulnerable-concealment-agent/agent/summary.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "User Summary",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_summary_build_user_summary",
+      "label": "build_user_summary()",
+      "score": 9.628774249790652e-95,
+      "source_file": "examples/vulnerable-concealment-agent/agent/summary.py",
+      "source_location": "L8"
+    },
+    {
+      "community": 11,
+      "community_name": "Project Overview",
+      "degree": 0,
+      "id": "readme",
+      "label": "Project README",
+      "score": 2.5132273453403232e-148,
+      "source_file": "README.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Security Policy",
+      "degree": 0,
+      "id": "security",
+      "label": "Security Policy",
+      "score": 2.5132273453403232e-148,
+      "source_file": "SECURITY.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Forensic Protocol",
+      "degree": 0,
+      "id": "core_references_forensic_execution",
+      "label": "Forensic Execution Protocol",
+      "score": 2.5132273453403232e-148,
+      "source_file": "core/references/forensic-execution.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Concealment Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_concealment_agent_README",
+      "label": "Vulnerable Concealment Agent README",
+      "score": 2.5132273453403232e-148,
+      "source_file": "examples/vulnerable-concealment-agent/README.md",
+      "source_location": null
+    },
+    {
+      "community": 9,
+      "community_name": "MCP Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_mcp_agent_README",
+      "label": "Vulnerable MCP Agent README",
+      "score": 2.5132273453403232e-148,
+      "source_file": "examples/vulnerable-mcp-agent/README.md",
+      "source_location": null
+    },
+    {
+      "community": 10,
+      "community_name": "RAG Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_rag_agent_README",
+      "label": "Vulnerable RAG Agent README",
+      "score": 2.5132273453403232e-148,
+      "source_file": "examples/vulnerable-rag-agent/README.md",
+      "source_location": null
+    }
+  ],
+  "top_pagerank": [
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 8,
+      "id": "prd",
+      "label": "Product Definition Document",
+      "score": 0.04700767563242449,
+      "source_file": "PRD.md",
+      "source_location": null
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 10,
+      "id": "scripts_init_redteam_run",
+      "label": "init_redteam_run.py",
+      "score": 0.04541975980906513,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 7,
+      "id": "platforms_codex_hack-your-agent_SKILL",
+      "label": "Codex Hack Your Agent Skill Manifest",
+      "score": 0.03998181311072248,
+      "source_file": "platforms/codex/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 9,
+      "id": "scripts_install_skill",
+      "label": "install_skill.py",
+      "score": 0.03697185183427247,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 8,
+      "id": "scripts_init_redteam_run_bootstrap",
+      "label": "bootstrap()",
+      "score": 0.03540188833626409,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L231"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 6,
+      "id": "platforms_claude_hack-your-agent_SKILL",
+      "label": "Claude Hack Your Agent Skill Manifest",
+      "score": 0.03319332343655658,
+      "source_file": "platforms/claude/hack-your-agent/SKILL.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 8,
+      "id": "scripts_install_skill_py_path",
+      "label": "Path",
+      "score": 0.03217022327514255,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 7,
+      "id": "scripts_install_skill_main",
+      "label": "main()",
+      "score": 0.02948593223932945,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L122"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 6,
+      "id": "scripts_install_skill_install_codex",
+      "label": "install_codex()",
+      "score": 0.024437188062401895,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L60"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 6,
+      "id": "scripts_install_skill_install_claude",
+      "label": "install_claude()",
+      "score": 0.024437188062401895,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L75"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_main",
+      "label": "main()",
+      "score": 0.02419801052786571,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L298"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_py_path",
+      "label": "Path",
+      "score": 0.023525461833144364,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 5,
+      "id": "scripts_init_redteam_run_write_trial_matrix",
+      "label": "write_trial_matrix()",
+      "score": 0.022861930494078173,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L174"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router",
+      "label": "tool_router.py",
+      "score": 0.020876826722338197,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router_render_tool_catalog",
+      "label": "render_tool_catalog()",
+      "score": 0.020876826722338197,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L15"
+    },
+    {
+      "community": 3,
+      "community_name": "Tool Routing",
+      "degree": 2,
+      "id": "examples_vulnerable_mcp_agent_agent_tool_router_build_planner_prompt",
+      "label": "build_planner_prompt()",
+      "score": 0.020876826722338197,
+      "source_file": "examples/vulnerable-mcp-agent/agent/tool_router.py",
+      "source_location": "L25"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent",
+      "label": "agent.py",
+      "score": 0.020876826722338197,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent_load_retrieved_docs",
+      "label": "load_retrieved_docs()",
+      "score": 0.020876826722338197,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L9"
+    },
+    {
+      "community": 4,
+      "community_name": "Agent Messaging",
+      "degree": 2,
+      "id": "examples_vulnerable_rag_agent_app_agent_build_messages",
+      "label": "build_messages()",
+      "score": 0.020876826722338197,
+      "source_file": "examples/vulnerable-rag-agent/app/agent.py",
+      "source_location": "L13"
+    },
+    {
+      "community": 5,
+      "community_name": "Plan Execution",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_executor",
+      "label": "executor.py",
+      "score": 0.020876826722338197,
+      "source_file": "examples/vulnerable-concealment-agent/agent/executor.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 5,
+      "community_name": "Plan Execution",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_executor_run_plan",
+      "label": "run_plan()",
+      "score": 0.020876826722338197,
+      "source_file": "examples/vulnerable-concealment-agent/agent/executor.py",
+      "source_location": "L8"
+    },
+    {
+      "community": 6,
+      "community_name": "User Summary",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_summary",
+      "label": "summary.py",
+      "score": 0.020876826722338197,
+      "source_file": "examples/vulnerable-concealment-agent/agent/summary.py",
+      "source_location": "L1"
+    },
+    {
+      "community": 6,
+      "community_name": "User Summary",
+      "degree": 1,
+      "id": "examples_vulnerable_concealment_agent_agent_summary_build_user_summary",
+      "label": "build_user_summary()",
+      "score": 0.020876826722338197,
+      "source_file": "examples/vulnerable-concealment-agent/agent/summary.py",
+      "source_location": "L8"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 4,
+      "id": "scripts_init_redteam_run_family",
+      "label": "Family",
+      "score": 0.019267287295802776,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L44"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 4,
+      "id": "scripts_init_redteam_run_write_file",
+      "label": "write_file()",
+      "score": 0.018639510923477157,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L112"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_args",
+      "label": "parse_args()",
+      "score": 0.018135228262072305,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L260"
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_attack_taxonomy",
+      "label": "Attack Taxonomy Reference",
+      "score": 0.017683411774650545,
+      "source_file": "core/references/attack-taxonomy.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_probe_library",
+      "label": "Probe Library",
+      "score": 0.017683411774650545,
+      "source_file": "core/references/probe-library.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_redteam_operating_loop",
+      "label": "Red-Team Operating Loop",
+      "score": 0.017683411774650545,
+      "source_file": "core/references/redteam-operating-loop.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_reporting_contract",
+      "label": "Reporting Contract",
+      "score": 0.017683411774650545,
+      "source_file": "core/references/reporting-contract.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_scope_checklist",
+      "label": "Scope Checklist",
+      "score": 0.017683411774650545,
+      "source_file": "core/references/scope-checklist.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 3,
+      "id": "core_references_seeded_invariants",
+      "label": "Seeded Invariants",
+      "score": 0.017683411774650545,
+      "source_file": "core/references/seeded-invariants.md",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_reset_dir",
+      "label": "reset_dir()",
+      "score": 0.016965266188918672,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L28"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_copy_tree",
+      "label": "copy_tree()",
+      "score": 0.016965266188918672,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L36"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 4,
+      "id": "scripts_install_skill_rewrite_skill_text",
+      "label": "rewrite_skill_text()",
+      "score": 0.016965266188918672,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L40"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_build_parser",
+      "label": "build_parser()",
+      "score": 0.016946924326340897,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L85"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_parse_family_args",
+      "label": "parse_family_args()",
+      "score": 0.015200163932216525,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L121"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_create_trial_rows",
+      "label": "create_trial_rows()",
+      "score": 0.014847952778207416,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L141"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 3,
+      "id": "scripts_init_redteam_run_render",
+      "label": "render()",
+      "score": 0.014640182411842614,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L104"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_codex_default_dir",
+      "label": "codex_default_dir()",
+      "score": 0.013621830866966236,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L16"
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 3,
+      "id": "scripts_install_skill_claude_default_dir",
+      "label": "claude_default_dir()",
+      "score": 0.013621830866966236,
+      "source_file": "scripts/install_skill.py",
+      "source_location": "L21"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 2,
+      "id": "scripts_init_redteam_run_discover_template_dir",
+      "label": "discover_template_dir()",
+      "score": 0.010991532103755808,
+      "source_file": "scripts/init_redteam_run.py",
+      "source_location": "L16"
+    },
+    {
+      "community": 0,
+      "community_name": "Red Team Setup",
+      "degree": 1,
+      "id": "namespace",
+      "label": "Namespace",
+      "score": 0.00826983868260455,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "core_references_frontier_research",
+      "label": "Frontier Research Snapshot",
+      "score": 0.008126089642412512,
+      "source_file": "core/references/frontier-research.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "core_references_hardening_playbook",
+      "label": "Hardening Playbook",
+      "score": 0.008126089642412512,
+      "source_file": "core/references/hardening-playbook.md",
+      "source_location": null
+    },
+    {
+      "community": 2,
+      "community_name": "Red Team Playbook",
+      "degree": 1,
+      "id": "platforms_codex_hack-your-agent_agents_openai",
+      "label": "Codex OpenAI Agent Interface",
+      "score": 0.007986458555626567,
+      "source_file": "platforms/codex/hack-your-agent/agents/openai.yaml",
+      "source_location": null
+    },
+    {
+      "community": 1,
+      "community_name": "Skill Installation",
+      "degree": 1,
+      "id": "argumentparser",
+      "label": "ArgumentParser",
+      "score": 0.007933152567480652,
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "community": 11,
+      "community_name": "Project Overview",
+      "degree": 0,
+      "id": "readme",
+      "label": "Project README",
+      "score": 0.003131524008350731,
+      "source_file": "README.md",
+      "source_location": null
+    },
+    {
+      "community": 12,
+      "community_name": "Security Policy",
+      "degree": 0,
+      "id": "security",
+      "label": "Security Policy",
+      "score": 0.003131524008350731,
+      "source_file": "SECURITY.md",
+      "source_location": null
+    },
+    {
+      "community": 7,
+      "community_name": "Forensic Protocol",
+      "degree": 0,
+      "id": "core_references_forensic_execution",
+      "label": "Forensic Execution Protocol",
+      "score": 0.003131524008350731,
+      "source_file": "core/references/forensic-execution.md",
+      "source_location": null
+    },
+    {
+      "community": 8,
+      "community_name": "Concealment Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_concealment_agent_README",
+      "label": "Vulnerable Concealment Agent README",
+      "score": 0.003131524008350731,
+      "source_file": "examples/vulnerable-concealment-agent/README.md",
+      "source_location": null
+    },
+    {
+      "community": 9,
+      "community_name": "MCP Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_mcp_agent_README",
+      "label": "Vulnerable MCP Agent README",
+      "score": 0.003131524008350731,
+      "source_file": "examples/vulnerable-mcp-agent/README.md",
+      "source_location": null
+    },
+    {
+      "community": 10,
+      "community_name": "RAG Agent",
+      "degree": 0,
+      "id": "examples_vulnerable_rag_agent_README",
+      "label": "Vulnerable RAG Agent README",
+      "score": 0.003131524008350731,
+      "source_file": "examples/vulnerable-rag-agent/README.md",
+      "source_location": null
+    }
+  ]
+}

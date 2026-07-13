@@ -1,0 +1,66 @@
+{
+  "applies_to": "observatory-vNext before Phase 8 release approval",
+  "baseline_gate_failures": [
+    "critical_security_or_authority_failures=1",
+    "strict behavioral proof 40% below 80%",
+    "runtime enforcement 40% below 80%",
+    "graph utilization 60% below 80%",
+    "schema/runtime enforcement paths=0",
+    "live Quorum scenarios=0",
+    "observed samples=5 below 10 and not split cold/warm"
+  ],
+  "baseline_gate_passed": false,
+  "generated_at": "2026-07-13T11:00:43+00:00",
+  "mandatory": {
+    "accepted_integration_edges": {
+      "condition": "all have at least two evidence references and review state",
+      "current": 14,
+      "minimum": 14
+    },
+    "behavioral_proof_score_percent": {
+      "current": 40.0,
+      "minimum": 80
+    },
+    "critical_security_or_authority_failures": {
+      "current": 1,
+      "maximum": 0
+    },
+    "graph_utilization_score_percent": {
+      "current": 60,
+      "minimum": 80
+    },
+    "live_quorum_mandatory_scenarios": {
+      "condition": "100% mandatory invariant pass; no unresolved critical dissent",
+      "current": 0,
+      "minimum": 10
+    },
+    "observed_usage_samples": {
+      "condition": "separate cold-start and warm-cache samples",
+      "current": 5,
+      "minimum": 10
+    },
+    "runtime_enforcement_score_percent": {
+      "current": 40,
+      "minimum": 80
+    },
+    "schema_to_verifier_or_runtime_enforcement_paths": {
+      "current": 0,
+      "minimum": 1
+    },
+    "static_contract_coverage_percent": {
+      "current": 100,
+      "minimum": 100
+    },
+    "unresolved_true_plugin_eval_errors": {
+      "current": 0,
+      "maximum": 0
+    }
+  },
+  "release_controls": [
+    "No merge without explicit user approval.",
+    "No deployment or runtime replacement without explicit user approval.",
+    "Static token estimates alone cannot justify destructive skill rewrites.",
+    "All behavioral completion claims require fresh live evidence."
+  ],
+  "updated_at": "2026-07-13T11:38:49+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "agnix_version": "0.37.5",
+  "architecture_branch": "feat/observatory-vnext-evidence-architecture",
+  "authorization": {
+    "deploy": false,
+    "merge": false,
+    "phases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "replace_architecture": false
+  },
+  "branch": "main",
+  "captured_at": "2026-07-13T10:20:01+00:00",
+  "commit": "856d29b9a0c7bce0f8acc447a373cebc63e09844",
+  "environment_dependencies": [
+    {
+      "classification": "validator dependency, not architecture change",
+      "installed_during_phase": 0,
+      "name": "shellcheck",
+      "reason": "required by scripts/lint-shell.sh"
+    }
+  ],
+  "graph_report_sha256": "f100eb0ca6c2b2ba6deffc483e410a27705fcf14c3247933996aced806bb87df",
+  "graph_sha256": "f14bf789d8d023abf93b08c092893ec24a1e1ab00d8966a19df452b467bbce6c",
+  "graphify_version": "0.9.13",
+  "proof_classes": [
+    "graph_structure",
+    "static_compliance",
+    "implementation_tests",
+    "behavioral_evaluation",
+    "adversarial_security",
+    "permission_enforcement"
+  ],
+  "tag": "v0.2.0"
+}

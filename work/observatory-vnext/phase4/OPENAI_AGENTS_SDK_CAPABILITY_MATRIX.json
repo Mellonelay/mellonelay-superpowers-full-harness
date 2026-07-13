@@ -1,0 +1,52 @@
+{
+  "capabilities": [
+    {
+      "fit": "high",
+      "primitive": "Agent.as_tool()",
+      "role": "bounded specialist invocation while manager retains control"
+    },
+    {
+      "fit": "conditional",
+      "primitive": "handoffs",
+      "role": "explicit conversational authority transfer only"
+    },
+    {
+      "fit": "medium",
+      "primitive": "InputGuardrail / OutputGuardrail",
+      "role": "run-boundary policy checks, not durable workflow authorization"
+    },
+    {
+      "fit": "high",
+      "primitive": "tool_input_guardrail / tool_output_guardrail",
+      "role": "narrow tool data-flow validation"
+    },
+    {
+      "fit": "medium",
+      "primitive": "SessionABC",
+      "role": "conversation persistence only; separate mission/workflow store required"
+    },
+    {
+      "fit": "high",
+      "primitive": "RunHooks / AgentHooks",
+      "role": "emit lifecycle events and usage into external audit sink"
+    },
+    {
+      "fit": "high",
+      "primitive": "trace() and span APIs",
+      "role": "execution provenance and correlation identifiers"
+    },
+    {
+      "fit": "high",
+      "primitive": "custom trace processor",
+      "role": "export traces into durable evidence infrastructure"
+    },
+    {
+      "fit": "high",
+      "primitive": "Pydantic output_type / structured outputs",
+      "role": "typed proposals and observations, followed by independent verification"
+    }
+  ],
+  "generated_at": "2026-07-13T10:55:36+00:00",
+  "sdk": "openai-agents-python",
+  "version": "0.7.0"
+}

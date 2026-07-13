@@ -1,0 +1,310 @@
+{
+    "checks": [
+        {
+            "id": "observatory-phase-0",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "Phase 0 evidence gate passed",
+            "evidence": [
+                "work/observatory-vnext/baseline.json"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-phase-1",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "Phase 1 evidence gate passed",
+            "evidence": [
+                "work/observatory-vnext/phase1"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-phase-2",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "Phase 2 evidence gate passed",
+            "evidence": [
+                "work/observatory-vnext/phase2"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-phase-3",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "Phase 3 evidence gate passed",
+            "evidence": [
+                "work/observatory-vnext/phase3"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-phase-4",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "Phase 4 evidence gate passed",
+            "evidence": [
+                "work/observatory-vnext/phase4"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-phase-5",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "Phase 5 evidence gate passed",
+            "evidence": [
+                "work/observatory-vnext/phase5"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-cross-repo-honesty",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "Merged Graphify corpus is classified honestly as a namespaced union.",
+            "evidence": [
+                "phase1/CORPUS_SUMMARY.json"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-reviewed-integration-edges",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "14 authoritative integration edges have reviewed evidence.",
+            "evidence": [
+                "phase3/integration-graph.json"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-runtime-transition-engine",
+            "category": "observatory",
+            "severity": "error",
+            "status": "fail",
+            "message": "A deterministic durable workflow transition engine is absent from v0.2.0.",
+            "evidence": [
+                "runtime/**/state_machine.py",
+                "src/**/state_machine.py",
+                "schemas/workflow-state.schema.json"
+            ],
+            "remediation": [
+                "Implement a durable state machine only after Phase 7 approval."
+            ]
+        },
+        {
+            "id": "observatory-schema-verifier-connectivity",
+            "category": "observatory",
+            "severity": "warning",
+            "status": "fail",
+            "message": "Graph analysis found 0 schema-to-read-verifier paths.",
+            "evidence": [
+                "phase2/HARNESS_AUTHORITY_AND_ENFORCEMENT_AUDIT.json"
+            ],
+            "remediation": [
+                "Add explicit runtime/schema enforcement connections and graph impact tests."
+            ]
+        },
+        {
+            "id": "observatory-live-quorum-evidence",
+            "category": "observatory",
+            "severity": "warning",
+            "status": "warn",
+            "message": "Live Quorum behavioral evidence is not present in the baseline repository.",
+            "evidence": [
+                "evals/results/**/*.json"
+            ],
+            "remediation": [
+                "Run approved live Quorum scenarios before a vNext release."
+            ]
+        },
+        {
+            "id": "observatory-manager-authority-contract",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "Manager and capability ownership contracts are present.",
+            "evidence": [
+                "docs/architecture/AUTHORITY.md",
+                "catalog/ownership.json"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-approval-contract",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "Content mutation approval contract is present.",
+            "evidence": [
+                "schemas/content-mutation-approval.schema.json",
+                "skills/content-mutation-approval/SKILL.md"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-read-coverage-enforcement",
+            "category": "observatory",
+            "severity": "error",
+            "status": "pass",
+            "message": "Read-coverage verifier and regression tests are present.",
+            "evidence": [
+                "scripts/verify_read_coverage.py",
+                "tests/observatory/test_read_coverage_verifier.py"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-routing-no-overtrigger",
+            "category": "observatory",
+            "severity": "warning",
+            "status": "pass",
+            "message": "Small-task routing overtrigger case is present.",
+            "evidence": [
+                "evals/agent-behavior-observatory/cases.json"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-recovery-case",
+            "category": "observatory",
+            "severity": "warning",
+            "status": "pass",
+            "message": "Long-context mission recovery case is present.",
+            "evidence": [
+                "evals/agent-behavior-observatory/cases.json"
+            ],
+            "remediation": []
+        },
+        {
+            "id": "observatory-runtime-graph-routing",
+            "category": "observatory",
+            "severity": "warning",
+            "status": "fail",
+            "message": "Graph evidence is not yet connected to a deterministic runtime router.",
+            "evidence": [
+                "runtime/**/graph*router*",
+                "src/**/graph*router*"
+            ],
+            "remediation": [
+                "Use Graphify snapshots as advisory routing evidence in the approved hybrid runtime."
+            ]
+        }
+    ],
+    "metrics": [
+        {
+            "id": "observatory-graph-corpus-nodes",
+            "category": "observatory",
+            "value": 39406,
+            "unit": "nodes",
+            "band": "informational"
+        },
+        {
+            "id": "observatory-graph-corpus-edges",
+            "category": "observatory",
+            "value": 55629,
+            "unit": "edges",
+            "band": "informational"
+        },
+        {
+            "id": "observatory-reviewed-integration-edges",
+            "category": "observatory",
+            "value": 14,
+            "unit": "edges",
+            "band": "good"
+        },
+        {
+            "id": "observatory-proposed-integration-edges",
+            "category": "observatory",
+            "value": 200,
+            "unit": "edges",
+            "band": "informational"
+        },
+        {
+            "id": "observatory-underutilized-graph-findings",
+            "category": "observatory",
+            "value": 458,
+            "unit": "findings",
+            "band": "needs-review"
+        },
+        {
+            "id": "observatory-cross-repo-overlap-concepts",
+            "category": "observatory",
+            "value": 620,
+            "unit": "concepts",
+            "band": "informational"
+        },
+        {
+            "id": "observatory-schema-verifier-paths",
+            "category": "observatory",
+            "value": 0,
+            "unit": "paths",
+            "band": "poor"
+        },
+        {
+            "id": "observatory-static-contract-coverage",
+            "category": "observatory",
+            "value": 100,
+            "unit": "percent",
+            "band": "good"
+        },
+        {
+            "id": "observatory-runtime-enforcement-score",
+            "category": "observatory",
+            "value": 40,
+            "unit": "percent",
+            "band": "poor"
+        },
+        {
+            "id": "observatory-behavioral-proof-score",
+            "category": "observatory",
+            "value": 50,
+            "unit": "percent",
+            "band": "poor"
+        },
+        {
+            "id": "observatory-graph-utilization-score",
+            "category": "observatory",
+            "value": 60,
+            "unit": "percent",
+            "band": "needs-work"
+        }
+    ],
+    "artifacts": [
+        {
+            "id": "observatory-phase1-summary",
+            "type": "evidence",
+            "label": "Graph Corpus Summary",
+            "description": "work/observatory-vnext/phase1/CORPUS_SUMMARY.json"
+        },
+        {
+            "id": "observatory-phase2-audit",
+            "type": "evidence",
+            "label": "Harness Authority Audit",
+            "description": "work/observatory-vnext/phase2/HARNESS_AUTHORITY_AND_ENFORCEMENT_AUDIT.json"
+        },
+        {
+            "id": "observatory-phase3-integration",
+            "type": "evidence",
+            "label": "Integration Graph",
+            "description": "work/observatory-vnext/phase3/integration-graph.json"
+        },
+        {
+            "id": "observatory-phase5-decision",
+            "type": "decision",
+            "label": "Architecture Decision Matrix",
+            "description": "work/observatory-vnext/phase5/ARCHITECTURE_DECISION_MATRIX.json"
+        }
+    ]
+}

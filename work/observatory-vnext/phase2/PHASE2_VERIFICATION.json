@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "authority_audit_present": true,
+    "bridge_analysis_present": true,
+    "centrality_present": true,
+    "community_analysis_present": true,
+    "cross_repo_overlap_computed": true,
+    "seven_analyses": true,
+    "unused_evidence_ranked": true
+  },
+  "generated_at": "2026-07-13T10:51:39+00:00",
+  "metrics": {
+    "overlap_concepts": 620,
+    "schema_verifier_paths": 0,
+    "unused_findings": 458
+  },
+  "passed": true
+}

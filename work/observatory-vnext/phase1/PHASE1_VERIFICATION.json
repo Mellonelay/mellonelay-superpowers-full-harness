@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "all_graph_hashes_present": true,
+    "artifact_count_positive": true,
+    "merged_graph_classified": true,
+    "seven_canonical_graphs": true,
+    "structural_semantic_separated": true,
+    "zero_dangling_in_canonical": true
+  },
+  "generated_at": "2026-07-13T10:26:51+00:00",
+  "passed": true
+}

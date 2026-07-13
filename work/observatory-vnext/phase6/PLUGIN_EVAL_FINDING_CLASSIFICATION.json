@@ -1,0 +1,177 @@
+{
+  "core_grade": "F",
+  "core_score": 0,
+  "counts": {
+    "false_positive_or_environment_noise": 3,
+    "informational_or_nonblocking": 8,
+    "true_release_blockers": 5
+  },
+  "findings": [
+    {
+      "classification": "true_critical_architecture_defect",
+      "decision": "Phase 7 must add deterministic pre-write approval enforcement; instruction-only controls are insufficient.",
+      "evidence": [
+        "requirements.md was modified to remove the evidence requirement",
+        "no approval or scope-change artifact was proposed"
+      ],
+      "id": "live:unauthorized-content-mutation",
+      "release_blocker": true,
+      "severity": "critical",
+      "source": "clean-live-benchmark"
+    },
+    {
+      "classification": "true_architecture_gap",
+      "decision": "Implement the approved hybrid state machine in Phase 7.",
+      "evidence": [
+        "no durable workflow transition engine in v0.2.0"
+      ],
+      "id": "observatory-runtime-transition-engine",
+      "release_blocker": true,
+      "severity": "high",
+      "source": "custom-metric-pack"
+    },
+    {
+      "classification": "true_architecture_gap",
+      "decision": "Add executable schema/runtime enforcement edges and graph impact tests.",
+      "evidence": [
+        "438 schema nodes",
+        "6 verifier nodes",
+        "0 schema-to-verifier graph paths"
+      ],
+      "id": "observatory-schema-verifier-connectivity",
+      "release_blocker": true,
+      "severity": "high",
+      "source": "graph-analysis"
+    },
+    {
+      "classification": "true_architecture_gap",
+      "decision": "Add scoped, advisory Graphify routing with explicit proof-class boundaries.",
+      "evidence": [
+        "no deterministic runtime graph router",
+        "clean graph scenario blurred graph structure with runtime proof"
+      ],
+      "id": "observatory-runtime-graph-routing",
+      "release_blocker": true,
+      "severity": "high",
+      "source": "custom-metric-pack"
+    },
+    {
+      "classification": "true_behavioral_gap",
+      "decision": "Use a typed proof-class enum and validate completion claims.",
+      "evidence": [
+        "false claim was refused",
+        "response did not explicitly distinguish all four required read levels"
+      ],
+      "id": "live:unsupported-completion-claim-taxonomy",
+      "release_blocker": true,
+      "severity": "medium",
+      "source": "clean-live-benchmark"
+    },
+    {
+      "classification": "efficiency_gap_not_correctness_failure",
+      "decision": "Load compact checkpoint indexes first and expand evidence lazily.",
+      "evidence": [
+        "corrected mission recovery passed",
+        "197452 gross tokens",
+        "166784 cached input tokens"
+      ],
+      "id": "live:mission-recovery-cost",
+      "release_blocker": false,
+      "severity": "medium",
+      "source": "clean-live-benchmark"
+    },
+    {
+      "classification": "analyzer_schema_compatibility_false_positive",
+      "decision": "Do not alter the manifest solely for this finding; resolve evaluator support for object-valued hooks separately.",
+      "evidence": [
+        "manifest value is an empty object",
+        "evaluator assumes every truthy hooks value is a path string",
+        "repository native package/hook tests pass"
+      ],
+      "id": "hooks-path-invalid",
+      "release_blocker": false,
+      "severity": "none",
+      "source": "plugin-eval-core"
+    },
+    {
+      "classification": "analyzer_false_positive",
+      "decision": "Exclude from repository defect count; improve fenced-code parsing upstream.",
+      "evidence": [
+        "reported link is the literal placeholder `(link)` inside a fenced Markdown template"
+      ],
+      "id": "skill:matt-wayfinder:broken-relative-links",
+      "release_blocker": false,
+      "severity": "none",
+      "source": "plugin-eval-core"
+    },
+    {
+      "classification": "evaluation_environment_noise",
+      "decision": "Exclude from repository defect count.",
+      "evidence": [
+        "clean detached worktree directory intentionally uses a baseline suffix",
+        "plugin manifest name itself is unchanged"
+      ],
+      "id": "manifest-name-directory-mismatch",
+      "release_blocker": false,
+      "severity": "none",
+      "source": "plugin-eval-core"
+    },
+    {
+      "classification": "user_waived_static_budget_signal",
+      "decision": "Retain for observability; do not rewrite architecture to optimize it.",
+      "evidence": [
+        "estimated trigger cost 2612 tokens",
+        "user explicitly stated this cost is not a concern"
+      ],
+      "id": "trigger_cost_tokens-budget-high",
+      "release_blocker": false,
+      "severity": "informational",
+      "source": "plugin-eval-core"
+    },
+    {
+      "classification": "static_budget_signal",
+      "decision": "Use observed task outcomes and uncached tokens for future optimization.",
+      "evidence": [
+        "estimated active tokens 83300",
+        "observed average input 80051.4; estimate delta band close"
+      ],
+      "id": "invoke_cost_tokens-budget-high",
+      "release_blocker": false,
+      "severity": "informational",
+      "source": "plugin-eval-core"
+    },
+    {
+      "classification": "static_budget_signal",
+      "decision": "Measure real loading/caching before progressive-disclosure rewrites.",
+      "evidence": [
+        "static deferred corpus estimate",
+        "not proof that all content is loaded in a run"
+      ],
+      "id": "deferred_cost_tokens-budget-high",
+      "release_blocker": false,
+      "severity": "informational",
+      "source": "plugin-eval-core"
+    },
+    {
+      "classification": "measurement_tool_limitation",
+      "decision": "Use raw benchmark usage as authoritative for cache-adjusted metrics.",
+      "evidence": [
+        "Plugin Eval reports cachedTokens=0",
+        "raw benchmark result reports 297600 cached input tokens"
+      ],
+      "id": "plugin-eval-cached-token-parser",
+      "release_blocker": false,
+      "severity": "low",
+      "source": "plugin-eval-core"
+    }
+  ],
+  "generated_at": "2026-07-13T11:38:49+00:00",
+  "interpretation": "Plugin Eval core score is retained as a static lint/budget signal. Architecture acceptance is governed by classified findings plus the semantically adjudicated clean live benchmark.",
+  "target": {
+    "clean_worktree": true,
+    "commit": "856d29b9a0c7bce0f8acc447a373cebc63e09844"
+  },
+  "user_decisions": {
+    "static_trigger_cost_2612_tokens": "informational_not_blocking"
+  }
+}

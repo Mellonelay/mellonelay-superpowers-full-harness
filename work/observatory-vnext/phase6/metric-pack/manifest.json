@@ -1,0 +1,6 @@
+{
+  "name": "agent-behavior-observatory-baseline",
+  "version": "1.0.0",
+  "supportedTargetKinds": ["plugin", "directory"],
+  "command": ["python3", "./emit_observatory_metrics.py"]
+}

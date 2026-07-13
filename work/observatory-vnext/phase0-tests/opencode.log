@@ -1,0 +1,29 @@
+========================================
+ OpenCode Plugin Test Suite
+========================================
+
+Repository: /root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness
+Test time: Mon Jul 13 10:20:31 UTC 2026
+
+----------------------------------------
+Running: test-plugin-loading.sh
+----------------------------------------
+  [PASS] (0s)
+
+----------------------------------------
+Running: test-bootstrap-caching.sh
+----------------------------------------
+  [PASS] (1s)
+
+========================================
+ Test Results Summary
+========================================
+
+  Passed:  2
+  Failed:  0
+  Skipped: 0
+
+Note: Integration tests were not run.
+Use --integration flag to run tests that require OpenCode.
+
+STATUS: PASSED

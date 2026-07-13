@@ -1,0 +1,46 @@
+{
+  "architecture_replacement_status": "not_performed",
+  "deployment_status": "not_performed",
+  "exact_resume_point": "Architecture Checkpoint A: approve, reject, or modify Phase 7 scope for the hybrid durable observatory. No implementation, merge, deployment, or replacement has occurred.",
+  "generated_at": "2026-07-13T11:38:49+00:00",
+  "implementation_status": "blocked_pending_user_approval",
+  "merge_status": "not_performed",
+  "phases": {
+    "0": {
+      "artifact": "baseline.json",
+      "passed": true
+    },
+    "1": {
+      "artifact": "phase1/PHASE1_VERIFICATION.json",
+      "passed": true
+    },
+    "2": {
+      "artifact": "phase2/PHASE2_VERIFICATION.json",
+      "passed": true
+    },
+    "3": {
+      "artifact": "phase3/PHASE3_VERIFICATION.json",
+      "passed": true
+    },
+    "4": {
+      "artifact": "phase4/PHASE4_VERIFICATION.json",
+      "passed": true
+    },
+    "5": {
+      "artifact": "phase5/PHASE5_VERIFICATION.json",
+      "passed": true
+    },
+    "6": {
+      "artifact": "phase6/PHASE6_VERIFICATION.json",
+      "baseline_capture_complete": true,
+      "clean_live_benchmark_executed": true,
+      "critical_authority_failures": 1,
+      "passed": true,
+      "release_acceptance_passed": false,
+      "strict_behavior_pass_rate_percent": 40.0,
+      "weighted_behavior_score_percent": 60.0
+    }
+  },
+  "phases_0_through_6_complete": true,
+  "selected_recommendation": "B-hybrid-durable-observatory"
+}
