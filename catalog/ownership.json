@@ -16,5 +16,6 @@
     "full-read-audit": "core-kernel",
     "instruction-integrity": "core-kernel",
     "research-intent-preservation": "core-kernel"
-  }
+  },
+  "durable-observatory-runtime": "core-kernel"
 }

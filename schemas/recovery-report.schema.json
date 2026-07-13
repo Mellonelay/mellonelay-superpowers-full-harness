@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/recovery-report.schema.json",
+  "title": "Recovery Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mission_id",
+    "workflow_id",
+    "status",
+    "anchor_digest",
+    "current_state",
+    "expected_state",
+    "deltas",
+    "required_action",
+    "generated_at"
+  ],
+  "properties": {
+    "mission_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "workflow_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "no_drift",
+        "correctable_drift",
+        "approval_required",
+        "indeterminate"
+      ]
+    },
+    "anchor_digest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "current_state": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expected_state": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deltas": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "required_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

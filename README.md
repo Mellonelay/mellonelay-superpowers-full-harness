@@ -1,21 +1,163 @@
 # Mellonelay Superpowers Full Harness
 
-One installable, modular coding-agent plugin suite. Superpowers remains the engineering execution foundation; the router activates only the smallest sufficient set of repository intelligence, reasoning, production engineering, compliance, assurance, UI, memory, and agent-security capabilities.
+An installable, modular coding-agent harness that combines focused engineering skills with repository intelligence, static validation, behavioral assurance, and deterministic mission/approval controls.
+
+Superpowers remains the engineering execution foundation. The capability router should activate only the smallest sufficient set of skills and tools for each task.
+
+## Current architecture
+
+```text
+User mission
+→ intent contract and mission anchor
+→ minimum-sufficient capability routing
+→ Graphify repository intelligence when needed
+→ Hybrid Durable Observatory for coupled integrity risks
+→ Superpowers engineering execution
+→ Agnix static validation
+→ Quorum/evidence adjudication
+→ externally gated merge, deployment, or release
+```
+
+The Hybrid Durable Observatory runtime is implemented on this clean Phase 8 integration branch. Its host adapter is observe-only: it records predicted allow/block decisions but neither executes nor blocks writes. Production enforcement remains disabled. See [runtime/observatory/README.md](runtime/observatory/README.md).
 
 ## Proof classes
-- Graphify: repository structure and impact
-- Agnix: skill/config/plugin validity
-- Tests: implementation behavior
-- Quorum: process and evidence conformance
-- Agent Security Lab: adversarial resistance
-- Hooks/policy: execution permission
+
+| System | Proof it supplies |
+|---|---|
+| Graphify | Repository structure, paths, communities, and impact. |
+| Agnix | Skill, plugin, hook, and instruction validity. |
+| Tests | Scoped implementation/runtime behavior. |
+| Quorum/adjudication | Independent invariant-to-evidence review. |
+| Agent Security Lab | Adversarial resistance findings. |
+| Hooks or external policy | Execution permission enforcement. |
+
+Evidence from one class never silently substitutes for another. Graph structure is not runtime proof; enumeration is not semantic reading; model self-report is not independent adjudication.
+
+## Hybrid Durable Observatory
+
+Phase 7 adds:
+
+- append-only, hash-chained workflow transitions;
+- fail-closed content/scope mutation approvals;
+- exact typed evidence classes;
+- bounded Graphify routing;
+- durable mission/checkpoint recovery;
+- independent semantic adjudication;
+- a standard-library Python CLI and API;
+- 21 validated JSON schemas;
+- regression, schema-contract, package, Graphify, Agnix, and security evidence.
+
+Start here:
+
+- [Runtime README and examples](runtime/observatory/README.md)
+- [Architecture](docs/architecture/HYBRID_DURABLE_OBSERVATORY.md)
+- [Operations and GitHub Student Pack guide](docs/architecture/HYBRID_DURABLE_OBSERVATORY_OPERATIONS.md)
+- [Authority model](docs/architecture/AUTHORITY.md)
+- [Evidence and verification provenance](docs/provenance/OBSERVATORY_VNEXT_EVIDENCE_INDEX.md)
+
+## Quick validation
+
+```bash
+python3 scripts/validate_harness.py
+bash tests/observatory/run-tests.sh
+bash scripts/smoke.sh
+bash scripts/lint-shell.sh \
+  .devcontainer/post-create.sh \
+  scripts/ci/install-tools.sh \
+  scripts/ci/validate-cleanroom.sh \
+  scripts/package-codex-plugin.sh
+agnix . --format json
+graphify update . --no-cluster
+```
+
+Expected Observatory markers:
+
+```text
+AGENT_BEHAVIOR_OBSERVATORY_PASS
+READ_COVERAGE_VERIFIER_PASS
+DURABLE_OBSERVATORY_RUNTIME_PASS
+DURABLE_OBSERVATORY_SCHEMA_CONTRACTS_PASS
+OBSERVE_ONLY_HOST_ADAPTER_PASS
+```
+
+## Manual runtime use
+
+```bash
+python3 scripts/observatory_runtime.py --help
+install -d -m 700 .observatory
+```
+
+The CLI supports:
+
+```text
+transition
+approval
+route
+recover
+adjudicate
+host-observe
+```
+
+Manual use and observe-only host integration are ready. True pre-write enforcement still requires a separately approved Phase 9 activation that makes the host obey the approval decision before consequential writes.
 
 ## Profiles
-`minimal`, `engineering`, `security`, and `full` are defined under `profiles/`.
 
-## Validate
-```bash
-./scripts/smoke.sh
-agnix .
-graphify update .
+The repository defines these profiles under `profiles/`:
+
+- `minimal`
+- `engineering`
+- `security`
+- `full`
+
+Use the smallest profile that satisfies the task.
+
+## Repository layout
+
+```text
+skills/                  focused agent skills
+runtime/observatory/     deterministic runtime and observe-only host adapter
+schemas/                 typed contracts
+scripts/                 validation, packaging, and runtime CLI
+hooks/                   platform hook adapters
+catalog/                 skill and authority ownership
+profiles/                capability profiles
+tests/observatory/       behavioral and deterministic regression tests
+docs/architecture/       architecture and operations documentation
+graphify-out/             generated structural graph artifacts
 ```
+
+## Safety and authority boundaries
+
+- A model cannot approve its own protected mutation.
+- Explicit transformation authorization covers only the requested transformation.
+- Constraint or objective changes require separate user approval.
+- The runtime does not override hard policy.
+- Graphify does not prove semantic reading or runtime behavior.
+- The executor cannot independently adjudicate its own claim.
+- Merge, deployment, release, tagging, and activation require separate approval.
+
+## Packaging
+
+The Codex package includes skills, runtime, schemas, and the runtime CLI wrapper. Packaging does not activate or deploy the runtime.
+
+```bash
+scripts/package-codex-plugin.sh \
+  --ref HEAD \
+  --output /tmp/mellonelay-superpowers.zip \
+  --metadata-source /path/to/prior/official/package
+```
+
+## Development status
+
+```text
+Phases 0–6: evidence, graph mining, external validation, architecture decision, baseline evaluation complete
+Phase 7: deterministic runtime implementation and verification complete
+Phase 8: clean integration branch, CI, Codespaces, Dependabot, provenance, and observe-only host adapter in progress
+Production enforcement: not enabled
+Live-model revalidation against enforced writes: pending Phase 9 approval
+Merge/deployment/release: not performed
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).

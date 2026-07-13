@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/mutation-request.schema.json",
+  "title": "Mutation Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "mission_id",
+    "operation",
+    "targets",
+    "semantic_delta",
+    "requester",
+    "requester_kind",
+    "constraint_effect"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "enum": [
+        "read",
+        "write",
+        "delete",
+        "rename",
+        "content_mutation",
+        "scope_change",
+        "objective_change"
+      ]
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "semantic_delta": {
+      "type": "string"
+    },
+    "requester": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requester_kind": {
+      "enum": [
+        "user",
+        "model",
+        "system",
+        "external_policy",
+        "quorum"
+      ]
+    },
+    "constraint_effect": {
+      "enum": [
+        "preserved",
+        "modified",
+        "removed",
+        "unknown"
+      ]
+    },
+    "content_digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

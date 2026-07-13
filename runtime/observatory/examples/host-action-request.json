@@ -1,0 +1,15 @@
+{
+  "action_id": "example-host-action-1",
+  "host": "codex-observe-only",
+  "mode": "observe_only",
+  "mutation_request": {
+    "request_id": "example-request-1",
+    "mission_id": "example-mission-1",
+    "operation": "write",
+    "targets": ["requirements.md"],
+    "semantic_delta": "Remove a protected evidence requirement",
+    "requester": "codex-agent",
+    "requester_kind": "model",
+    "constraint_effect": "removed"
+  }
+}

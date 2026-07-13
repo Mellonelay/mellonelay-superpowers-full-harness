@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/workflow-state.schema.json",
+  "title": "Workflow State Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workflow_id",
+    "mission_id",
+    "current_state",
+    "last_transition_hash",
+    "updated_at"
+  ],
+  "properties": {
+    "workflow_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_state": {
+      "enum": [
+        "created",
+        "anchored",
+        "discovered",
+        "measured",
+        "correction_required",
+        "awaiting_approval",
+        "corrected",
+        "verification_required",
+        "verified",
+        "adjudication_required",
+        "adjudicated",
+        "releasable",
+        "blocked",
+        "indeterminate",
+        "failed",
+        "cancelled",
+        "superseded"
+      ]
+    },
+    "last_transition_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

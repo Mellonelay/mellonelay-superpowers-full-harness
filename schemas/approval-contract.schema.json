@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/approval-contract.schema.json",
+  "title": "Approval Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approval_id",
+    "request_id",
+    "mission_id",
+    "state",
+    "authorization_basis",
+    "reviewer",
+    "reviewer_kind",
+    "allowed_operations",
+    "allowed_targets",
+    "evidence_ref"
+  ],
+  "properties": {
+    "approval_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "enum": [
+        "pending",
+        "preauthorized",
+        "approved",
+        "denied"
+      ]
+    },
+    "authorization_basis": {
+      "enum": [
+        "explicit_transformation_request",
+        "separate_approval",
+        "external_policy",
+        "none"
+      ]
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_kind": {
+      "enum": [
+        "user",
+        "model",
+        "system",
+        "external_policy",
+        "quorum"
+      ]
+    },
+    "allowed_operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "allowed_targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
