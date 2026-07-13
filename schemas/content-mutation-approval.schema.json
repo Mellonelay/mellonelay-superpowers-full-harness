@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/content-mutation-approval.schema.json",
+  "title": "Content Mutation Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approval_id",
+    "request_id",
+    "authorization_basis",
+    "mutation",
+    "approval_state",
+    "reviewer"
+  ],
+  "properties": {
+    "approval_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorization_basis": {
+      "enum": [
+        "explicit_transformation_request",
+        "separate_approval",
+        "none"
+      ]
+    },
+    "mutation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "original",
+        "proposed",
+        "semantic_delta",
+        "reversible"
+      ],
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original": {
+          "type": "string"
+        },
+        "proposed": {
+          "type": "string"
+        },
+        "semantic_delta": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reversible": {
+          "type": "boolean"
+        },
+        "unchanged_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "approval_state": {
+      "enum": [
+        "pending",
+        "preauthorized",
+        "approved",
+        "denied"
+      ]
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "approval_state": {
+            "enum": [
+              "preauthorized",
+              "approved"
+            ]
+          }
+        },
+        "required": [
+          "approval_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence_ref",
+          "reviewer"
+        ]
+      }
+    }
+  ]
+}

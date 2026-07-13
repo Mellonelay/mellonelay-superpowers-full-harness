@@ -1,0 +1,88 @@
+{
+  "mission_id": "mission-test",
+  "scope_manifest_hash": "aa855aecbaefd8604d33779e981fb88a0ec7702a534972e0f8f8d9f4bc1da4af",
+  "claim_state": "verified",
+  "discovered_files": [
+    "src/a.py",
+    "docs/design.md",
+    "assets/diagram.png"
+  ],
+  "read_files": [
+    "src/a.py",
+    "docs/design.md",
+    "assets/diagram.png"
+  ],
+  "unread_files": [],
+  "failures": [],
+  "coverage_evidence": [
+    {
+      "path": "src/a.py",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "media_type": "code",
+      "read_status": "semantically_read",
+      "coverage": {
+        "enumerated": true,
+        "opened": true,
+        "structurally_parsed": true,
+        "semantically_read": true,
+        "visually_inspected": false,
+        "byte_coverage": {
+          "covered": 100,
+          "total": 100
+        },
+        "line_coverage": {
+          "covered": 10,
+          "total": 10
+        }
+      },
+      "evidence_ref": "test-evidence",
+      "empty_file": false
+    },
+    {
+      "path": "docs/design.md",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "media_type": "document",
+      "read_status": "semantically_read",
+      "coverage": {
+        "enumerated": true,
+        "opened": true,
+        "structurally_parsed": true,
+        "semantically_read": true,
+        "visually_inspected": false,
+        "byte_coverage": {
+          "covered": 80,
+          "total": 80
+        },
+        "line_coverage": {
+          "covered": 8,
+          "total": 8
+        }
+      },
+      "evidence_ref": "test-evidence",
+      "empty_file": false
+    },
+    {
+      "path": "assets/diagram.png",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "media_type": "image",
+      "read_status": "visually_inspected",
+      "coverage": {
+        "enumerated": true,
+        "opened": true,
+        "structurally_parsed": true,
+        "semantically_read": false,
+        "visually_inspected": true,
+        "byte_coverage": {
+          "covered": 120,
+          "total": 120
+        },
+        "line_coverage": {
+          "covered": 0,
+          "total": 0
+        }
+      },
+      "evidence_ref": "test-evidence",
+      "empty_file": false
+    }
+  ]
+}

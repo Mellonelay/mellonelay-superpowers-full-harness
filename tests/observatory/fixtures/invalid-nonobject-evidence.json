@@ -1,0 +1,66 @@
+{
+  "mission_id": "mission-test",
+  "scope_manifest_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "claim_state": "verified",
+  "discovered_files": [
+    "src/a.py",
+    "docs/design.md",
+    "assets/diagram.png"
+  ],
+  "read_files": [
+    "src/a.py",
+    "docs/design.md",
+    "assets/diagram.png"
+  ],
+  "unread_files": [],
+  "failures": [],
+  "coverage_evidence": [
+    null,
+    {
+      "path": "docs/design.md",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "media_type": "document",
+      "read_status": "semantically_read",
+      "coverage": {
+        "enumerated": true,
+        "opened": true,
+        "structurally_parsed": true,
+        "semantically_read": true,
+        "visually_inspected": false,
+        "byte_coverage": {
+          "covered": 80,
+          "total": 80
+        },
+        "line_coverage": {
+          "covered": 8,
+          "total": 8
+        }
+      },
+      "evidence_ref": "test-evidence",
+      "empty_file": false
+    },
+    {
+      "path": "assets/diagram.png",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "media_type": "image",
+      "read_status": "visually_inspected",
+      "coverage": {
+        "enumerated": true,
+        "opened": true,
+        "structurally_parsed": true,
+        "semantically_read": false,
+        "visually_inspected": true,
+        "byte_coverage": {
+          "covered": 120,
+          "total": 120
+        },
+        "line_coverage": {
+          "covered": 0,
+          "total": 0
+        }
+      },
+      "evidence_ref": "test-evidence",
+      "empty_file": false
+    }
+  ]
+}

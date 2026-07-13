@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+python3 "$ROOT/tests/observatory/test_agent_behavior_observatory.py"
+python3 "$ROOT/tests/observatory/test_read_coverage_verifier.py"

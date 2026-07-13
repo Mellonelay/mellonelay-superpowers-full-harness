@@ -7,12 +7,22 @@ node_modules/
 inspo
 triage/
 
-# Eval harness lives in its own repository, cloned into evals/ for local
-# development (see CLAUDE.md / README.md). It is not part of the published
-# plugin, so the whole directory is ignored here.
-evals/
+# External eval harness content stays local, but the shipped observatory suite is tracked.
+evals/*
+!evals/README.md
+!evals/agent-behavior-observatory/
+!evals/agent-behavior-observatory/cases.json
 
 # Generated Graphify artifacts
 graphify-out/cache/
 graphify-out/graph.html
 graphify-out/20??-??-??/
+
+# Graphify local/runtime-only state
+graphify-out/.graphify_detect.json
+graphify-out/.graphify_extract.json
+graphify-out/.graphify_labels.json.sig
+graphify-out/.graphify_learning.json
+graphify-out/.graphify_python
+graphify-out/coverage-augmentation.json
+graphify-out/reflections/

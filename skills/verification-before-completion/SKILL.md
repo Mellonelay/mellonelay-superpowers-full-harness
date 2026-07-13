@@ -34,6 +34,8 @@ BEFORE claiming any status or expressing satisfaction:
    - If YES: State claim WITH evidence
 5. ONLY THEN: Make the claim
 
+For full-read or mission-anchor claims, require explicit coverage evidence: discovered_files, read_files, unread_files, failures, and per-file evidence with path plus hash or source ID and byte/line coverage. If any of those are missing, the claim is blocked. A whole-scope reading claim also requires a zero-exit `scripts/verify_read_coverage.py` result; structural parsing alone is insufficient.
+
 Skip any step = lying, not verifying
 ```
 

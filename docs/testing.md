@@ -33,3 +33,5 @@ uv run drill run triggering-test-driven-development -b claude
 ```
 
 Drill scenarios are slow (3-30+ minutes each) and run real LLM sessions. They are not part of CI today; the natural follow-up is a tiered model (fast subset on PR, full sweep nightly + on-demand).
+
+The Agent Behavior Observatory adds machine-readable cases at `evals/agent-behavior-observatory/cases.json` for read-coverage, drift, research-intent, and mutation-gate checks. Those fixtures are validated by the repo's local test harness and are not a replacement for live Quorum runs.
