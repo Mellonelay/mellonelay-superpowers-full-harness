@@ -47,3 +47,31 @@ It deliberately excludes raw benchmark transcripts, authentication-failure logs,
 ## Phase 8 additions
 
 Phase 8 adds an observe-only host adapter, GitHub Actions CI, GitHub Actions Dependabot configuration, and a reproducible devcontainer. Observe-only records predicted approval outcomes but never executes or blocks a host action. Production enforcement remains prohibited pending Phase 9 authorization.
+
+## Phase 8 independent-review remediation
+
+Jules review task `16747501172661999072` produced review branch commit
+`74860a811779d03c1154ea544bb60e7e68464762` and draft PR #3. Two findings were
+independently reproduced against the Phase 8 branch:
+
+1. The partial schema validator ignored `anyOf` and `oneOf`, allowing invalid
+   contract values to pass validation.
+2. Graph routing emitted the non-canonical proof class `structural` instead of
+   `structurally_parsed`.
+
+The remediation replaces the partial validator with a pinned, local-only JSON
+Schema Draft 2020-12 implementation, rejects unsupported schema keywords,
+prevents unregistered remote reference retrieval, adds permanent composition
+and reference regressions, and normalizes Graphify proof-class output. The
+Jules review also verified that the Phase 8 host adapter performs no write or
+enforcement side effect. PR #3's regenerated graph artifacts are not promoted
+because they are non-reviewable generated noise; the confirmed findings and
+reproduction results are preserved here and in PR #2.
+
+## Controlled Jules integration
+
+The clean branch includes a manual-only Jules API workflow. It is restricted to
+the repository owner, reads the API key only from the `JULES_API_KEY` GitHub
+environment, starts only from the Phase 8 branch, requires explicit plan
+approval, and omits automatic pull-request creation. Create, status, and approve
+are separate manually dispatched operations.

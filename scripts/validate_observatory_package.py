@@ -9,6 +9,7 @@ from pathlib import Path
 
 REQUIRED = {
     ".codex-plugin/plugin.json",
+    "requirements-observatory.txt",
     "runtime/observatory/README.md",
     "runtime/observatory/approval_gate.py",
     "runtime/observatory/host_adapter.py",

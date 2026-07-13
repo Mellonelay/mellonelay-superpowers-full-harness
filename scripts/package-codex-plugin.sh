@@ -237,6 +237,7 @@ git -C "$REPO_ROOT" archive --format=tar "$REF" -- \
   CODE_OF_CONDUCT.md \
   LICENSE \
   README.md \
+  requirements-observatory.txt \
   assets \
   skills \
   runtime \

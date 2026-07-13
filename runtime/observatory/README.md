@@ -151,6 +151,13 @@ The runtime uses the Python standard library. It does not require a database, we
 
 ## Quick start
 
+Install the pinned runtime validator dependency before invoking the CLI:
+
+```bash
+python3 -m pip install -r requirements-observatory.txt
+```
+
+
 Run from the repository root:
 
 ```bash

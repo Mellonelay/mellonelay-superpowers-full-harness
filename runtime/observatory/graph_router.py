@@ -7,6 +7,7 @@ import shlex
 from typing import Any
 
 from .common import ContractError, digest_file, load_json, utc_now
+from .models import ProofClass
 
 
 STRUCTURAL_OPERATIONS = {"architecture_recovery", "dependency_path", "impact_analysis", "source_query"}
@@ -174,7 +175,7 @@ class ScopedGraphRouter:
                 graph_path=str(snapshot.path),
                 graph_digest=snapshot.digest,
                 decision="blocked_broad_update",
-                proof_class="structural",
+                proof_class=ProofClass.STRUCTURALLY_PARSED.value,
                 selected_node_ids=(),
                 traversed_edges=(),
                 suggested_commands=(),
@@ -223,7 +224,7 @@ class ScopedGraphRouter:
             graph_path=str(snapshot.path),
             graph_digest=snapshot.digest,
             decision=decision,
-            proof_class="structural",
+            proof_class=ProofClass.STRUCTURALLY_PARSED.value,
             selected_node_ids=tuple(selected),
             traversed_edges=tuple(traversed),
             suggested_commands=tuple(commands),

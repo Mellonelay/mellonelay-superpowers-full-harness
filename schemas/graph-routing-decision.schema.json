@@ -44,7 +44,7 @@
       ]
     },
     "proof_class": {
-      "const": "structural"
+      "const": "structurally_parsed"
     },
     "selected_node_ids": {
       "type": "array",

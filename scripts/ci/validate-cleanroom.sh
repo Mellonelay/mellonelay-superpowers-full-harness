@@ -5,11 +5,19 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 export PATH="$HOME/.local/bin:$PATH"
 cd "$ROOT"
 
+python3 - <<'PY'
+from importlib.metadata import version
+assert version("jsonschema") == "4.26.0"
+assert version("referencing") == "0.37.0"
+print("OBSERVATORY_PYTHON_DEPENDENCIES_PASS")
+PY
+
 python3 scripts/validate_harness.py
 bash tests/observatory/run-tests.sh
 bash scripts/smoke.sh
 bash scripts/lint-shell.sh \
   .devcontainer/post-create.sh \
+  scripts/ci/install-python-deps.sh \
   scripts/ci/install-tools.sh \
   scripts/ci/validate-cleanroom.sh \
   scripts/package-codex-plugin.sh
