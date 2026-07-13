@@ -75,3 +75,7 @@ the repository owner, reads the API key only from the `JULES_API_KEY` GitHub
 environment, starts only from the Phase 8 branch, requires explicit plan
 approval, and omits automatic pull-request creation. Create, status, and approve
 are separate manually dispatched operations.
+
+## Phase 8 closure
+
+The authoritative closure record is `docs/provenance/PHASE8_CLOSURE.md`. It marks the clean integration complete in observe-only mode, excludes the experimental `jules-auditor` skill from the production branch, and preserves enforcement qualification for separately authorized Phase 9 work.
