@@ -7,6 +7,20 @@ on:
       - main
       - feat/hybrid-durable-observatory-runtime
   workflow_dispatch:
+    inputs:
+      jules_operation:
+        description: Optional Jules control operation
+        required: true
+        default: none
+        type: choice
+        options:
+          - none
+          - status
+          - approve
+      jules_session_id:
+        description: Jules session ID for status or approve
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -93,3 +107,70 @@ jobs:
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           agnix --target codex --format json . | tee /tmp/agnix.json
+
+
+  jules-control:
+    name: observatory / jules-control
+    if: github.event_name == 'workflow_dispatch' && inputs.jules_operation != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: JULES_API_KEY
+    steps:
+      - name: Validate controlled request
+        env:
+          OPERATION: ${{ inputs.jules_operation }}
+          SESSION_ID: ${{ inputs.jules_session_id }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTOR" = "Mellonelay"
+          case "$OPERATION" in
+            status|approve) ;;
+            *) exit 2 ;;
+          esac
+          [[ "$SESSION_ID" =~ ^[0-9]+$ ]]
+
+      - name: Verify Jules session scope
+        id: scope
+        env:
+          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          SESSION_ID: ${{ inputs.jules_session_id }}
+        run: |
+          set -euo pipefail
+          session=$(curl --fail-with-body --silent --show-error \
+            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID" \
+            -H "X-Goog-Api-Key: $JULES_API_KEY")
+          source=$(jq -er '.sourceContext.source' <<<"$session")
+          branch=$(jq -er '.sourceContext.githubRepoContext.startingBranch' <<<"$session")
+          test "$source" = "sources/github/$GITHUB_REPOSITORY"
+          test "$branch" = "feat/hybrid-durable-observatory-runtime"
+
+      - name: Read session activities
+        if: inputs.jules_operation == 'status'
+        env:
+          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          SESSION_ID: ${{ inputs.jules_session_id }}
+        run: |
+          set -euo pipefail
+          echo "=== SESSION ==="
+          curl --fail-with-body --silent --show-error \
+            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID" \
+            -H "X-Goog-Api-Key: $JULES_API_KEY" | \
+            jq '{name,id,title,state,sourceContext,outputs}'
+          echo "=== ACTIVITIES ==="
+          curl --fail-with-body --silent --show-error \
+            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID/activities?pageSize=30" \
+            -H "X-Goog-Api-Key: $JULES_API_KEY" | jq '.'
+
+      - name: Approve latest Jules plan
+        if: inputs.jules_operation == 'approve'
+        env:
+          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          SESSION_ID: ${{ inputs.jules_session_id }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID:approvePlan" \
+            -X POST \
+            -H 'Content-Type: application/json' \
+            -H "X-Goog-Api-Key: $JULES_API_KEY" >/dev/null
+          echo "Approved latest plan for Jules session $SESSION_ID"

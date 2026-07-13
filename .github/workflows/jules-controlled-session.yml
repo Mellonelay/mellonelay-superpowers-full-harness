@@ -111,6 +111,21 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           echo "JULES_SESSION_ID=$session_id"
 
+      - name: Verify existing session scope
+        if: inputs.operation == 'status' || inputs.operation == 'approve'
+        env:
+          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          SESSION_ID: ${{ inputs.session_id }}
+        run: |
+          set -euo pipefail
+          session=$(curl --fail-with-body --silent --show-error \
+            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID" \
+            -H "X-Goog-Api-Key: $JULES_API_KEY")
+          source=$(jq -er '.sourceContext.source' <<<"$session")
+          branch=$(jq -er '.sourceContext.githubRepoContext.startingBranch' <<<"$session")
+          test "$source" = "sources/github/$GITHUB_REPOSITORY"
+          test "$branch" = "feat/hybrid-durable-observatory-runtime"
+
       - name: Read session and activities
         if: inputs.operation == 'status'
         env:
