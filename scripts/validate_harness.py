@@ -14,6 +14,12 @@ SKILLS_ROOT = ROOT / "skills"
 SCHEMA_FILES = sorted(
     str(path.relative_to(ROOT)) for path in (ROOT / "schemas").glob("*.schema.json")
 )
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+from skill_router import load_inputs as load_routing_inputs  # noqa: E402
+from skill_router import validate_graph as validate_skill_graph  # noqa: E402
+
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -35,8 +41,9 @@ def main() -> int:
 
     catalog_path = ROOT / "catalog" / "skills.json"
     ownership_path = ROOT / "catalog" / "ownership.json"
+    routing_graph_path = ROOT / "catalog" / "skill-graph.json"
 
-    for required in [catalog_path, ownership_path, *[ROOT / f for f in SCHEMA_FILES]]:
+    for required in [catalog_path, ownership_path, routing_graph_path, *[ROOT / f for f in SCHEMA_FILES]]:
         if not required.exists():
             errors.append(f"missing {required.relative_to(ROOT)}")
 
@@ -83,11 +90,22 @@ def main() -> int:
         if entry:
             if entry.get("native_name") != skill_file.parent.name:
                 errors.append(f"native_name mismatch for {skill_file.parent.name}")
-            if entry.get("sha256") != sha256(skill_file):
-                errors.append(f"sha256 mismatch for {skill_file.parent.name}")
+            actual_hash = sha256(skill_file)
+            if entry.get("sha256") != actual_hash:
+                errors.append(
+                    f"sha256 mismatch for {skill_file.parent.name}: "
+                    f"catalog={entry.get('sha256')} actual={actual_hash}"
+                )
 
     if not isinstance(ownership.get("skill-ownership"), dict):
         errors.append("ownership.json missing skill-ownership map")
+
+    try:
+        routing_catalog, routing_graph = load_routing_inputs()
+        for routing_error in validate_skill_graph(routing_catalog, routing_graph):
+            errors.append(f"skill routing graph: {routing_error}")
+    except Exception as exc:
+        errors.append(f"skill routing graph validation failed: {exc}")
 
     manifest_paths = [
         "package.json",
@@ -161,13 +179,17 @@ def main() -> int:
         "runtime/observatory/README.md",
         "docs/architecture/HYBRID_DURABLE_OBSERVATORY.md",
         "docs/architecture/HYBRID_DURABLE_OBSERVATORY_OPERATIONS.md",
+        "docs/architecture/DETERMINISTIC_SKILL_ROUTING.md",
         "scripts/observatory_runtime.py",
+        "scripts/skill_router.py",
         "tests/observatory/test_durable_runtime.py",
+        "tests/routing/test_skill_router.py",
+        "tests/routing/run-tests.sh",
     ]
     for rel in runtime_files:
         path = ROOT / rel
         if not path.exists():
-            errors.append(f"missing durable observatory runtime file: {rel}")
+            errors.append(f"missing durable runtime/routing file: {rel}")
             continue
         if path.suffix == ".py":
             try:
@@ -176,9 +198,9 @@ def main() -> int:
                 errors.append(f"invalid Python {rel}: {exc}")
 
     package_script = (ROOT / "scripts/package-codex-plugin.sh").read_text(errors="ignore")
-    for required_payload in ("runtime", "schemas", "scripts/observatory_runtime.py"):
+    for required_payload in ("runtime", "schemas", "catalog", "scripts/observatory_runtime.py", "scripts/skill_router.py"):
         if required_payload not in package_script:
-            errors.append(f"Codex package script omits Phase 7 payload: {required_payload}")
+            errors.append(f"Codex package script omits required payload: {required_payload}")
 
     print(json.dumps({"skills": len(skill_files), "schemas": len(SCHEMA_FILES), "errors": errors}, indent=2))
     return 1 if errors else 0
