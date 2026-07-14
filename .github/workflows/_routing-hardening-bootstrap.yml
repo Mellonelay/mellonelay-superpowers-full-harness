@@ -1,0 +1,110 @@
+name: Routing Hardening Bootstrap
+
+on:
+  push:
+    branches:
+      - "routing-bootstrap/**"
+
+permissions:
+  contents: write
+
+jobs:
+  harden:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Synchronize catalog identities
+        run: python3 scripts/sync_skill_catalog.py --write
+
+      - name: Ensure package includes routing payload
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path('scripts/package-codex-plugin.sh')
+          text = path.read_text(encoding='utf-8')
+
+          def insert_standalone_after(text: str, anchor: str, addition: str) -> str:
+              if addition in text:
+                  return text
+              lines = text.splitlines()
+              pattern = re.compile(rf'^(?P<indent>\s*)(?P<quote>["\']?){re.escape(anchor)}(?P=quote)(?P<suffix>\s*[,\\]?)\s*$')
+              for index, line in enumerate(lines):
+                  match = pattern.match(line)
+                  if not match:
+                      continue
+                  new_line = f"{match.group('indent')}{match.group('quote')}{addition}{match.group('quote')}{match.group('suffix')}"
+                  lines.insert(index + 1, new_line)
+                  return '\n'.join(lines) + ('\n' if text.endswith('\n') else '')
+              raise SystemExit(f'No safe standalone package anchor found for {anchor}')
+
+          text = insert_standalone_after(text, 'scripts/observatory_runtime.py', 'scripts/skill_router.py')
+
+          # The package already carries runtime/schemas/catalog prefixes in the
+          # Phase 9 layout. Add the routing architecture document beside the
+          # existing installation guide only when docs are exact-file allowlisted.
+          if 'docs/architecture/DETERMINISTIC_SKILL_ROUTING.md' not in text:
+              try:
+                  text = insert_standalone_after(
+                      text,
+                      'docs/PHASE9_INSTALLATION_GUIDE.md',
+                      'docs/architecture/DETERMINISTIC_SKILL_ROUTING.md',
+                  )
+              except SystemExit:
+                  pass
+
+          path.write_text(text, encoding='utf-8')
+          PY
+
+      - name: Install pinned Python dependencies
+        run: bash scripts/ci/install-python-deps.sh
+
+      - name: Validate deterministic routing and harness
+        run: |
+          python3 scripts/skill_router.py validate-graph
+          bash tests/routing/run-tests.sh
+          python3 scripts/validate_harness.py
+          bash scripts/smoke.sh
+
+      - name: Build and inspect Codex package
+        run: |
+          scripts/package-codex-plugin.sh \
+            --allow-dirty \
+            --ref HEAD \
+            --metadata-source . \
+            --output /tmp/mellonelay-routing-hardening.zip
+          python3 scripts/validate_observatory_package.py /tmp/mellonelay-routing-hardening.zip
+          python3 - <<'PY'
+          from zipfile import ZipFile
+
+          required = {
+              'catalog/skill-graph.json',
+              'scripts/skill_router.py',
+              'schemas/skill-route.schema.json',
+              'docs/architecture/DETERMINISTIC_SKILL_ROUTING.md',
+          }
+          with ZipFile('/tmp/mellonelay-routing-hardening.zip') as archive:
+              names = set(archive.namelist())
+          missing = sorted(required - names)
+          if missing:
+              raise SystemExit(f'Routing package payload missing: {missing}')
+          print('DETERMINISTIC_ROUTING_PACKAGE_PASS')
+          PY
+
+      - name: Remove bootstrap workflow and commit verified changes
+        run: |
+          rm .github/workflows/_routing-hardening-bootstrap.yml
+          if git diff --quiet; then
+            echo "No bootstrap changes were required"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/skills.json scripts/package-codex-plugin.sh .github/workflows/_routing-hardening-bootstrap.yml
+          git commit -m "chore: finalize deterministic routing integration"
+          git push
