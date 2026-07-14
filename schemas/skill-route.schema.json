@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.dev/schemas/skill-route.schema.json",
+  "title": "Deterministic Skill Route",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "mode",
+    "profile",
+    "stage",
+    "candidates",
+    "approved_manual",
+    "catalog_sha256",
+    "graph_sha256",
+    "ordered_skills",
+    "edges",
+    "reasons",
+    "excluded_skills",
+    "route_sha256"
+  ],
+  "properties": {
+    "version": {"const": 1},
+    "mode": {"enum": ["minimal", "iteration", "full"]},
+    "profile": {"enum": ["minimal", "engineering", "security", "full"]},
+    "stage": {"enum": ["discovery", "implementation", "completion"]},
+    "request": {"type": ["string", "null"]},
+    "candidates": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "approved_manual": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "catalog_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "graph_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "ordered_skills": {"type": "array", "minItems": 3, "items": {"type": "string"}, "uniqueItems": true},
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to"],
+        "properties": {"from": {"type": "string"}, "to": {"type": "string"}}
+      }
+    },
+    "reasons": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+    },
+    "excluded_skills": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "route_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}
