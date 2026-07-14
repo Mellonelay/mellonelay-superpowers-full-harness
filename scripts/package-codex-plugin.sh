@@ -338,7 +338,7 @@ esac
 
 unexpected_paths="$(
   printf '%s\n' "$archive_paths" |
-    grep -vE '^(scripts|scripts/observatory_runtime.py|docs|docs/PHASE9_INSTALLATION_GUIDE.md)$' |
+    grep -vE '^(scripts|scripts/observatory_runtime.py|scripts/skill_router.py|docs|docs/PHASE9_INSTALLATION_GUIDE.md)$' |
     grep -E '(^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)' || true
 )"
 if [[ -n "$unexpected_paths" ]]; then
