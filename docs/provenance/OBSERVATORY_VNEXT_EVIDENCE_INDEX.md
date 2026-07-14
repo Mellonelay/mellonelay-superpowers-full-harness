@@ -79,3 +79,14 @@ are separate manually dispatched operations.
 ## Phase 8 closure
 
 The authoritative closure record is `docs/provenance/PHASE8_CLOSURE.md`. It marks the clean integration complete in observe-only mode, excludes the experimental `jules-auditor` skill from the production branch, and preserves enforcement qualification for separately authorized Phase 9 work.
+
+## Phase 9 isolated enforcement qualification
+
+The authoritative Phase 9 records are:
+
+- `docs/provenance/PHASE9_QUALIFICATION.md`
+- `docs/provenance/PHASE9_QUALIFICATION.json`
+- implementation commit `e306760fa64580af433fb7e6747f37f39ebbd339`
+- successful push CI run `29297127387`
+
+Phase 9 adds bounded pre-write enforcement for text writes, deletes, and renames inside an explicit isolated workspace. It proves that non-allow decisions prevent the supported filesystem mutation from executing. It does not activate universal Codex or VM enforcement because direct host write bypasses have not been removed.

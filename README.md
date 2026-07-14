@@ -55,6 +55,7 @@ Start here:
 - [Authority model](docs/architecture/AUTHORITY.md)
 - [Evidence and verification provenance](docs/provenance/OBSERVATORY_VNEXT_EVIDENCE_INDEX.md)
 - [Phase 9 installation and activation guide](docs/PHASE9_INSTALLATION_GUIDE.md)
+- [Phase 9 qualification evidence](docs/provenance/PHASE9_QUALIFICATION.md)
 
 ## Quick validation
 

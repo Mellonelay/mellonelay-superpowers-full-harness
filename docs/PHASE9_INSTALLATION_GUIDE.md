@@ -338,3 +338,32 @@ Before global activation:
 - deployment, release, and plugin replacement separately approved.
 
 Until every item is satisfied, use Phase 9 only in isolated or supervised workspaces.
+
+## Install directly from the pushed Git marketplace
+
+This clone-free method was validated against the Phase 9 branch. Private repository access must already work through the local Git/GitHub credential setup.
+
+```bash
+codex plugin marketplace add Mellonelay/mellonelay-superpowers-full-harness \
+  --ref feat/phase9-enforcement-qualification \
+  --json
+codex plugin list --marketplace mellonelay-harness-dev --available --json
+codex plugin add mellonelay-superpowers-full-harness@mellonelay-harness-dev --json
+codex plugin list --json
+```
+
+The same commands work in PowerShell without Bash line continuations:
+
+```powershell
+codex plugin marketplace add Mellonelay/mellonelay-superpowers-full-harness --ref feat/phase9-enforcement-qualification --json
+codex plugin add mellonelay-superpowers-full-harness@mellonelay-harness-dev --json
+codex plugin list --json
+```
+
+After an approved release, replace the feature branch with the immutable release tag. Refresh a configured Git marketplace with:
+
+```bash
+codex plugin marketplace upgrade mellonelay-harness-dev --json
+```
+
+Remove and reinstall the plugin afterward so the cached version is rebuilt.

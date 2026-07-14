@@ -13,7 +13,7 @@ This guide covers practical operation, staged activation, GitHub controls, and e
 | Python API | Ready |
 | Graphify structural routing | Ready |
 | Codex package contents | Verified |
-| GitHub Actions CI | Configured and passing on the Phase 8 closure head; Phase 9 branch validation pending |
+| GitHub Actions CI | Passing on Phase 8 and Phase 9 implementation heads; Phase 9 push run `29297127387` succeeded |
 | Host adapter | Observe-only and bounded isolated enforcement implemented |
 | Codespaces environment | Reproducible devcontainer configured |
 | Multi-machine durable service | Not implemented |
