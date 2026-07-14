@@ -9,20 +9,29 @@ from pathlib import Path
 
 REQUIRED = {
     ".codex-plugin/plugin.json",
+    "docs/PHASE9_INSTALLATION_GUIDE.md",
     "requirements-observatory.txt",
     "runtime/observatory/README.md",
     "runtime/observatory/approval_gate.py",
+    "runtime/observatory/enforcement.py",
     "runtime/observatory/host_adapter.py",
     "runtime/observatory/schema_registry.py",
     "runtime/observatory/state_machine.py",
     "runtime/observatory/examples/host-action-request.json",
     "runtime/observatory/examples/host-approval-contracts.json",
+    "runtime/observatory/examples/host-enforcement-action.json",
+    "runtime/observatory/examples/host-enforcement-approval-contracts.json",
+    "runtime/observatory/examples/phase9-mission-anchor.json",
     "schemas/host-action-request.schema.json",
     "schemas/host-observation.schema.json",
+    "schemas/host-enforcement-action.schema.json",
+    "schemas/host-enforcement-record.schema.json",
+    "schemas/host-enforcement-result.schema.json",
     "scripts/observatory_runtime.py",
 }
+ALLOWED_DOCS = {"docs/PHASE9_INSTALLATION_GUIDE.md"}
 FORBIDDEN_PREFIXES = (
-    ".git/", ".github/", ".devcontainer/", "tests/", "docs/", "work/",
+    ".git/", ".github/", ".devcontainer/", "tests/", "work/",
     "graphify-out/", ".observatory/", "__pycache__/",
 )
 
@@ -44,6 +53,7 @@ def main() -> int:
         name for name in names
         if name.endswith(".pyc")
         or "/__pycache__/" in f"/{name}/"
+        or (name.startswith("docs/") and name not in ALLOWED_DOCS)
         or any(name.startswith(prefix) for prefix in FORBIDDEN_PREFIXES)
     )
     duplicates = sorted({name for name in raw_names if raw_names.count(name) > 1})

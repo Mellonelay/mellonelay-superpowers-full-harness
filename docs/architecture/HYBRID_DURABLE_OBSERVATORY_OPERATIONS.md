@@ -13,11 +13,12 @@ This guide covers practical operation, staged activation, GitHub controls, and e
 | Python API | Ready |
 | Graphify structural routing | Ready |
 | Codex package contents | Verified |
-| GitHub Actions CI | Configured on the Phase 8 branch; awaiting GitHub-hosted run |
-| Host adapter | Observe-only implementation ready; enforcement not activated |
+| GitHub Actions CI | Configured and passing on the Phase 8 closure head; Phase 9 branch validation pending |
+| Host adapter | Observe-only and bounded isolated enforcement implemented |
 | Codespaces environment | Reproducible devcontainer configured |
 | Multi-machine durable service | Not implemented |
-| Live-model benchmark against activated gate | Not run |
+| Five-scenario enforcement qualification | Passed against the isolated Phase 9 adapter |
+| Global Codex/VM enforcement routing | Not activated |
 | Merge/deployment/release | Not authorized |
 
 ## Do you need to enable anything now?
@@ -37,22 +38,23 @@ No API key, database, daemon, cloud account, or model subscription is required.
 
 The Phase 8 branch includes `.github/workflows/observatory-ci.yml` with read-only repository permissions. Let the workflow pass on the branch and draft PR before separately authorizing a `main` ruleset.
 
-### For host integration: observe-only is ready
+### For host integration: isolated enforcement is qualified
 
-`ObserveOnlyHostAdapter` evaluates and journals predicted outcomes but deliberately does not execute or block the action. Real pre-write enforcement still requires Phase 9 approval and a host wrapper that obeys non-allow decisions.
+`ObserveOnlyHostAdapter` remains available for prediction-only use. Phase 9 adds `EnforcingHostAdapter` and the `host-enforce` CLI for bounded text writes, deletes, and renames inside an explicit isolated workspace. Non-allow decisions are recorded before execution and leave the target digest unchanged.
+
+This does not automatically protect every Codex or VM write. Global protection requires the surrounding host to remove direct write bypasses and route every consequential mutation through the adapter.
 
 ### For production: do not enable yet
 
 The correct next sequence is:
 
 ```text
-manual/runtime validation
+manual/runtime validation complete
 → CI validation
-→ isolated host adapter
-→ live adversarial benchmark
-→ independent review
-→ explicit activation approval
-→ staging
+→ isolated enforcement qualification complete
+→ independent review of the Phase 9 branch
+→ explicit global-activation approval
+→ staging with direct-write bypasses removed
 → explicit deployment/release approval
 ```
 

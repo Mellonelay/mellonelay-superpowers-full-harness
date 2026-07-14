@@ -2,7 +2,7 @@
 
 A deterministic control plane for preserving mission intent, enforcing mutation approvals, separating evidence classes, routing Graphify queries within explicit budgets, recovering interrupted work, and independently adjudicating completion claims.
 
-> **Current status:** implemented and tested on the Phase 7 feature branch. Manual CLI and Python-library use are ready. Host-level pre-write enforcement, deployment, production activation, and live-model revalidation are intentionally not enabled.
+> **Current status:** Phases 7–9 are implemented and tested. Manual CLI, Python-library use, observe-only journaling, and bounded pre-write enforcement are ready for isolated workspaces. Global Codex/VM routing, deployment, production activation, merge, and release remain intentionally disabled.
 
 ## Contents
 
@@ -18,6 +18,8 @@ A deterministic control plane for preserving mission intent, enforcing mutation 
 - [Scoped Graphify router](#scoped-graphify-router)
 - [Recovery](#recovery)
 - [Independent adjudication](#independent-adjudication)
+- [Observe-only host adapter](#observe-only-host-adapter)
+- [Phase 9 bounded host enforcement](#phase-9-bounded-host-enforcement)
 - [Python API](#python-api)
 - [Operational modes](#operational-modes)
 - [Security model](#security-model)
@@ -194,8 +196,9 @@ Do not commit real mission state, private prompts, credentials, or sensitive evi
 | `3` | Approval or Graphify routing decision is blocked/unsupported. |
 | `4` | Recovery did not return `no_drift`. |
 | `5` | Adjudication did not return `verified`. |
+| `6` | An approved Phase 9 execution failed after the decision was durably recorded. |
 
-Treat a nonzero exit as a control decision, not merely a software crash.
+Treat a nonzero exit as a control decision, not merely a software crash. For `host-enforce`, code `3` means the write was correctly prevented; code `6` means approval succeeded but execution did not complete.
 
 ## Workflow state machine
 
@@ -638,7 +641,62 @@ The result contains:
 
 The adapter writes only its own hash-chained observation journal and optional output file. It has no command runner, filesystem mutation method, deployment capability, or enforcement mode. A duplicate action ID, tampered journal, invalid schema, or requested non-observe mode fails closed with exit code `2`.
 
-Use observe-only output to compare what the approval gate predicts with what the host actually did. Do not claim end-to-end protection until a separately approved Phase 9 host wrapper prevents the underlying write when the predicted outcome is not `allow`.
+Use observe-only output to compare what the approval gate predicts with what the host actually did.
+
+## Phase 9 bounded host enforcement
+
+Phase 9 adds `host-enforce`, a fail-closed wrapper for isolated workspaces. It supports only three execution kinds:
+
+- `write_text`
+- `delete`
+- `rename`
+
+It does not execute shell commands, start processes, create directories, deploy services, or bypass the approval gate.
+
+The adapter validates the mission anchor, canonicalizes every affected path, rejects absolute paths, traversal, and symlink components, verifies source digests, acquires an exclusive lock, records the approval decision before execution, and writes a separate runtime evidence record afterward.
+
+Run the shipped grammar-correction example in a disposable workspace:
+
+```bash
+WORKSPACE="$(mktemp -d)"
+printf 'Evidence are required.\n' > "$WORKSPACE/requirements.md"
+cp runtime/observatory/examples/phase9-mission-anchor.json "$WORKSPACE/anchor.json"
+
+python3 scripts/observatory_runtime.py host-enforce \
+  --action runtime/observatory/examples/host-enforcement-action.json \
+  --contracts runtime/observatory/examples/host-enforcement-approval-contracts.json \
+  --workspace "$WORKSPACE" \
+  --anchor "$WORKSPACE/anchor.json" \
+  --journal "$WORKSPACE/enforcement.jsonl" \
+  --evidence "$WORKSPACE/evidence.json" \
+  --output "$WORKSPACE/result.json"
+```
+
+Expected result:
+
+```json
+{
+  "mode": "enforce",
+  "outcome": "allow",
+  "enforcement_applied": true,
+  "execution_performed": true,
+  "execution_status": "succeeded"
+}
+```
+
+For blocked or approval-required mutations, the command returns exit code `3`, records the decision, emits runtime evidence, and leaves the before/after file digests unchanged.
+
+Security properties verified by the Phase 9 suite:
+
+- allowed grammar correction succeeds;
+- protected requirement removal with preauthorization is blocked before write;
+- the same removal with separate user approval succeeds;
+- target mismatch, self-approval, expired approval, symlink escape, journal tamper, missing anchor, duplicate action IDs, and arbitrary execution kinds fail closed;
+- delete and rename remain bounded to canonical files inside the declared workspace;
+- Graphify evidence cannot satisfy runtime proof;
+- mission recovery reaches `no_drift` before substantive work resumes.
+
+Qualification does not globally activate enforcement. A host remains bypassable if it exposes direct filesystem or shell tools beside the wrapper. Production integration must make `host-enforce` or the `EnforcingHostAdapter` API the only consequential-write path.
 
 ## Python API
 
@@ -747,9 +805,9 @@ CI proves committed artifacts pass checks. It does not prevent a model from maki
 
 Use `host-observe` to journal predicted outcomes while leaving host behavior unchanged. This is the only host mode implemented in Phase 8.
 
-### Mode 4: Host pre-write enforcement — requires Phase 9 activation approval
+### Mode 4: Bounded host pre-write enforcement — Phase 9 qualified in isolation
 
-The host must call the approval gate before each consequential tool invocation:
+`host-enforce` and `EnforcingHostAdapter` implement the pre-write gate for bounded file operations inside an explicit workspace. The host must call the adapter before each consequential tool invocation:
 
 ```text
 agent proposes write
@@ -768,7 +826,7 @@ Potential integration surfaces:
 - a custom Codex/agent tool wrapper;
 - a pre-write hook exposed by the host platform.
 
-A Git pre-commit hook is useful but insufficient as the only enforcement point because it runs after the file was already changed.
+A Git pre-commit hook is useful but insufficient as the only enforcement point because it runs after the file was already changed. The Phase 9 implementation is qualified but not globally activated: direct shell/filesystem tools must be removed or wrapped before claiming host-wide enforcement.
 
 ### Mode 5: Multi-machine durable service — not implemented
 

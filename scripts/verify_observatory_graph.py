@@ -9,6 +9,7 @@ from pathlib import Path
 
 REQUIRED_LABELS = {
     "ApprovalGate",
+    "EnforcingHostAdapter",
     "ObserveOnlyHostAdapter",
     "SchemaRegistry",
     "DurableStateMachine",
@@ -77,7 +78,9 @@ def main() -> int:
 
     paths = {
         "schema_to_approval": path_between("SchemaRegistry", "ApprovalGate"),
-        "schema_to_host_adapter": path_between("SchemaRegistry", "ObserveOnlyHostAdapter"),
+        "schema_to_observe_adapter": path_between("SchemaRegistry", "ObserveOnlyHostAdapter"),
+        "schema_to_enforcement_adapter": path_between("SchemaRegistry", "EnforcingHostAdapter"),
+        "enforcement_to_approval": path_between("EnforcingHostAdapter", "ApprovalGate"),
         "state_to_recovery": path_between("DurableStateMachine", "RecoveryEngine"),
     }
     result = {

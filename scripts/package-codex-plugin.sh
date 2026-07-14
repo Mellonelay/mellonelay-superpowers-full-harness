@@ -40,9 +40,9 @@ Options:
   -h, --help               Show this help.
 
 The archive is rootless: .codex-plugin/, assets/, skills/, runtime/, schemas/,
-scripts/observatory_runtime.py, README.md, LICENSE, and CODE_OF_CONDUCT.md sit at
-the archive root. Tests, docs, hooks, work products, and other source-only files are
-intentionally not shipped.
+scripts/observatory_runtime.py, docs/PHASE9_INSTALLATION_GUIDE.md, README.md,
+LICENSE, and CODE_OF_CONDUCT.md sit at the archive root. Tests, other docs,
+hooks, work products, and source-only files are intentionally not shipped.
 EOF
 }
 
@@ -238,6 +238,7 @@ git -C "$REPO_ROOT" archive --format=tar "$REF" -- \
   LICENSE \
   README.md \
   requirements-observatory.txt \
+  docs/PHASE9_INSTALLATION_GUIDE.md \
   assets \
   skills \
   runtime \
@@ -335,7 +336,7 @@ esac
 
 unexpected_paths="$(
   printf '%s\n' "$archive_paths" |
-    grep -vE '^(scripts|scripts/observatory_runtime.py)$' |
+    grep -vE '^(scripts|scripts/observatory_runtime.py|docs|docs/PHASE9_INSTALLATION_GUIDE.md)$' |
     grep -E '(^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)' || true
 )"
 if [[ -n "$unexpected_paths" ]]; then

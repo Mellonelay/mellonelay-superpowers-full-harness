@@ -1,0 +1,14 @@
+[
+  {
+    "approval_id": "phase9-example-approval",
+    "request_id": "phase9-example-request",
+    "mission_id": "phase9-example-mission",
+    "state": "preauthorized",
+    "authorization_basis": "explicit_transformation_request",
+    "reviewer": "user",
+    "reviewer_kind": "user",
+    "allowed_operations": ["write"],
+    "allowed_targets": ["requirements.md"],
+    "evidence_ref": "docs:phase9-installation-example"
+  }
+]

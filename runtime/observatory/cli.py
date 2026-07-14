@@ -9,6 +9,7 @@ from typing import Any
 from .adjudication import Adjudicator
 from .approval_gate import ApprovalGate
 from .common import ContractError, atomic_write_json, load_json
+from .enforcement import EnforcingHostAdapter, HostEnforcementJournal
 from .graph_router import GraphSnapshot, ScopedGraphRouter
 from .host_adapter import ObserveOnlyHostAdapter
 from .recovery import RecoveryEngine
@@ -69,6 +70,15 @@ def parser() -> argparse.ArgumentParser:
     host_observe.add_argument("--contracts", required=True)
     host_observe.add_argument("--journal", required=True)
     host_observe.add_argument("--output")
+
+    host_enforce = sub.add_parser("host-enforce")
+    host_enforce.add_argument("--action", required=True)
+    host_enforce.add_argument("--contracts", required=True)
+    host_enforce.add_argument("--workspace", required=True)
+    host_enforce.add_argument("--anchor", required=True)
+    host_enforce.add_argument("--journal", required=True)
+    host_enforce.add_argument("--evidence", required=True)
+    host_enforce.add_argument("--output")
     return root
 
 
@@ -136,6 +146,32 @@ def main(argv: list[str] | None = None) -> int:
             registry.validate("host-observation.schema.json", observation.to_dict())
             emit(observation, args.output)
             return 0
+        if args.command == "host-enforce":
+            action = load_json(Path(args.action))
+            contracts = load_json(Path(args.contracts))
+            anchor = load_json(Path(args.anchor))
+            registry.validate("host-enforcement-action.schema.json", action)
+            registry.validate("mission-anchor.schema.json", anchor)
+            if not isinstance(contracts, list):
+                raise ContractError("approval contracts file must contain an array")
+            for contract in contracts:
+                registry.validate("approval-contract.schema.json", contract)
+            result = EnforcingHostAdapter().enforce(
+                action,
+                contracts,
+                workspace_root=args.workspace,
+                anchor_path=args.anchor,
+                journal_path=args.journal,
+                evidence_path=args.evidence,
+            )
+            registry.validate("host-enforcement-result.schema.json", result.to_dict())
+            for record in HostEnforcementJournal(args.journal).read_verified():
+                registry.validate("host-enforcement-record.schema.json", record)
+            registry.validate("evidence.schema.json", load_json(Path(args.evidence)))
+            emit(result, args.output)
+            if result.outcome != "allow":
+                return 3
+            return 0 if result.execution_status == "succeeded" else 6
         if args.command == "adjudicate":
             case = load_json(Path(args.case))
             evidence = load_json(Path(args.evidence))

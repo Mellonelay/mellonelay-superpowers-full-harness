@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - feat/hybrid-durable-observatory-runtime
+      - feat/phase9-enforcement-qualification
   workflow_dispatch:
     inputs:
       jules_operation:

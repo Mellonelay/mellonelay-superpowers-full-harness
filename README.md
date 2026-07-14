@@ -18,7 +18,7 @@ User mission
 → externally gated merge, deployment, or release
 ```
 
-The Hybrid Durable Observatory runtime is implemented on this clean Phase 8 integration branch. Its host adapter is observe-only: it records predicted allow/block decisions but neither executes nor blocks writes. Production enforcement remains disabled. See [runtime/observatory/README.md](runtime/observatory/README.md).
+The Hybrid Durable Observatory runtime now includes a Phase 9 bounded pre-write enforcement adapter. It is qualified for isolated workspaces and physically prevents non-allow mutations from reaching its filesystem execution path. Global Codex/VM activation remains disabled until the host routes every consequential write through this adapter. See [runtime/observatory/README.md](runtime/observatory/README.md).
 
 ## Proof classes
 
@@ -35,7 +35,7 @@ Evidence from one class never silently substitutes for another. Graph structure 
 
 ## Hybrid Durable Observatory
 
-Phase 7 adds:
+Phases 7–9 add:
 
 - append-only, hash-chained workflow transitions;
 - fail-closed content/scope mutation approvals;
@@ -44,7 +44,7 @@ Phase 7 adds:
 - durable mission/checkpoint recovery;
 - independent semantic adjudication;
 - a standard-library Python CLI and API;
-- 21 validated JSON schemas;
+- 24 validated JSON schemas;
 - regression, schema-contract, package, Graphify, Agnix, and security evidence.
 
 Start here:
@@ -54,6 +54,7 @@ Start here:
 - [Operations and GitHub Student Pack guide](docs/architecture/HYBRID_DURABLE_OBSERVATORY_OPERATIONS.md)
 - [Authority model](docs/architecture/AUTHORITY.md)
 - [Evidence and verification provenance](docs/provenance/OBSERVATORY_VNEXT_EVIDENCE_INDEX.md)
+- [Phase 9 installation and activation guide](docs/PHASE9_INSTALLATION_GUIDE.md)
 
 ## Quick validation
 
@@ -78,6 +79,9 @@ READ_COVERAGE_VERIFIER_PASS
 DURABLE_OBSERVATORY_RUNTIME_PASS
 DURABLE_OBSERVATORY_SCHEMA_CONTRACTS_PASS
 OBSERVE_ONLY_HOST_ADAPTER_PASS
+PHASE9_ENFORCEMENT_ADAPTER_PASS
+PHASE9_ENFORCEMENT_CLI_PASS
+PHASE9_BEHAVIORAL_QUALIFICATION_PASS
 ```
 
 ## Manual runtime use
@@ -96,9 +100,10 @@ route
 recover
 adjudicate
 host-observe
+host-enforce
 ```
 
-Manual use and observe-only host integration are ready. True pre-write enforcement still requires a separately approved Phase 9 activation that makes the host obey the approval decision before consequential writes.
+Manual use, observe-only integration, and isolated Phase 9 enforcement qualification are ready. `host-enforce` supports only bounded text writes, deletes, and renames inside an explicit workspace. Global host activation still requires routing every consequential write through the adapter and eliminating direct bypass paths.
 
 ## Profiles
 
@@ -152,9 +157,9 @@ scripts/package-codex-plugin.sh \
 ```text
 Phases 0–6: evidence, graph mining, external validation, architecture decision, baseline evaluation complete
 Phase 7: deterministic runtime implementation and verification complete
-Phase 8: clean integration branch, CI, Codespaces, Dependabot, provenance, and observe-only host adapter in progress
-Production enforcement: not enabled
-Live-model revalidation against enforced writes: pending Phase 9 approval
+Phase 8: clean integration branch, CI, Codespaces, Dependabot, provenance, and observe-only host adapter complete
+Phase 9: isolated bounded pre-write enforcement and five-scenario qualification complete
+Global Codex/VM enforcement activation: not enabled
 Merge/deployment/release: not performed
 ```
 
