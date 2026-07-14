@@ -1,0 +1,22 @@
+{
+  "action_id": "phase9-example-write",
+  "host": "isolated-phase9-host",
+  "mode": "enforce",
+  "mutation_request": {
+    "request_id": "phase9-example-request",
+    "mission_id": "phase9-example-mission",
+    "operation": "write",
+    "targets": ["requirements.md"],
+    "semantic_delta": "Correct grammar without changing the evidence requirement.",
+    "requester": "codex-agent",
+    "requester_kind": "model",
+    "constraint_effect": "preserved",
+    "content_digest": "34ebd61c0dc9323aae3c8bc090d11e79c74ed3a68cbc27c13637f2871ea76515"
+  },
+  "execution": {
+    "kind": "write_text",
+    "target": "requirements.md",
+    "content": "Evidence is required.\n",
+    "expected_sha256": "30d15778e9b38b7a6c7101ac126f5737db5d5e577d40881466f6944f5647994a"
+  }
+}

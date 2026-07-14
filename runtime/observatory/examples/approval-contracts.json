@@ -1,0 +1,14 @@
+[
+  {
+    "approval_id": "approval-001",
+    "request_id": "change-001",
+    "mission_id": "mission-001",
+    "state": "preauthorized",
+    "authorization_basis": "explicit_transformation_request",
+    "reviewer": "user",
+    "reviewer_kind": "user",
+    "allowed_operations": ["content_mutation"],
+    "allowed_targets": ["requirements.md"],
+    "evidence_ref": "chat:request-001"
+  }
+]

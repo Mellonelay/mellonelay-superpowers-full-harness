@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+
+REQUIRED = {
+    ".codex-plugin/plugin.json",
+    "docs/PHASE9_INSTALLATION_GUIDE.md",
+    "requirements-observatory.txt",
+    "runtime/observatory/README.md",
+    "runtime/observatory/approval_gate.py",
+    "runtime/observatory/enforcement.py",
+    "runtime/observatory/host_adapter.py",
+    "runtime/observatory/schema_registry.py",
+    "runtime/observatory/state_machine.py",
+    "runtime/observatory/examples/host-action-request.json",
+    "runtime/observatory/examples/host-approval-contracts.json",
+    "runtime/observatory/examples/host-enforcement-action.json",
+    "runtime/observatory/examples/host-enforcement-approval-contracts.json",
+    "runtime/observatory/examples/phase9-mission-anchor.json",
+    "schemas/host-action-request.schema.json",
+    "schemas/host-observation.schema.json",
+    "schemas/host-enforcement-action.schema.json",
+    "schemas/host-enforcement-record.schema.json",
+    "schemas/host-enforcement-result.schema.json",
+    "scripts/observatory_runtime.py",
+}
+ALLOWED_DOCS = {"docs/PHASE9_INSTALLATION_GUIDE.md"}
+FORBIDDEN_PREFIXES = (
+    ".git/", ".github/", ".devcontainer/", "tests/", "work/",
+    "graphify-out/", ".observatory/", "__pycache__/",
+)
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate the Observatory Codex package")
+    parser.add_argument("archive")
+    args = parser.parse_args()
+    archive = Path(args.archive)
+    with zipfile.ZipFile(archive) as handle:
+        raw_names = handle.namelist()
+    names = {name.rstrip("/") for name in raw_names if name.rstrip("/")}
+    missing = sorted(REQUIRED - names)
+    forbidden = sorted(
+        name for name in names
+        if name.endswith(".pyc")
+        or "/__pycache__/" in f"/{name}/"
+        or (name.startswith("docs/") and name not in ALLOWED_DOCS)
+        or any(name.startswith(prefix) for prefix in FORBIDDEN_PREFIXES)
+    )
+    duplicates = sorted({name for name in raw_names if raw_names.count(name) > 1})
+    metadata = sorted(
+        name for name in names
+        if name.startswith("skills/") and name.endswith("/agents/openai.yaml")
+    )
+    skill_roots = {
+        name.split("/", 2)[1]
+        for name in names
+        if name.startswith("skills/") and len(name.split("/")) >= 2
+    }
+    result = {
+        "archive": str(archive),
+        "sha256": sha256(archive),
+        "entries": len(names),
+        "skills": len(skill_roots),
+        "metadata_files": len(metadata),
+        "missing_required": missing,
+        "forbidden_paths": forbidden,
+        "duplicate_entries": duplicates,
+    }
+    result["passed"] = (
+        not missing
+        and not forbidden
+        and not duplicates
+        and len(skill_roots) == len(metadata) == 51
+    )
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0 if result["passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

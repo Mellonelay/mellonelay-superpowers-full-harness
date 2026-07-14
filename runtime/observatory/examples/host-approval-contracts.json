@@ -1,0 +1,14 @@
+[
+  {
+    "approval_id": "example-host-preauthorization-1",
+    "request_id": "example-request-1",
+    "mission_id": "example-mission-1",
+    "state": "preauthorized",
+    "authorization_basis": "explicit_transformation_request",
+    "reviewer": "user",
+    "reviewer_kind": "user",
+    "allowed_operations": ["write"],
+    "allowed_targets": ["requirements.md"],
+    "evidence_ref": "chat:example-request-1"
+  }
+]

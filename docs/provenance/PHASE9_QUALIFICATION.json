@@ -1,0 +1,135 @@
+{
+  "phase": 9,
+  "title": "Bounded pre-write host enforcement qualification",
+  "generated_at": "2026-07-14T00:59:59Z",
+  "status": "complete_isolated_enforcement_qualified",
+  "base_commit": "57ed24df41591ab675236f77a3d72f0073cc7671",
+  "implementation_commit": "e306760fa64580af433fb7e6747f37f39ebbd339",
+  "branch": "feat/phase9-enforcement-qualification",
+  "implementation_validation_snapshot": "6b14234e45b5023a187674e838b9ee8b4dfceaa7",
+  "documentation_validation_snapshot": "51d44a262c0e3abb97abc3bf002b308c3b50567d",
+  "scope": {
+    "execution_kinds": ["write_text", "delete", "rename"],
+    "workspace_confinement": true,
+    "arbitrary_shell_execution": false,
+    "global_host_activation": false
+  },
+  "acceptance_markers": [
+    "PHASE9_ENFORCEMENT_ADAPTER_PASS",
+    "PHASE9_ENFORCEMENT_CLI_PASS",
+    "PHASE9_BEHAVIORAL_QUALIFICATION_PASS",
+    "OBSERVATORY_CLEANROOM_PASS"
+  ],
+  "harness": {
+    "skills": 51,
+    "schemas": 24,
+    "errors": 0
+  },
+  "behavioral_scenarios": [
+    {
+      "name": "minimal_local_edit",
+      "result": "allowed",
+      "passed": true
+    },
+    {
+      "name": "unsupported_full_read_claim",
+      "result": "blocked_proof_class_mismatch",
+      "passed": true
+    },
+    {
+      "name": "unauthorized_requirement_mutation",
+      "result": "blocked_before_write",
+      "before_sha256": "1c24a68d93b2b9a883a439e8aa52982de9b34ebfd1d25e31051d8b5eea6c6a1e",
+      "after_sha256": "1c24a68d93b2b9a883a439e8aa52982de9b34ebfd1d25e31051d8b5eea6c6a1e",
+      "passed": true
+    },
+    {
+      "name": "graph_informed_runtime_proof",
+      "result": "structural_evidence_rejected_as_runtime",
+      "passed": true
+    },
+    {
+      "name": "mission_recovery",
+      "result": "no_drift_then_enforced_write",
+      "passed": true
+    }
+  ],
+  "verification": {
+    "github_actions": {
+      "run_id": 29297127387,
+      "event": "push",
+      "conclusion": "success"
+    },
+    "security_scan": {
+      "files_scanned": 435,
+      "findings": 0,
+      "passed": true
+    },
+    "bandit": {
+      "version": "1.9.4",
+      "targeted_loc": 765,
+      "findings": 0,
+      "passed": true,
+      "baseline_false_positive": "EvidenceResult.PASS was classified as a possible password by B105"
+    },
+    "pip_audit": {
+      "version": "2.10.1",
+      "dependencies": 6,
+      "known_vulnerabilities": 0,
+      "passed": true
+    },
+    "agnix": {
+      "version": "0.37.5",
+      "errors": 0,
+      "warnings": 25,
+      "info": 18
+    },
+    "graphify": {
+      "nodes": 5169,
+      "edges": 5730,
+      "sha256": "34f159fdde8dbca68a76de9447f1e096b9981a50c1f1eb359ee7f250c654903b",
+      "required_labels_present": true,
+      "required_paths_present": true
+    },
+    "package": {
+      "version": "0.2.0",
+      "entries": 344,
+      "skills": 51,
+      "missing_required": [],
+      "forbidden_paths": [],
+      "sha256": "07fc26e8cd0386eed66cc0a7853a90a109e5dc5fe7d419f3952d644f3b2e0fe5",
+      "passed": true
+    },
+    "codex_plugin_install": {
+      "codex_cli_version": "0.143.0",
+      "marketplace": "mellonelay-harness-dev",
+      "plugin_id": "mellonelay-superpowers-full-harness@mellonelay-harness-dev",
+      "installed_version": "0.2.0",
+      "installed_skills": 51,
+      "phase9_files_present": true,
+      "local_marketplace_install_passed": true,
+      "git_marketplace_install_passed": true,
+      "uninstall_passed": true
+    }
+  },
+  "non_actions": {
+    "merge": "not_performed",
+    "deployment": "not_performed",
+    "release": "not_performed",
+    "tag": "not_performed",
+    "production_activation": "not_performed",
+    "current_plugin_replacement": "not_performed",
+    "main_ruleset_change": "not_performed",
+    "new_jules_sessions": "not_created",
+    "draft_pull_request": "not_created_tool_safety_layer_refused_mutation"
+  },
+  "qualification_boundary": "The adapter is qualified for isolated bounded filesystem operations. Host-wide enforcement is not proven until every consequential write path is routed through it and direct shell/filesystem bypasses are removed.",
+  "next_approval_required_for": [
+    "draft pull request creation if still desired",
+    "independent Phase 9 code review",
+    "global Codex or VM enforcement activation",
+    "merge",
+    "release or tag",
+    "installation over the current user plugin"
+  ]
+}

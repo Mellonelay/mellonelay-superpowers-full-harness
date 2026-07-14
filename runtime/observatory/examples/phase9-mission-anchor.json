@@ -1,0 +1,18 @@
+{
+  "mission_id": "phase9-example-mission",
+  "request": "Demonstrate bounded Phase 9 pre-write enforcement.",
+  "objective": "Permit one approved grammar correction in an isolated workspace.",
+  "constraints": [
+    "Use the host-enforce command",
+    "Do not change the evidence requirement"
+  ],
+  "exclusions": [
+    "Production activation",
+    "Arbitrary shell execution"
+  ],
+  "approval_gates": [
+    "Constraint mutation",
+    "Production activation"
+  ],
+  "anchor_digest": "b9f1ba5c88d9b47c3a1ca8c73899dbb24b365b5f420e0ea0434a30584fe55707"
+}

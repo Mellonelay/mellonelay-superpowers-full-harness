@@ -1,0 +1,159 @@
+name: Jules Controlled Session
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Controlled Jules API operation
+        required: true
+        default: create
+        type: choice
+        options:
+          - create
+          - status
+          - approve
+      task:
+        description: Bounded task for create
+        required: false
+        type: string
+      starting_branch:
+        description: Exact source branch
+        required: false
+        default: feat/hybrid-durable-observatory-runtime
+        type: string
+      session_id:
+        description: Jules session ID for status or approve
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jules-controlled-${{ github.actor }}-${{ inputs.operation }}
+  cancel-in-progress: false
+
+jobs:
+  controlled-session:
+    if: github.actor == 'Mellonelay'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: JULES_API_KEY
+    steps:
+      - name: Validate request
+        env:
+          OPERATION: ${{ inputs.operation }}
+          TASK: ${{ inputs.task }}
+          STARTING_BRANCH: ${{ inputs.starting_branch }}
+          SESSION_ID: ${{ inputs.session_id }}
+        run: |
+          set -euo pipefail
+          case "$OPERATION" in
+            create)
+              test -n "$TASK"
+              test "$STARTING_BRANCH" = "feat/hybrid-durable-observatory-runtime"
+              ;;
+            status|approve)
+              [[ "$SESSION_ID" =~ ^[0-9]+$ ]]
+              ;;
+            *)
+              exit 2
+              ;;
+          esac
+
+      - name: Create plan-gated session
+        if: inputs.operation == 'create'
+        env:
+          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          TASK: ${{ inputs.task }}
+          STARTING_BRANCH: ${{ inputs.starting_branch }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          safe_prefix=$(cat <<'EOF'
+          AUTHORITY AND SAFETY BOUNDARY:
+          - Read and follow the repository AGENTS.md.
+          - Do not merge, deploy, release, tag, alter main rules, or use production credentials.
+          - Do not create a pull request unless a later user-approved task explicitly requests one.
+          - Stop after producing the requested evidence or bounded change.
+          EOF
+          )
+          jq -n \
+            --arg prompt "$safe_prefix
+
+          $TASK" \
+            --arg source "sources/github/$REPOSITORY" \
+            --arg branch "$STARTING_BRANCH" \
+            '{
+              prompt: $prompt,
+              sourceContext: {
+                source: $source,
+                githubRepoContext: {startingBranch: $branch}
+              },
+              requirePlanApproval: true,
+              title: "Controlled Observatory session"
+            }' > /tmp/jules-request.json
+          response=$(curl --fail-with-body --silent --show-error \
+            'https://jules.googleapis.com/v1alpha/sessions' \
+            -X POST \
+            -H 'Content-Type: application/json' \
+            -H "X-Goog-Api-Key: $JULES_API_KEY" \
+            -d @/tmp/jules-request.json)
+          session_id=$(jq -er '.id' <<<"$response")
+          session_name=$(jq -er '.name' <<<"$response")
+          {
+            echo "## Jules plan-gated session created"
+            echo "- Session: \`$session_name\`"
+            echo "- ID: \`$session_id\`"
+            echo "- Branch: \`$STARTING_BRANCH\`"
+            echo "- Plan approval required: \`true\`"
+            echo "- Automatic PR: \`disabled\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "JULES_SESSION_ID=$session_id"
+
+      - name: Verify existing session scope
+        if: inputs.operation == 'status' || inputs.operation == 'approve'
+        env:
+          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          SESSION_ID: ${{ inputs.session_id }}
+        run: |
+          set -euo pipefail
+          session=$(curl --fail-with-body --silent --show-error \
+            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID" \
+            -H "X-Goog-Api-Key: $JULES_API_KEY")
+          source=$(jq -er '.sourceContext.source' <<<"$session")
+          branch=$(jq -er '.sourceContext.githubRepoContext.startingBranch' <<<"$session")
+          test "$source" = "sources/github/$GITHUB_REPOSITORY"
+          test "$branch" = "feat/hybrid-durable-observatory-runtime"
+
+      - name: Read session and activities
+        if: inputs.operation == 'status'
+        env:
+          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          SESSION_ID: ${{ inputs.session_id }}
+        run: |
+          set -euo pipefail
+          session=$(curl --fail-with-body --silent --show-error \
+            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID" \
+            -H "X-Goog-Api-Key: $JULES_API_KEY")
+          activities=$(curl --fail-with-body --silent --show-error \
+            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID/activities?pageSize=30" \
+            -H "X-Goog-Api-Key: $JULES_API_KEY")
+          echo "=== SESSION ==="
+          jq '{name,id,title,state,sourceContext,outputs}' <<<"$session"
+          echo "=== ACTIVITIES ==="
+          jq '.' <<<"$activities"
+
+      - name: Approve latest plan
+        if: inputs.operation == 'approve'
+        env:
+          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
+          SESSION_ID: ${{ inputs.session_id }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID:approvePlan" \
+            -X POST \
+            -H 'Content-Type: application/json' \
+            -H "X-Goog-Api-Key: $JULES_API_KEY" >/dev/null
+          echo "Approved latest plan for Jules session $SESSION_ID"
