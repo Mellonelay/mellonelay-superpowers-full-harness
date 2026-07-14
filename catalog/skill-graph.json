@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "entrypoint": "using-superpowers",
+  "mandatory_chain": [
+    "kernel-using-full-harness",
+    "kernel-intent-contract",
+    "kernel-capability-router"
+  ],
+  "routing_policy": {
+    "discover": "all_skills",
+    "execute": "minimum_sufficient_graph",
+    "order": ["process", "domain", "implementation", "verification", "adjudication"],
+    "never": ["invoke_all_skills", "skip_verification"]
+  },
+  "owners": {
+    "repository_intelligence": "graphify-graphify-first",
+    "engineering_execution": "superpowers",
+    "static_validation": "agnix-validate-harness",
+    "behavioral_assurance": "quorum-quorum-review",
+    "mutation_control": "content-mutation-approval"
+  },
+  "dependencies": {
+    "full-read-audit": ["graphify-graphify-first", "instruction-integrity", "claim-verification"],
+    "production_change": ["kernel-intent-contract", "addy-security-and-hardening", "verification-before-completion"],
+    "bug_fix": ["systematic-debugging", "test-driven-development", "verification-before-completion"]
+  }
+}
