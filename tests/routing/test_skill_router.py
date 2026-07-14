@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from copy import deepcopy
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+from skill_router import (  # noqa: E402
+    GRAPH_PATH,
+    RoutingError,
+    compile_route,
+    load_inputs,
+    suggest_candidates,
+    validate_graph,
+    validate_route,
+)
+
+
+class SkillRouterTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.catalog, self.graph = load_inputs()
+
+    def test_graph_covers_exactly_all_51_skills(self) -> None:
+        self.assertEqual([], validate_graph(self.catalog, self.graph))
+        self.assertEqual(51, len(self.catalog))
+        self.assertEqual(51, len(self.graph["nodes"]))
+        self.assertEqual(
+            {entry["id"] for entry in self.catalog},
+            set(self.graph["nodes"]),
+        )
+
+    def test_minimal_route_uses_only_entry_chain(self) -> None:
+        route = compile_route(candidates=[], mode="minimal", profile="minimal", stage="discovery")
+        self.assertEqual(self.graph["entry_chain"], route["ordered_skills"])
+        self.assertEqual(48, len(route["excluded_skills"]))
+
+    def test_full_read_completion_expands_required_proof_chain(self) -> None:
+        route = compile_route(
+            candidates=["full-read-audit"],
+            mode="full",
+            profile="engineering",
+            stage="completion",
+            request="Read every file and prove it.",
+        )
+        ordered = route["ordered_skills"]
+        for required in (
+            "using-superpowers",
+            "kernel-using-full-harness",
+            "kernel-intent-contract",
+            "kernel-capability-router",
+            "instruction-integrity",
+            "kernel-evidence-memory",
+            "graphify-graphify-first",
+            "full-read-audit",
+            "verification-before-completion",
+            "claim-verification",
+            "quorum-quorum-review",
+        ):
+            self.assertIn(required, ordered)
+        self.assertLess(ordered.index("instruction-integrity"), ordered.index("full-read-audit"))
+        self.assertLess(ordered.index("full-read-audit"), ordered.index("claim-verification"))
+        self.assertLess(ordered.index("claim-verification"), ordered.index("quorum-quorum-review"))
+        self.assertLess(len(ordered), 51)
+
+    def test_authentication_bug_route_expands_debug_security_and_tdd_gates(self) -> None:
+        route = compile_route(
+            candidates=["systematic-debugging", "addy-security-and-hardening"],
+            mode="iteration",
+            profile="engineering",
+            stage="completion",
+        )
+        ordered = route["ordered_skills"]
+        for required in (
+            "systematic-debugging",
+            "addy-source-driven-development",
+            "addy-security-and-hardening",
+            "test-driven-development",
+            "verification-before-completion",
+            "claim-verification",
+        ):
+            self.assertIn(required, ordered)
+
+    def test_manual_only_skill_requires_explicit_approval(self) -> None:
+        with self.assertRaisesRegex(RoutingError, "manual-only skill lacks explicit approval"):
+            compile_route(
+                candidates=["security-lab-hack-agent-systems"],
+                mode="full",
+                profile="security",
+                stage="implementation",
+            )
+
+    def test_manual_only_skill_requires_compatible_profile(self) -> None:
+        with self.assertRaisesRegex(RoutingError, "not available in profile engineering"):
+            compile_route(
+                candidates=["security-lab-hack-agent-systems"],
+                mode="full",
+                profile="engineering",
+                stage="implementation",
+                approved_manual={"security-lab-hack-agent-systems"},
+            )
+
+    def test_manual_only_skill_compiles_when_approved(self) -> None:
+        route = compile_route(
+            candidates=["security-lab-hack-agent-systems"],
+            mode="full",
+            profile="security",
+            stage="completion",
+            approved_manual={"security-lab-hack-agent-systems"},
+        )
+        self.assertIn("security-lab-hack-agent-systems", route["ordered_skills"])
+        self.assertIn("addy-security-and-hardening", route["ordered_skills"])
+        self.assertIn("quorum-quorum-review", route["ordered_skills"])
+
+    def test_route_digest_detects_tampering(self) -> None:
+        route = compile_route(
+            candidates=["brainstorming", "writing-plans"],
+            mode="full",
+            profile="engineering",
+            stage="implementation",
+        )
+        self.assertEqual([], validate_route(route))
+        route["ordered_skills"].append("lifeos-world-threat-model")
+        self.assertIn(
+            "route field does not match current graph: ordered_skills",
+            validate_route(route),
+        )
+
+    def test_lexical_suggestion_checks_catalog_metadata(self) -> None:
+        suggestions = suggest_candidates(
+            "Fix this authentication bug and failing test",
+            self.catalog,
+            self.graph,
+            "engineering",
+        )
+        suggested = {item["id"] for item in suggestions}
+        self.assertIn("systematic-debugging", suggested)
+        self.assertIn("addy-security-and-hardening", suggested)
+
+    def test_requires_cycle_is_rejected(self) -> None:
+        broken = deepcopy(self.graph)
+        broken["nodes"]["using-superpowers"]["requires"] = ["kernel-capability-router"]
+        errors = validate_graph(self.catalog, broken)
+        self.assertTrue(any(error.startswith("requires cycle:") for error in errors))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
