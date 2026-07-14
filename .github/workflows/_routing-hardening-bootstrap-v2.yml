@@ -1,0 +1,186 @@
+name: Routing Hardening Bootstrap V2
+
+on:
+  push:
+    branches:
+      - "routing-bootstrap/deterministic-51-skill-routing-v2"
+
+permissions:
+  contents: write
+
+jobs:
+  harden:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Synchronize skill catalog
+        run: python3 scripts/sync_skill_catalog.py --write
+
+      - name: Harden permanent catalog workflow
+        run: |
+          cat > .github/workflows/skill-catalog.yml <<'YAML'
+          name: Skill Catalog Integrity
+
+          on:
+            pull_request:
+              paths:
+                - "skills/**"
+                - "catalog/skills.json"
+                - "catalog/skill-graph.json"
+                - "scripts/sync_skill_catalog.py"
+                - "scripts/skill_router.py"
+                - ".github/workflows/skill-catalog.yml"
+            push:
+              branches:
+                - "catalog-sync/**"
+              paths:
+                - "skills/**"
+                - "catalog/skills.json"
+                - "catalog/skill-graph.json"
+                - "scripts/sync_skill_catalog.py"
+                - "scripts/skill_router.py"
+                - ".github/workflows/skill-catalog.yml"
+            workflow_dispatch:
+
+          permissions:
+            contents: read
+
+          jobs:
+            check:
+              if: github.event_name != 'push' || !startsWith(github.ref_name, 'catalog-sync/')
+              runs-on: ubuntu-latest
+              steps:
+                - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+                - name: Verify catalog integrity
+                  run: python3 scripts/sync_skill_catalog.py --check
+                - name: Verify routing graph
+                  run: python3 scripts/skill_router.py validate-graph
+                - name: Run routing regressions
+                  run: bash tests/routing/run-tests.sh
+
+            synchronize:
+              if: github.event_name == 'push' && startsWith(github.ref_name, 'catalog-sync/') && github.actor != 'github-actions[bot]'
+              permissions:
+                contents: write
+              runs-on: ubuntu-latest
+              steps:
+                - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+                  with:
+                    fetch-depth: 0
+                - name: Synchronize catalog
+                  run: python3 scripts/sync_skill_catalog.py --write
+                - name: Verify synchronized graph
+                  run: |
+                    python3 scripts/sync_skill_catalog.py --check
+                    python3 scripts/skill_router.py validate-graph
+                    bash tests/routing/run-tests.sh
+                - name: Commit synchronized catalog
+                  run: |
+                    if git diff --quiet -- catalog/skills.json; then
+                      echo "Catalog already synchronized"
+                      exit 0
+                    fi
+                    git config user.name "github-actions[bot]"
+                    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                    git add catalog/skills.json
+                    git commit -m "chore: synchronize skill catalog"
+                    git push
+          YAML
+
+      - name: Patch existing package allowlist safely
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path('scripts/package-codex-plugin.sh')
+          text = path.read_text(encoding='utf-8')
+
+          def add_exact_path(text: str, anchor: str, addition: str) -> str:
+              if addition in text:
+                  return text
+              quoted = re.compile(rf'(?m)^(?P<indent>\s*)(?P<quote>["\']){re.escape(anchor)}(?P=quote)(?P<tail>\s*[,\\]?)\s*$')
+              match = quoted.search(text)
+              if match:
+                  newline = f"{match.group('indent')}{match.group('quote')}{addition}{match.group('quote')}{match.group('tail')}"
+                  return text[:match.end()] + "\n" + newline + text[match.end():]
+              bare = re.compile(rf'(?m)^(?P<indent>\s*){re.escape(anchor)}(?P<tail>\s*[,\\]?)\s*$')
+              match = bare.search(text)
+              if match:
+                  newline = f"{match.group('indent')}{addition}{match.group('tail')}"
+                  return text[:match.end()] + "\n" + newline + text[match.end():]
+              alternatives = [
+                  (f'{anchor}|', f'{anchor}|{addition}|'),
+                  (f'|{anchor}', f'|{anchor}|{addition}'),
+              ]
+              for old, new in alternatives:
+                  if old in text:
+                      return text.replace(old, new, 1)
+              raise SystemExit(f'No safe package allowlist anchor found for {anchor}')
+
+          text = add_exact_path(text, 'scripts/observatory_runtime.py', 'scripts/skill_router.py')
+          if 'docs/architecture/DETERMINISTIC_SKILL_ROUTING.md' not in text and 'docs/PHASE9_INSTALLATION_GUIDE.md' in text:
+              text = add_exact_path(text, 'docs/PHASE9_INSTALLATION_GUIDE.md', 'docs/architecture/DETERMINISTIC_SKILL_ROUTING.md')
+          path.write_text(text, encoding='utf-8')
+          PY
+
+      - name: Create isolated Python environment
+        run: |
+          python3 -m venv /tmp/routing-venv
+          /tmp/routing-venv/bin/python -m pip install --disable-pip-version-check -r requirements-observatory.txt
+
+      - name: Run deterministic and runtime gates
+        run: |
+          export PATH="/tmp/routing-venv/bin:$PATH"
+          python3 scripts/sync_skill_catalog.py --check
+          python3 scripts/skill_router.py validate-graph
+          bash tests/routing/run-tests.sh
+          python3 scripts/validate_harness.py
+          bash tests/observatory/run-tests.sh
+          bash scripts/smoke.sh
+
+      - name: Build and inspect installable ZIP
+        run: |
+          export PATH="/tmp/routing-venv/bin:$PATH"
+          scripts/package-codex-plugin.sh \
+            --allow-dirty \
+            --ref HEAD \
+            --metadata-source . \
+            --output /tmp/mellonelay-routing-hardening.zip
+          python3 scripts/validate_observatory_package.py /tmp/mellonelay-routing-hardening.zip
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          required = {
+              'catalog/skill-graph.json',
+              'scripts/skill_router.py',
+              'schemas/skill-route.schema.json',
+              'docs/architecture/DETERMINISTIC_SKILL_ROUTING.md',
+          }
+          with ZipFile('/tmp/mellonelay-routing-hardening.zip') as archive:
+              names = set(archive.namelist())
+          missing = sorted(required - names)
+          if missing:
+              raise SystemExit(f'Routing package payload missing: {missing}')
+          print('DETERMINISTIC_ROUTING_PACKAGE_PASS')
+          PY
+
+      - name: Remove bootstrap and commit verified result
+        run: |
+          rm .github/workflows/_routing-hardening-bootstrap-v2.yml
+          if git diff --quiet; then
+            echo "No final integration changes required"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            catalog/skills.json \
+            scripts/package-codex-plugin.sh \
+            .github/workflows/skill-catalog.yml \
+            .github/workflows/_routing-hardening-bootstrap-v2.yml
+          git commit -m "chore: finalize deterministic routing integration"
+          git push
