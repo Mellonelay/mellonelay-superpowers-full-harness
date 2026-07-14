@@ -1,0 +1,15 @@
+name: Skill Router Validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - feat/deterministic-skill-router-hardening
+
+jobs:
+  validate-skill-router:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate skill dependency graph
+        run: python3 scripts/validate_skill_graph.py
