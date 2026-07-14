@@ -15,6 +15,22 @@ IF A SKILL APPLIES TO YOUR TASK, YOU DO NOT HAVE A CHOICE. YOU MUST USE IT.
 This is not negotiable. You cannot rationalize your way out of this.
 </EXTREMELY-IMPORTANT>
 
+## Mandatory Harness Routing
+
+For every request that is not a bounded subagent task:
+
+1. Invoke `kernel-using-full-harness` as the mandatory entry router.
+2. Classify the request as `minimal`, `iteration`, or `full`.
+3. For `iteration` or `full`, invoke `kernel-intent-contract` before capability selection.
+4. Invoke `kernel-capability-router`.
+5. Evaluate candidates against every installed entry in `catalog/skills.json`.
+6. Expand prerequisites, completion gates, profile constraints, manual-only controls, and ordering from `catalog/skill-graph.json`.
+7. Execute only the resulting minimum-sufficient route. Evaluating all skill metadata never means loading all skill bodies.
+8. In `full` mode, persist `work/<id>/SKILL_ROUTE.json` and validate it with `scripts/skill_router.py validate-route` before the first consequential action.
+9. Recompile the route when the objective, phase, profile, available tools, or risk changes.
+
+Do not route from memory when the catalog and graph are available. A selected manual-only skill requires explicit user approval. A missing, stale, cyclic, profile-invalid, or otherwise unverifiable graph blocks full-mode execution.
+
 ## The Rule
 
 **Invoke relevant or requested skills BEFORE any response or action** — including clarifying questions, exploring the codebase, or checking files. If it turns out wrong for the situation, you don't have to use it.
@@ -29,6 +45,8 @@ When multiple skills apply, process skills come first — they set the approach,
 
 - "Let's build X" → superpowers:brainstorming first, then implementation skills.
 - "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
+
+The validated route order is authoritative when it is more specific than these examples.
 
 ## Red Flags
 
@@ -48,6 +66,8 @@ These thoughts mean STOP—you're rationalizing:
 | "I'll just do this one thing first" | Check BEFORE doing anything. |
 | "This feels productive" | Undisciplined action wastes time. Skills prevent this. |
 | "I know what that means" | Knowing the concept ≠ using the skill. Invoke it. |
+| "The router probably knows the dependency" | Validate the current graph; do not rely on memory. |
+| "Full mode can proceed without a route artifact" | Full mode fails closed until the route validates. |
 
 ## Platform Adaptation
 

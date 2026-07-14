@@ -1,7 +1,7 @@
 {
   "name": "mellonelay-superpowers-full-harness",
   "version": "0.2.0",
-  "description": "A modular Superpowers full harness with Graphify intelligence, production engineering, instruction integrity, whole-scope read proof, drift control, research-intent preservation, behavioral assurance, and approval-gated mutation.",
+  "description": "A modular Superpowers full harness with Graphify intelligence, production engineering, instruction integrity, whole-scope read proof, drift control, research-intent preservation, behavioral assurance, approval-gated mutation, and deterministic 51-skill routing.",
   "author": {
     "name": "Mellonelay",
     "url": "https://github.com/Mellonelay"
@@ -24,6 +24,7 @@
     "planning",
     "quorum",
     "research-integrity",
+    "routing",
     "skills",
     "subagent-driven-development",
     "systems-thinking",
@@ -33,8 +34,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Mellonelay Superpowers Full Harness",
-    "shortDescription": "Evidence-backed engineering with instruction fidelity, full-read proof, drift control, and assurance",
-    "longDescription": "Routes work through the minimum sufficient skills while preserving user intent, proving whole-scope reading claims, detecting drift, separating research analysis from execution, and retaining Superpowers, Graphify, Agnix, Quorum, Stitch, and policy authority boundaries.",
+    "shortDescription": "Deterministic 51-skill routing with evidence-backed engineering and assurance",
+    "longDescription": "Starts with using-superpowers and the mandatory kernel router, evaluates the full installed skill catalog, deterministically expands prerequisites and completion gates, executes only the minimum sufficient route, preserves user intent, proves whole-scope reading, detects drift, and retains Superpowers, Graphify, Agnix, Quorum, Stitch, and policy authority boundaries.",
     "developerName": "Mellonelay",
     "category": "Developer Tools",
     "capabilities": [
@@ -43,13 +44,13 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Use the minimum sufficient skill graph and preserve my exact objective, constraints, scope, and depth.",
-      "Audit with Graphify evidence and require a coverage ledger when I ask you to read everything.",
-      "Preserve permissible research intent; never rewrite scope or claim completion without proof."
+      "Begin with using-superpowers, then invoke kernel-using-full-harness and kernel-capability-router before selecting specialist skills.",
+      "Evaluate all installed skill metadata, compile the minimum sufficient dependency-closed route from catalog/skill-graph.json, and validate full-mode route artifacts before consequential action.",
+      "Preserve my exact objective, constraints, scope, and depth; require Graphify and coverage evidence where applicable; never claim completion without fresh proof."
     ],
     "websiteURL": "https://github.com/Mellonelay/mellonelay-superpowers-full-harness",
     "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
-    "termsOfServiceURL": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "termsOfServiceURL": "https://docs.github.com/en/site-policy/terms/github-terms-of-service",
     "brandColor": "#F59E0B",
     "composerIcon": "./assets/superpowers-small.svg",
     "logo": "./assets/app-icon.png",

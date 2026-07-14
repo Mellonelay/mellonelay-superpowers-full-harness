@@ -9,6 +9,9 @@ from pathlib import Path
 
 REQUIRED = {
     ".codex-plugin/plugin.json",
+    "catalog/ownership.json",
+    "catalog/skill-graph.json",
+    "catalog/skills.json",
     "docs/PHASE9_INSTALLATION_GUIDE.md",
     "requirements-observatory.txt",
     "runtime/observatory/README.md",
@@ -27,7 +30,9 @@ REQUIRED = {
     "schemas/host-enforcement-action.schema.json",
     "schemas/host-enforcement-record.schema.json",
     "schemas/host-enforcement-result.schema.json",
+    "schemas/skill-route.schema.json",
     "scripts/observatory_runtime.py",
+    "scripts/skill_router.py",
 }
 ALLOWED_DOCS = {"docs/PHASE9_INSTALLATION_GUIDE.md"}
 FORBIDDEN_PREFIXES = (

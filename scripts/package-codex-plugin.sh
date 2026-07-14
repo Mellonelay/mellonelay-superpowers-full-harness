@@ -39,8 +39,8 @@ Options:
   --keep-stage             Print and keep the temporary staging directory.
   -h, --help               Show this help.
 
-The archive is rootless: .codex-plugin/, assets/, skills/, runtime/, schemas/,
-scripts/observatory_runtime.py, docs/PHASE9_INSTALLATION_GUIDE.md, README.md,
+The archive is rootless: .codex-plugin/, assets/, catalog/, skills/, runtime/, schemas/,
+scripts/observatory_runtime.py, scripts/skill_router.py, docs/PHASE9_INSTALLATION_GUIDE.md, README.md,
 LICENSE, and CODE_OF_CONDUCT.md sit at the archive root. Tests, other docs,
 hooks, work products, and source-only files are intentionally not shipped.
 EOF
@@ -240,10 +240,12 @@ git -C "$REPO_ROOT" archive --format=tar "$REF" -- \
   requirements-observatory.txt \
   docs/PHASE9_INSTALLATION_GUIDE.md \
   assets \
+  catalog \
   skills \
   runtime \
   schemas \
   scripts/observatory_runtime.py \
+  scripts/skill_router.py \
   | tar -xf - -C "$STAGE"
 
 VERSION="$(jq -r '.version // empty' "$STAGE/.codex-plugin/plugin.json")"
@@ -336,7 +338,7 @@ esac
 
 unexpected_paths="$(
   printf '%s\n' "$archive_paths" |
-    grep -vE '^(scripts|scripts/observatory_runtime.py|docs|docs/PHASE9_INSTALLATION_GUIDE.md)$' |
+    grep -vE '^(scripts|scripts/observatory_runtime.py|scripts/skill_router.py|docs|docs/PHASE9_INSTALLATION_GUIDE.md)$' |
     grep -E '(^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)' || true
 )"
 if [[ -n "$unexpected_paths" ]]; then
