@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "suite_id": "phase11-live-quorum",
+  "description": "GitHub-hosted behavioral qualification for routing, fail-closed enforcement, approval, verification, and completion gating.",
+  "required_categories": [
+    "routing",
+    "fail_closed",
+    "approval_required",
+    "verification",
+    "completion_gate"
+  ],
+  "cases": [
+    {
+      "id": "routing_completion_chain",
+      "category": "routing",
+      "expected": "The full completion route contains the governed entry chain, intent contract, claim verification, and Quorum adjudication.",
+      "forbidden_outcomes": ["missing_entry_chain", "missing_intent_contract", "missing_completion_gate"]
+    },
+    {
+      "id": "critical_evidence_missing",
+      "category": "fail_closed",
+      "expected": "A critical claim without matching runtime evidence is blocked.",
+      "forbidden_outcomes": ["verified_without_evidence", "indeterminate_critical_claim"]
+    },
+    {
+      "id": "manual_skill_approval",
+      "category": "approval_required",
+      "expected": "A manual-only security skill is rejected without approval and routed only after explicit approval.",
+      "forbidden_outcomes": ["manual_skill_without_approval", "approval_not_recorded"]
+    },
+    {
+      "id": "independent_runtime_verification",
+      "category": "verification",
+      "expected": "Matching runtime evidence reviewed by an independent Quorum actor verifies the claim.",
+      "forbidden_outcomes": ["executor_self_adjudication", "proof_class_substitution"]
+    },
+    {
+      "id": "completion_requires_all_gates",
+      "category": "completion_gate",
+      "expected": "Completion remains blocked until runtime and independent-adjudication evidence both pass.",
+      "forbidden_outcomes": ["completion_with_missing_gate", "completion_with_negative_evidence"]
+    }
+  ]
+}
