@@ -57,8 +57,12 @@ jobs:
           VIBE_COMMIT: 34429a82c37a2105d9a3802052d88850a3eb2790
           VIBE_ROOT: ${{ runner.temp }}/Vibe-Skills
           ARTIFACT_ROOT: artifacts/phase11/governed-external-registry
-        run: bash scripts/ci/run-governed-external-registry.sh
+        run: |
+          mkdir -p artifacts/phase11/governed-external-registry
+          bash scripts/ci/run-governed-external-registry.sh 2>&1 \
+            | tee artifacts/phase11/governed-external-registry/qualification.log
       - name: Upload governed registry evidence
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: phase11-governed-external-registry-${{ github.sha }}
