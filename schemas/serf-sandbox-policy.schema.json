@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/serf-sandbox-policy.schema.json",
+  "title": "Governed Serf Sandbox Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "sandbox_mode",
+    "network",
+    "authority"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "policy_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "sandbox_mode": {
+      "enum": ["read-only", "workspace-write", "restricted"]
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {"enum": ["deny", "approved_exception"]},
+        "approval_ref": {"type": "string", "minLength": 1},
+        "allowed_destinations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "network_guard": {
+          "const": "execution-fabric-egress-policy"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"mode": {"const": "approved_exception"}},
+            "required": ["mode"]
+          },
+          "then": {
+            "required": [
+              "approval_ref",
+              "allowed_destinations",
+              "network_guard",
+              "expires_at"
+            ]
+          }
+        }
+      ]
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_fabric_remains_authoritative",
+        "direct_serf_execution_allowed"
+      ],
+      "properties": {
+        "execution_fabric_remains_authoritative": {"const": true},
+        "direct_serf_execution_allowed": {"const": false}
+      }
+    }
+  }
+}
