@@ -30,11 +30,12 @@ jobs:
         run: |
           python3 scripts/inspect_phase10_vibe_evidence.py \
             --archive evidence/phase10/final-harness-synthesis.tar.gz \
-            --output /tmp/vibe-evidence-inspection.json
-      - name: Upload inspection
+            --output /tmp/vibe-registry-inputs/inspection.json \
+            --extract-dir /tmp/vibe-registry-inputs
+      - name: Upload registry inputs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: vibe-evidence-inspection
-          path: /tmp/vibe-evidence-inspection.json
+          name: vibe-registry-inputs
+          path: /tmp/vibe-registry-inputs
           if-no-files-found: error
           retention-days: 7
