@@ -19,7 +19,9 @@ git -C "$VIBE_ROOT" fetch --quiet --depth 1 origin "$VIBE_COMMIT"
 git -C "$VIBE_ROOT" checkout --quiet --detach FETCH_HEAD
 [[ "$(git -C "$VIBE_ROOT" rev-parse HEAD)" == "$VIBE_COMMIT" ]]
 [[ -z "$(git -C "$VIBE_ROOT" status --porcelain)" ]]
-skill_count="$(git -C "$VIBE_ROOT" ls-files 'bundled/skills/*/SKILL.md' | wc -l | tr -d ' ')"
+skill_count="$(find "$VIBE_ROOT/bundled/skills" \
+  -mindepth 2 -maxdepth 2 -type f -name SKILL.md -printf '.' | wc -c | tr -d ' ')"
+echo "VIBE_BUNDLED_SKILL_RECORDS=$skill_count"
 [[ "$skill_count" == "257" ]]
 
 mkdir -p "$ARTIFACT_ROOT"
