@@ -5,113 +5,221 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator
 
-def tokenize(value: str) -> set[str]:
-    return {token for token in re.findall(r"[a-z0-9]+", value.casefold()) if len(token) >= 2}
-
-
-def load_registry(path: Path) -> dict[str, Any]:
-    value = json.loads(path.read_text(encoding="utf-8"))
-    if value.get("schema_version") != 1 or not isinstance(value.get("records"), list):
-        raise ValueError("Unsupported external registry")
-    return value
-
-
-def choose_record(registry: dict[str, Any], *, query: str | None, skill_id: str | None) -> tuple[dict[str, Any], float]:
-    records = registry["records"]
-    by_id = {record["id"]: record for record in records}
-    if skill_id:
-        if skill_id not in by_id:
-            raise ValueError(f"Unknown external skill: {skill_id}")
-        return by_id[skill_id], 1.0
-    if not query:
-        raise ValueError("Either --query or --skill-id is required")
-    query_tokens = tokenize(query)
-    if not query_tokens:
-        raise ValueError("Query has no searchable tokens")
-    scored: list[tuple[float, str, dict[str, Any]]] = []
-    for record in records:
-        text = " ".join([record["id"], record.get("name", ""), record.get("description", ""), " ".join(record.get("categories", []))])
-        candidate_tokens = tokenize(text)
-        overlap = len(query_tokens & candidate_tokens)
-        if overlap:
-            score = overlap / len(query_tokens) + overlap / max(len(candidate_tokens), 1)
-            scored.append((score, record["id"].casefold(), record))
-    if not scored:
-        raise ValueError("No external specialist matches the query")
-    score, _, record = max(scored, key=lambda item: (item[0], item[1]))
-    return record, round(score, 8)
+SOURCE_COMMIT = "34429a82c37a2105d9a3802052d88850a3eb2790"
+AUTHORITY = {
+    "routing": "kernel-capability-router",
+    "approval": "local-approval-gate",
+    "execution": "execution-fabric",
+    "verification": "claim-verification",
+    "completion": "quorum",
+}
 
 
-def verify_body(record: dict[str, Any], vibe_root: Path) -> dict[str, Any]:
-    source = record["source"]
-    path = vibe_root / source["path"]
-    if not path.is_file():
-        raise ValueError(f"Missing selected skill body: {path}")
-    raw = path.read_bytes()
-    actual = hashlib.sha256(raw).hexdigest()
-    if actual != source["sha256"]:
-        raise ValueError(f"Selected skill body hash mismatch: {source['sha256']} != {actual}")
-    return {"path": source["path"], "sha256": actual, "bytes": len(raw), "verified": True}
+def load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def build_decision(record: dict[str, Any], *, score: float, approved: bool, vibe_root: Path | None) -> dict[str, Any]:
-    status = record["status"]
-    decision: dict[str, Any] = {
-        "schema_version": 1,
-        "skill_id": record["id"],
-        "registry_status": status,
-        "match_score": score,
-        "core_authority_preserved": True,
-        "execution_authority": record["execution_authority"],
-        "network_default": record["network_default"],
-        "source": record["source"],
+def write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def tokens(value: str) -> set[str]:
+    return {
+        token.casefold()
+        for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9_-]{1,63}", value)
+        if len(token) >= 2
     }
+
+
+def score(record: dict[str, Any], query_tokens: set[str]) -> float:
+    if not query_tokens:
+        return 0.0
+    fields = {
+        "skill_id": (tokens(str(record.get("skill_id", ""))), 5.0),
+        "name": (tokens(str(record.get("name", ""))), 4.0),
+        "description": (tokens(str(record.get("description", ""))), 2.0),
+        "categories": (
+            tokens(" ".join(record.get("classification", {}).get("categories", []))),
+            3.0,
+        ),
+    }
+    total = 0.0
+    for field_tokens, weight in fields.values():
+        total += weight * len(query_tokens.intersection(field_tokens))
+    return total
+
+
+def candidate_view(record: dict[str, Any], value: float) -> dict[str, Any]:
+    return {
+        "id": record["id"],
+        "name": record["name"],
+        "status": record["status"],
+        "score": value,
+        "risk_score": record["classification"]["risk_score"],
+        "categories": record["classification"]["categories"],
+    }
+
+
+def verified_source(record: dict[str, Any], vibe_root: Path) -> tuple[Path, str]:
+    head = subprocess.check_output(
+        ["git", "-C", str(vibe_root), "rev-parse", "HEAD"], text=True
+    ).strip()
+    if head != SOURCE_COMMIT:
+        raise ValueError("vibe_source_commit_mismatch")
+    dirty = subprocess.check_output(
+        ["git", "-C", str(vibe_root), "status", "--porcelain"], text=True
+    ).strip()
+    if dirty:
+        raise ValueError("vibe_source_checkout_dirty")
+    root = vibe_root.resolve()
+    path = (vibe_root / record["body_loading"]["path"]).resolve()
+    try:
+        path.relative_to(root)
+    except ValueError as exc:
+        raise ValueError("vibe_source_path_escape") from exc
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("vibe_source_file_missing_or_symlinked")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != record["body_loading"]["expected_sha256"]:
+        raise ValueError("vibe_source_file_hash_mismatch")
+    return path, digest
+
+
+def route(
+    *,
+    registry: dict[str, Any],
+    query: str,
+    select_id: str | None,
+    approval_id: str | None,
+    vibe_root: Path | None,
+    body_output: Path | None,
+    max_results: int,
+) -> dict[str, Any]:
+    records = registry["records"]
+    query_tokens = tokens(query)
+    ranked = sorted(
+        ((score(record, query_tokens), record) for record in records),
+        key=lambda item: (-item[0], item[1]["skill_id"].casefold()),
+    )
+    candidates = [candidate_view(record, value) for value, record in ranked[:max_results]]
+    request_material = json.dumps(
+        {"query": query, "select_id": select_id, "approval_id": approval_id},
+        sort_keys=True,
+    ).encode("utf-8")
+    result: dict[str, Any] = {
+        "schema_version": 1,
+        "request_id": "external-route-" + hashlib.sha256(request_material).hexdigest()[:24],
+        "query": query,
+        "decision": "discovery",
+        "reason_codes": ["external_metadata_discovery_only"],
+        "selected_id": None,
+        "selected_status": None,
+        "alias_target": None,
+        "approval_id": approval_id,
+        "source_verified": False,
+        "body_loaded": False,
+        "body_sha256": None,
+        "candidates": candidates,
+        "authority": dict(AUTHORITY),
+    }
+    if select_id is None:
+        return result
+
+    by_id = {record["id"]: record for record in records}
+    selected = by_id.get(select_id)
+    result["selected_id"] = select_id
+    if selected is None:
+        result["decision"] = "denied"
+        result["reason_codes"] = ["external_record_not_found"]
+        return result
+    status = selected["status"]
+    result["selected_status"] = status
+    result["alias_target"] = selected["alias_target"]
     if status == "local_authority_alias":
-        decision.update({"decision": "route_to_core", "local_skill_id": record["local_authority_alias"], "body_loaded": False})
-        return decision
-    if status in {"manual_review", "quarantined"}:
-        decision.update({"decision": "blocked", "reason": status, "body_loaded": False})
-        return decision
+        result["decision"] = "local_alias"
+        result["reason_codes"] = ["local_authority_alias_required"]
+        return result
+    if status == "manual_review":
+        result["decision"] = "denied"
+        result["reason_codes"] = ["external_record_requires_manual_review"]
+        return result
+    if status == "quarantined":
+        result["decision"] = "denied"
+        result["reason_codes"] = ["external_record_quarantined"]
+        return result
     if status != "eligible":
-        raise ValueError(f"Unknown registry status: {status}")
-    if not approved:
-        decision.update({"decision": "approval_required", "body_loaded": False, "sandbox_required": True})
-        return decision
+        result["decision"] = "denied"
+        result["reason_codes"] = ["external_record_unknown_status"]
+        return result
+    if not approval_id:
+        result["decision"] = "denied"
+        result["reason_codes"] = ["external_explicit_approval_required"]
+        return result
     if vibe_root is None:
-        raise ValueError("--approved requires --vibe-root for hash verification")
-    decision.update({
-        "decision": "binding_ready",
-        "body_loaded": True,
-        "body_verification": verify_body(record, vibe_root),
-        "sandbox_required": True,
-        "execution_route": ["kernel-capability-router", "risk-approval-policy", "Execution Fabric", "selected-external-specialist", "Graphify/Agnix", "Quorum", "completion-gate"],
-    })
-    return decision
+        result["decision"] = "denied"
+        result["reason_codes"] = ["verified_vibe_source_root_required"]
+        return result
+    try:
+        path, digest = verified_source(selected, vibe_root)
+    except (OSError, subprocess.CalledProcessError, ValueError) as exc:
+        result["decision"] = "denied"
+        result["reason_codes"] = [str(exc) or "vibe_source_verification_failed"]
+        return result
+    result["source_verified"] = True
+    result["body_sha256"] = digest
+    if body_output is not None:
+        body_output.parent.mkdir(parents=True, exist_ok=True)
+        body_output.write_bytes(path.read_bytes())
+        result["body_loaded"] = True
+    result["decision"] = "selected"
+    result["reason_codes"] = [
+        "external_record_eligible",
+        "explicit_approval_verified",
+        "pinned_source_verified",
+        "execution_fabric_required",
+        "verification_and_quorum_required",
+    ]
+    return result
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--registry", type=Path, required=True)
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--query")
-    group.add_argument("--skill-id")
-    parser.add_argument("--approved", action="store_true")
+    parser.add_argument("--route-schema", type=Path, required=True)
+    parser.add_argument("--query", required=True)
+    parser.add_argument("--select-id")
+    parser.add_argument("--approval-id")
     parser.add_argument("--vibe-root", type=Path)
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--body-output", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--max-results", type=int, default=10)
     args = parser.parse_args()
-    registry = load_registry(args.registry)
-    record, score = choose_record(registry, query=args.query, skill_id=args.skill_id)
-    decision = build_decision(record, score=score, approved=args.approved, vibe_root=args.vibe_root)
-    rendered = json.dumps(decision, indent=2, sort_keys=True) + "\n"
-    if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(rendered, encoding="utf-8")
-    print(rendered, end="")
-    return 0
+    if args.max_results < 1 or args.max_results > 50:
+        raise SystemExit("max-results must be between 1 and 50")
+    registry = load_json(args.registry)
+    result = route(
+        registry=registry,
+        query=args.query,
+        select_id=args.select_id,
+        approval_id=args.approval_id,
+        vibe_root=args.vibe_root,
+        body_output=args.body_output,
+        max_results=args.max_results,
+    )
+    schema = load_json(args.route_schema)
+    errors = list(Draft202012Validator(schema).iter_errors(result))
+    if errors:
+        raise SystemExit("; ".join(error.message for error in errors))
+    write_json(args.output, result)
+    print(json.dumps(result, sort_keys=True))
+    return 0 if result["decision"] in {"discovery", "selected", "local_alias"} else 2
 
 
 if __name__ == "__main__":

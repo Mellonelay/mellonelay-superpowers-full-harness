@@ -1,16 +1,71 @@
 {
-  "$id": "https://mellonelay.local/schemas/external-skill-registry.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/external-skill-registry.schema.json",
+  "title": "Governed External Skill Registry",
+  "type": "object",
   "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "source_repository",
+    "source_commit",
+    "source_tree",
+    "license",
+    "core_skill_count",
+    "record_count",
+    "status_counts",
+    "authority_chain",
+    "records"
+  ],
   "properties": {
-    "authority": {"type": "object"},
-    "records": {"items": {"$ref": "external-skill-record.schema.json"}, "maxItems": 257, "minItems": 257, "type": "array"},
-    "registry_id": {"minLength": 1, "type": "string"},
     "schema_version": {"const": 1},
-    "source": {"required": ["repository", "commit", "bundled_root", "decision_evidence", "decision_evidence_sha256"], "type": "object"},
-    "summary": {"required": ["total", "eligible", "manual_review", "quarantined", "local_authority_alias", "pilot_eligible"], "type": "object"}
-  },
-  "required": ["schema_version", "registry_id", "authority", "source", "summary", "records"],
-  "title": "Governed external skill registry",
-  "type": "object"
+    "registry_id": {
+      "const": "vibe.external.34429a82c37a2105d9a3802052d88850a3eb2790"
+    },
+    "source_repository": {"const": "foryourhealth111-pixel/Vibe-Skills"},
+    "source_commit": {"const": "34429a82c37a2105d9a3802052d88850a3eb2790"},
+    "source_tree": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdx", "path", "source_path", "sha256"],
+      "properties": {
+        "spdx": {"const": "Apache-2.0"},
+        "path": {"const": "external-skills/vibe/LICENSE"},
+        "source_path": {"const": "LICENSE"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "core_skill_count": {"const": 51},
+    "record_count": {"const": 257},
+    "status_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eligible", "manual_review", "quarantined", "local_authority_alias"],
+      "properties": {
+        "eligible": {"const": 152},
+        "manual_review": {"const": 77},
+        "quarantined": {"const": 21},
+        "local_authority_alias": {"const": 7}
+      }
+    },
+    "authority_chain": {
+      "const": [
+        "using-superpowers",
+        "kernel-using-full-harness",
+        "kernel-intent-contract",
+        "kernel-capability-router",
+        "local-approval-gate",
+        "execution-fabric",
+        "claim-verification",
+        "quorum"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "minItems": 257,
+      "maxItems": 257,
+      "items": {"type": "object"}
+    }
+  }
 }

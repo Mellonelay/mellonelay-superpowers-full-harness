@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -25,29 +24,44 @@ def require(condition: bool, message: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact-root", type=Path, required=True)
+    parser.add_argument("--systems", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
     root = args.artifact_root
     registry = load(root / "generated" / "catalog" / "external-skills.json")
-    validation = load(root / "validation.json")
+    validation = load(root / "validation" / "summary.json")
     schemas = load(root / "schema-validation.json")
-    graph = load(root / "authority-graph.json")
+    registry_graph = load(root / "registry-graph.json")
+    adapter_graph = load(root / "adapter-graph.json")
     pilot = load(root / "pilot" / "summary.json")
     pilot_eval = load(root / "pilot" / "plugin-eval.json")
     wandr = load(root / "wandr" / "summary.json")
     wandr_eval = load(root / "wandr" / "plugin-eval.json")
+    systems = load(args.systems)
 
-    require(registry["summary"]["total"] == 257, "registry total is not 257")
-    require(registry["summary"]["eligible"] == 152, "eligible count drift")
-    require(registry["summary"]["manual_review"] == 77, "manual review count drift")
-    require(registry["summary"]["quarantined"] == 21, "quarantine count drift")
-    require(registry["summary"]["local_authority_alias"] == 7, "alias count drift")
-    require(validation.get("status") == "PASS", "registry validation failed")
+    expected = {
+        "eligible": 152,
+        "manual_review": 77,
+        "quarantined": 21,
+        "local_authority_alias": 7,
+    }
+    require(registry["record_count"] == 257, "registry total is not 257")
+    require(registry["core_skill_count"] == 51, "core skill count drift")
+    require(registry["status_counts"] == expected, "classification count drift")
+    require(validation.get("passed") is True and not validation.get("errors"), "registry validation failed")
+    require(validation.get("source_verified_count") == 257, "not all source records were verified")
     require(schemas.get("status") == "PASS", "schema validation failed")
-    require(graph.get("passed") is True, "authority graph failed")
-    require(graph.get("execution_authority") == "Execution Fabric", "execution authority drift")
-    require(graph.get("external_direct_execution_edges") == 0, "external direct execution edge detected")
+    require(schemas.get("registry_records") == 257, "schema registry count drift")
+    require(schemas.get("system_records") == 5, "external system count drift")
+    require(schemas.get("route_records", 0) >= 5, "route schema coverage incomplete")
+    require(registry_graph.get("passed") is True, "registry graph failed")
+    require(registry_graph.get("execution_authority") == "execution-fabric", "registry execution authority drift")
+    require(registry_graph.get("direct_external_execution_edges") == 0, "registry direct execution edge detected")
+    require(adapter_graph.get("passed") is True, "adapter graph failed")
+    require(adapter_graph.get("execution_authority") == "Execution Fabric", "adapter execution authority drift")
+    require(adapter_graph.get("external_direct_execution_edges") == 0, "adapter direct execution edge detected")
+    require(adapter_graph.get("external_self_routing_edges") == 0, "adapter self-routing edge detected")
     require(pilot.get("status") == "PASS" and pilot.get("passed") == 3, "pilot failed")
     require(pilot.get("instructions_executed") is False, "pilot executed specialist instructions")
     require(pilot_eval.get("status") == "pass", "pilot Plugin Eval check failed")
@@ -55,19 +69,21 @@ def main() -> int:
     require(wandr.get("generated_copies_counted_as_independent") is False, "generated WANDR evidence inflated independence")
     require(wandr.get("execution_authority") == "none", "WANDR obtained execution authority")
     require(wandr_eval.get("status") == "pass", "WANDR Plugin Eval check failed")
+    require(len(systems.get("systems", [])) == 5, "five-system registry incomplete")
+    require(all(item.get("self_routing") is False for item in systems["systems"]), "external system self-routing enabled")
+    require(all(item.get("authority") in {"none", "execution-fabric-only"} for item in systems["systems"]), "invalid external system authority")
 
-    checks = [
-        {"id": "vibe-governed-registry-integrity", "status": "pass"},
-        {"id": "vibe-governed-low-risk-pilot", "status": "pass"},
-        {"id": "five-system-governed-adapters", "status": "pass"},
-        {"id": "wandr-evidence-provenance-boundary", "status": "pass"},
-        {"id": "single-execution-authority", "status": "pass"},
-        {"id": "core-51-authority-preserved", "status": "pass"},
-    ]
     plugin_eval = {
         "schema_version": 1,
         "metric_pack": "phase11-governed-external-registry",
-        "checks": checks,
+        "checks": [
+            {"id": "vibe-governed-registry-integrity", "status": "pass"},
+            {"id": "vibe-governed-low-risk-pilot", "status": "pass"},
+            {"id": "five-system-governed-adapters", "status": "pass"},
+            {"id": "wandr-evidence-provenance-boundary", "status": "pass"},
+            {"id": "single-execution-authority", "status": "pass"},
+            {"id": "core-51-authority-preserved", "status": "pass"},
+        ],
         "metrics": [
             {"id": "core-skill-count", "value": 51},
             {"id": "external-vibe-record-count", "value": 257},
@@ -83,25 +99,22 @@ def main() -> int:
     }
     summary = {
         "schema_version": 1,
-        "release_gate_id": "phase11-governed-external-registry-v1",
+        "release_gate_id": "phase11-governed-external-registry-v2",
         "status": "PASS",
         "core_skills": 51,
         "external_vibe_records": 257,
-        "classification_counts": registry["summary"],
+        "classification_counts": expected,
         "external_systems": 5,
         "pilot_specialists": pilot["specialists"],
         "pilot_scope": pilot["pilot_scope"],
         "instructions_executed": False,
         "core_authority_preserved": True,
-        "single_execution_authority": "Execution Fabric",
+        "single_execution_authority": "execution-fabric",
         "main_merge_authorized": False,
         "permanent_core_promotion_authorized": False,
     }
-    write_json(args.output_dir / "plugin-eval.json", plugin_eval)
+    write_json(args.output_dir / "plugin-eval-release.json", plugin_eval)
     write_json(args.output_dir / "release-summary.json", summary)
-    files = sorted(path for path in root.rglob("*") if path.is_file() and path.name != "SHA256SUMS")
-    checksum_lines = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(root)}" for path in files]
-    (root / "SHA256SUMS").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
     print(json.dumps(summary, sort_keys=True))
     return 0
 

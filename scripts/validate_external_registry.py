@@ -3,132 +3,244 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib
 import json
-import re
+import subprocess
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
-EXPECTED_COUNTS = {"eligible": 152, "manual_review": 77, "quarantined": 21, "local_authority_alias": 7}
-EXPECTED_SYSTEMS = {"serf", "gauntlet", "wandr", "lobehub", "nanobot"}
-HEX64 = re.compile(r"^[0-9a-f]{64}$")
+from jsonschema import Draft202012Validator
+
+EXPECTED_COUNTS = {
+    "eligible": 152,
+    "manual_review": 77,
+    "quarantined": 21,
+    "local_authority_alias": 7,
+}
+EXPECTED_ALIASES = {
+    "brainstorming",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "verification-before-completion",
+    "writing-plans",
+}
+SOURCE_COMMIT = "34429a82c37a2105d9a3802052d88850a3eb2790"
 
 
-def load(path: Path) -> Any:
+def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def fail(message: str) -> None:
-    raise SystemExit(f"FAIL: {message}")
+def write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_schema(name: str, value: Any, schema: Any, errors: list[str]) -> None:
+    validator = Draft202012Validator(schema)
+    for error in sorted(validator.iter_errors(value), key=lambda item: list(item.absolute_path)):
+        location = "/".join(str(part) for part in error.absolute_path) or "$"
+        errors.append(f"{name}:{location}: {error.message}")
+
+
+def source_head(root: Path) -> str:
+    return subprocess.check_output(
+        ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+    ).strip()
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--registry", type=Path, required=True)
     parser.add_argument("--policy", type=Path, required=True)
-    parser.add_argument("--systems", type=Path, required=True)
+    parser.add_argument("--schemas", type=Path, required=True)
     parser.add_argument("--core-catalog", type=Path, required=True)
-    parser.add_argument("--repo-root", type=Path, default=Path("."))
+    parser.add_argument("--provenance", type=Path, required=True)
     parser.add_argument("--vibe-root", type=Path)
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--repository-root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
-    registry = load(args.registry)
-    policy = load(args.policy)
-    systems = load(args.systems)
-    core = load(args.core_catalog)
-    if len(core) != 51:
-        fail(f"core skill count drifted to {len(core)}")
-    core_ids = {entry["id"] for entry in core}
-    if len(core_ids) != 51:
-        fail("core catalog has duplicate IDs")
+    errors: list[str] = []
+    registry = load_json(args.registry)
+    policy = load_json(args.policy)
+    provenance = load_json(args.provenance)
+    core = load_json(args.core_catalog)
+    registry_schema = load_json(args.schemas / "external-skill-registry.schema.json")
+    record_schema = load_json(args.schemas / "external-skill-record.schema.json")
+    policy_schema = load_json(args.schemas / "external-skill-policy.schema.json")
 
-    records = registry.get("records")
-    if not isinstance(records, list) or len(records) != 257:
-        fail("external registry must contain exactly 257 records")
-    ids = [record.get("id") for record in records]
-    if len(set(ids)) != 257:
-        fail("external registry IDs are not unique")
-    counts = Counter(record.get("status") for record in records)
-    if dict(counts) != EXPECTED_COUNTS:
-        fail(f"classification counts mismatch: {dict(counts)}")
+    validate_schema("registry", registry, registry_schema, errors)
+    validate_schema("policy", policy, policy_schema, errors)
+    records = registry.get("records", []) if isinstance(registry, dict) else []
+    if isinstance(records, list):
+        for index, record in enumerate(records):
+            validate_schema(f"record[{index}]", record, record_schema, errors)
+    else:
+        errors.append("registry records are not a list")
+        records = []
 
-    aliases: set[str] = set()
-    pilot_count = 0
-    for record in records:
-        status = record["status"]
-        source = record.get("source", {})
-        if source.get("commit") != registry["source"]["commit"]:
-            fail(f"{record['id']}: source commit drift")
-        if not HEX64.fullmatch(str(source.get("sha256", ""))):
-            fail(f"{record['id']}: missing source SHA-256")
-        if record.get("network_default") != "deny":
-            fail(f"{record['id']}: network default must be deny")
-        if status == "eligible":
-            if not record.get("selection_allowed") or not record.get("body_load_allowed"):
-                fail(f"{record['id']}: eligible record is not selectable")
-            if not record.get("approval_required") or not record.get("sandbox_required"):
-                fail(f"{record['id']}: eligible record lacks approval/sandbox gate")
-            if record.get("execution_authority") != "execution-fabric-only":
-                fail(f"{record['id']}: invalid execution authority")
-        elif status == "local_authority_alias":
-            target = record.get("local_authority_alias")
-            if target not in core_ids:
-                fail(f"{record['id']}: alias target is not a core skill")
-            aliases.add(record["id"])
-            if record.get("body_load_allowed") or record.get("selection_allowed"):
-                fail(f"{record['id']}: alias must not load external body")
-        else:
-            if record.get("body_load_allowed") or record.get("selection_allowed"):
-                fail(f"{record['id']}: blocked status exposes body selection")
-            if record.get("execution_authority") != "none":
-                fail(f"{record['id']}: blocked status has execution authority")
-        if record.get("pilot_eligible"):
-            pilot_count += 1
-            if status != "eligible" or record.get("risk_score") != 0 or record.get("risk_flags"):
-                fail(f"{record['id']}: invalid pilot eligibility")
-        if args.vibe_root:
-            path = args.vibe_root / source["path"]
-            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != source["sha256"]:
-                fail(f"{record['id']}: source body missing or mismatched")
-
-    expected_aliases = {"brainstorming", "receiving-code-review", "requesting-code-review", "subagent-driven-development", "systematic-debugging", "verification-before-completion", "writing-plans"}
-    if aliases != expected_aliases:
-        fail(f"local alias set mismatch: {sorted(aliases)}")
-    if policy.get("core_authority_immutable") is not True:
-        fail("external policy does not preserve core authority")
-
-    system_records = systems.get("systems")
-    if not isinstance(system_records, list) or {record.get("id") for record in system_records} != EXPECTED_SYSTEMS:
-        fail("external system set mismatch")
-    for system in system_records:
-        if system.get("authority") not in {"none", "execution-fabric-only"}:
-            fail(f"{system['id']}: invalid authority")
-        if system.get("self_routing") is not False:
-            fail(f"{system['id']}: self-routing must be false")
-        for path_text in system.get("required_paths", []):
-            if not (args.repo_root / path_text).exists():
-                fail(f"{system['id']}: missing required path {path_text}")
-        if system.get("python_module"):
-            importlib.import_module(system["python_module"])
-
-    result = {
-        "status": "PASS",
-        "core_skills": 51,
-        "external_records": 257,
-        "classification_counts": EXPECTED_COUNTS,
-        "pilot_eligible": pilot_count,
-        "external_systems": sorted(EXPECTED_SYSTEMS),
-        "single_execution_authority": "Execution Fabric",
-        "core_authority_preserved": True,
+    core_ids = {
+        str(item.get("id")) for item in core if isinstance(item, dict) and item.get("id")
     }
-    rendered = json.dumps(result, indent=2, sort_keys=True) + "\n"
-    if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(rendered, encoding="utf-8")
-    print(rendered, end="")
-    return 0
+    if len(core) != 51 or len(core_ids) != 51:
+        errors.append(f"core catalog must contain 51 unique skills, got {len(core_ids)}")
+
+    ids = [record.get("id") for record in records if isinstance(record, dict)]
+    skill_ids = [record.get("skill_id") for record in records if isinstance(record, dict)]
+    paths = [record.get("source", {}).get("path") for record in records if isinstance(record, dict)]
+    if len(ids) != len(set(ids)):
+        errors.append("external record IDs are not unique")
+    if len(skill_ids) != len(set(skill_ids)):
+        errors.append("external skill IDs are not unique")
+    if len(paths) != len(set(paths)):
+        errors.append("external source paths are not unique")
+
+    counts = Counter(str(record.get("status")) for record in records if isinstance(record, dict))
+    if dict(counts) != EXPECTED_COUNTS:
+        errors.append(f"external status counts mismatch: {dict(counts)}")
+
+    aliases = {
+        str(record.get("skill_id"))
+        for record in records
+        if isinstance(record, dict) and record.get("status") == "local_authority_alias"
+    }
+    if aliases != EXPECTED_ALIASES:
+        errors.append(f"local authority aliases mismatch: {sorted(aliases)}")
+
+    policy_by_status = policy.get("status_policy", {}) if isinstance(policy, dict) else {}
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        skill_id = str(record.get("skill_id"))
+        status = str(record.get("status"))
+        expected = policy_by_status.get(status)
+        selection = record.get("selection_policy", {})
+        body = record.get("body_loading", {})
+        if not isinstance(expected, dict):
+            errors.append(f"{skill_id}: missing status policy for {status}")
+            continue
+        for source_key, record_key in {
+            "selection_allowed": "selection_allowed",
+            "explicit_approval_required": "explicit_approval_required",
+            "execution_allowed_after_approval": "execution_allowed_after_approval",
+        }.items():
+            if selection.get(record_key) != expected.get(source_key):
+                errors.append(f"{skill_id}: {record_key} disagrees with status policy")
+        if body.get("load_after_selection") != expected.get("body_loading_allowed_after_selection"):
+            errors.append(f"{skill_id}: body loading disagrees with status policy")
+        eligible = status == "eligible"
+        if selection.get("sandbox_required") is not eligible:
+            errors.append(f"{skill_id}: sandbox invariant mismatch")
+        if selection.get("verification_required") is not eligible:
+            errors.append(f"{skill_id}: verification invariant mismatch")
+        if selection.get("quorum_required") is not eligible:
+            errors.append(f"{skill_id}: Quorum invariant mismatch")
+        if body.get("mode") != ("verified_external_root" if eligible else "disabled"):
+            errors.append(f"{skill_id}: body-loading mode mismatch")
+        alias_target = record.get("alias_target")
+        if status == "local_authority_alias":
+            if alias_target not in core_ids or alias_target != skill_id:
+                errors.append(f"{skill_id}: invalid local authority alias target {alias_target!r}")
+        elif alias_target is not None:
+            errors.append(f"{skill_id}: non-alias record has alias target")
+        best_local = record.get("local_routing", {}).get("best_local_id")
+        if best_local not in core_ids:
+            errors.append(f"{skill_id}: unknown best local route {best_local!r}")
+        source = record.get("source", {})
+        if source.get("sha256") != body.get("expected_sha256"):
+            errors.append(f"{skill_id}: body/source hash mismatch")
+        authority = record.get("authority", {})
+        if any(authority.get(key) is not False for key in (
+            "may_self_route", "may_self_approve", "may_execute_directly", "may_self_complete"
+        )):
+            errors.append(f"{skill_id}: external authority bypass enabled")
+
+    expected_provenance_hash = hashlib.sha256(args.registry.read_bytes()).hexdigest()
+    if provenance.get("registry_sha256") != expected_provenance_hash:
+        errors.append("provenance registry SHA-256 mismatch")
+    if provenance.get("record_count") != 257 or provenance.get("status_counts") != EXPECTED_COUNTS:
+        errors.append("provenance counts mismatch")
+    if provenance.get("source_bodies_vendored") is not False:
+        errors.append("provenance claims source bodies are vendored")
+
+    vendored_root = args.repository_root / "external-skills/vibe/skills"
+    if vendored_root.exists() and any(vendored_root.rglob("SKILL.md")):
+        errors.append("Vibe source bodies were vendored into the core repository")
+
+    source_verified = 0
+    if args.vibe_root is not None:
+        if source_head(args.vibe_root) != SOURCE_COMMIT:
+            errors.append("Vibe source root is not pinned to the approved commit")
+        dirty = subprocess.check_output(
+            ["git", "-C", str(args.vibe_root), "status", "--porcelain"], text=True
+        ).strip()
+        if dirty:
+            errors.append("Vibe source root is dirty")
+        resolved_root = args.vibe_root.resolve()
+        for record in records:
+            source = record.get("source", {})
+            candidate = (args.vibe_root / str(source.get("path", ""))).resolve()
+            try:
+                candidate.relative_to(resolved_root)
+            except ValueError:
+                errors.append(f"{record.get('skill_id')}: source path escapes Vibe root")
+                continue
+            if not candidate.is_file() or candidate.is_symlink():
+                errors.append(f"{record.get('skill_id')}: source file missing or symlinked")
+                continue
+            if sha256(candidate) != source.get("sha256"):
+                errors.append(f"{record.get('skill_id')}: source file SHA-256 mismatch")
+                continue
+            if candidate.stat().st_size != source.get("size"):
+                errors.append(f"{record.get('skill_id')}: source file size mismatch")
+                continue
+            source_verified += 1
+
+    summary = {
+        "schema_version": 1,
+        "passed": not errors,
+        "errors": errors,
+        "core_skill_count": len(core_ids),
+        "external_record_count": len(records),
+        "status_counts": dict(counts),
+        "alias_count": len(aliases),
+        "source_verified_count": source_verified,
+        "registry_sha256": hashlib.sha256(args.registry.read_bytes()).hexdigest(),
+        "provenance_sha256": hashlib.sha256(args.provenance.read_bytes()).hexdigest(),
+        "policy_sha256": hashlib.sha256(args.policy.read_bytes()).hexdigest(),
+        "source_bodies_vendored": False,
+    }
+    plugin_eval = {
+        "schema_version": 1,
+        "checks": [
+            {
+                "id": "vibe-governed-external-registry",
+                "status": "pass" if summary["passed"] else "fail",
+                "evidence": "summary.json",
+            }
+        ],
+        "metrics": [
+            {"id": "vibe-external-records", "value": len(records)},
+            {"id": "vibe-external-eligible", "value": counts.get("eligible", 0)},
+            {"id": "vibe-external-manual-review", "value": counts.get("manual_review", 0)},
+            {"id": "vibe-external-quarantined", "value": counts.get("quarantined", 0)},
+            {"id": "vibe-external-local-aliases", "value": counts.get("local_authority_alias", 0)},
+            {"id": "vibe-external-core-skills", "value": len(core_ids)},
+            {"id": "vibe-external-source-files-verified", "value": source_verified},
+            {"id": "vibe-external-errors", "value": len(errors)},
+        ],
+    }
+    write_json(args.output_dir / "summary.json", summary)
+    write_json(args.output_dir / "plugin-eval.json", plugin_eval)
+    print(json.dumps(summary, sort_keys=True))
+    return 0 if summary["passed"] else 1
 
 
 if __name__ == "__main__":
