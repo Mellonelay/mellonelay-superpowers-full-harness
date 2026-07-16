@@ -5,6 +5,7 @@ on:
     paths:
       - runtime/observatory/**
       - scripts/run_phase11_live_quorum.py
+      - scripts/run_phase11_completion_transition.py
       - scripts/skill_router.py
       - tests/observatory/**
       - evals/quorum/**
@@ -42,6 +43,10 @@ jobs:
           python3 scripts/run_phase11_live_quorum.py
           --manifest evals/quorum/phase11-live-scenarios.json
           --output-dir artifacts/phase11/quorum
+      - name: Prove durable completion transition
+        run: >-
+          python3 scripts/run_phase11_completion_transition.py
+          --output-dir artifacts/phase11/quorum
       - name: Enforce Plugin Eval-compatible Quorum metric
         run: |
           python3 - <<'PY'
@@ -64,9 +69,23 @@ jobs:
               raise SystemExit(json.dumps(metrics, sort_keys=True))
           if metrics.get("observatory-live-quorum-forbidden-outcomes") != 0:
               raise SystemExit(json.dumps(metrics, sort_keys=True))
+
           summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
           if summary.get("commit_sha") != os.environ["GITHUB_SHA"]:
               raise SystemExit("Quorum evidence is not bound to the workflow commit")
+
+          completion = json.loads(
+              (root / "completion-state-machine.json").read_text(encoding="utf-8")
+          )
+          if completion.get("status") != "pass":
+              raise SystemExit(json.dumps(completion, sort_keys=True))
+          if completion.get("premature_release_blocked") is not True:
+              raise SystemExit("completion gate did not fail closed")
+          if completion.get("current_state") != "releasable":
+              raise SystemExit("completion workflow did not reach releasable")
+          if completion.get("forbidden_outcomes"):
+              raise SystemExit(json.dumps(completion["forbidden_outcomes"], sort_keys=True))
+
           with Path("/tmp/phase11-quorum-summary.md").open("w", encoding="utf-8") as stream:
               stream.write("## Phase 11 live Quorum evidence\n\n")
               stream.write(f"- Check: `{check['id']}`\n")
@@ -74,6 +93,8 @@ jobs:
               stream.write(f"- Scenarios: `{summary['scenario_count']}`\n")
               stream.write(f"- Passed: `{summary['passed_count']}`\n")
               stream.write(f"- Forbidden outcomes: `{metrics['observatory-live-quorum-forbidden-outcomes']}`\n")
+              stream.write(f"- Premature release blocked: `{completion['premature_release_blocked']}`\n")
+              stream.write(f"- Completion state: `{completion['current_state']}`\n")
               stream.write(f"- Commit: `{summary['commit_sha']}`\n")
           print(json.dumps(check, sort_keys=True))
           PY
