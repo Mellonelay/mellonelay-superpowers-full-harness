@@ -1,0 +1,25 @@
+{
+  "classification_sources": {
+    "adoption": "vibe-adoption-decisions.json",
+    "frontier": "vibe-to-frontier-node-map.json",
+    "local_routing": "vibe-to-local-51-routing.json",
+    "quarantine": "quarantine-registry-final.json"
+  },
+  "generated_deterministically": true,
+  "license_sha256": "c91896da341b5b88aa8c8454e1824a299d9a6822355153c73aae98b65bdbc2af",
+  "phase10_archive_sha256": "b5477aab5f5b21610169fd0e726c3c4fd87421e55c015ef4d5a2bcb957291c42",
+  "record_count": 257,
+  "registry_id": "vibe.external.34429a82c37a2105d9a3802052d88850a3eb2790",
+  "registry_sha256": "284746fc1905a324fa11467a6c15c029f19fe637aa41d6c536f4e1767d68fd76",
+  "schema_version": 1,
+  "source_bodies_vendored": false,
+  "source_commit": "34429a82c37a2105d9a3802052d88850a3eb2790",
+  "source_repository": "foryourhealth111-pixel/Vibe-Skills",
+  "source_tree": "88e0705640a04cb9d8e2fb7087960859a12aa821",
+  "status_counts": {
+    "eligible": 152,
+    "local_authority_alias": 7,
+    "manual_review": 77,
+    "quarantined": 21
+  }
+}
