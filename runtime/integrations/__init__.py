@@ -7,6 +7,11 @@ from .gauntlet_redaction import (
     RedactionResult,
 )
 from .lobehub_permission import ConnectorPermissionDecision, LobeHubPermissionResolver
+from .nanobot_execution import (
+    ExecutionFabricClient,
+    NanobotExecutionBoundary,
+    NanobotExecutionDecision,
+)
 from .serf_approval import (
     SerfApprovalJournal,
     SerfApprovalRecord,
@@ -16,9 +21,12 @@ from .serf_policy import SerfLaunchPlan, SerfPolicyCompiler
 
 __all__ = [
     "ConnectorPermissionDecision",
+    "ExecutionFabricClient",
     "GauntletArgumentRedactor",
     "GauntletEvidenceBoundary",
     "LobeHubPermissionResolver",
+    "NanobotExecutionBoundary",
+    "NanobotExecutionDecision",
     "RedactionFinding",
     "RedactionResult",
     "SerfApprovalJournal",
