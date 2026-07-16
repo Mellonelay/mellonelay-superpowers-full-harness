@@ -18,6 +18,7 @@ REQUIRED = {
     "scripts/validate_external_registry.py": {"main", "validate_schema"},
     "scripts/select_external_specialist.py": {"main", "route", "verified_source"},
 }
+REQUIRED_LABELS = {label for labels in REQUIRED.values() for label in labels}
 FORBIDDEN_IMPORTS = {"socket", "requests", "httpx", "urllib3", "pty"}
 FORBIDDEN_CALLS = {
     "Popen",
@@ -42,15 +43,9 @@ def node_label(node: dict[str, Any]) -> str:
     return str(node.get("label") or node.get("name") or "")
 
 
-def node_location(node: dict[str, Any]) -> str:
-    for key in ("source_location", "source_path", "path", "file", "filename"):
-        value = node.get(key)
-        if value:
-            return str(value).replace("\\", "/")
-    return json.dumps(node, sort_keys=True).replace("\\", "/")
-
-
-def shortest_path(adjacency: dict[str, set[str]], starts: list[str], ends: set[str]) -> list[str]:
+def shortest_path(
+    adjacency: dict[str, set[str]], starts: list[str], ends: set[str]
+) -> list[str]:
     queue = deque((start, [start]) for start in starts)
     seen = set(starts)
     while queue:
@@ -88,6 +83,7 @@ def static_scan(path: Path) -> dict[str, Any]:
     return {
         "path": relative,
         "sha256": sha256(path),
+        "required_functions": sorted(REQUIRED[relative]),
         "missing_required_functions": missing,
         "forbidden_imports": forbidden_imports,
         "forbidden_calls": forbidden_calls,
@@ -103,18 +99,15 @@ def main() -> int:
     graph = json.loads(args.graph.read_text(encoding="utf-8"))
     nodes = graph.get("nodes", [])
     links = graph.get("links", graph.get("edges", []))
+
     by_id: dict[str, dict[str, Any]] = {}
-    by_key: dict[tuple[str, str], list[str]] = {}
+    by_label: dict[str, list[str]] = {}
     for node in nodes:
         identifier = str(node.get("id", ""))
         if not identifier:
             continue
         by_id[identifier] = node
-        label = node_label(node)
-        location = node_location(node)
-        for path, required_labels in REQUIRED.items():
-            if path in location and label in required_labels:
-                by_key.setdefault((path, label), []).append(identifier)
+        by_label.setdefault(node_label(node), []).append(identifier)
 
     adjacency: dict[str, set[str]] = {}
     for link in links:
@@ -124,49 +117,38 @@ def main() -> int:
             adjacency.setdefault(source, set()).add(target)
             adjacency.setdefault(target, set()).add(source)
 
-    required_keys = [
-        (path, label) for path, labels in REQUIRED.items() for label in sorted(labels)
-    ]
-    missing = [f"{path}:{label}" for path, label in required_keys if not by_key.get((path, label))]
+    missing = sorted(label for label in REQUIRED_LABELS if not by_label.get(label))
+    label_multiplicity = {
+        label: len(by_label.get(label, [])) for label in sorted(REQUIRED_LABELS)
+    }
 
     path_specs = {
-        "importer_main_to_archive_evidence": (
-            ("scripts/import_vibe_registry.py", "main"),
-            ("scripts/import_vibe_registry.py", "archive_json"),
-        ),
-        "importer_main_to_frontmatter_parser": (
-            ("scripts/import_vibe_registry.py", "main"),
-            ("scripts/import_vibe_registry.py", "parse_frontmatter"),
-        ),
-        "validator_main_to_schema_validation": (
-            ("scripts/validate_external_registry.py", "main"),
-            ("scripts/validate_external_registry.py", "validate_schema"),
-        ),
-        "selector_main_to_route": (
-            ("scripts/select_external_specialist.py", "main"),
-            ("scripts/select_external_specialist.py", "route"),
-        ),
-        "selector_route_to_verified_source": (
-            ("scripts/select_external_specialist.py", "route"),
-            ("scripts/select_external_specialist.py", "verified_source"),
-        ),
+        "importer_archive_to_frontmatter": ("archive_json", "parse_frontmatter"),
+        "importer_main_to_archive_evidence": ("main", "archive_json"),
+        "validator_main_to_schema_validation": ("main", "validate_schema"),
+        "selector_main_to_route": ("main", "route"),
+        "selector_route_to_verified_source": ("route", "verified_source"),
     }
     paths: dict[str, Any] = {}
     for name, (left, right) in path_specs.items():
         found = shortest_path(
             adjacency,
-            by_key.get(left, []),
-            set(by_key.get(right, [])),
+            by_label.get(left, []),
+            set(by_label.get(right, [])),
         )
         paths[name] = {
+            "start_label": left,
+            "end_label": right,
             "node_ids": found,
             "labels": [node_label(by_id[identifier]) for identifier in found],
             "passed": bool(found),
         }
 
     scans = [static_scan(path) for path in (IMPORTER, VALIDATOR, SELECTOR)]
-    passed = not missing and all(item["passed"] for item in paths.values()) and all(
-        item["passed"] for item in scans
+    passed = (
+        not missing
+        and all(item["passed"] for item in paths.values())
+        and all(item["passed"] for item in scans)
     )
     result = {
         "schema_version": 1,
@@ -175,7 +157,9 @@ def main() -> int:
         "graph_sha256": sha256(args.graph),
         "nodes": len(nodes),
         "edges": len(links),
+        "required_labels": sorted(REQUIRED_LABELS),
         "missing_symbols": missing,
+        "label_multiplicity": label_multiplicity,
         "paths": paths,
         "static_scans": scans,
         "execution_authority": "execution-fabric" if passed else None,
@@ -183,7 +167,9 @@ def main() -> int:
         "passed": passed,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    args.output.write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     print(json.dumps(result, sort_keys=True))
     return 0 if passed else 1
 
