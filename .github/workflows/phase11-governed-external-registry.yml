@@ -1,6 +1,9 @@
 name: Phase 11 Governed External Registry
 
 on:
+  push:
+    branches:
+      - phase11/governed-external-registry
   pull_request:
     paths:
       - catalog/external-*.json
