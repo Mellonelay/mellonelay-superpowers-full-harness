@@ -24,7 +24,7 @@ class ReadCoverageVerifier:
     SCHEMA_NAME = "read-coverage-ledger.schema.json"
 
     def __init__(self, schema_registry: SchemaRegistry | None = None):
-        self.schema_registry = schema_registry or SchemaRegistry()
+        self.schema_registry = schema_registry
 
     @staticmethod
     def _validate_string_list_field(
@@ -116,7 +116,8 @@ class ReadCoverageVerifier:
         errors: list[dict[str, Any]] = []
         schema_valid = True
         try:
-            self.schema_registry.validate(self.SCHEMA_NAME, ledger)
+            registry = self.schema_registry or SchemaRegistry()
+            registry.validate(self.SCHEMA_NAME, ledger)
         except ContractError as exc:
             schema_valid = False
             errors.append({"code": "schema_contract_invalid", "detail": str(exc)})
@@ -143,15 +144,17 @@ class ReadCoverageVerifier:
         unread = self._validate_string_list_field(ledger, "unread_files", errors)
         failures = self._validate_string_list_field(ledger, "failures", errors)
 
-        for key, values in (
+        for field, values in (
             ("discovered_files", discovered),
             ("read_files", read),
             ("unread_files", unread),
         ):
-            duplicates = sorted(key for key, count in Counter(values).items() if count > 1)
+            duplicates = sorted(
+                value for value, count in Counter(values).items() if count > 1
+            )
             if duplicates:
                 errors.append(
-                    {"code": "duplicate_paths", "field": key, "paths": duplicates}
+                    {"code": "duplicate_paths", "field": field, "paths": duplicates}
                 )
 
         entries = self._validate_evidence_entries(ledger, errors)
@@ -204,7 +207,19 @@ class ReadCoverageVerifier:
         for entry in entries:
             path = entry.get("path", "<missing>")
             media = entry.get("media_type")
-            coverage = entry.get("coverage", {})
+            raw_coverage = entry.get("coverage")
+            if not isinstance(raw_coverage, dict):
+                errors.append(
+                    {
+                        "code": "coverage_not_object",
+                        "path": path,
+                        "actual_type": type(raw_coverage).__name__,
+                    }
+                )
+                coverage: dict[str, Any] = {}
+            else:
+                coverage = raw_coverage
+
             empty = entry.get("empty_file")
             digest = entry.get("sha256")
             source_id = entry.get("source_id")
@@ -237,8 +252,22 @@ class ReadCoverageVerifier:
             if not coverage.get("structurally_parsed"):
                 errors.append({"code": "not_structurally_parsed", "path": path})
 
+            coverage_blocks: dict[str, dict[str, Any]] = {}
             for key in ("byte_coverage", "line_coverage"):
-                block = coverage.get(key, {})
+                raw_block = coverage.get(key)
+                if not isinstance(raw_block, dict):
+                    errors.append(
+                        {
+                            "code": f"invalid_{key}",
+                            "path": path,
+                            "coverage": raw_block,
+                            "actual_type": type(raw_block).__name__,
+                        }
+                    )
+                    block: dict[str, Any] = {}
+                else:
+                    block = raw_block
+                coverage_blocks[key] = block
                 covered, total = block.get("covered"), block.get("total")
                 if covered != total:
                     errors.append(
@@ -254,8 +283,8 @@ class ReadCoverageVerifier:
                         {"code": f"invalid_{key}", "path": path, "coverage": block}
                     )
 
-            byte_total = coverage.get("byte_coverage", {}).get("total")
-            line_total = coverage.get("line_coverage", {}).get("total")
+            byte_total = coverage_blocks["byte_coverage"].get("total")
+            line_total = coverage_blocks["line_coverage"].get("total")
             if not isinstance(empty, bool):
                 errors.append({"code": "missing_empty_file_flag", "path": path})
             elif empty:
