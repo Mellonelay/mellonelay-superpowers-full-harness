@@ -35,7 +35,8 @@
         "exec_session",
         "process_runtime",
         "gateway_subprocess",
-        "cli_subprocess"
+        "cli_subprocess",
+        "cli_apps"
       ]
     },
     "command": {"type": "string", "minLength": 1},
