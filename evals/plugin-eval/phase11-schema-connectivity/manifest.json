@@ -1,0 +1,6 @@
+{
+  "name": "phase11-schema-read-verifier-connectivity",
+  "version": "1.0.0",
+  "supportedTargetKinds": ["plugin", "directory"],
+  "command": ["python3", "./emit_metrics.py"]
+}
