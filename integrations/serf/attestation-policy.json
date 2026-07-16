@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "integration_id": "serf-runtime",
+  "attestation_profile": "github-hosted-reproducible-build-v2",
   "source_repository": "prime-radiant-inc/serf",
   "approved_commit": "504ac5491d257464ba1daba5552fa0df3649972a",
   "go_version": "1.25.6",
