@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/external-skill-record.schema.json",
+  "title": "Governed External Skill Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "skill_id",
+    "name",
+    "description",
+    "status",
+    "discoverable",
+    "source",
+    "classification",
+    "local_routing",
+    "frontier_mapping",
+    "alias_target",
+    "selection_policy",
+    "body_loading",
+    "authority"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^vibe:[^\\s/]+$"},
+    "skill_id": {"type": "string", "minLength": 1, "pattern": "^[^\\s/]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": ["eligible", "manual_review", "quarantined", "local_authority_alias"]
+    },
+    "discoverable": {"const": true},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "path", "sha256", "size"],
+      "properties": {
+        "repository": {"const": "foryourhealth111-pixel/Vibe-Skills"},
+        "commit": {"const": "34429a82c37a2105d9a3802052d88850a3eb2790"},
+        "path": {"type": "string", "pattern": "^bundled/skills/[^/]+/SKILL\\.md$"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "size": {"type": "integer", "minimum": 1}
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_decision", "rationale", "risk_score", "risk_flags", "categories"],
+      "properties": {
+        "source_decision": {
+          "enum": [
+            "candidate-add-specialist",
+            "review",
+            "quarantine-manual-review",
+            "keep-local-authority"
+          ]
+        },
+        "rationale": {"type": "string", "minLength": 1},
+        "risk_score": {"type": "integer", "minimum": 0},
+        "risk_flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "local_routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["best_local_id", "similarity", "top_local_matches"],
+      "properties": {
+        "best_local_id": {"type": "string", "minLength": 1},
+        "similarity": {"type": "number", "minimum": 0, "maximum": 1},
+        "top_local_matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "similarity"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "similarity": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        }
+      }
+    },
+    "frontier_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "match_count", "matches"],
+      "properties": {
+        "status": {"type": "string", "minLength": 1},
+        "match_count": {"type": "integer", "minimum": 0},
+        "matches": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "alias_target": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 1}
+      ]
+    },
+    "selection_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selection_allowed",
+        "explicit_approval_required",
+        "execution_allowed_after_approval",
+        "sandbox_required",
+        "verification_required",
+        "quorum_required"
+      ],
+      "properties": {
+        "selection_allowed": {"type": "boolean"},
+        "explicit_approval_required": {"type": "boolean"},
+        "execution_allowed_after_approval": {"type": "boolean"},
+        "sandbox_required": {"type": "boolean"},
+        "verification_required": {"type": "boolean"},
+        "quorum_required": {"type": "boolean"}
+      }
+    },
+    "body_loading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "load_after_selection", "path", "expected_sha256"],
+      "properties": {
+        "mode": {"enum": ["verified_external_root", "disabled"]},
+        "load_after_selection": {"type": "boolean"},
+        "path": {"type": "string", "pattern": "^bundled/skills/[^/]+/SKILL\\.md$"},
+        "expected_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "routing",
+        "approval",
+        "execution",
+        "verification",
+        "completion",
+        "may_self_route",
+        "may_self_approve",
+        "may_execute_directly",
+        "may_self_complete"
+      ],
+      "properties": {
+        "routing": {"const": "kernel-capability-router"},
+        "approval": {"const": "local-approval-gate"},
+        "execution": {"const": "execution-fabric"},
+        "verification": {"const": "claim-verification"},
+        "completion": {"const": "quorum"},
+        "may_self_route": {"const": false},
+        "may_self_approve": {"const": false},
+        "may_execute_directly": {"const": false},
+        "may_self_complete": {"const": false}
+      }
+    }
+  }
+}
