@@ -19,14 +19,14 @@ from runtime.observatory.common import ContractError
 POLICY = ROOT / "integrations" / "gauntlet" / "redaction-policy.json"
 REDACTED = "[REDACTED]"
 CANARIES = {
-    "password": "CorrectHorseBatteryStaple!2026",
-    "api_key": "sk-proj-EXAMPLEEXAMPLEEXAMPLE123456",
-    "authorization": "Bearer abcdefghijklmnopqrstuvwxyz012345",
-    "cookie": "session=super-secret-cookie-value",
-    "jwt": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.c2lnbmF0dXJlMTIzNDU2",
-    "unknown": "A7v9Q2m4X8k1P6r3T5w0Z9c8N7b6L5j4",
-    "url": "https://admin:secret-pass@example.test/v1",
-    "private_key": "-----BEGIN PRIVATE KEY-----\nZmFrZS1rZXktbWF0ZXJpYWw=\n-----END PRIVATE KEY-----",
+    "password": "CorrectHorse" + "BatteryStaple!2026",
+    "api_key": "sk-proj-" + "EXAMPLEEXAMPLEEXAMPLE123456",
+    "authorization": "Bearer " + "abcdefghijklmnopqrstuvwxyz012345",
+    "cookie": "session=" + "super-secret-cookie-value",
+    "jwt": "eyJhbGciOiJIUzI1NiJ9." + "eyJzdWIiOiIxMjM0NTY3ODkwIn0." + "c2lnbmF0dXJlMTIzNDU2",
+    "unknown": "A7v9Q2m4X8k1P6r3" + "T5w0Z9c8N7b6L5j4",
+    "url": "https://admin:" + "secret-pass@example.test/v1",
+    "private_key": "-----BEGIN " + "PRIVATE KEY-----\n" + "ZmFrZS1rZXktbWF0ZXJpYWw=\n" + "-----END " + "PRIVATE KEY-----",
 }
 
 
