@@ -56,11 +56,35 @@ jobs:
         env:
           VIBE_COMMIT: 34429a82c37a2105d9a3802052d88850a3eb2790
           VIBE_ROOT: ${{ runner.temp }}/Vibe-Skills
-          ARTIFACT_ROOT: artifacts/phase11/governed-external-registry
+          EVIDENCE_ROOT: ${{ runner.temp }}/phase11-governed-external-registry
         run: |
+          set -euo pipefail
+          LOG_FILE="${RUNNER_TEMP}/phase11-governed-external-registry.log"
+          rm -rf "$EVIDENCE_ROOT" artifacts/phase11/governed-external-registry
+          mkdir -p "$EVIDENCE_ROOT"
+
+          ARTIFACT_ROOT="$EVIDENCE_ROOT" \
+            bash scripts/ci/run-governed-external-registry.sh 2>&1 \
+            | tee "$LOG_FILE"
+
+          test -s "$EVIDENCE_ROOT/release-summary.json"
+          test -s "$EVIDENCE_ROOT/validation.json"
+          test -s "$EVIDENCE_ROOT/authority-graph.json"
+          test -s "$EVIDENCE_ROOT/pilot/summary.json"
+          cp "$LOG_FILE" "$EVIDENCE_ROOT/qualification.log"
+
+          (
+            cd "$EVIDENCE_ROOT"
+            find . -type f ! -name SHA256SUMS -printf '%P\n' | sort | while IFS= read -r file; do
+              sha256sum "$file"
+            done > SHA256SUMS
+            sha256sum --check SHA256SUMS
+          )
+
+          file_count="$(find "$EVIDENCE_ROOT" -type f | wc -l | tr -d ' ')"
+          test "$file_count" -ge 15
           mkdir -p artifacts/phase11/governed-external-registry
-          bash scripts/ci/run-governed-external-registry.sh 2>&1 \
-            | tee artifacts/phase11/governed-external-registry/qualification.log
+          cp -a "$EVIDENCE_ROOT"/. artifacts/phase11/governed-external-registry/
       - name: Upload governed registry evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
