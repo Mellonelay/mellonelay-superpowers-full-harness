@@ -1,41 +1,67 @@
-name: Phase 11 Vibe Registry Bootstrap
+name: Phase 11 Governed External Registry
 
 on:
   push:
     branches:
       - phase11/governed-external-registry
-    paths:
-      - scripts/inspect_phase10_vibe_evidence.py
-      - .github/workflows/phase11-vibe-registry-bootstrap.yml
   pull_request:
     paths:
-      - scripts/inspect_phase10_vibe_evidence.py
+      - catalog/external-*.json
+      - external-skills/**
+      - runtime/integrations/**
+      - schemas/external-*.schema.json
+      - scripts/generate_vibe_registry.py
+      - scripts/select_external_specialist.py
+      - scripts/validate_external_registry.py
+      - scripts/validate_external_registry_schemas.py
+      - scripts/run_vibe_registry_pilot.py
+      - scripts/run_wandr_evidence_qualification.py
+      - scripts/verify_external_registry_graph.py
+      - scripts/verify_governed_external_release.py
+      - scripts/ci/run-governed-external-registry.sh
+      - tests/observatory/test_wandr_evidence_adapter.py
+      - tests/observatory/run-tests.sh
       - .github/workflows/phase11-vibe-registry-bootstrap.yml
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: phase11-governed-external-registry-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  inspect-frozen-evidence:
-    name: vibe / inspect-frozen-evidence
+  qualify-registry:
+    name: vibe / governed-registry-and-adapters
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
-      - name: Inspect frozen Vibe evidence
-        run: |
-          python3 scripts/inspect_phase10_vibe_evidence.py \
-            --archive evidence/phase10/final-harness-synthesis.tar.gz \
-            --output /tmp/vibe-registry-inputs/inspection.json \
-            --extract-dir /tmp/vibe-registry-inputs
-      - name: Upload registry inputs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Install Observatory Python dependencies
+        run: bash scripts/ci/install-python-deps.sh
+      - name: Install pinned Graphify and Agnix
+        run: bash scripts/ci/install-tools.sh
+      - name: Validate qualification script syntax
+        run: bash -n scripts/ci/run-governed-external-registry.sh
+      - name: Run governed registry, adapter, and pilot release gate
+        env:
+          VIBE_COMMIT: 34429a82c37a2105d9a3802052d88850a3eb2790
+          VIBE_ROOT: ${{ runner.temp }}/Vibe-Skills
+          ARTIFACT_ROOT: artifacts/phase11/governed-external-registry
+        run: bash scripts/ci/run-governed-external-registry.sh
+      - name: Upload governed registry evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: vibe-registry-inputs
-          path: /tmp/vibe-registry-inputs
+          name: phase11-governed-external-registry-${{ github.sha }}
+          path: artifacts/phase11/governed-external-registry
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
