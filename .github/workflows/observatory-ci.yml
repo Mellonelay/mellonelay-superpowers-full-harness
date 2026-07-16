@@ -109,11 +109,46 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           graphify update . --no-cluster
           python3 scripts/verify_observatory_graph.py graphify-out/graph.json
+      - name: Run Plugin Eval-compatible schema connectivity metric
+        run: |
+          python3 \
+            evals/plugin-eval/phase11-schema-connectivity/emit_metrics.py \
+            . directory | tee /tmp/phase11-plugin-eval.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("/tmp/phase11-plugin-eval.json")
+          payload = json.loads(path.read_text(encoding="utf-8"))
+          checks = {check["id"]: check for check in payload.get("checks", [])}
+          check = checks.get("observatory-schema-verifier-connectivity")
+          if check is None:
+              raise SystemExit("missing observatory-schema-verifier-connectivity check")
+          if check.get("status") != "pass":
+              raise SystemExit(json.dumps(check, sort_keys=True))
+          metrics = {
+              metric["id"]: metric.get("value")
+              for metric in payload.get("metrics", [])
+          }
+          if metrics.get("observatory-schema-verifier-paths", 0) < 1:
+              raise SystemExit(json.dumps(metrics, sort_keys=True))
+          print(json.dumps(check, sort_keys=True))
+          with Path("/tmp/phase11-plugin-eval-summary.md").open(
+              "w", encoding="utf-8"
+          ) as stream:
+              stream.write("## Phase 11 Plugin Eval-compatible metric\n\n")
+              stream.write(f"- Check: `{check['id']}`\n")
+              stream.write(f"- Status: `{check['status']}`\n")
+              stream.write(
+                  "- Schema-to-read-verifier paths: "
+                  f"`{metrics['observatory-schema-verifier-paths']}`\n"
+              )
+          PY
+          cat /tmp/phase11-plugin-eval-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Validate agent configuration
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           agnix --target codex --format json . | tee /tmp/agnix.json
-
 
   jules-control:
     name: observatory / jules-control
