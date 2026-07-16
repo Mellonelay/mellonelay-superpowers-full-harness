@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "policy_id": "nanobot.execution-fabric-only-v1",
+  "source_repository": "HKUDS/nanobot",
+  "source_commit": "6519737860a4b7d487ed82774e8f21a10109dcd3",
+  "execution_authority": "execution-fabric",
+  "direct_execution_allowed": false,
+  "approved_pattern_components": [
+    "memory",
+    "channel",
+    "scheduler",
+    "ingress",
+    "message_bus"
+  ],
+  "denied_entry_points": [
+    {
+      "capability": "ExecTool.execute",
+      "source_path": "nanobot/agent/tools/shell.py",
+      "disposition": "deny_direct_execution"
+    },
+    {
+      "capability": "ExecSessionManager.start",
+      "source_path": "nanobot/agent/tools/exec_session.py",
+      "disposition": "deny_direct_execution"
+    },
+    {
+      "capability": "process_runtime",
+      "source_path": "nanobot/process_runtime.py",
+      "disposition": "deny_direct_execution"
+    },
+    {
+      "capability": "gateway_subprocess",
+      "source_path": "nanobot/gateway/service.py",
+      "disposition": "deny_direct_execution"
+    },
+    {
+      "capability": "cli_subprocess",
+      "source_path": "nanobot/cli/gateway.py",
+      "disposition": "deny_direct_execution"
+    },
+    {
+      "capability": "cli_apps",
+      "source_path": "nanobot/agent/tools/cli_apps.py",
+      "disposition": "deny_direct_execution"
+    }
+  ]
+}
