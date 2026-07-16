@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "policy_id": "gauntlet.prewrite-redaction-v1",
+  "replacement": "[REDACTED]",
+  "sensitive_key_fragments": [
+    "apikey",
+    "authorization",
+    "bearer",
+    "clientsecret",
+    "cookie",
+    "credential",
+    "password",
+    "passwd",
+    "privatekey",
+    "secret",
+    "session",
+    "token"
+  ],
+  "content_patterns": [
+    {"id": "authorization-header", "pattern": "(?i)^(?:bearer|basic)\\s+\\S+$"},
+    {"id": "private-key", "pattern": "-----BEGIN(?: [A-Z0-9]+)* PRIVATE KEY-----"},
+    {"id": "openai-style-key", "pattern": "^sk-[A-Za-z0-9_-]{16,}$"},
+    {"id": "github-token", "pattern": "^(?:ghp|github_pat)_[A-Za-z0-9_]{16,}$"},
+    {"id": "slack-token", "pattern": "^xox[baprs]-[A-Za-z0-9-]{16,}$"},
+    {"id": "jwt", "pattern": "^eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"},
+    {"id": "url-credentials", "pattern": "^[a-z][a-z0-9+.-]*://[^/@:]+:[^/@]+@"}
+  ],
+  "unknown_string_policy": {
+    "minimum_length": 32,
+    "minimum_entropy": 3.5,
+    "maximum_whitespace_ratio": 0.05
+  },
+  "boundaries": [
+    "disk",
+    "progress_observer",
+    "event_observer",
+    "trace",
+    "artifact"
+  ]
+}

@@ -1,0 +1,127 @@
+name: Phase 11 Gauntlet Redaction
+
+on:
+  pull_request:
+    paths:
+      - integrations/gauntlet/**
+      - runtime/integrations/**
+      - schemas/gauntlet-redaction-policy.schema.json
+      - scripts/run_gauntlet_redaction_qualification.py
+      - tests/observatory/test_gauntlet_redaction.py
+      - tests/observatory/run-tests.sh
+      - .github/workflows/phase11-gauntlet-redaction.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase11-gauntlet-redaction-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualify-redaction:
+    name: gauntlet / prewrite-redaction
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install Observatory Python dependencies
+        run: bash scripts/ci/install-python-deps.sh
+      - name: Run Gauntlet pre-write redaction tests
+        run: python3 tests/observatory/test_gauntlet_redaction.py
+      - name: Generate redaction qualification evidence
+        run: >-
+          python3 scripts/run_gauntlet_redaction_qualification.py
+          --output-dir artifacts/phase11/gauntlet-redaction
+      - name: Enforce Plugin Eval-compatible redaction metric
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("artifacts/phase11/gauntlet-redaction")
+          plugin_eval = json.loads((root / "plugin-eval.json").read_text(encoding="utf-8"))
+          checks = {item["id"]: item for item in plugin_eval.get("checks", [])}
+          check = checks.get("gauntlet-prewrite-secret-redaction")
+          if check is None or check.get("status") != "pass":
+              raise SystemExit(json.dumps(check, sort_keys=True))
+          metrics = {item["id"]: item.get("value") for item in plugin_eval.get("metrics", [])}
+          if metrics.get("gauntlet-redaction-canaries") != 8:
+              raise SystemExit(json.dumps(metrics, sort_keys=True))
+          if metrics.get("gauntlet-redaction-leaks") != 0:
+              raise SystemExit(json.dumps(metrics, sort_keys=True))
+          if metrics.get("gauntlet-redaction-boundaries") != 5:
+              raise SystemExit(json.dumps(metrics, sort_keys=True))
+          if metrics.get("gauntlet-redaction-raw-values-retained") != 0:
+              raise SystemExit(json.dumps(metrics, sort_keys=True))
+          summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
+          if summary.get("passed") is not True:
+              raise SystemExit(json.dumps(summary, sort_keys=True))
+          if summary.get("same_redacted_event_at_all_boundaries") is not True:
+              raise SystemExit("not all Gauntlet boundaries received the same redacted event")
+          if summary.get("raw_values_retained") is not False:
+              raise SystemExit("Gauntlet redaction retained raw values")
+          if summary.get("leak_count") != 0:
+              raise SystemExit(json.dumps(summary.get("leaks"), sort_keys=True))
+          with Path("/tmp/phase11-gauntlet-redaction-summary.md").open("w", encoding="utf-8") as stream:
+              stream.write("## Phase 11 Gauntlet pre-write redaction\n\n")
+              stream.write(f"- Check: `{check['id']}`\n")
+              stream.write(f"- Status: `{check['status']}`\n")
+              stream.write(f"- Canary fixtures: `{summary['canary_count']}`\n")
+              stream.write(f"- Redactions: `{summary['redaction_count']}`\n")
+              stream.write(f"- Boundaries: `{len(summary['boundaries_verified'])}`\n")
+              stream.write(f"- Leaks: `{summary['leak_count']}`\n")
+          print(json.dumps(check, sort_keys=True))
+          PY
+          cat /tmp/phase11-gauntlet-redaction-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Scan tracked sources
+        run: python3 scripts/security_scan.py --json > artifacts/phase11/gauntlet-redaction/security-scan.json
+      - name: Rescan emitted evidence for credential indicators
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          root = Path("artifacts/phase11/gauntlet-redaction")
+          patterns = {
+              "private_key": re.compile(rb"-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----"),
+              "github_token": re.compile(rb"\bgh(?:p|o|u|s|r)_[A-Za-z0-9]{20,}\b"),
+              "openai_key": re.compile(rb"\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b"),
+              "authorization": re.compile(rb"(?i)\b(?:bearer|basic)\s+[A-Za-z0-9._~+/-]{16,}"),
+          }
+          findings = []
+          for path in sorted(candidate for candidate in root.rglob("*") if candidate.is_file()):
+              raw = path.read_bytes()
+              for rule, pattern in patterns.items():
+                  if pattern.search(raw):
+                      findings.append({"path": path.relative_to(root).as_posix(), "rule": rule})
+          report = {"files_scanned": sum(1 for path in root.rglob("*") if path.is_file()), "finding_count": len(findings), "findings": findings, "passed": not findings}
+          (root / "evidence-secret-scan.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          if findings:
+              raise SystemExit(json.dumps(report, sort_keys=True))
+          print(json.dumps(report, sort_keys=True))
+          PY
+      - name: Refresh and verify evidence checksums
+        run: |
+          set -euo pipefail
+          (
+            cd artifacts/phase11/gauntlet-redaction
+            find . -type f ! -name SHA256SUMS -printf '%P\n' | sort | while IFS= read -r file; do
+              sha256sum "$file"
+            done > SHA256SUMS
+            sha256sum --check SHA256SUMS
+          )
+      - name: Upload Gauntlet redaction evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: phase11-gauntlet-redaction-${{ github.sha }}
+          path: artifacts/phase11/gauntlet-redaction
+          if-no-files-found: error
+          retention-days: 30
