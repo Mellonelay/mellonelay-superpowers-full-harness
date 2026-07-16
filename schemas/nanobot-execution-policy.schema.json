@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/nanobot-execution-policy.schema.json",
+  "title": "Nanobot Execution Authority Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "source_repository",
+    "source_commit",
+    "execution_authority",
+    "direct_execution_allowed",
+    "approved_pattern_components",
+    "denied_entry_points"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "policy_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"},
+    "source_repository": {"const": "HKUDS/nanobot"},
+    "source_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "execution_authority": {"const": "execution-fabric"},
+    "direct_execution_allowed": {"const": false},
+    "approved_pattern_components": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["memory", "channel", "scheduler", "ingress", "message_bus"]}
+    },
+    "denied_entry_points": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capability", "source_path", "disposition"],
+        "properties": {
+          "capability": {"type": "string", "minLength": 1},
+          "source_path": {"type": "string", "minLength": 1},
+          "disposition": {"const": "deny_direct_execution"}
+        }
+      }
+    }
+  }
+}
