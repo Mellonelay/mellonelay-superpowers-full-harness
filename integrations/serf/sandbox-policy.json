@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "policy_id": "serf.default-restricted-v1",
+  "sandbox_mode": "restricted",
+  "network": {
+    "mode": "deny"
+  },
+  "authority": {
+    "execution_fabric_remains_authoritative": true,
+    "direct_serf_execution_allowed": false
+  }
+}
