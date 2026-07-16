@@ -30,10 +30,32 @@ def append_checksum(output_dir: Path, path: Path) -> None:
     existing = checksum_path.read_text(encoding="utf-8").splitlines() if checksum_path.exists() else []
     retained = [line for line in existing if not line.endswith(f"  {relative}")]
     retained.append(f"{digest}  {relative}")
-    checksum_path.write_text("\n".join(retained) + "\n", encoding="utf-8")
+    checksum_path.write_text("\n".join(sorted(retained)) + "\n", encoding="utf-8")
+
+
+def load_verified_adjudication(output_dir: Path) -> tuple[str, dict[str, Any], Path]:
+    case_path = output_dir / "cases" / "completion_requires_all_gates.json"
+    try:
+        case = json.loads(case_path.read_text(encoding="utf-8"))
+        adjudication = case["details"]["verified_with_all_evidence"]
+        adjudication_ref = adjudication["adjudication_id"]
+    except (OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise ContractError(f"cannot load verified completion adjudication: {exc}") from exc
+    if case.get("passed") is not True:
+        raise ContractError("completion scenario did not pass")
+    if adjudication.get("verdict") != "verified":
+        raise ContractError("completion adjudication is not verified")
+    if adjudication.get("reviewer_kind") != "quorum":
+        raise ContractError("completion adjudication was not produced by Quorum")
+    if adjudication.get("reviewer") == adjudication.get("executor"):
+        raise ContractError("completion adjudication is not independent")
+    if adjudication_ref not in case.get("evidence_refs", []):
+        raise ContractError("completion case does not reference its adjudication record")
+    return adjudication_ref, adjudication, case_path
 
 
 def run(output_dir: Path) -> dict[str, Any]:
+    adjudication_ref, adjudication, adjudication_path = load_verified_adjudication(output_dir)
     with tempfile.TemporaryDirectory(prefix="phase11-completion-transition-") as temporary:
         machine = DurableStateMachine(Path(temporary) / "journal.jsonl")
         workflow_id = "phase11-live-quorum-completion"
@@ -71,9 +93,6 @@ def run(output_dir: Path) -> dict[str, Any]:
             premature_release_blocked = "illegal transition" in str(exc)
             premature_release_error = str(exc)
 
-        adjudication_ref = hashlib.sha256(
-            b"phase11-live-quorum-independent-adjudication"
-        ).hexdigest()
         machine.transition(
             workflow_id=workflow_id,
             mission_id=mission_id,
@@ -101,6 +120,7 @@ def run(output_dir: Path) -> dict[str, Any]:
         and current_state == WorkflowState.RELEASABLE
         and records[-2]["to_state"] == WorkflowState.ADJUDICATED.value
         and records[-1]["to_state"] == WorkflowState.RELEASABLE.value
+        and adjudication_ref in records[-2]["evidence_refs"]
         and adjudication_ref in records[-1]["evidence_refs"]
     )
     payload = {
@@ -111,6 +131,9 @@ def run(output_dir: Path) -> dict[str, Any]:
         "premature_release_error": premature_release_error,
         "current_state": current_state.value,
         "adjudication_ref": adjudication_ref,
+        "adjudication_verdict": adjudication["verdict"],
+        "adjudication_reviewer_kind": adjudication["reviewer_kind"],
+        "adjudication_source": adjudication_path.relative_to(output_dir).as_posix(),
         "transition_count": len(records),
         "transitions": records,
         "forbidden_outcomes": [] if premature_release_blocked else ["releasable_without_adjudication"],

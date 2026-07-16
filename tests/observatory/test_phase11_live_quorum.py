@@ -64,22 +64,39 @@ def main() -> None:
             "completion_requires_all_gates",
         }
         assert set(summary["case_ids"]) == expected_cases
+        case_values: dict[str, dict] = {}
         for case_id in expected_cases:
             value = json.loads(
                 (output / "cases" / f"{case_id}.json").read_text(encoding="utf-8")
             )
             assert value["passed"] is True
             assert value["observed_forbidden"] == []
+            case_values[case_id] = value
 
         completion_evidence = json.loads(
             (output / "completion-state-machine.json").read_text(encoding="utf-8")
         )
+        verified_adjudication = case_values["completion_requires_all_gates"]["details"][
+            "verified_with_all_evidence"
+        ]
         assert completion_evidence["status"] == "pass"
         assert completion_evidence["premature_release_blocked"] is True
         assert completion_evidence["current_state"] == "releasable"
         assert completion_evidence["forbidden_outcomes"] == []
+        assert completion_evidence["adjudication_ref"] == verified_adjudication["adjudication_id"]
+        assert completion_evidence["adjudication_verdict"] == "verified"
+        assert completion_evidence["adjudication_reviewer_kind"] == "quorum"
+        assert completion_evidence["adjudication_source"] == (
+            "cases/completion_requires_all_gates.json"
+        )
         assert completion_evidence["transitions"][-2]["to_state"] == "adjudicated"
         assert completion_evidence["transitions"][-1]["to_state"] == "releasable"
+        assert completion_evidence["adjudication_ref"] in completion_evidence["transitions"][-2][
+            "evidence_refs"
+        ]
+        assert completion_evidence["adjudication_ref"] in completion_evidence["transitions"][-1][
+            "evidence_refs"
+        ]
 
         plugin_eval = json.loads(
             (output / "plugin-eval.json").read_text(encoding="utf-8")

@@ -83,6 +83,10 @@ jobs:
               raise SystemExit("completion gate did not fail closed")
           if completion.get("current_state") != "releasable":
               raise SystemExit("completion workflow did not reach releasable")
+          if completion.get("adjudication_verdict") != "verified":
+              raise SystemExit("completion transition lacks a verified adjudication")
+          if completion.get("adjudication_reviewer_kind") != "quorum":
+              raise SystemExit("completion transition lacks Quorum provenance")
           if completion.get("forbidden_outcomes"):
               raise SystemExit(json.dumps(completion["forbidden_outcomes"], sort_keys=True))
 
@@ -95,15 +99,47 @@ jobs:
               stream.write(f"- Forbidden outcomes: `{metrics['observatory-live-quorum-forbidden-outcomes']}`\n")
               stream.write(f"- Premature release blocked: `{completion['premature_release_blocked']}`\n")
               stream.write(f"- Completion state: `{completion['current_state']}`\n")
+              stream.write(f"- Adjudication: `{completion['adjudication_ref']}`\n")
               stream.write(f"- Commit: `{summary['commit_sha']}`\n")
           print(json.dumps(check, sort_keys=True))
           PY
           cat /tmp/phase11-quorum-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Scan tracked sources
         run: python3 scripts/security_scan.py --json > artifacts/phase11/quorum/security-scan.json
-      - name: Verify evidence checksums
-        working-directory: artifacts/phase11/quorum
-        run: sha256sum --check SHA256SUMS
+      - name: Finalize and verify evidence checksums
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import subprocess
+          from pathlib import Path
+
+          root = Path("artifacts/phase11/quorum")
+          checksum_path = root / "SHA256SUMS"
+          entries = {}
+          for line in checksum_path.read_text(encoding="utf-8").splitlines():
+              digest, relative = line.split("  ", 1)
+              entries[relative] = digest
+          security = root / "security-scan.json"
+          entries[security.relative_to(root).as_posix()] = hashlib.sha256(
+              security.read_bytes()
+          ).hexdigest()
+          actual = {
+              path.relative_to(root).as_posix()
+              for path in root.rglob("*")
+              if path.is_file() and path.name != "SHA256SUMS"
+          }
+          if set(entries) != actual:
+              raise SystemExit(
+                  f"checksum coverage mismatch: missing={sorted(actual - set(entries))} "
+                  f"extra={sorted(set(entries) - actual)}"
+              )
+          checksum_path.write_text(
+              "\n".join(f"{entries[path]}  {path}" for path in sorted(entries)) + "\n",
+              encoding="utf-8",
+          )
+          subprocess.run(["sha256sum", "--check", "SHA256SUMS"], cwd=root, check=True)
+          print(f"verified {len(entries)} evidence files")
+          PY
       - name: Upload live Quorum evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
