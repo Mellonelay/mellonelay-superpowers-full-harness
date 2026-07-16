@@ -18,6 +18,7 @@ from .serf_approval import (
     SerfApprovalTranslator,
 )
 from .serf_policy import SerfLaunchPlan, SerfPolicyCompiler
+from .wandr_evidence import WandrEvidenceAdapter, WandrEvidenceRecord, WandrEvidenceResult
 
 __all__ = [
     "ConnectorPermissionDecision",
@@ -34,4 +35,7 @@ __all__ = [
     "SerfApprovalTranslator",
     "SerfLaunchPlan",
     "SerfPolicyCompiler",
+    "WandrEvidenceAdapter",
+    "WandrEvidenceRecord",
+    "WandrEvidenceResult",
 ]
