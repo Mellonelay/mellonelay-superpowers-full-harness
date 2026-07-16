@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/lobehub-permission-lookup.schema.json",
+  "title": "LobeHub Connector Permission Lookup",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "principal_id",
+    "connector_id",
+    "tool_name",
+    "permission",
+    "grant_id",
+    "evidence_ref",
+    "observed_at"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "principal_id": {"type": "string", "minLength": 1},
+    "connector_id": {"type": "string", "minLength": 1},
+    "tool_name": {"type": "string", "minLength": 1},
+    "permission": {"enum": ["auto", "needs_approval", "disabled"]},
+    "grant_id": {"type": "string", "minLength": 1},
+    "evidence_ref": {"type": "string", "minLength": 1},
+    "observed_at": {"type": "string", "format": "date-time"}
+  }
+}
