@@ -3,6 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 
 VIBE_COMMIT="${VIBE_COMMIT:-34429a82c37a2105d9a3802052d88850a3eb2790}"
 VIBE_ROOT="${VIBE_ROOT:-${RUNNER_TEMP:-/tmp}/Vibe-Skills}"

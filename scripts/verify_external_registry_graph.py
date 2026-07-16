@@ -38,7 +38,12 @@ def node_id(node: dict[str, Any]) -> str:
 
 
 def node_label(node: dict[str, Any]) -> str:
-    return str(node.get("label") or node.get("name") or "")
+    value = str(node.get("label") or node.get("name") or "")
+    if value.endswith("()"):
+        value = value[:-2]
+    if value.startswith("."):
+        value = value[1:]
+    return value
 
 
 def shortest_path(adjacency: dict[str, set[str]], start: str, end: str) -> list[str]:
