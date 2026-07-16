@@ -1,0 +1,179 @@
+name: Phase 11 Governed External Registry
+
+on:
+  pull_request:
+    paths:
+      - catalog/external-*.json
+      - external-skills/**
+      - runtime/integrations/**
+      - schemas/external-*.schema.json
+      - scripts/generate_vibe_registry.py
+      - scripts/select_external_specialist.py
+      - scripts/validate_external_registry.py
+      - scripts/validate_external_registry_schemas.py
+      - scripts/run_vibe_registry_pilot.py
+      - scripts/run_wandr_evidence_qualification.py
+      - scripts/verify_external_registry_graph.py
+      - scripts/verify_governed_external_release.py
+      - tests/observatory/test_wandr_evidence_adapter.py
+      - tests/observatory/run-tests.sh
+      - .github/workflows/phase11-governed-external-registry.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase11-governed-external-registry-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VIBE_COMMIT: 34429a82c37a2105d9a3802052d88850a3eb2790
+  VIBE_ROOT: ${{ runner.temp }}/Vibe-Skills
+  ARTIFACT_ROOT: artifacts/phase11/governed-external-registry
+
+jobs:
+  qualify-registry:
+    name: vibe / governed-registry-and-adapters
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Install Observatory Python dependencies
+        run: bash scripts/ci/install-python-deps.sh
+      - name: Install pinned Graphify and Agnix
+        run: bash scripts/ci/install-tools.sh
+      - name: Checkout approved Vibe source
+        run: |
+          git init --quiet "$VIBE_ROOT"
+          git -C "$VIBE_ROOT" remote add origin https://github.com/foryourhealth111-pixel/Vibe-Skills.git
+          git -C "$VIBE_ROOT" fetch --quiet --depth 1 origin "$VIBE_COMMIT"
+          git -C "$VIBE_ROOT" checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$VIBE_ROOT" rev-parse HEAD)" = "$VIBE_COMMIT"
+          test -z "$(git -C "$VIBE_ROOT" status --porcelain)"
+          count="$(git -C "$VIBE_ROOT" ls-files 'bundled/skills/*/SKILL.md' | wc -l | tr -d ' ')"
+          test "$count" = "257"
+      - name: Generate governed registry from frozen decisions
+        run: |
+          mkdir -p "$ARTIFACT_ROOT"
+          python3 scripts/generate_vibe_registry.py \
+            --archive evidence/phase10/final-harness-synthesis.tar.gz \
+            --sha256sums evidence/phase10/SHA256SUMS \
+            --vibe-root "$VIBE_ROOT" \
+            --core-catalog catalog/skills.json \
+            --output-dir "$ARTIFACT_ROOT/generated" \
+            | tee "$ARTIFACT_ROOT/generation.json"
+      - name: Verify committed registry reproducibility when present
+        run: |
+          if test -f catalog/external-skills.json; then
+            diff -u catalog/external-skills.json "$ARTIFACT_ROOT/generated/catalog/external-skills.json"
+            diff -u catalog/external-skill-policy.json "$ARTIFACT_ROOT/generated/catalog/external-skill-policy.json"
+            diff -u external-skills/vibe/provenance.json "$ARTIFACT_ROOT/generated/external-skills/vibe/provenance.json"
+          fi
+      - name: Exercise fail-closed selection states
+        run: |
+          mkdir -p "$ARTIFACT_ROOT/routes"
+          registry="$ARTIFACT_ROOT/generated/catalog/external-skills.json"
+          python3 scripts/select_external_specialist.py --registry "$registry" --skill-id brainstorming --output "$ARTIFACT_ROOT/routes/local-alias.json"
+          python3 scripts/select_external_specialist.py --registry "$registry" --skill-id adaptyv --output "$ARTIFACT_ROOT/routes/manual-review.json"
+          python3 scripts/select_external_specialist.py --registry "$registry" --skill-id autonomous-builder --output "$ARTIFACT_ROOT/routes/quarantined.json"
+          python3 scripts/select_external_specialist.py --registry "$registry" --skill-id think-harder --output "$ARTIFACT_ROOT/routes/approval-required.json"
+          python3 scripts/select_external_specialist.py --registry "$registry" --skill-id think-harder --approved --vibe-root "$VIBE_ROOT" --output "$ARTIFACT_ROOT/routes/binding-ready.json"
+      - name: Validate JSON schemas
+        run: >-
+          python3 scripts/validate_external_registry_schemas.py
+          --registry "$ARTIFACT_ROOT/generated/catalog/external-skills.json"
+          --systems catalog/external-systems.json
+          --routes "$ARTIFACT_ROOT/routes/local-alias.json"
+          "$ARTIFACT_ROOT/routes/manual-review.json"
+          "$ARTIFACT_ROOT/routes/quarantined.json"
+          "$ARTIFACT_ROOT/routes/approval-required.json"
+          "$ARTIFACT_ROOT/routes/binding-ready.json"
+          --output "$ARTIFACT_ROOT/schema-validation.json"
+      - name: Validate all registry records and source hashes
+        run: >-
+          python3 scripts/validate_external_registry.py
+          --registry "$ARTIFACT_ROOT/generated/catalog/external-skills.json"
+          --policy "$ARTIFACT_ROOT/generated/catalog/external-skill-policy.json"
+          --systems catalog/external-systems.json
+          --core-catalog catalog/skills.json
+          --repo-root .
+          --vibe-root "$VIBE_ROOT"
+          --output "$ARTIFACT_ROOT/validation.json"
+      - name: Run bounded low-risk binding pilot
+        run: >-
+          python3 scripts/run_vibe_registry_pilot.py
+          --registry "$ARTIFACT_ROOT/generated/catalog/external-skills.json"
+          --vibe-root "$VIBE_ROOT"
+          --output-dir "$ARTIFACT_ROOT/pilot"
+      - name: Qualify WANDR evidence boundary
+        run: |
+          python3 tests/observatory/test_wandr_evidence_adapter.py
+          python3 scripts/run_wandr_evidence_qualification.py --output-dir "$ARTIFACT_ROOT/wandr"
+      - name: Run inherited Observatory and Phase 11 regressions
+        run: bash tests/observatory/run-tests.sh
+      - name: Refresh structural graph
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          graphify update . --no-cluster
+          python3 scripts/verify_observatory_graph.py graphify-out/graph.json
+          python3 scripts/verify_external_registry_graph.py graphify-out/graph.json --output "$ARTIFACT_ROOT/authority-graph.json"
+      - name: Enforce combined release and Plugin Eval-compatible gates
+        run: >-
+          python3 scripts/verify_governed_external_release.py
+          --artifact-root "$ARTIFACT_ROOT"
+          --output-dir "$ARTIFACT_ROOT"
+      - name: Validate agent configuration
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          agnix --target codex --format json . | tee "$ARTIFACT_ROOT/agnix.json"
+      - name: Scan tracked sources
+        run: python3 scripts/security_scan.py --json > "$ARTIFACT_ROOT/security-scan.json"
+      - name: Refresh and verify complete evidence checksums
+        run: |
+          set -euo pipefail
+          (
+            cd "$ARTIFACT_ROOT"
+            find . -type f ! -name SHA256SUMS -printf '%P\n' | sort | while IFS= read -r file; do
+              sha256sum "$file"
+            done > SHA256SUMS
+            sha256sum --check SHA256SUMS
+          )
+      - name: Publish gate summary
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          root = Path(os.environ["ARTIFACT_ROOT"])
+          summary = json.loads((root / "release-summary.json").read_text(encoding="utf-8"))
+          plugin_eval = json.loads((root / "plugin-eval.json").read_text(encoding="utf-8"))
+          if summary.get("status") != "PASS":
+              raise SystemExit(json.dumps(summary, sort_keys=True))
+          if any(check.get("status") != "pass" for check in plugin_eval.get("checks", [])):
+              raise SystemExit(json.dumps(plugin_eval, sort_keys=True))
+          with Path("/tmp/governed-external-summary.md").open("w", encoding="utf-8") as stream:
+              stream.write("## Governed external registry\n\n")
+              stream.write(f"- Core authoritative skills: `{summary['core_skills']}`\n")
+              stream.write(f"- Vibe registry records: `{summary['external_vibe_records']}`\n")
+              stream.write(f"- External systems: `{summary['external_systems']}`\n")
+              stream.write(f"- Pilot specialists: `{', '.join(summary['pilot_specialists'])}`\n")
+              stream.write(f"- Execution authority: `{summary['single_execution_authority']}`\n")
+              stream.write(f"- Permanent promotion authorized: `{summary['permanent_core_promotion_authorized']}`\n")
+          PY
+          cat /tmp/governed-external-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload governed registry evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: phase11-governed-external-registry-${{ github.sha }}
+          path: artifacts/phase11/governed-external-registry
+          if-no-files-found: error
+          retention-days: 30
