@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "integration_id": "serf-runtime",
+  "attestation_profile": "github-hosted-reproducible-build-v2",
   "source_repository": "prime-radiant-inc/serf",
   "approved_commit": "504ac5491d257464ba1daba5552fa0df3649972a",
   "go_version": "1.25.6",
@@ -15,9 +16,9 @@
     "channel": "phase11-attested",
     "trimpath": true,
     "buildvcs": false,
-    "reproducibility_runs": 2
+    "isolated_source_checkouts": 2,
+    "source_date_epoch_from_commit": true
   },
-  "required_version_prefix": "serf 504ac5491d257464ba1daba5552fa0df3649972a (",
   "authority": {
     "execution_fabric_remains_authoritative": true,
     "installation_allowed": false,
