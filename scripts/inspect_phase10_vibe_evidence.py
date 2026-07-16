@@ -28,8 +28,7 @@ def summarize(value: Any) -> dict[str, Any]:
         result["size"] = len(value)
         result["sample"] = [summarize(item) for item in value[:3]]
     else:
-        text = str(value)
-        result["value"] = text[:300]
+        result["value"] = str(value)[:300]
     return result
 
 
@@ -37,7 +36,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--extract-dir", type=Path)
     args = parser.parse_args()
+
+    if args.extract_dir:
+        args.extract_dir.mkdir(parents=True, exist_ok=True)
 
     report: dict[str, Any] = {"archive": str(args.archive), "files": {}}
     with tarfile.open(args.archive, "r:gz") as archive:
@@ -50,10 +53,14 @@ def main() -> int:
             extracted = archive.extractfile(member)
             if extracted is None:
                 raise RuntimeError(f"Unable to read {member.name}")
-            value = json.load(extracted)
+            raw = extracted.read()
+            value = json.loads(raw)
+            if args.extract_dir:
+                (args.extract_dir / name).write_bytes(raw)
             report["files"][name] = {
                 "present": True,
                 "member": member.name,
+                "sha256_source": "evidence/phase10/SHA256SUMS",
                 "summary": summarize(value),
             }
 
