@@ -79,26 +79,14 @@ jobs:
           ) > artifacts/phase11/serf/dependency-locks.sha256
           test -s artifacts/phase11/serf/dependency-locks.sha256
 
-      - name: Download pinned workspace dependencies
+      - name: Resolve pinned workspace build graph
+        working-directory: _serf
         run: |
           set -euo pipefail
-          mapfile -t modules < <(
-            cd _serf
-            go work edit -json | python3 -c '
-          import json
-          import sys
-          for item in json.load(sys.stdin).get("Use", []):
-              print(item["DiskPath"])
-          '
-          )
-          test "${#modules[@]}" -gt 0
-          for module in "${modules[@]}"; do
-            (
-              cd "_serf/$module"
-              GOWORK=off go mod download
-            )
-          done
-          test -z "$(git -C _serf status --porcelain)"
+          go list -deps -mod=readonly ./cmd/serf/ > \
+            "$GITHUB_WORKSPACE/artifacts/phase11/serf/build-dependencies.txt"
+          test -s "$GITHUB_WORKSPACE/artifacts/phase11/serf/build-dependencies.txt"
+          test -z "$(git status --porcelain)"
 
       - name: Build Serf twice with deterministic identity
         run: |
@@ -109,10 +97,10 @@ jobs:
           (
             cd _serf
             CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
-              -trimpath -buildvcs=false -ldflags "$LDFLAGS" \
+              -trimpath -buildvcs=false -mod=readonly -ldflags "$LDFLAGS" \
               -o "$GITHUB_WORKSPACE/artifacts/phase11/serf/serf" ./cmd/serf/
             CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
-              -trimpath -buildvcs=false -ldflags "$LDFLAGS" \
+              -trimpath -buildvcs=false -mod=readonly -ldflags "$LDFLAGS" \
               -o "$GITHUB_WORKSPACE/artifacts/phase11/serf/serf.second" ./cmd/serf/
           )
           test "$(sha256sum artifacts/phase11/serf/serf | cut -d' ' -f1)" = \
