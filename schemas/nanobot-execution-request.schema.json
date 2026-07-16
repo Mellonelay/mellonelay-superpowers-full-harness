@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/nanobot-execution-request.schema.json",
+  "title": "Governed Nanobot Execution Delegation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "mission_id",
+    "job_id",
+    "correlation_id",
+    "source_component",
+    "command",
+    "working_dir",
+    "approval_id",
+    "evidence_refs",
+    "mutation_request",
+    "authority"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "mission_id": {"type": "string", "minLength": 1},
+    "job_id": {"type": "string", "minLength": 1},
+    "correlation_id": {"type": "string", "minLength": 1},
+    "source_component": {
+      "enum": [
+        "memory",
+        "channel",
+        "scheduler",
+        "ingress",
+        "message_bus",
+        "exec_tool",
+        "exec_session",
+        "process_runtime",
+        "gateway_subprocess",
+        "cli_subprocess"
+      ]
+    },
+    "command": {"type": "string", "minLength": 1},
+    "working_dir": {"type": "string", "minLength": 1},
+    "approval_id": {"type": "string", "minLength": 1},
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "mutation_request": {
+      "$ref": "https://mellonelay.dev/schemas/mutation-request.schema.json"
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_fabric_only", "direct_execution"],
+      "properties": {
+        "execution_fabric_only": {"const": true},
+        "direct_execution": {"const": false}
+      }
+    }
+  }
+}
