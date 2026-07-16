@@ -1,0 +1,46 @@
+{
+  "$id": "https://mellonelay.local/schemas/external-skill-record.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approval_required": {"type": "boolean"},
+    "best_local_skill": {"type": ["string", "null"]},
+    "body_load_allowed": {"type": "boolean"},
+    "categories": {"items": {"type": "string"}, "type": "array", "uniqueItems": true},
+    "declared_allowed_tools": {"type": ["string", "null"]},
+    "description": {"type": "string"},
+    "discoverable": {"const": true},
+    "execution_authority": {"enum": ["none", "execution-fabric-only"]},
+    "frontier_mapping": {"type": "object"},
+    "id": {"minLength": 1, "type": "string"},
+    "local_authority_alias": {"type": ["string", "null"]},
+    "name": {"minLength": 1, "type": "string"},
+    "network_default": {"const": "deny"},
+    "pilot_eligible": {"type": "boolean"},
+    "rationale": {"type": ["string", "null"]},
+    "risk_flags": {"items": {"type": "string"}, "type": "array", "uniqueItems": true},
+    "risk_score": {"minimum": 0, "type": "integer"},
+    "sandbox_required": {"type": "boolean"},
+    "selection_allowed": {"type": "boolean"},
+    "similarity": {"minimum": 0, "type": ["number", "null"]},
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {"type": ["string", "null"]},
+        "commit": {"pattern": "^[0-9a-f]{40}$", "type": "string"},
+        "license": {"type": ["string", "null"]},
+        "path": {"type": "string"},
+        "repository": {"type": "string"},
+        "sha256": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+        "version": {"type": ["string", "null"]}
+      },
+      "required": ["repository", "commit", "path", "sha256", "version", "license", "author"],
+      "type": "object"
+    },
+    "status": {"enum": ["eligible", "manual_review", "quarantined", "local_authority_alias"]},
+    "top_local_matches": {"type": "array"}
+  },
+  "required": ["id", "name", "status", "discoverable", "selection_allowed", "body_load_allowed", "execution_authority", "approval_required", "sandbox_required", "network_default", "risk_score", "risk_flags", "categories", "source", "pilot_eligible"],
+  "title": "Governed external skill record",
+  "type": "object"
+}

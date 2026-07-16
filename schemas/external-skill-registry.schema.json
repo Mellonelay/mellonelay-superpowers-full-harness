@@ -1,0 +1,16 @@
+{
+  "$id": "https://mellonelay.local/schemas/external-skill-registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authority": {"type": "object"},
+    "records": {"items": {"$ref": "external-skill-record.schema.json"}, "maxItems": 257, "minItems": 257, "type": "array"},
+    "registry_id": {"minLength": 1, "type": "string"},
+    "schema_version": {"const": 1},
+    "source": {"required": ["repository", "commit", "bundled_root", "decision_evidence", "decision_evidence_sha256"], "type": "object"},
+    "summary": {"required": ["total", "eligible", "manual_review", "quarantined", "local_authority_alias", "pilot_eligible"], "type": "object"}
+  },
+  "required": ["schema_version", "registry_id", "authority", "source", "summary", "records"],
+  "title": "Governed external skill registry",
+  "type": "object"
+}
