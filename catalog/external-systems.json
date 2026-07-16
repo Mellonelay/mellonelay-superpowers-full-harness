@@ -1,0 +1,77 @@
+{
+  "authority_chain": [
+    "kernel-intent-contract",
+    "kernel-capability-router",
+    "risk-approval-policy",
+    "Execution Fabric",
+    "external-adapter",
+    "evidence-capture",
+    "Graphify/Agnix",
+    "Quorum",
+    "completion-gate"
+  ],
+  "registry_id": "governed-external-systems-v1",
+  "schema_version": 1,
+  "systems": [
+    {
+      "authority": "execution-fabric-only",
+      "capabilities": ["session-lifecycle", "cancellation", "sandbox-policy", "approval-translation"],
+      "decision": "ADAPT",
+      "id": "serf",
+      "python_module": "runtime.integrations.serf_policy",
+      "required_paths": ["runtime/integrations/serf_policy.py", "runtime/integrations/serf_approval.py", "integrations/serf/attestation-policy.json", "integrations/serf/sandbox-policy.json"],
+      "restrictions": ["no-direct-execution", "network-deny-by-default", "no-self-approval"],
+      "role": "constrained-session-runtime",
+      "self_routing": false,
+      "source": {"commit": "504ac5491d257464ba1daba5552fa0df3649972a", "repository": "prime-radiant-inc/serf"}
+    },
+    {
+      "authority": "none",
+      "capabilities": ["scenario-evaluation", "judgment-evidence", "prewrite-redaction"],
+      "decision": "ADAPT",
+      "id": "gauntlet",
+      "python_module": "runtime.integrations.gauntlet_redaction",
+      "required_paths": ["runtime/integrations/gauntlet_redaction.py", "integrations/gauntlet/redaction-policy.json"],
+      "restrictions": ["cannot-approve-own-output", "no-raw-secret-write", "no-execution-authority"],
+      "role": "behavioral-evaluation-sidecar",
+      "self_routing": false,
+      "source": {"commit": "1b6bf09c721b43097b8987d7e42b9ef3ddaf03ea", "repository": "prime-radiant-inc/gauntlet"}
+    },
+    {
+      "authority": "none",
+      "capabilities": ["source-provenance", "evidence-deduplication", "generated-result-separation"],
+      "decision": "ADAPT",
+      "id": "wandr",
+      "python_module": "runtime.integrations.wandr_evidence",
+      "required_paths": ["runtime/integrations/wandr_evidence.py"],
+      "restrictions": ["generated-copies-not-independent", "no-execution-authority", "no-completion-authority"],
+      "role": "research-evidence-and-provenance",
+      "self_routing": false,
+      "source": {"commit": "077a43e6c6562f4f75379c7af8ffc77ec9be5dc7", "repository": "perplexityai/wandr"}
+    },
+    {
+      "authority": "none",
+      "capabilities": ["connector-interface-patterns", "trace-views", "operator-session-ux"],
+      "decision": "OBSERVE",
+      "id": "lobehub",
+      "python_module": "runtime.integrations.lobehub_permission",
+      "required_paths": ["runtime/integrations/lobehub_permission.py", "integrations/lobehub/permission-policy.json"],
+      "restrictions": ["permission-lookup-fails-closed", "no-monolith-adoption", "no-connector-authority"],
+      "role": "optional-operator-interface",
+      "self_routing": false,
+      "source": {"commit": "11842c86deed05271df129d4906ce8080f7fbcf8", "repository": "lobehub/lobehub"}
+    },
+    {
+      "authority": "execution-fabric-only",
+      "capabilities": ["memory-patterns", "message-bus", "channel-ingress", "scheduling-patterns"],
+      "decision": "ADAPT",
+      "id": "nanobot",
+      "python_module": "runtime.integrations.nanobot_execution",
+      "required_paths": ["runtime/integrations/nanobot_execution.py", "integrations/nanobot/execution-authority-policy.json"],
+      "restrictions": ["no-direct-shell", "no-second-executor", "execution-fabric-only"],
+      "role": "minimal-agent-pattern-library",
+      "self_routing": false,
+      "source": {"commit": "6519737860a4b7d487ed82774e8f21a10109dcd3", "repository": "HKUDS/nanobot"}
+    }
+  ]
+}
