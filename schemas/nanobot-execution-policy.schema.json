@@ -33,8 +33,18 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["capability", "source_path", "disposition"],
+        "required": ["source_component", "capability", "source_path", "disposition"],
         "properties": {
+          "source_component": {
+            "enum": [
+              "exec_tool",
+              "exec_session",
+              "process_runtime",
+              "gateway_subprocess",
+              "cli_subprocess",
+              "cli_apps"
+            ]
+          },
           "capability": {"type": "string", "minLength": 1},
           "source_path": {"type": "string", "minLength": 1},
           "disposition": {"const": "deny_direct_execution"}
