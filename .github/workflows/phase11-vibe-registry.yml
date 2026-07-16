@@ -10,6 +10,7 @@ on:
       - scripts/import_vibe_registry.py
       - scripts/validate_external_registry.py
       - scripts/select_external_specialist.py
+      - scripts/verify_external_registry_graph.py
       - tests/observatory/test_external_skill_registry.py
       - .github/workflows/phase11-vibe-registry.yml
   workflow_dispatch:
@@ -26,10 +27,10 @@ env:
   VIBE_COMMIT: 34429a82c37a2105d9a3802052d88850a3eb2790
 
 jobs:
-  inspect-registry-source:
-    name: vibe / inspect-frozen-source
+  qualify-registry:
+    name: vibe / governed-external-registry
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Check out harness
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -45,6 +46,13 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Install Observatory Python dependencies
+        run: bash scripts/ci/install-python-deps.sh
+      - name: Install pinned analysis tools
+        run: bash scripts/ci/install-tools.sh
       - name: Verify pinned Vibe source
         run: |
           set -euo pipefail
@@ -55,25 +63,98 @@ jobs:
           python3 scripts/inspect_phase10_vibe_evidence.py
           --archive evidence/phase10/final-harness-synthesis.tar.gz
           --vibe-root _vibe
-          --output-dir artifacts/phase11/vibe-registry-inspection
+          --output-dir artifacts/phase11/vibe-registry/inspection
+      - name: Generate deterministic external registry
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/phase11/vibe-registry/generated/catalog
+          mkdir -p artifacts/phase11/vibe-registry/generated/external-skills/vibe
+          python3 scripts/import_vibe_registry.py \
+            --archive evidence/phase10/final-harness-synthesis.tar.gz \
+            --vibe-root _vibe \
+            --registry-output artifacts/phase11/vibe-registry/generated/catalog/external-skills.json \
+            --provenance-output artifacts/phase11/vibe-registry/generated/external-skills/vibe/provenance.json
+          cp _vibe/LICENSE artifacts/phase11/vibe-registry/generated/external-skills/vibe/LICENSE
+      - name: Validate registry, source hashes, and authority invariants
+        run: >-
+          python3 scripts/validate_external_registry.py
+          --registry artifacts/phase11/vibe-registry/generated/catalog/external-skills.json
+          --policy catalog/external-skill-policy.json
+          --schemas schemas
+          --core-catalog catalog/skills.json
+          --provenance artifacts/phase11/vibe-registry/generated/external-skills/vibe/provenance.json
+          --vibe-root _vibe
+          --output-dir artifacts/phase11/vibe-registry/validation
+      - name: Run governed selector behavioral tests
+        run: >-
+          python3 tests/observatory/test_external_skill_registry.py
+          --registry artifacts/phase11/vibe-registry/generated/catalog/external-skills.json
+          --vibe-root _vibe
+      - name: Compare committed generated outputs when present
+        run: |
+          set -euo pipefail
+          if test -f catalog/external-skills.json; then
+            cmp catalog/external-skills.json artifacts/phase11/vibe-registry/generated/catalog/external-skills.json
+            cmp external-skills/vibe/provenance.json artifacts/phase11/vibe-registry/generated/external-skills/vibe/provenance.json
+            cmp external-skills/vibe/LICENSE artifacts/phase11/vibe-registry/generated/external-skills/vibe/LICENSE
+          fi
+      - name: Enforce Plugin Eval-compatible registry metric
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("artifacts/phase11/vibe-registry/validation")
+          payload = json.loads((root / "plugin-eval.json").read_text(encoding="utf-8"))
+          checks = {item["id"]: item for item in payload.get("checks", [])}
+          check = checks.get("vibe-governed-external-registry")
+          if check is None or check.get("status") != "pass":
+              raise SystemExit(json.dumps(check, sort_keys=True))
+          metrics = {item["id"]: item.get("value") for item in payload.get("metrics", [])}
+          expected = {
+              "vibe-external-records": 257,
+              "vibe-external-eligible": 152,
+              "vibe-external-manual-review": 77,
+              "vibe-external-quarantined": 21,
+              "vibe-external-local-aliases": 7,
+              "vibe-external-core-skills": 51,
+              "vibe-external-source-files-verified": 257,
+              "vibe-external-errors": 0,
+          }
+          if any(metrics.get(key) != value for key, value in expected.items()):
+              raise SystemExit(json.dumps(metrics, sort_keys=True))
+          summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
+          if summary.get("passed") is not True or summary.get("source_bodies_vendored") is not False:
+              raise SystemExit(json.dumps(summary, sort_keys=True))
+          print(json.dumps(check, sort_keys=True))
+          PY
+      - name: Refresh structural graph
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          graphify update . --no-cluster
+          python3 scripts/verify_observatory_graph.py graphify-out/graph.json
+      - name: Validate agent configuration
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          agnix --target codex --format json . | tee artifacts/phase11/vibe-registry/agnix.json
       - name: Scan tracked harness sources
         run: >-
           python3 scripts/security_scan.py --json
-          > artifacts/phase11/vibe-registry-inspection/security-scan.json
+          > artifacts/phase11/vibe-registry/security-scan.json
       - name: Record and verify complete evidence checksums
         run: |
           set -euo pipefail
           (
-            cd artifacts/phase11/vibe-registry-inspection
+            cd artifacts/phase11/vibe-registry
             find . -type f ! -name SHA256SUMS -printf '%P\n' | sort | while IFS= read -r file; do
               sha256sum "$file"
             done > SHA256SUMS
             sha256sum --check SHA256SUMS
           )
-      - name: Upload Vibe registry inspection evidence
+      - name: Upload Vibe registry evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: phase11-vibe-registry-inspection-${{ github.sha }}
-          path: artifacts/phase11/vibe-registry-inspection
+          name: phase11-vibe-registry-${{ github.sha }}
+          path: artifacts/phase11/vibe-registry
           if-no-files-found: error
           retention-days: 30
