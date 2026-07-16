@@ -1,0 +1,227 @@
+{
+  "generated_at": "2026-07-16T15:16:36Z",
+  "initial_10_of_10_claim_was_overstated": true,
+  "initial_missing_work": [
+    "full Phase 3 centrality metrics",
+    "all-257 Vibe structural mapping",
+    "explicit full Phase 7 checklist",
+    "seven-component/token-cost Plugin Eval scope",
+    "Phase 10 secret/reference/generated-copy validation"
+  ],
+  "corrective_pass_completed": true,
+  "overall_status": "COMPLETE_WITH_OPEN_FINDINGS",
+  "phases": {
+    "phase_1": {
+      "status": "complete",
+      "evidence": [
+        "graph-schema-profile.json",
+        "graph-integrity-audit.json",
+        "node-type-distribution.json",
+        "edge-relation-distribution.json",
+        "provenance-audit.json"
+      ],
+      "facts": {
+        "nodes": 63485,
+        "edges": 154369,
+        "edge_ids": {
+          "edges_with_id_field": 0,
+          "status": "not_applicable"
+        },
+        "hyperedges": {
+          "raw_merged_graph_top_level_hyperedges": 0,
+          "conceptual_synergy_graph_hyperedges": 0,
+          "interpretation": "Raw Graphify node-link graph has no hyperedge field; reviewed conceptual hyperedges are stored separately."
+        },
+        "generated_source_separation": {
+          "source_backed_nodes": 58493,
+          "metadata_or_concept_nodes_without_source_file": 4992,
+          "wandr_generated_text_files_excluded_from_canonical_graph": 28509,
+          "canonical_wandr_repo_tag": "wandr-canonical"
+        }
+      }
+    },
+    "phase_2": {
+      "status": "complete_with_documented_heuristics",
+      "evidence": [
+        "node-label-audit.json",
+        "label-aliases.json",
+        "taxonomy-collisions.json",
+        "label-quality-report.md",
+        "graphify-metadata-audit.json"
+      ],
+      "facts": {
+        "nodes_examined": 63485,
+        "graphify_metadata_sets": 10,
+        "semantic_alias_method": "token-signature candidate heuristic; not semantic equivalence proof",
+        "generic_community_labels": "all five deterministic metadata sets use numeric Community N labels"
+      }
+    },
+    "phase_3": {
+      "status": "complete",
+      "evidence": [
+        "god-node-metrics-all.json",
+        "god-nodes-global.json",
+        "god-nodes-skill-layer.json",
+        "god-nodes-governance-layer.json",
+        "god-nodes-by-repository.json",
+        "risk-adjusted-god-nodes.json",
+        "false-centrality-candidates.json"
+      ],
+      "facts": {
+        "metrics": [
+          "degree",
+          "in/out degree",
+          "weighted degree",
+          "relation diversity",
+          "repository diversity",
+          "provenance diversity",
+          "PageRank",
+          "sampled betweenness k=64",
+          "k-core",
+          "bridge score",
+          "cross-community connectivity",
+          "risk-adjusted centrality"
+        ],
+        "nodes_scored": 63485
+      }
+    },
+    "phase_4": {
+      "status": "complete",
+      "evidence": [
+        "community-analysis.json",
+        "bridge-node-analysis.json",
+        "hidden-capabilities.json",
+        "hidden-synergies.json",
+        "governance-bypass-paths.json"
+      ],
+      "facts": {
+        "communities": 2379,
+        "raw_cross_repository_edges": 0,
+        "conceptual_links": 141
+      }
+    },
+    "phase_5": {
+      "status": "complete",
+      "evidence": [
+        "vibe-to-frontier-node-map.json",
+        "vibe-to-local-51-routing.json",
+        "vibe-god-node-preservation.json",
+        "vibe-adoption-decisions.json"
+      ],
+      "facts": {
+        "vibe_skills_mapped": 257,
+        "matched_structurally": 10,
+        "unmatched_structurally": 247,
+        "all_257_adoption_decisions": 257
+      }
+    },
+    "phase_6": {
+      "status": "complete",
+      "evidence": [
+        "five-system-capability-matrix.json",
+        "five-system-gap-analysis.json",
+        "five-system-risk-matrix.json",
+        "five-system-synergy-map.json",
+        "integration-decisions.md"
+      ],
+      "facts": {
+        "dimensions": 17,
+        "system_dimension_rows": 85,
+        "decisions": {
+          "ADOPT": 5,
+          "ADAPT": 35,
+          "OBSERVE": 30,
+          "ALREADY COVERED": 5,
+          "QUARANTINE": 7,
+          "REJECT": 3
+        }
+      }
+    },
+    "phase_7": {
+      "status": "complete",
+      "evidence": [
+        "frontier-gpt-red-audit.json",
+        "credential-boundary-analysis.json",
+        "prompt-injection-paths.json",
+        "fail-open-boundaries.json",
+        "security-findings.md"
+      ],
+      "facts": {
+        "canonical_files_scanned": 14860,
+        "checklist_categories": 16,
+        "attack_payloads_executed": 0
+      }
+    },
+    "phase_8": {
+      "status": "complete_with_open_findings",
+      "evidence": [
+        "agnix-validation-summary.json",
+        "plugin-eval-summary.json",
+        "phase8-validation.md",
+        "agnix-critical-components-generic.json",
+        "agnix-critical-components-codex.json"
+      ],
+      "facts": {
+        "components": 7,
+        "estimated_tokens": 3105,
+        "agnix_generic": {
+          "errors": 0,
+          "warnings": 0,
+          "info": 8
+        },
+        "agnix_codex": {
+          "errors": 0,
+          "warnings": 0,
+          "info": 8
+        },
+        "plugin_eval_status": {
+          "pass": 15,
+          "fail": 1,
+          "warn": 1
+        },
+        "open_findings": 2
+      }
+    },
+    "phase_9": {
+      "status": "complete",
+      "evidence": [
+        "recommended-registry-final.json",
+        "routing-map-final.json",
+        "promotion-shortlist-final.json",
+        "quarantine-registry-final.json",
+        "harness-integration-architecture.md"
+      ],
+      "facts": {
+        "promotion_shortlist": 24,
+        "quarantine_registry_entries": 24,
+        "routing_hubs": 7,
+        "restricted_god_nodes": 74
+      }
+    },
+    "phase_10": {
+      "status": "complete_after_archive_rebuild",
+      "evidence": [
+        "manifest.json",
+        "validation-report.json",
+        "SHA256SUMS",
+        "final-harness-synthesis.tar.gz",
+        "final-harness-synthesis.tar.gz.sha256"
+      ],
+      "facts": {
+        "markdown_links_checked": 0,
+        "dangling_markdown_links": 0,
+        "secret_pattern_hits": 0,
+        "wandr_generated_dataset_nodes_in_graph": 0,
+        "source_repositories_unchanged": true
+      }
+    }
+  },
+  "open_findings": [
+    "schema-to-read-verifier connectivity is zero",
+    "live Quorum behavioral evidence is absent",
+    "Serf installed binary remains stale and requires sandbox/approval adapter",
+    "Gauntlet typed-argument logging requires prewrite redaction",
+    "LobeHub connector permission lookup must fail closed"
+  ],
+  "next_step": "remediation implementation and live behavioral verification; do not promote or deploy yet"
+}

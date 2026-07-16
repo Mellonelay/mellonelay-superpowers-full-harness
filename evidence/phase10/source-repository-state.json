@@ -1,0 +1,99 @@
+{
+  "before": {
+    "/root/mellonelay-ai-harness-research/repos/serf-current": {
+      "path": "/root/mellonelay-ai-harness-research/repos/serf-current",
+      "present": true,
+      "head": "504ac5491d257464ba1daba5552fa0df3649972a",
+      "branch": "main",
+      "status": ""
+    },
+    "/root/mellonelay-ai-harness-research/repos/gauntlet": {
+      "path": "/root/mellonelay-ai-harness-research/repos/gauntlet",
+      "present": true,
+      "head": "1b6bf09c721b43097b8987d7e42b9ef3ddaf03ea",
+      "branch": "main",
+      "status": ""
+    },
+    "/root/mellonelay-ai-harness-research/repos/wandr": {
+      "path": "/root/mellonelay-ai-harness-research/repos/wandr",
+      "present": true,
+      "head": "077a43e6c6562f4f75379c7af8ffc77ec9be5dc7",
+      "branch": "main",
+      "status": ""
+    },
+    "/root/mellonelay-ai-harness-research/repos/nanobot": {
+      "path": "/root/mellonelay-ai-harness-research/repos/nanobot",
+      "present": true,
+      "head": "6519737860a4b7d487ed82774e8f21a10109dcd3",
+      "branch": "main",
+      "status": ""
+    },
+    "/root/mellonelay-ai-harness-research/repos/lobehub": {
+      "path": "/root/mellonelay-ai-harness-research/repos/lobehub",
+      "present": true,
+      "head": "11842c86deed05271df129d4906ce8080f7fbcf8",
+      "branch": "canary",
+      "status": ""
+    },
+    "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness": {
+      "path": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness",
+      "present": true,
+      "head": "3dd8be1603b086e091de48105581a60d52beb9bc",
+      "branch": "feat/observatory-vnext-evidence-architecture",
+      "status": "M graphify-out/.graphify_labels.json\n M graphify-out/GRAPH_REPORT.md\n M graphify-out/graph.json\n M graphify-out/manifest.json\n M observatory/evidence/jules/context.md"
+    }
+  },
+  "after": {
+    "/root/mellonelay-ai-harness-research/repos/serf-current": {
+      "path": "/root/mellonelay-ai-harness-research/repos/serf-current",
+      "present": true,
+      "head": "504ac5491d257464ba1daba5552fa0df3649972a",
+      "branch": "main",
+      "status": ""
+    },
+    "/root/mellonelay-ai-harness-research/repos/gauntlet": {
+      "path": "/root/mellonelay-ai-harness-research/repos/gauntlet",
+      "present": true,
+      "head": "1b6bf09c721b43097b8987d7e42b9ef3ddaf03ea",
+      "branch": "main",
+      "status": ""
+    },
+    "/root/mellonelay-ai-harness-research/repos/wandr": {
+      "path": "/root/mellonelay-ai-harness-research/repos/wandr",
+      "present": true,
+      "head": "077a43e6c6562f4f75379c7af8ffc77ec9be5dc7",
+      "branch": "main",
+      "status": ""
+    },
+    "/root/mellonelay-ai-harness-research/repos/nanobot": {
+      "path": "/root/mellonelay-ai-harness-research/repos/nanobot",
+      "present": true,
+      "head": "6519737860a4b7d487ed82774e8f21a10109dcd3",
+      "branch": "main",
+      "status": ""
+    },
+    "/root/mellonelay-ai-harness-research/repos/lobehub": {
+      "path": "/root/mellonelay-ai-harness-research/repos/lobehub",
+      "present": true,
+      "head": "11842c86deed05271df129d4906ce8080f7fbcf8",
+      "branch": "canary",
+      "status": ""
+    },
+    "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness": {
+      "path": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness",
+      "present": true,
+      "head": "3dd8be1603b086e091de48105581a60d52beb9bc",
+      "branch": "feat/observatory-vnext-evidence-architecture",
+      "status": "M graphify-out/.graphify_labels.json\n M graphify-out/GRAPH_REPORT.md\n M graphify-out/graph.json\n M graphify-out/manifest.json\n M observatory/evidence/jules/context.md"
+    }
+  },
+  "unchanged": {
+    "/root/mellonelay-ai-harness-research/repos/serf-current": true,
+    "/root/mellonelay-ai-harness-research/repos/gauntlet": true,
+    "/root/mellonelay-ai-harness-research/repos/wandr": true,
+    "/root/mellonelay-ai-harness-research/repos/nanobot": true,
+    "/root/mellonelay-ai-harness-research/repos/lobehub": true,
+    "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness": true
+  },
+  "all_unchanged": true
+}

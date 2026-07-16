@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-07-16T15:16:36Z",
+  "workspace": "/root/mellonelay-ai-harness-research",
+  "output": "/root/mellonelay-ai-harness-research/reports/final-harness-synthesis",
+  "phase_status": {
+    "phase_1_graph_integrity": "complete",
+    "phase_2_labels_taxonomy": "complete_with_documented_heuristics",
+    "phase_3_god_nodes": "complete",
+    "phase_4_communities_hidden_knowledge": "complete",
+    "phase_5_vibe_integration": "complete",
+    "phase_6_five_system_analysis": "complete",
+    "phase_7_gpt_red": "complete",
+    "phase_8_agnix_plugin_eval": "complete_with_open_findings",
+    "phase_9_routing_adoption": "complete",
+    "phase_10_validation_packaging": "pending_final_hash_at_generation_time"
+  },
+  "sources": {
+    "merged_graph": {
+      "path": "/root/mellonelay-ai-harness-research/reports/frontier-agent-synergy/graphify/merged-frontier-harness-graph.json",
+      "sha256": "11372c389df7edf5980e8e3135e6914a312ba164cfd88c12978b0a35749d58f0",
+      "nodes": 63485,
+      "edges": 154369
+    },
+    "vibe_manifest": {
+      "path": "/root/mellonelay-ai-harness-research/reports/vibe-skills-audit/manifest.json",
+      "sha256": "0cf140548982dbbc814cb7163883268849befb8a02c393015d9a6d15a53eafd4",
+      "commit": "34429a82c37a2105d9a3802052d88850a3eb2790"
+    },
+    "frontier_analysis_summary": {
+      "path": "/root/mellonelay-ai-harness-research/reports/frontier-agent-synergy/analysis-summary.json",
+      "sha256": "81d3d95d91fbe20746144e3e8d64fb1577c5d8bdc9519544355b2fe998cefc3b"
+    },
+    "plugin_eval": {
+      "path": "/root/mellonelay-ai-harness-research/reports/plugin-eval-revalidation/observatory-metric-pack-current.json",
+      "sha256": "aba95f839fe332fa8834d65aa2f47f2d92358ac8df093f1afeb9c5c8113cb547"
+    }
+  },
+  "source_commits": {
+    "serf": {
+      "commit": "504ac5491d257464ba1daba5552fa0df3649972a",
+      "checkout_mode": "full",
+      "full_tree_files": 7597,
+      "materialized_text_files": 7593,
+      "materialized_binary_files": 4,
+      "unavailable_sparse_files": 0,
+      "generated_text_files": 0,
+      "duplicate_content_groups": 175
+    },
+    "gauntlet": {
+      "commit": "1b6bf09c721b43097b8987d7e42b9ef3ddaf03ea",
+      "checkout_mode": "full-shallow",
+      "full_tree_files": 568,
+      "materialized_text_files": 568,
+      "materialized_binary_files": 0,
+      "unavailable_sparse_files": 0,
+      "generated_text_files": 0,
+      "duplicate_content_groups": 0
+    },
+    "wandr": {
+      "commit": "077a43e6c6562f4f75379c7af8ffc77ec9be5dc7",
+      "checkout_mode": "full-shallow",
+      "full_tree_files": 33505,
+      "materialized_text_files": 33504,
+      "materialized_binary_files": 1,
+      "unavailable_sparse_files": 0,
+      "generated_text_files": 28509,
+      "duplicate_content_groups": 4081
+    },
+    "nanobot": {
+      "commit": "6519737860a4b7d487ed82774e8f21a10109dcd3",
+      "checkout_mode": "full-shallow",
+      "full_tree_files": 791,
+      "materialized_text_files": 777,
+      "materialized_binary_files": 14,
+      "unavailable_sparse_files": 0,
+      "generated_text_files": 0,
+      "duplicate_content_groups": 1
+    },
+    "lobehub": {
+      "commit": "11842c86deed05271df129d4906ce8080f7fbcf8",
+      "checkout_mode": "sparse-architecture",
+      "full_tree_files": 12823,
+      "materialized_text_files": 904,
+      "materialized_binary_files": 0,
+      "unavailable_sparse_files": 11919,
+      "generated_text_files": 0,
+      "duplicate_content_groups": 0
+    }
+  },
+  "validation_verdict": "PASS",
+  "no_install_no_promotion_no_deploy": true,
+  "overall_status": "COMPLETE_WITH_OPEN_FINDINGS",
+  "frozen_plan_compliance": "FROZEN_PLAN_COMPLIANCE_AUDIT.json",
+  "github_commit_verification": {
+    "serf": {
+      "repository": "prime-radiant-inc/serf",
+      "sha": "504ac5491d257464ba1daba5552fa0df3649972a",
+      "verified": true
+    },
+    "gauntlet": {
+      "repository": "prime-radiant-inc/gauntlet",
+      "sha": "1b6bf09c721b43097b8987d7e42b9ef3ddaf03ea",
+      "verified": true
+    },
+    "wandr": {
+      "repository": "perplexityai/wandr",
+      "sha": "077a43e6c6562f4f75379c7af8ffc77ec9be5dc7",
+      "verified": true
+    },
+    "nanobot": {
+      "repository": "HKUDS/nanobot",
+      "sha": "6519737860a4b7d487ed82774e8f21a10109dcd3",
+      "verified": true
+    },
+    "lobehub": {
+      "repository": "lobehub/lobehub",
+      "sha": "11842c86deed05271df129d4906ce8080f7fbcf8",
+      "verified": true
+    }
+  }
+}
