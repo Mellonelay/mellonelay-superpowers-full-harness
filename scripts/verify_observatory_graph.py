@@ -12,6 +12,7 @@ REQUIRED_LABELS = {
     "EnforcingHostAdapter",
     "ObserveOnlyHostAdapter",
     "SchemaRegistry",
+    "ReadCoverageVerifier",
     "DurableStateMachine",
     "RecoveryEngine",
     "Adjudicator",
@@ -46,7 +47,9 @@ def shortest_path(adjacency: dict[str, set[str]], start: str, end: str) -> list[
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify Observatory runtime nodes and control paths")
+    parser = argparse.ArgumentParser(
+        description="Verify Observatory runtime nodes and control paths"
+    )
     parser.add_argument("graph")
     args = parser.parse_args()
     path = Path(args.graph)
@@ -77,10 +80,19 @@ def main() -> int:
         return min(candidates, key=len) if candidates else []
 
     paths = {
+        "schema_to_read_verifier": path_between(
+            "SchemaRegistry", "ReadCoverageVerifier"
+        ),
         "schema_to_approval": path_between("SchemaRegistry", "ApprovalGate"),
-        "schema_to_observe_adapter": path_between("SchemaRegistry", "ObserveOnlyHostAdapter"),
-        "schema_to_enforcement_adapter": path_between("SchemaRegistry", "EnforcingHostAdapter"),
-        "enforcement_to_approval": path_between("EnforcingHostAdapter", "ApprovalGate"),
+        "schema_to_observe_adapter": path_between(
+            "SchemaRegistry", "ObserveOnlyHostAdapter"
+        ),
+        "schema_to_enforcement_adapter": path_between(
+            "SchemaRegistry", "EnforcingHostAdapter"
+        ),
+        "enforcement_to_approval": path_between(
+            "EnforcingHostAdapter", "ApprovalGate"
+        ),
         "state_to_recovery": path_between("DurableStateMachine", "RecoveryEngine"),
     }
     result = {

@@ -16,6 +16,7 @@ from .host_adapter import (
     HostObservationJournal,
     ObserveOnlyHostAdapter,
 )
+from .read_coverage import ReadCoverageVerifier
 from .recovery import RecoveryEngine
 from .state_machine import DurableStateMachine, WorkflowState
 
@@ -35,6 +36,7 @@ __all__ = [
     "InvariantRequirement",
     "ObserveOnlyHostAdapter",
     "ProofClass",
+    "ReadCoverageVerifier",
     "RecoveryEngine",
     "ScopedGraphRouter",
     "WorkflowState",
