@@ -6,6 +6,7 @@ from .gauntlet_redaction import (
     RedactionFinding,
     RedactionResult,
 )
+from .lobehub_permission import ConnectorPermissionDecision, LobeHubPermissionResolver
 from .serf_approval import (
     SerfApprovalJournal,
     SerfApprovalRecord,
@@ -14,8 +15,10 @@ from .serf_approval import (
 from .serf_policy import SerfLaunchPlan, SerfPolicyCompiler
 
 __all__ = [
+    "ConnectorPermissionDecision",
     "GauntletArgumentRedactor",
     "GauntletEvidenceBoundary",
+    "LobeHubPermissionResolver",
     "RedactionFinding",
     "RedactionResult",
     "SerfApprovalJournal",
