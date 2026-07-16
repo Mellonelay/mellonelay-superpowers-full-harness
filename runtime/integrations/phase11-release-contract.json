@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "contract_id": "phase11.release.adapter-boundaries.v1",
+  "release_gate": "catalog/phase11-release-gate.json",
+  "governed_adapters": [
+    "serf",
+    "gauntlet",
+    "lobehub",
+    "nanobot"
+  ],
+  "required_authorities": {
+    "routing": "kernel-capability-router",
+    "approval": "local-approval-gate",
+    "execution": "execution-fabric",
+    "completion": "quorum"
+  },
+  "forbidden": {
+    "adapter_self_routing": true,
+    "adapter_self_approval": true,
+    "adapter_direct_shell": true,
+    "adapter_self_completion": true
+  }
+}

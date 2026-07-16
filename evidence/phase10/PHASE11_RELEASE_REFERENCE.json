@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reference_id": "phase11.release.phase10-evidence.v1",
+  "release_gate": "catalog/phase11-release-gate.json",
+  "archive": "evidence/phase10/final-harness-synthesis.tar.gz",
+  "checksum_file": "evidence/phase10/final-harness-synthesis.tar.gz.sha256",
+  "archive_sha256": "b5477aab5f5b21610169fd0e726c3c4fd87421e55c015ef4d5a2bcb957291c42",
+  "phase_status": "COMPLETE_WITH_OPEN_FINDINGS",
+  "graph_nodes": 63485,
+  "graph_edges": 154369,
+  "phase11_issues": [13, 14, 15, 16, 17, 18, 19, 20]
+}

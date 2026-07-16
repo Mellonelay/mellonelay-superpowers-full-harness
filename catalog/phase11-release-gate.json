@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "gate_id": "phase11.combined-release.v1",
+  "core_skill_count": 51,
+  "phase10_archive_sha256": "b5477aab5f5b21610169fd0e726c3c4fd87421e55c015ef4d5a2bcb957291c42",
+  "required_workflows": [
+    "Phase 10 Evidence Import",
+    "Observatory CI",
+    "Phase 11 Live Quorum",
+    "Phase 11 Serf Attestation",
+    "Phase 11 Serf Policy",
+    "Phase 11 Serf Approval",
+    "Phase 11 Gauntlet Redaction",
+    "Phase 11 LobeHub Permission",
+    "Phase 11 Nanobot Authority"
+  ],
+  "required_check_ids": [
+    "observatory-schema-verifier-connectivity",
+    "observatory-live-quorum-evidence",
+    "serf-reproducible-attestation",
+    "serf-sandbox-network-fail-closed",
+    "serf-ask-defer-fail-closed",
+    "gauntlet-prewrite-secret-redaction",
+    "lobehub-connector-permission-fail-closed",
+    "nanobot-single-execution-authority"
+  ],
+  "authority": {
+    "core_catalog_authoritative": true,
+    "execution_fabric_authoritative": true,
+    "quorum_completion_required": true,
+    "external_skill_promotion_allowed": false,
+    "production_deployment_allowed": false
+  }
+}
