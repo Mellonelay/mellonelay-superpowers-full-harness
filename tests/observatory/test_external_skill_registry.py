@@ -3,8 +3,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import tempfile
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.select_external_specialist import route
 
@@ -111,7 +116,7 @@ def main() -> int:
         query=eligible["name"],
         select_id=eligible["id"],
         approval_id="approval-test-005",
-        vibe_root=Path(__file__).resolve().parents[2],
+        vibe_root=ROOT,
         body_output=None,
         max_results=5,
     )
