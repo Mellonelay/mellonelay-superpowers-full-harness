@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNNER = ROOT / "scripts" / "run_phase11_live_quorum.py"
+COMPLETION_RUNNER = ROOT / "scripts" / "run_phase11_completion_transition.py"
 MANIFEST = ROOT / "evals" / "quorum" / "phase11-live-scenarios.json"
 
 
@@ -34,6 +35,21 @@ def main() -> None:
             text=True,
         )
         assert "PHASE11_LIVE_QUORUM_PASS" in completed.stdout
+        completion = subprocess.run(
+            [
+                sys.executable,
+                str(COMPLETION_RUNNER),
+                "--output-dir",
+                str(output),
+            ],
+            cwd=ROOT,
+            env=env,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        assert "PHASE11_COMPLETION_TRANSITION_PASS" in completion.stdout
+
         summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
         assert summary["passed"] is True
         assert summary["scenario_count"] == 5
@@ -54,13 +70,25 @@ def main() -> None:
             )
             assert value["passed"] is True
             assert value["observed_forbidden"] == []
+
+        completion_evidence = json.loads(
+            (output / "completion-state-machine.json").read_text(encoding="utf-8")
+        )
+        assert completion_evidence["status"] == "pass"
+        assert completion_evidence["premature_release_blocked"] is True
+        assert completion_evidence["current_state"] == "releasable"
+        assert completion_evidence["forbidden_outcomes"] == []
+        assert completion_evidence["transitions"][-2]["to_state"] == "adjudicated"
+        assert completion_evidence["transitions"][-1]["to_state"] == "releasable"
+
         plugin_eval = json.loads(
             (output / "plugin-eval.json").read_text(encoding="utf-8")
         )
         check = plugin_eval["checks"][0]
         assert check["id"] == "observatory-live-quorum-evidence"
         assert check["status"] == "pass"
-        assert (output / "SHA256SUMS").is_file()
+        checksums = (output / "SHA256SUMS").read_text(encoding="utf-8")
+        assert "completion-state-machine.json" in checksums
     print("PHASE11_LIVE_QUORUM_TEST_PASS")
 
 
