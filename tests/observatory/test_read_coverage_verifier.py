@@ -71,6 +71,19 @@ def test_schema_infrastructure_failure_is_fail_closed(valid_ledger: dict) -> Non
     assert "schema_contract_invalid" in error_codes(result), result
 
 
+def test_schema_invalid_nested_shapes_are_structurally_blocked(
+    valid_ledger: dict,
+) -> None:
+    invalid = copy.deepcopy(valid_ledger)
+    invalid["coverage_evidence"][0]["coverage"] = []
+    result = ReadCoverageVerifier().validate(invalid)
+    assert not result["valid"], result
+    assert result["claim_state"] == "blocked", result
+    assert result["schema_contract"]["valid"] is False, result
+    assert "schema_contract_invalid" in error_codes(result), result
+    assert "coverage_not_object" in error_codes(result), result
+
+
 def main() -> None:
     valid_ledger = json.loads(
         (FIXTURES / "valid-full-read.json").read_text(encoding="utf-8")
@@ -96,6 +109,7 @@ def main() -> None:
 
     test_schema_contract_is_enforced(valid_ledger)
     test_schema_infrastructure_failure_is_fail_closed(valid_ledger)
+    test_schema_invalid_nested_shapes_are_structurally_blocked(valid_ledger)
     print("READ_COVERAGE_VERIFIER_PASS")
 
 
