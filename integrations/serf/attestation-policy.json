@@ -3,7 +3,8 @@
   "integration_id": "serf-runtime",
   "source_repository": "prime-radiant-inc/serf",
   "approved_commit": "504ac5491d257464ba1daba5552fa0df3649972a",
-  "go_version": "1.25.0",
+  "go_version": "1.25.6",
+  "toolchain_authority": "go.work",
   "target": {
     "goos": "linux",
     "goarch": "amd64",
