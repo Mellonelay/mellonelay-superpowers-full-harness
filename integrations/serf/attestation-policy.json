@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "integration_id": "serf-runtime",
+  "source_repository": "prime-radiant-inc/serf",
+  "approved_commit": "504ac5491d257464ba1daba5552fa0df3649972a",
+  "go_version": "1.25.6",
+  "toolchain_authority": "go.work",
+  "target": {
+    "goos": "linux",
+    "goarch": "amd64",
+    "cgo_enabled": false,
+    "command_package": "./cmd/serf/"
+  },
+  "build": {
+    "channel": "phase11-attested",
+    "trimpath": true,
+    "buildvcs": false,
+    "reproducibility_runs": 2
+  },
+  "required_version_prefix": "serf 504ac5491d257464ba1daba5552fa0df3649972a (",
+  "authority": {
+    "execution_fabric_remains_authoritative": true,
+    "installation_allowed": false,
+    "production_deployment_allowed": false,
+    "provider_calls_allowed": false
+  }
+}
