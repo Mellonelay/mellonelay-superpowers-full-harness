@@ -12,6 +12,7 @@ CONSEQUENTIAL_OPERATIONS = {
     "write",
     "delete",
     "rename",
+    "execute",
     "content_mutation",
     "scope_change",
     "objective_change",

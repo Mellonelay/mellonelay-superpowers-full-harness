@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "policy_id": "lobehub.connector-permission-fail-closed-v1",
+  "source_repository": "lobehub/lobehub",
+  "source_commit": "11842c86deed05271df129d4906ce8080f7fbcf8",
+  "lookup_timeout_ms": 100,
+  "allow_permission": "auto",
+  "approval_permission": "needs_approval",
+  "deny_permission": "disabled",
+  "default_decision": "denied"
+}

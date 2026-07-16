@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/gauntlet-redaction-policy.schema.json",
+  "title": "Gauntlet Pre-write Redaction Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "replacement",
+    "sensitive_key_fragments",
+    "content_patterns",
+    "unknown_string_policy",
+    "boundaries"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "policy_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"},
+    "replacement": {"type": "string", "minLength": 1},
+    "sensitive_key_fragments": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z0-9]+$"}
+    },
+    "content_patterns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "pattern"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9._-]+$"},
+          "pattern": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "unknown_string_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum_length", "minimum_entropy", "maximum_whitespace_ratio"],
+      "properties": {
+        "minimum_length": {"type": "integer", "minimum": 16},
+        "minimum_entropy": {"type": "number", "minimum": 2.0, "maximum": 8.0},
+        "maximum_whitespace_ratio": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "minItems": 4,
+      "uniqueItems": true,
+      "items": {"enum": ["disk", "progress_observer", "event_observer", "trace", "artifact"]},
+      "contains": {"const": "disk"}
+    }
+  }
+}
