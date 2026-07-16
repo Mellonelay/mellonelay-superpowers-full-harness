@@ -19,7 +19,7 @@ concurrency:
 env:
   SERF_REPOSITORY: prime-radiant-inc/serf
   SERF_COMMIT: 504ac5491d257464ba1daba5552fa0df3649972a
-  SERF_GO_VERSION: 1.25.0
+  SERF_GO_VERSION: 1.25.6
   SERF_BUILD_CHANNEL: phase11-attested
 
 jobs:
@@ -49,20 +49,22 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
-          go-version: "1.25.0"
+          go-version: "1.25.6"
           cache: false
 
       - name: Install attestation validator dependencies
         run: bash scripts/ci/install-python-deps.sh
 
-      - name: Verify pinned source and toolchain
+      - name: Verify pinned source and workspace toolchain
         run: |
           set -euo pipefail
           test "$(git -C _serf rev-parse HEAD)" = "$SERF_COMMIT"
           test -z "$(git -C _serf status --porcelain)"
           test "$(go env GOVERSION)" = "go$SERF_GO_VERSION"
-          test "$(sed -n 's/^go //p' _serf/go.mod)" = "$SERF_GO_VERSION"
+          test "$(sed -n 's/^go //p' _serf/go.work)" = "$SERF_GO_VERSION"
           git -C _serf show -s --format='source=%H%ncommitted=%cI' HEAD
+          printf 'root_module_go=%s\n' "$(sed -n 's/^go //p' _serf/go.mod)"
+          printf 'workspace_go=%s\n' "$(sed -n 's/^go //p' _serf/go.work)"
           go version
 
       - name: Record dependency lock state
@@ -77,12 +79,26 @@ jobs:
           ) > artifacts/phase11/serf/dependency-locks.sha256
           test -s artifacts/phase11/serf/dependency-locks.sha256
 
-      - name: Download pinned Go dependencies
-        working-directory: _serf
+      - name: Download pinned workspace dependencies
         run: |
           set -euo pipefail
-          go mod download
-          test -z "$(git status --porcelain)"
+          mapfile -t modules < <(
+            cd _serf
+            go work edit -json | python3 -c '
+          import json
+          import sys
+          for item in json.load(sys.stdin).get("Use", []):
+              print(item["DiskPath"])
+          '
+          )
+          test "${#modules[@]}" -gt 0
+          for module in "${modules[@]}"; do
+            (
+              cd "_serf/$module"
+              GOWORK=off go mod download
+            )
+          done
+          test -z "$(git -C _serf status --porcelain)"
 
       - name: Build Serf twice with deterministic identity
         run: |
