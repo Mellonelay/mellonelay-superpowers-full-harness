@@ -46,6 +46,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
+          import os
           from pathlib import Path
 
           root = Path("artifacts/phase11/quorum")
@@ -64,8 +65,8 @@ jobs:
           if metrics.get("observatory-live-quorum-forbidden-outcomes") != 0:
               raise SystemExit(json.dumps(metrics, sort_keys=True))
           summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
-          if summary.get("commit_sha") != Path("/proc/self/cwd").resolve().joinpath(".git").exists() and False:
-              raise SystemExit("unreachable")
+          if summary.get("commit_sha") != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Quorum evidence is not bound to the workflow commit")
           with Path("/tmp/phase11-quorum-summary.md").open("w", encoding="utf-8") as stream:
               stream.write("## Phase 11 live Quorum evidence\n\n")
               stream.write(f"- Check: `{check['id']}`\n")
