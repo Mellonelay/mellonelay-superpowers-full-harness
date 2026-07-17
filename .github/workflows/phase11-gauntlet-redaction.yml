@@ -3,6 +3,7 @@ name: Phase 11 Gauntlet Redaction
 on:
   pull_request:
     paths:
+      - catalog/phase11-release-gate.json
       - integrations/gauntlet/**
       - runtime/integrations/**
       - schemas/gauntlet-redaction-policy.schema.json

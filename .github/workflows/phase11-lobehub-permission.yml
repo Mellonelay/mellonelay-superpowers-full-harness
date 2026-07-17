@@ -3,6 +3,7 @@ name: Phase 11 LobeHub Permission
 on:
   pull_request:
     paths:
+      - catalog/phase11-release-gate.json
       - integrations/lobehub/**
       - runtime/integrations/**
       - schemas/lobehub-permission-*.schema.json

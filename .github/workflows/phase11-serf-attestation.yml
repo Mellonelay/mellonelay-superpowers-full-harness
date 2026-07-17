@@ -3,6 +3,7 @@ name: Phase 11 Serf Attestation
 on:
   pull_request:
     paths:
+      - catalog/phase11-release-gate.json
       - integrations/serf/**
       - schemas/serf-attestation.schema.json
       - scripts/verify_serf_attestation.py

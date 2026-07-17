@@ -12,7 +12,8 @@
     "Phase 11 Serf Approval",
     "Phase 11 Gauntlet Redaction",
     "Phase 11 LobeHub Permission",
-    "Phase 11 Nanobot Authority"
+    "Phase 11 Nanobot Authority",
+    "Phase 11 Vibe Registry"
   ],
   "required_check_ids": [
     "observatory-schema-verifier-connectivity",
@@ -22,7 +23,13 @@
     "serf-ask-defer-fail-closed",
     "gauntlet-prewrite-secret-redaction",
     "lobehub-connector-permission-fail-closed",
-    "nanobot-single-execution-authority"
+    "nanobot-single-execution-authority",
+    "vibe-governed-registry-integrity",
+    "vibe-governed-low-risk-pilot",
+    "five-system-governed-adapters",
+    "wandr-evidence-provenance-boundary",
+    "single-execution-authority",
+    "core-51-authority-preserved"
   ],
   "authority": {
     "core_catalog_authoritative": true,

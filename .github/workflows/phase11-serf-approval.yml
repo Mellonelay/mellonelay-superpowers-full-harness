@@ -3,6 +3,7 @@ name: Phase 11 Serf Approval
 on:
   pull_request:
     paths:
+      - catalog/phase11-release-gate.json
       - runtime/integrations/**
       - schemas/serf-approval-event.schema.json
       - scripts/run_serf_approval_qualification.py

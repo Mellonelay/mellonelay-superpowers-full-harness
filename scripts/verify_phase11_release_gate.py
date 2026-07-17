@@ -29,6 +29,8 @@ def verify(root: Path, runs: list[dict[str, Any]], expected_sha: str) -> dict[st
     serf_reference = load_json(root / "integrations/serf/phase11-release-reference.json")
     serf_policy = load_json(root / "integrations/serf/attestation-policy.json")
     skills = load_json(root / "catalog/skills.json")
+    external_skills = load_json(root / "catalog/external-skills.json")
+    external_systems = load_json(root / "catalog/external-systems.json")
 
     required = policy.get("required_workflows", [])
     if not isinstance(required, list) or not required or len(required) != len(set(required)):
@@ -126,8 +128,45 @@ def verify(root: Path, runs: list[dict[str, Any]], expected_sha: str) -> dict[st
         errors.append("release authority policy drifted")
 
     required_checks = policy.get("required_check_ids", [])
-    if len(required_checks) != 8 or len(required_checks) != len(set(required_checks)):
-        errors.append("release policy must contain eight unique blocker checks")
+    expected_checks = {
+        "observatory-schema-verifier-connectivity",
+        "observatory-live-quorum-evidence",
+        "serf-reproducible-attestation",
+        "serf-sandbox-network-fail-closed",
+        "serf-ask-defer-fail-closed",
+        "gauntlet-prewrite-secret-redaction",
+        "lobehub-connector-permission-fail-closed",
+        "nanobot-single-execution-authority",
+        "vibe-governed-registry-integrity",
+        "vibe-governed-low-risk-pilot",
+        "five-system-governed-adapters",
+        "wandr-evidence-provenance-boundary",
+        "single-execution-authority",
+        "core-51-authority-preserved",
+    }
+    if len(required_checks) != len(expected_checks) or set(required_checks) != expected_checks:
+        errors.append("release policy blocker checks are incomplete or drifted")
+
+    expected_status_counts = {
+        "eligible": 152,
+        "manual_review": 77,
+        "quarantined": 21,
+        "local_authority_alias": 7,
+    }
+    if external_skills.get("record_count") != 257:
+        errors.append("external Vibe registry count is not 257")
+    if external_skills.get("core_skill_count") != 51:
+        errors.append("external registry core skill authority drifted")
+    if external_skills.get("status_counts") != expected_status_counts:
+        errors.append("external Vibe classification counts drifted")
+    records = external_skills.get("records", [])
+    if not isinstance(records, list) or len(records) != 257:
+        errors.append("external Vibe registry records are incomplete")
+    systems = external_systems.get("systems", [])
+    if not isinstance(systems, list) or len(systems) != 5:
+        errors.append("five-system governed adapter registry is incomplete")
+    elif any(item.get("self_routing") is not False for item in systems):
+        errors.append("an external system has self-routing authority")
 
     passed = not errors
     return {
