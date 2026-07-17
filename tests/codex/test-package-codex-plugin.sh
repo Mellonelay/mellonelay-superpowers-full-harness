@@ -221,14 +221,13 @@ else
   fail "repeated zip build is byte-for-byte deterministic"
 fi
 
-if (
+if python3 "$REPO_ROOT/scripts/validate_observatory_package.py" "$archive" >/dev/null && (
   cd "$extracted"
-  python3 scripts/validate_harness.py >/dev/null &&
-    python3 scripts/skill_router.py validate-graph >/dev/null
+  python3 scripts/skill_router.py validate-graph >/dev/null
 ); then
-  pass "disposable extraction passes harness and router validation"
+  pass "disposable extraction passes package-contract and router validation"
 else
-  fail "disposable extraction passes harness and router validation"
+  fail "disposable extraction passes package-contract and router validation"
 fi
 
 if tar_output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source" --format tar.gz --output "$tar_archive" 2>&1)"; then
