@@ -44,7 +44,7 @@ REQUIRED = {
     "scripts/select_external_specialist.py",
     "scripts/skill_router.py",
 }
-ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/architecture/", "docs/provenance/")
+ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/architecture", "docs/provenance")
 FORBIDDEN_PREFIXES = (
     ".git/", ".github/", ".devcontainer/", "tests/", "work/",
     "graphify-out/", ".observatory/", "__pycache__/",
@@ -70,7 +70,10 @@ def main() -> int:
         or "/__pycache__/" in f"/{name}/"
         or (
             name.startswith("docs/")
-            and not any(name == allowed or name.startswith(allowed) for allowed in ALLOWED_DOCS)
+            and not any(
+                name == allowed or name.startswith(f"{allowed}/")
+                for allowed in ALLOWED_DOCS
+            )
         )
         or any(name.startswith(prefix) for prefix in FORBIDDEN_PREFIXES)
     )
