@@ -1,7 +1,7 @@
 {
   "name": "mellonelay-superpowers-full-harness",
-  "version": "0.3.0-rc.1",
-  "description": "A modular Superpowers full harness with Graphify intelligence, production engineering, instruction integrity, whole-scope read proof, drift control, research-intent preservation, behavioral assurance, approval-gated mutation, and deterministic 51-skill routing.",
+  "version": "0.3.0-rc.2",
+  "description": "A skills-only Codex/ChatGPT plugin candidate providing model-guided deterministic routing after using-superpowers is invoked.",
   "author": {
     "name": "Mellonelay",
     "url": "https://github.com/Mellonelay"
@@ -34,8 +34,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Mellonelay Superpowers Full Harness",
-    "shortDescription": "Deterministic 51-skill routing with evidence-backed engineering and assurance",
-    "longDescription": "Starts with using-superpowers and the mandatory kernel router, evaluates the full installed skill catalog, deterministically expands prerequisites and completion gates, executes only the minimum sufficient route, preserves user intent, proves whole-scope reading, detects drift, and retains Superpowers, Graphify, Agnix, Quorum, Stitch, and policy authority boundaries.",
+    "shortDescription": "Model-guided 51-skill routing with evidence-backed engineering and assurance",
+    "longDescription": "A skills-only Codex/ChatGPT plugin candidate that provides model-guided deterministic routing after using-superpowers is invoked. It includes a schema-valid 51-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection. It does not claim hard-enforced Codex lifecycle routing, bundled Graphify engine snapshots, or automatic external-body loading.",
     "developerName": "Mellonelay",
     "category": "Developer Tools",
     "capabilities": [
@@ -44,9 +44,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Start with using-superpowers, then run kernel-using-full-harness and kernel-capability-router before specialist skills.",
-      "Compile the minimum dependency-closed route from catalog/skill-graph.json; validate full-mode artifacts before action.",
-      "Preserve objective, constraints, scope, and depth; require applicable Graphify and coverage proof before completion."
+      "Use using-superpowers to begin significant work; it creates an intent contract, mission anchor, and minimum dependency-closed route.",
+      "Use Graphify for repository intelligence when available; treat it as structural evidence, not routing authority.",
+      "Run applicable evidence and verification gates before completion; external Vibe bodies remain governed and are not auto-loaded."
     ],
     "websiteURL": "https://github.com/Mellonelay/mellonelay-superpowers-full-harness",
     "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
