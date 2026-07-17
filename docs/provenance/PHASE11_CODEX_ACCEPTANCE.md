@@ -1,7 +1,8 @@
 # Phase 11 Codex Acceptance Report
 
 Date: 2026-07-17  
-Candidate baseline: c7fa85b33449634b3798fe141bda4936653d8943  
+Audited functional baseline: c7fa85b33449634b3798fe141bda4936653d8943  
+Documentation update: this report is released with the current Phase 11 candidate branch.  
 Purpose: record the Graphify, hooks, and automatic-routing acceptance decision.
 
 ## Accepted release claim
