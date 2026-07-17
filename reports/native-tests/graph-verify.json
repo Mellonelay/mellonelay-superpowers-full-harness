@@ -1,0 +1,111 @@
+{
+  "check_id": "vibe-governed-registry-graph",
+  "direct_external_execution_edges": null,
+  "edges": 3203,
+  "execution_authority": null,
+  "graph": "graphify-out/graph.json",
+  "graph_sha256": "f14bf789d8d023abf93b08c092893ec24a1e1ab00d8966a19df452b467bbce6c",
+  "label_multiplicity": {
+    "archive_json": 0,
+    "main": 9,
+    "parse_frontmatter": 0,
+    "route": 0,
+    "validate_schema": 0,
+    "verified_source": 0
+  },
+  "missing_symbols": [
+    "archive_json",
+    "parse_frontmatter",
+    "route",
+    "validate_schema",
+    "verified_source"
+  ],
+  "nodes": 3698,
+  "passed": false,
+  "paths": {
+    "importer_archive_to_frontmatter": {
+      "end_label": "parse_frontmatter",
+      "labels": [],
+      "node_ids": [],
+      "passed": false,
+      "start_label": "archive_json"
+    },
+    "importer_main_to_archive_evidence": {
+      "end_label": "archive_json",
+      "labels": [],
+      "node_ids": [],
+      "passed": false,
+      "start_label": "main"
+    },
+    "selector_main_to_route": {
+      "end_label": "route",
+      "labels": [],
+      "node_ids": [],
+      "passed": false,
+      "start_label": "main"
+    },
+    "selector_route_to_verified_source": {
+      "end_label": "verified_source",
+      "labels": [],
+      "node_ids": [],
+      "passed": false,
+      "start_label": "route"
+    },
+    "validator_main_to_schema_validation": {
+      "end_label": "validate_schema",
+      "labels": [],
+      "node_ids": [],
+      "passed": false,
+      "start_label": "main"
+    }
+  },
+  "required_labels": [
+    "archive_json",
+    "main",
+    "parse_frontmatter",
+    "route",
+    "validate_schema",
+    "verified_source"
+  ],
+  "schema_version": 1,
+  "static_scans": [
+    {
+      "forbidden_calls": [],
+      "forbidden_imports": [],
+      "missing_required_functions": [],
+      "passed": true,
+      "path": "scripts/import_vibe_registry.py",
+      "required_functions": [
+        "archive_json",
+        "main",
+        "parse_frontmatter"
+      ],
+      "sha256": "123d957b5b3252e354ad1e2b4ce9197ee8120c798b4de89b6d8f4cbec91de893"
+    },
+    {
+      "forbidden_calls": [],
+      "forbidden_imports": [],
+      "missing_required_functions": [],
+      "passed": true,
+      "path": "scripts/validate_external_registry.py",
+      "required_functions": [
+        "main",
+        "validate_schema"
+      ],
+      "sha256": "b190f1725c1f0d7e65a64f32f137d4b74abda02f873218a0275e1a3166dd2db8"
+    },
+    {
+      "forbidden_calls": [],
+      "forbidden_imports": [],
+      "missing_required_functions": [],
+      "passed": true,
+      "path": "scripts/select_external_specialist.py",
+      "required_functions": [
+        "main",
+        "route",
+        "verified_source"
+      ],
+      "sha256": "aeb8c45568ff29f1a05168e62762225fe98b06095c2f2d7211321ece62be9968"
+    }
+  ]
+}

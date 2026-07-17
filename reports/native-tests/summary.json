@@ -1,0 +1,19 @@
+{
+  "alias_count": 7,
+  "core_skill_count": 51,
+  "errors": [],
+  "external_record_count": 257,
+  "passed": true,
+  "policy_sha256": "832e256de6d5c13c0066ac174e0678f4bb12f481bcb6d4e044554e78557c9807",
+  "provenance_sha256": "55330c3e4f81a01b4a46589fdaf7614c0465371ecfee982c70a878814de078ea",
+  "registry_sha256": "284746fc1905a324fa11467a6c15c029f19fe637aa41d6c536f4e1767d68fd76",
+  "schema_version": 1,
+  "source_bodies_vendored": false,
+  "source_verified_count": 0,
+  "status_counts": {
+    "eligible": 152,
+    "local_authority_alias": 7,
+    "manual_review": 77,
+    "quarantined": 21
+  }
+}
