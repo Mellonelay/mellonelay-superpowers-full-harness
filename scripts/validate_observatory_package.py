@@ -9,10 +9,16 @@ from pathlib import Path
 
 REQUIRED = {
     ".codex-plugin/plugin.json",
+    "AGENTS.md",
     "catalog/ownership.json",
     "catalog/skill-graph.json",
     "catalog/skills.json",
-    "docs/PHASE9_INSTALLATION_GUIDE.md",
+    "docs/CODEX_INSTALLATION_GUIDE.md",
+    "external-skills/vibe/LICENSE",
+    "external-skills/vibe/provenance.json",
+    "integrations/serf/sandbox-policy.json",
+    "profiles/full.json",
+    "provenance/imports.json",
     "requirements-observatory.txt",
     "runtime/observatory/README.md",
     "runtime/observatory/approval_gate.py",
@@ -31,10 +37,14 @@ REQUIRED = {
     "schemas/host-enforcement-record.schema.json",
     "schemas/host-enforcement-result.schema.json",
     "schemas/skill-route.schema.json",
+    "schemas/external-skill-approval.schema.json",
+    "schemas/external-skill-route.schema.json",
     "scripts/observatory_runtime.py",
+    "scripts/package-codex-plugin.sh",
+    "scripts/select_external_specialist.py",
     "scripts/skill_router.py",
 }
-ALLOWED_DOCS = {"docs/PHASE9_INSTALLATION_GUIDE.md"}
+ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/architecture", "docs/provenance")
 FORBIDDEN_PREFIXES = (
     ".git/", ".github/", ".devcontainer/", "tests/", "work/",
     "graphify-out/", ".observatory/", "__pycache__/",
@@ -58,7 +68,13 @@ def main() -> int:
         name for name in names
         if name.endswith(".pyc")
         or "/__pycache__/" in f"/{name}/"
-        or (name.startswith("docs/") and name not in ALLOWED_DOCS)
+        or (
+            name.startswith("docs/")
+            and not any(
+                name == allowed or name.startswith(f"{allowed}/")
+                for allowed in ALLOWED_DOCS
+            )
+        )
         or any(name.startswith(prefix) for prefix in FORBIDDEN_PREFIXES)
     )
     duplicates = sorted({name for name in raw_names if raw_names.count(name) > 1})

@@ -1,0 +1,134 @@
+{
+  "skills": 51,
+  "schemas": 39,
+  "errors": []
+}
+read coverage verifier tests failed: Traceback (most recent call last):
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/tests/observatory/test_read_coverage_verifier.py", line 11, in <module>
+    from runtime.observatory.common import ContractError
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/__init__.py", line 19, in <module>
+    from .read_coverage import ReadCoverageVerifier
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/read_coverage.py", line 10, in <module>
+    from .schema_registry import SchemaRegistry
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/schema_registry.py", line 9, in <module>
+    from referencing import Registry, Resource
+ModuleNotFoundError: No module named 'referencing'
+
+durable runtime tests failed: Traceback (most recent call last):
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/tests/observatory/test_durable_runtime.py", line 14, in <module>
+    from runtime.observatory.adjudication import Adjudicator
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/__init__.py", line 19, in <module>
+    from .read_coverage import ReadCoverageVerifier
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/read_coverage.py", line 10, in <module>
+    from .schema_registry import SchemaRegistry
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/schema_registry.py", line 9, in <module>
+    from referencing import Registry, Resource
+ModuleNotFoundError: No module named 'referencing'
+
+test_authentication_bug_route_expands_debug_security_and_tdd_gates (__main__.SkillRouterTests.test_authentication_bug_route_expands_debug_security_and_tdd_gates) ... ok
+test_full_read_completion_expands_required_proof_chain (__main__.SkillRouterTests.test_full_read_completion_expands_required_proof_chain) ... ok
+test_graph_covers_exactly_all_51_skills (__main__.SkillRouterTests.test_graph_covers_exactly_all_51_skills) ... ok
+test_lexical_suggestion_checks_catalog_metadata (__main__.SkillRouterTests.test_lexical_suggestion_checks_catalog_metadata) ... ok
+test_manual_only_skill_compiles_when_approved (__main__.SkillRouterTests.test_manual_only_skill_compiles_when_approved) ... ok
+test_manual_only_skill_requires_compatible_profile (__main__.SkillRouterTests.test_manual_only_skill_requires_compatible_profile) ... ok
+test_manual_only_skill_requires_explicit_approval (__main__.SkillRouterTests.test_manual_only_skill_requires_explicit_approval) ... ok
+test_minimal_route_uses_only_entry_chain (__main__.SkillRouterTests.test_minimal_route_uses_only_entry_chain) ... ok
+test_requires_cycle_is_rejected (__main__.SkillRouterTests.test_requires_cycle_is_rejected) ... ok
+test_route_digest_detects_tampering (__main__.SkillRouterTests.test_route_digest_detects_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.279s
+
+OK
+{
+  "errors": [],
+  "graph_nodes": 51,
+  "skills": 51,
+  "valid": true
+}
+DETERMINISTIC_SKILL_ROUTING_PASS
+Codex marketplace manifest looks good
+Codex package archive tests
+  [PASS] source Codex manifest suppresses local hook auto-discovery
+  [PASS] package script exits successfully
+  [PASS] package script writes archive
+  [PASS] reports archive path
+  [PASS] reports default zip format
+  [PASS] reports archive checksum
+  [FAIL] archive excludes source-only paths
+    did not expect to match: (^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)
+  [PASS] archive includes Codex manifest
+  [PASS] archive includes skills
+  [PASS] archive includes OpenAI skill metadata
+  [PASS] archive includes app icon
+  [PASS] archive includes composer icon
+  [PASS] archive manifest preserves source hooks
+  [PASS] every packaged skill has OpenAI metadata
+  [PASS] archive preserves executable script mode
+  [PASS] zip archive normalizes entry timestamps
+  [FAIL] package script writes explicit tar.gz archive
+        docs/
+        scripts/
+      ERROR: archive contains source-only paths
+  [FAIL] reports explicit tar.gz format
+    expected to find: Format:  tar.gz
+  [PASS] zip and tar.gz archives contain the same paths
+  [PASS] tar.gz archive preserves executable script mode
+  [PASS] tar.gz archive normalizes entry timestamps
+  [PASS] package script accepts tarball metadata source
+  [PASS] tarball metadata source produces identical archive
+  [PASS] package script accepts zip metadata source
+  [PASS] zip metadata source produces identical archive
+  [PASS] package script rejects incomplete metadata source
+  [PASS] incomplete metadata reports clear error
+  [PASS] package script rejects dirty worktree by default
+  [PASS] dirty worktree reports changed files
+3 Codex package archive test(s) failed
+{
+  "skills": 51,
+  "schemas": 39,
+  "errors": []
+}
+test_authentication_bug_route_expands_debug_security_and_tdd_gates (__main__.SkillRouterTests.test_authentication_bug_route_expands_debug_security_and_tdd_gates) ... ok
+test_full_read_completion_expands_required_proof_chain (__main__.SkillRouterTests.test_full_read_completion_expands_required_proof_chain) ... ok
+test_graph_covers_exactly_all_51_skills (__main__.SkillRouterTests.test_graph_covers_exactly_all_51_skills) ... ok
+test_lexical_suggestion_checks_catalog_metadata (__main__.SkillRouterTests.test_lexical_suggestion_checks_catalog_metadata) ... ok
+test_manual_only_skill_compiles_when_approved (__main__.SkillRouterTests.test_manual_only_skill_compiles_when_approved) ... ok
+test_manual_only_skill_requires_compatible_profile (__main__.SkillRouterTests.test_manual_only_skill_requires_compatible_profile) ... ok
+test_manual_only_skill_requires_explicit_approval (__main__.SkillRouterTests.test_manual_only_skill_requires_explicit_approval) ... ok
+test_minimal_route_uses_only_entry_chain (__main__.SkillRouterTests.test_minimal_route_uses_only_entry_chain) ... ok
+test_requires_cycle_is_rejected (__main__.SkillRouterTests.test_requires_cycle_is_rejected) ... ok
+test_route_digest_detects_tampering (__main__.SkillRouterTests.test_route_digest_detects_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.221s
+
+OK
+{
+  "errors": [],
+  "graph_nodes": 51,
+  "skills": 51,
+  "valid": true
+}
+DETERMINISTIC_SKILL_ROUTING_PASS
+read coverage verifier tests failed: Traceback (most recent call last):
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/tests/observatory/test_read_coverage_verifier.py", line 11, in <module>
+    from runtime.observatory.common import ContractError
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/__init__.py", line 19, in <module>
+    from .read_coverage import ReadCoverageVerifier
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/read_coverage.py", line 10, in <module>
+    from .schema_registry import SchemaRegistry
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/schema_registry.py", line 9, in <module>
+    from referencing import Registry, Resource
+ModuleNotFoundError: No module named 'referencing'
+
+durable runtime tests failed: Traceback (most recent call last):
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/tests/observatory/test_durable_runtime.py", line 14, in <module>
+    from runtime.observatory.adjudication import Adjudicator
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/__init__.py", line 19, in <module>
+    from .read_coverage import ReadCoverageVerifier
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/read_coverage.py", line 10, in <module>
+    from .schema_registry import SchemaRegistry
+  File "/root/mellonelay-ai-harness-research/worktrees/codex-package-readiness/runtime/observatory/schema_registry.py", line 9, in <module>
+    from referencing import Registry, Resource
+ModuleNotFoundError: No module named 'referencing'

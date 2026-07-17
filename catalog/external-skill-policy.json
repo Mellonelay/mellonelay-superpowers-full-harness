@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "policy_id": "external-skills.vibe.governed-v1",
+  "source_repository": "foryourhealth111-pixel/Vibe-Skills",
+  "source_commit": "34429a82c37a2105d9a3802052d88850a3eb2790",
+  "core_skill_count": 51,
+  "external_record_count": 257,
+  "status_policy": {
+    "eligible": {
+      "discoverable": true,
+      "selection_allowed": true,
+      "explicit_approval_required": true,
+      "body_loading_allowed_after_selection": true,
+      "execution_allowed_after_approval": true
+    },
+    "manual_review": {
+      "discoverable": true,
+      "selection_allowed": false,
+      "explicit_approval_required": false,
+      "body_loading_allowed_after_selection": false,
+      "execution_allowed_after_approval": false
+    },
+    "quarantined": {
+      "discoverable": true,
+      "selection_allowed": false,
+      "explicit_approval_required": false,
+      "body_loading_allowed_after_selection": false,
+      "execution_allowed_after_approval": false
+    },
+    "local_authority_alias": {
+      "discoverable": true,
+      "selection_allowed": false,
+      "explicit_approval_required": false,
+      "body_loading_allowed_after_selection": false,
+      "execution_allowed_after_approval": false
+    }
+  },
+  "body_loading": {
+    "mode": "verified_external_root",
+    "source_root_must_match_commit": true,
+    "source_file_sha256_required": true,
+    "symlink_escape_denied": true,
+    "load_only_selected_record": true,
+    "network_fetch_during_selection": false,
+    "vendored_source_bodies": false
+  },
+  "authority": {
+    "routing": "kernel-capability-router",
+    "approval": "local-approval-gate",
+    "execution": "execution-fabric",
+    "verification": "claim-verification",
+    "completion": "quorum",
+    "external_self_routing": false,
+    "external_self_approval": false,
+    "external_direct_execution": false,
+    "external_self_completion": false
+  },
+  "release_constraints": {
+    "automatic_core_promotion": false,
+    "production_installation": false,
+    "production_deployment": false,
+    "pilot_required_before_promotion": true,
+    "promotion_requires_separate_approval": true
+  }
+}

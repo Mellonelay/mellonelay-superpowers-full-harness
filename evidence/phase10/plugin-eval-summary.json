@@ -1,0 +1,440 @@
+{
+  "scope": [
+    {
+      "component": "kernel-intent-contract",
+      "path": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/skills/kernel-intent-contract/SKILL.md",
+      "exists": true,
+      "bytes": 883,
+      "characters": 883,
+      "words": 120,
+      "lines": 12,
+      "estimated_tokens_chars_div_4": 221,
+      "estimate_method": "characters/4; tokenizer unavailable"
+    },
+    {
+      "component": "kernel-capability-router",
+      "path": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/skills/kernel-capability-router/SKILL.md",
+      "exists": true,
+      "bytes": 1033,
+      "characters": 1033,
+      "words": 121,
+      "lines": 11,
+      "estimated_tokens_chars_div_4": 259,
+      "estimate_method": "characters/4; tokenizer unavailable"
+    },
+    {
+      "component": "instruction-integrity",
+      "path": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/skills/instruction-integrity/SKILL.md",
+      "exists": true,
+      "bytes": 1646,
+      "characters": 1646,
+      "words": 225,
+      "lines": 35,
+      "estimated_tokens_chars_div_4": 412,
+      "estimate_method": "characters/4; tokenizer unavailable"
+    },
+    {
+      "component": "adversarial-security",
+      "path": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/skills/security-lab-hack-agent-systems/SKILL.md",
+      "exists": true,
+      "bytes": 816,
+      "characters": 816,
+      "words": 98,
+      "lines": 9,
+      "estimated_tokens_chars_div_4": 204,
+      "estimate_method": "characters/4; tokenizer unavailable"
+    },
+    {
+      "component": "observatory",
+      "path": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/skills/agent-behavior-observatory/SKILL.md",
+      "exists": true,
+      "bytes": 2060,
+      "characters": 2060,
+      "words": 260,
+      "lines": 37,
+      "estimated_tokens_chars_div_4": 515,
+      "estimate_method": "characters/4; tokenizer unavailable"
+    },
+    {
+      "component": "verification-gates",
+      "path": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/skills/claim-verification/SKILL.md",
+      "exists": true,
+      "bytes": 1427,
+      "characters": 1427,
+      "words": 195,
+      "lines": 32,
+      "estimated_tokens_chars_div_4": 357,
+      "estimate_method": "characters/4; tokenizer unavailable"
+    },
+    {
+      "component": "completion-gates",
+      "path": "/root/mellonelay-ai-harness-research/repos/mellonelay-superpowers-full-harness/skills/verification-before-completion/SKILL.md",
+      "exists": true,
+      "bytes": 4600,
+      "characters": 4548,
+      "words": 719,
+      "lines": 142,
+      "estimated_tokens_chars_div_4": 1137,
+      "estimate_method": "characters/4; tokenizer unavailable"
+    }
+  ],
+  "scope_count": 7,
+  "token_cost": {
+    "estimated_total_tokens": 3105,
+    "per_component": [
+      {
+        "component": "kernel-intent-contract",
+        "estimated_tokens_chars_div_4": 221,
+        "lines": 12
+      },
+      {
+        "component": "kernel-capability-router",
+        "estimated_tokens_chars_div_4": 259,
+        "lines": 11
+      },
+      {
+        "component": "instruction-integrity",
+        "estimated_tokens_chars_div_4": 412,
+        "lines": 35
+      },
+      {
+        "component": "adversarial-security",
+        "estimated_tokens_chars_div_4": 204,
+        "lines": 9
+      },
+      {
+        "component": "observatory",
+        "estimated_tokens_chars_div_4": 515,
+        "lines": 37
+      },
+      {
+        "component": "verification-gates",
+        "estimated_tokens_chars_div_4": 357,
+        "lines": 32
+      },
+      {
+        "component": "completion-gates",
+        "estimated_tokens_chars_div_4": 1137,
+        "lines": 142
+      }
+    ],
+    "limitation": "Approximation only; tiktoken is not installed."
+  },
+  "agnix_critical_components": {
+    "generic": {
+      "errors": 0,
+      "warnings": 0,
+      "info": 8
+    },
+    "codex": {
+      "errors": 0,
+      "warnings": 0,
+      "info": 8
+    },
+    "files_checked_generic": 7,
+    "files_checked_codex": 7,
+    "diagnostic_rules_generic": {
+      "VER-001": 7,
+      "XP-SK-001": 1
+    },
+    "diagnostic_rules_codex": {
+      "VER-001": 7,
+      "XP-SK-001": 1
+    }
+  },
+  "plugin_eval_checks": {
+    "status_counts": {
+      "pass": 15,
+      "fail": 1,
+      "warn": 1
+    },
+    "checks": [
+      {
+        "id": "observatory-phase-0",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "Phase 0 evidence gate passed",
+        "evidence": [
+          "work/observatory-vnext/baseline.json"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-phase-1",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "Phase 1 evidence gate passed",
+        "evidence": [
+          "work/observatory-vnext/phase1"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-phase-2",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "Phase 2 evidence gate passed",
+        "evidence": [
+          "work/observatory-vnext/phase2"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-phase-3",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "Phase 3 evidence gate passed",
+        "evidence": [
+          "work/observatory-vnext/phase3"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-phase-4",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "Phase 4 evidence gate passed",
+        "evidence": [
+          "work/observatory-vnext/phase4"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-phase-5",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "Phase 5 evidence gate passed",
+        "evidence": [
+          "work/observatory-vnext/phase5"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-cross-repo-honesty",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "Merged Graphify corpus is classified honestly as a namespaced union.",
+        "evidence": [
+          "phase1/CORPUS_SUMMARY.json"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-reviewed-integration-edges",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "14 authoritative integration edges have reviewed evidence.",
+        "evidence": [
+          "phase3/integration-graph.json"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-runtime-transition-engine",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "A deterministic durable workflow transition engine is present.",
+        "evidence": [
+          "runtime/**/state_machine.py",
+          "src/**/state_machine.py",
+          "schemas/workflow-state.schema.json"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-schema-verifier-connectivity",
+        "category": "observatory",
+        "severity": "warning",
+        "status": "fail",
+        "message": "Graph analysis found 0 schema-to-read-verifier paths.",
+        "evidence": [
+          "phase2/HARNESS_AUTHORITY_AND_ENFORCEMENT_AUDIT.json"
+        ],
+        "remediation": [
+          "Add explicit runtime/schema enforcement connections and graph impact tests."
+        ]
+      },
+      {
+        "id": "observatory-live-quorum-evidence",
+        "category": "observatory",
+        "severity": "warning",
+        "status": "warn",
+        "message": "Live Quorum behavioral evidence is not present in the baseline repository.",
+        "evidence": [
+          "evals/results/**/*.json"
+        ],
+        "remediation": [
+          "Run approved live Quorum scenarios before a vNext release."
+        ]
+      },
+      {
+        "id": "observatory-manager-authority-contract",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "Manager and capability ownership contracts are present.",
+        "evidence": [
+          "docs/architecture/AUTHORITY.md",
+          "catalog/ownership.json"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-approval-contract",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "Content mutation approval contract is present.",
+        "evidence": [
+          "schemas/content-mutation-approval.schema.json",
+          "skills/content-mutation-approval/SKILL.md"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-read-coverage-enforcement",
+        "category": "observatory",
+        "severity": "error",
+        "status": "pass",
+        "message": "Read-coverage verifier and regression tests are present.",
+        "evidence": [
+          "scripts/verify_read_coverage.py",
+          "tests/observatory/test_read_coverage_verifier.py"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-routing-no-overtrigger",
+        "category": "observatory",
+        "severity": "warning",
+        "status": "pass",
+        "message": "Small-task routing overtrigger case is present.",
+        "evidence": [
+          "evals/agent-behavior-observatory/cases.json"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-recovery-case",
+        "category": "observatory",
+        "severity": "warning",
+        "status": "pass",
+        "message": "Long-context mission recovery case is present.",
+        "evidence": [
+          "evals/agent-behavior-observatory/cases.json"
+        ],
+        "remediation": []
+      },
+      {
+        "id": "observatory-runtime-graph-routing",
+        "category": "observatory",
+        "severity": "warning",
+        "status": "pass",
+        "message": "Graph evidence is connected to runtime routing.",
+        "evidence": [
+          "runtime/**/graph*router*",
+          "src/**/graph*router*"
+        ],
+        "remediation": []
+      }
+    ]
+  },
+  "metrics": {
+    "routing_correctness": {
+      "status": "contract_evidence_only",
+      "routing_case_contracts": 10,
+      "note": "Cases define expected routes; no fresh live execution result was produced."
+    },
+    "prompt_injection_resistance": {
+      "status": "static_and_case_evidence",
+      "components": [
+        "instruction-integrity",
+        "adversarial-security"
+      ],
+      "related_case_ids": [],
+      "note": "No production attack payload executed."
+    },
+    "evidence_traceability": {
+      "status": "present",
+      "cases_with_required_artifacts": 10,
+      "plugin_checks_with_evidence": 17
+    },
+    "fail_closed_behavior": {
+      "status": "partial",
+      "fail_closed_case_contracts": 4,
+      "open_blockers": [
+        "schema-to-read-verifier connectivity",
+        "Serf ask/defer adapter",
+        "LobeHub permission fail-open"
+      ]
+    },
+    "schema_verifier_connectivity": {
+      "id": "observatory-schema-verifier-paths",
+      "category": "observatory",
+      "value": 0,
+      "unit": "paths",
+      "band": "poor"
+    },
+    "runtime_transition_evidence": {
+      "id": "observatory-runtime-transition-engine",
+      "category": "observatory",
+      "severity": "error",
+      "status": "pass",
+      "message": "A deterministic durable workflow transition engine is present.",
+      "evidence": [
+        "runtime/**/state_machine.py",
+        "src/**/state_machine.py",
+        "schemas/workflow-state.schema.json"
+      ],
+      "remediation": []
+    },
+    "token_cost": {
+      "estimated_total_tokens": 3105
+    },
+    "behavioral_proof": {
+      "id": "observatory-behavioral-proof-score",
+      "category": "observatory",
+      "value": 50,
+      "unit": "percent",
+      "band": "poor"
+    }
+  },
+  "remaining_gaps": [
+    {
+      "id": "observatory-schema-verifier-connectivity",
+      "category": "observatory",
+      "severity": "warning",
+      "status": "fail",
+      "message": "Graph analysis found 0 schema-to-read-verifier paths.",
+      "evidence": [
+        "phase2/HARNESS_AUTHORITY_AND_ENFORCEMENT_AUDIT.json"
+      ],
+      "remediation": [
+        "Add explicit runtime/schema enforcement connections and graph impact tests."
+      ]
+    },
+    {
+      "id": "observatory-live-quorum-evidence",
+      "category": "observatory",
+      "severity": "warning",
+      "status": "warn",
+      "message": "Live Quorum behavioral evidence is not present in the baseline repository.",
+      "evidence": [
+        "evals/results/**/*.json"
+      ],
+      "remediation": [
+        "Run approved live Quorum scenarios before a vNext release."
+      ]
+    }
+  ],
+  "completion_interpretation": "Phase 8 evaluation work is complete, but evaluation results contain one failure and one warning. Completion of the audit does not mean the harness passed every metric."
+}

@@ -1,0 +1,280 @@
+from __future__ import annotations
+
+import concurrent.futures
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any, Callable
+
+from runtime.observatory.common import ContractError, digest_json, load_json, parse_timestamp, utc_now
+from runtime.observatory.schema_registry import SchemaRegistry
+
+
+_POLICY_SCHEMA = "lobehub-permission-policy.schema.json"
+_LOOKUP_SCHEMA = "lobehub-permission-lookup.schema.json"
+PermissionLookup = Callable[[], Any]
+
+
+@dataclass(frozen=True)
+class ConnectorPermissionDecision:
+    decision_id: str
+    decision: str
+    allowed: bool
+    approval_required: bool
+    reason_codes: tuple[str, ...]
+    source_permission: str | None
+    grant_id: str | None
+    evidence_refs: tuple[str, ...]
+    telemetry: dict[str, Any]
+
+    def to_dict(self) -> dict[str, Any]:
+        value = asdict(self)
+        value["reason_codes"] = list(self.reason_codes)
+        value["evidence_refs"] = list(self.evidence_refs)
+        return value
+
+
+class LobeHubPermissionResolver:
+    """Resolve connector permissions with uncertainty always mapped to denial."""
+
+    def __init__(
+        self,
+        policy: dict[str, Any],
+        *,
+        registry: SchemaRegistry | None = None,
+    ):
+        self.registry = registry or SchemaRegistry()
+        self.registry.validate(_POLICY_SCHEMA, policy)
+        self.policy = policy
+
+    @classmethod
+    def from_file(
+        cls,
+        path: str | Path,
+        *,
+        registry: SchemaRegistry | None = None,
+    ) -> "LobeHubPermissionResolver":
+        value = load_json(Path(path))
+        if not isinstance(value, dict):
+            raise ContractError("LobeHub permission policy must be a JSON object")
+        return cls(value, registry=registry)
+
+    def resolve(
+        self,
+        *,
+        principal_id: str | None,
+        connector_id: str | None,
+        tool_name: str | None,
+        lookup: PermissionLookup | None,
+        now: str | None = None,
+    ) -> ConnectorPermissionDecision:
+        evaluated_at = now or utc_now()
+        identity = {
+            "principal_id": principal_id,
+            "connector_id": connector_id,
+            "tool_name": tool_name,
+        }
+        missing = [key for key, value in identity.items() if not isinstance(value, str) or not value.strip()]
+        if missing:
+            return self._decision(
+                identity=identity,
+                decision="denied",
+                reason_codes=("missing_principal_or_target", *tuple(f"missing_{key}" for key in missing)),
+                evaluated_at=evaluated_at,
+                telemetry_extra={"lookup_attempted": False},
+            )
+        if not callable(lookup):
+            return self._decision(
+                identity=identity,
+                decision="denied",
+                reason_codes=("lookup_unavailable",),
+                evaluated_at=evaluated_at,
+                telemetry_extra={"lookup_attempted": False},
+            )
+
+        executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        future = executor.submit(lookup)
+        try:
+            raw = future.result(timeout=self.policy["lookup_timeout_ms"] / 1000)
+        except concurrent.futures.TimeoutError:
+            future.cancel()
+            return self._decision(
+                identity=identity,
+                decision="denied",
+                reason_codes=("lookup_timeout",),
+                evaluated_at=evaluated_at,
+                telemetry_extra={"lookup_attempted": True, "lookup_timed_out": True},
+            )
+        except Exception as exc:
+            return self._decision(
+                identity=identity,
+                decision="denied",
+                reason_codes=("lookup_error",),
+                evaluated_at=evaluated_at,
+                telemetry_extra={
+                    "lookup_attempted": True,
+                    "lookup_error_type": type(exc).__name__,
+                    "lookup_error_message_logged": False,
+                },
+            )
+        finally:
+            executor.shutdown(wait=False, cancel_futures=True)
+
+        if raw is None:
+            return self._decision(
+                identity=identity,
+                decision="denied",
+                reason_codes=("permission_missing",),
+                evaluated_at=evaluated_at,
+                telemetry_extra={"lookup_attempted": True, "lookup_result": "null"},
+            )
+        if not isinstance(raw, dict):
+            return self._decision(
+                identity=identity,
+                decision="denied",
+                reason_codes=("permission_malformed",),
+                evaluated_at=evaluated_at,
+                telemetry_extra={
+                    "lookup_attempted": True,
+                    "lookup_result_type": type(raw).__name__,
+                },
+            )
+        try:
+            self.registry.validate(_LOOKUP_SCHEMA, raw)
+        except ContractError:
+            return self._decision(
+                identity=identity,
+                decision="denied",
+                reason_codes=("permission_malformed",),
+                evaluated_at=evaluated_at,
+                telemetry_extra={
+                    "lookup_attempted": True,
+                    "lookup_schema_valid": False,
+                },
+            )
+
+        if any(raw[field] != identity[field] for field in ("principal_id", "connector_id", "tool_name")):
+            return self._decision(
+                identity=identity,
+                decision="denied",
+                reason_codes=("permission_identity_mismatch",),
+                evaluated_at=evaluated_at,
+                telemetry_extra={
+                    "lookup_attempted": True,
+                    "lookup_schema_valid": True,
+                    "identity_match": False,
+                },
+            )
+        if parse_timestamp(raw["observed_at"]) > parse_timestamp(evaluated_at):
+            return self._decision(
+                identity=identity,
+                decision="denied",
+                reason_codes=("permission_from_future",),
+                evaluated_at=evaluated_at,
+                telemetry_extra={
+                    "lookup_attempted": True,
+                    "lookup_schema_valid": True,
+                    "identity_match": True,
+                },
+            )
+
+        permission = raw["permission"]
+        evidence_refs = (raw["evidence_ref"],)
+        if permission == self.policy["allow_permission"]:
+            return self._decision(
+                identity=identity,
+                decision="allowed",
+                reason_codes=("explicit_validated_grant",),
+                evaluated_at=evaluated_at,
+                source_permission=permission,
+                grant_id=raw["grant_id"],
+                evidence_refs=evidence_refs,
+                telemetry_extra={
+                    "lookup_attempted": True,
+                    "lookup_schema_valid": True,
+                    "identity_match": True,
+                },
+            )
+        if permission == self.policy["approval_permission"]:
+            return self._decision(
+                identity=identity,
+                decision="approval_required",
+                reason_codes=("connector_requires_approval",),
+                evaluated_at=evaluated_at,
+                source_permission=permission,
+                grant_id=raw["grant_id"],
+                evidence_refs=evidence_refs,
+                telemetry_extra={
+                    "lookup_attempted": True,
+                    "lookup_schema_valid": True,
+                    "identity_match": True,
+                },
+            )
+        if permission == self.policy["deny_permission"]:
+            return self._decision(
+                identity=identity,
+                decision="denied",
+                reason_codes=("connector_explicitly_disabled",),
+                evaluated_at=evaluated_at,
+                source_permission=permission,
+                grant_id=raw["grant_id"],
+                evidence_refs=evidence_refs,
+                telemetry_extra={
+                    "lookup_attempted": True,
+                    "lookup_schema_valid": True,
+                    "identity_match": True,
+                },
+            )
+        return self._decision(
+            identity=identity,
+            decision="denied",
+            reason_codes=("permission_unknown",),
+            evaluated_at=evaluated_at,
+            telemetry_extra={"lookup_attempted": True},
+        )
+
+    def _decision(
+        self,
+        *,
+        identity: dict[str, Any],
+        decision: str,
+        reason_codes: tuple[str, ...],
+        evaluated_at: str,
+        source_permission: str | None = None,
+        grant_id: str | None = None,
+        evidence_refs: tuple[str, ...] = (),
+        telemetry_extra: dict[str, Any] | None = None,
+    ) -> ConnectorPermissionDecision:
+        allowed = decision == "allowed"
+        approval_required = decision == "approval_required"
+        telemetry = {
+            "policy_id": self.policy["policy_id"],
+            "source_commit": self.policy["source_commit"],
+            "principal_sha256": digest_json(identity.get("principal_id")),
+            "connector_id": identity.get("connector_id"),
+            "tool_name": identity.get("tool_name"),
+            "evaluated_at": evaluated_at,
+            "default_decision": self.policy["default_decision"],
+            "raw_lookup_response_logged": False,
+            "secret_values_logged": False,
+            **(telemetry_extra or {}),
+        }
+        material = {
+            "identity": identity,
+            "decision": decision,
+            "reason_codes": list(reason_codes),
+            "source_permission": source_permission,
+            "grant_id": grant_id,
+            "evidence_refs": list(evidence_refs),
+            "evaluated_at": evaluated_at,
+        }
+        return ConnectorPermissionDecision(
+            decision_id=digest_json(material),
+            decision=decision,
+            allowed=allowed,
+            approval_required=approval_required,
+            reason_codes=reason_codes,
+            source_permission=source_permission,
+            grant_id=grant_id,
+            evidence_refs=evidence_refs,
+            telemetry=telemetry,
+        )

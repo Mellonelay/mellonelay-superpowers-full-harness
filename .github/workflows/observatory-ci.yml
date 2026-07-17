@@ -5,28 +5,7 @@ on:
   push:
     branches:
       - main
-      - feat/hybrid-durable-observatory-runtime
-      - feat/phase9-enforcement-qualification
   workflow_dispatch:
-    inputs:
-      jules_operation:
-        description: Optional Jules control operation
-        required: true
-        default: none
-        type: choice
-        options:
-          - none
-          - create
-          - status
-          - approve
-      jules_task:
-        description: Bounded Jules task for create
-        required: false
-        type: string
-      jules_session_id:
-        description: Jules session ID for status or approve
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -109,113 +88,43 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           graphify update . --no-cluster
           python3 scripts/verify_observatory_graph.py graphify-out/graph.json
+      - name: Run Plugin Eval-compatible schema connectivity metric
+        run: |
+          python3 \
+            evals/plugin-eval/phase11-schema-connectivity/emit_metrics.py \
+            . directory | tee /tmp/phase11-plugin-eval.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("/tmp/phase11-plugin-eval.json")
+          payload = json.loads(path.read_text(encoding="utf-8"))
+          checks = {check["id"]: check for check in payload.get("checks", [])}
+          check = checks.get("observatory-schema-verifier-connectivity")
+          if check is None:
+              raise SystemExit("missing observatory-schema-verifier-connectivity check")
+          if check.get("status") != "pass":
+              raise SystemExit(json.dumps(check, sort_keys=True))
+          metrics = {
+              metric["id"]: metric.get("value")
+              for metric in payload.get("metrics", [])
+          }
+          if metrics.get("observatory-schema-verifier-paths", 0) < 1:
+              raise SystemExit(json.dumps(metrics, sort_keys=True))
+          print(json.dumps(check, sort_keys=True))
+          with Path("/tmp/phase11-plugin-eval-summary.md").open(
+              "w", encoding="utf-8"
+          ) as stream:
+              stream.write("## Phase 11 Plugin Eval-compatible metric\n\n")
+              stream.write(f"- Check: `{check['id']}`\n")
+              stream.write(f"- Status: `{check['status']}`\n")
+              stream.write(
+                  "- Schema-to-read-verifier paths: "
+                  f"`{metrics['observatory-schema-verifier-paths']}`\n"
+              )
+          PY
+          cat /tmp/phase11-plugin-eval-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Validate agent configuration
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           agnix --target codex --format json . | tee /tmp/agnix.json
-
-
-  jules-control:
-    name: observatory / jules-control
-    if: github.event_name == 'workflow_dispatch' && inputs.jules_operation != 'none'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    environment: JULES_API_KEY
-    steps:
-      - name: Validate controlled request
-        env:
-          OPERATION: ${{ inputs.jules_operation }}
-          TASK: ${{ inputs.jules_task }}
-          SESSION_ID: ${{ inputs.jules_session_id }}
-        run: |
-          set -euo pipefail
-          test "$GITHUB_ACTOR" = "Mellonelay"
-          case "$OPERATION" in
-            create) test -n "$TASK" ;;
-            status|approve) [[ "$SESSION_ID" =~ ^[0-9]+$ ]] ;;
-            *) exit 2 ;;
-          esac
-
-      - name: Create plan-gated Jules session
-        if: inputs.jules_operation == 'create'
-        env:
-          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
-          TASK: ${{ inputs.jules_task }}
-        run: |
-          set -euo pipefail
-          jq -n \
-            --arg prompt "$TASK" \
-            --arg source "sources/github/$GITHUB_REPOSITORY" \
-            '{
-              prompt: $prompt,
-              sourceContext: {
-                source: $source,
-                githubRepoContext: {
-                  startingBranch: "feat/hybrid-durable-observatory-runtime"
-                }
-              },
-              requirePlanApproval: true,
-              title: "Phase 8 remediation re-review"
-            }' > /tmp/jules-request.json
-          response=$(curl --fail-with-body --silent --show-error \
-            'https://jules.googleapis.com/v1alpha/sessions' \
-            -X POST \
-            -H 'Content-Type: application/json' \
-            -H "X-Goog-Api-Key: $JULES_API_KEY" \
-            -d @/tmp/jules-request.json)
-          session_id=$(jq -er '.id' <<<"$response")
-          echo "JULES_SESSION_ID=$session_id"
-          {
-            echo "## Jules session created"
-            echo "- ID: $session_id"
-            echo "- Branch: feat/hybrid-durable-observatory-runtime"
-            echo "- Plan approval required: true"
-            echo "- Automatic PR: disabled"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Verify Jules session scope
-        if: inputs.jules_operation == 'status' || inputs.jules_operation == 'approve'
-        id: scope
-        env:
-          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
-          SESSION_ID: ${{ inputs.jules_session_id }}
-        run: |
-          set -euo pipefail
-          session=$(curl --fail-with-body --silent --show-error \
-            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID" \
-            -H "X-Goog-Api-Key: $JULES_API_KEY")
-          source=$(jq -er '.sourceContext.source' <<<"$session")
-          branch=$(jq -er '.sourceContext.githubRepoContext.startingBranch' <<<"$session")
-          test "$source" = "sources/github/$GITHUB_REPOSITORY"
-          test "$branch" = "feat/hybrid-durable-observatory-runtime"
-
-      - name: Read session activities
-        if: inputs.jules_operation == 'status'
-        env:
-          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
-          SESSION_ID: ${{ inputs.jules_session_id }}
-        run: |
-          set -euo pipefail
-          echo "=== SESSION ==="
-          curl --fail-with-body --silent --show-error \
-            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID" \
-            -H "X-Goog-Api-Key: $JULES_API_KEY" | \
-            jq '{name,id,title,state,sourceContext,outputs}'
-          echo "=== ACTIVITIES ==="
-          curl --fail-with-body --silent --show-error \
-            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID/activities?pageSize=30" \
-            -H "X-Goog-Api-Key: $JULES_API_KEY" | jq '.'
-
-      - name: Approve latest Jules plan
-        if: inputs.jules_operation == 'approve'
-        env:
-          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
-          SESSION_ID: ${{ inputs.jules_session_id }}
-        run: |
-          set -euo pipefail
-          curl --fail-with-body --silent --show-error \
-            "https://jules.googleapis.com/v1alpha/sessions/$SESSION_ID:approvePlan" \
-            -X POST \
-            -H 'Content-Type: application/json' \
-            -H "X-Goog-Api-Key: $JULES_API_KEY" >/dev/null
-          echo "Approved latest plan for Jules session $SESSION_ID"

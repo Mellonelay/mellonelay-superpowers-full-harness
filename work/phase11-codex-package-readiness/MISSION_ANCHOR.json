@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "phase11-codex-package-readiness",
+  "objective": "Produce a validated Codex release candidate branch from immutable Phase 11 head 1fbeb44f4e53eb386a66016fc7a9d681c7e64e5c.",
+  "research_mode": "implementation-and-qualification",
+  "exclusions": [
+    "merge",
+    "release",
+    "tag",
+    "install",
+    "deploy",
+    "share",
+    "activate"
+  ],
+  "approval_gates": {
+    "irreversible_actions": "explicit-user-approval-required",
+    "scope_change": "record-request-and-stop",
+    "manual_security_testing": "explicit-user-approval-required"
+  },
+  "frozen_invariants": [
+    "51-skill core architecture",
+    "Vibe registry remains governance data",
+    "base commit is exact Phase 11 integration head"
+  ]
+}

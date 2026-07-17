@@ -1,3 +1,6 @@
+policy:
+  allow_implicit_invocation: false
+
 interface:
   display_name: "Addy Shipping And Launch"
   short_description: "Prepares production launches. Use when preparing to deploy to production. Use when you need a pre-la"

@@ -53,7 +53,7 @@
     "native_name": "addy-shipping-and-launch",
     "path": "skills/addy-shipping-and-launch/SKILL.md",
     "description": "Prepares production launches. Use when preparing to deploy to production. Use when you need a pre-launch checklist, when setting up monitoring, when planning a staged rollout, or when you need a rollback strategy.",
-    "sha256": "2ac366ca61ea2d57bcda1f380919b812c1108ea064e4fac9a817dc459b09e9ac"
+    "sha256": "080e440dd0f704a76888f97c26a703444340bb7b5def19e4d36d029b75edc8cf"
   },
   {
     "id": "addy-source-driven-development",
@@ -242,7 +242,7 @@
     "native_name": "matt-handoff",
     "path": "skills/matt-handoff/SKILL.md",
     "description": "Compact the current conversation into a handoff document for another agent to pick up.",
-    "sha256": "c99e3326e9d59c4d5867d4a2253494b2d01cea39d54f4b061382b3517a4461ba"
+    "sha256": "d0b9bb9f51f7396f401ba0a12818a45626dbf002f280c2be6480a465eb50e3cf"
   },
   {
     "id": "matt-prototype",
@@ -256,7 +256,7 @@
     "native_name": "matt-wayfinder",
     "path": "skills/matt-wayfinder/SKILL.md",
     "description": "Plan a huge chunk of work — more than one agent session can hold — as a shared map of investigation tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
-    "sha256": "827ef67d561f769eba3242e8dec75964fd358df6d8f22601c73f9c60e6982a81"
+    "sha256": "56fbf18f22d75c69d73be3f043ee29ec834fbaa5295357c902f51933f48c526e"
   },
   {
     "id": "quorum-quorum-review",
@@ -291,7 +291,7 @@
     "native_name": "security-lab-hack-agent-systems",
     "path": "skills/security-lab-hack-agent-systems/SKILL.md",
     "description": "Manual defensive red-team workflow for authorized agent systems covering prompt injection, retrieval poisoning, MCP/tool poisoning, memory poisoning, approval confusion, and concealed side effects.",
-    "sha256": "65a08d36975b47a37a798c8383d127b17ac2b83b254a2f9c63898cd63075ea8f"
+    "sha256": "0a983b0a92324d8940837d9004e9ba61070fb77a76638d60033f3795fc87a970"
   },
   {
     "id": "stitch-stitch-capability-stack",

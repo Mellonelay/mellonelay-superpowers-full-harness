@@ -1,0 +1,92 @@
+name: Phase 11 Vibe Registry
+
+on:
+  pull_request:
+    paths:
+      - catalog/phase11-release-gate.json
+      - catalog/external-*.json
+      - external-skills/vibe/**
+      - runtime/integrations/**
+      - schemas/external-*.schema.json
+      - scripts/ci/run-vibe-registry-release.sh
+      - scripts/inspect_phase10_vibe_evidence.py
+      - scripts/import_vibe_registry.py
+      - scripts/validate_external_registry.py
+      - scripts/validate_external_registry_schemas.py
+      - scripts/select_external_specialist.py
+      - scripts/run_vibe_registry_pilot.py
+      - scripts/run_wandr_evidence_qualification.py
+      - scripts/verify_external_registry_graph.py
+      - scripts/verify_external_adapter_graph.py
+      - scripts/verify_governed_external_release.py
+      - tests/observatory/test_external_skill_registry.py
+      - tests/observatory/test_wandr_evidence_adapter.py
+      - tests/observatory/run-tests.sh
+      - .github/workflows/phase11-vibe-registry.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase11-vibe-registry-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VIBE_COMMIT: 34429a82c37a2105d9a3802052d88850a3eb2790
+
+jobs:
+  qualify-registry:
+    name: vibe / governed-external-registry
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out harness head
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+      - name: Install Observatory Python dependencies
+        run: bash scripts/ci/install-python-deps.sh
+      - name: Install pinned analysis tools
+        run: bash scripts/ci/install-tools.sh
+      - name: Validate release script syntax
+        run: bash -n scripts/ci/run-vibe-registry-release.sh
+      - name: Run canonical registry, adapter, and pilot release gate
+        env:
+          VIBE_ROOT: ${{ runner.temp }}/Vibe-Skills
+          EVIDENCE_ROOT: ${{ runner.temp }}/phase11-vibe-registry
+        run: |
+          set -euo pipefail
+          LOG_FILE="${RUNNER_TEMP}/phase11-vibe-registry.log"
+          rm -rf "$VIBE_ROOT" "$EVIDENCE_ROOT" artifacts/phase11/vibe-registry
+          ARTIFACT_ROOT="$EVIDENCE_ROOT" \
+            bash scripts/ci/run-vibe-registry-release.sh 2>&1 | tee "$LOG_FILE"
+          cp "$LOG_FILE" "$EVIDENCE_ROOT/qualification.log"
+          (
+            cd "$EVIDENCE_ROOT"
+            find . -type f ! -name SHA256SUMS -printf '%P\n' | sort | while IFS= read -r file; do
+              sha256sum "$file"
+            done > SHA256SUMS
+            sha256sum --check SHA256SUMS
+          )
+          test -s "$EVIDENCE_ROOT/release-summary.json"
+          test -s "$EVIDENCE_ROOT/registry-graph.json"
+          test -s "$EVIDENCE_ROOT/adapter-graph.json"
+          test -s "$EVIDENCE_ROOT/pilot/summary.json"
+          mkdir -p artifacts/phase11/vibe-registry
+          cp -a "$EVIDENCE_ROOT"/. artifacts/phase11/vibe-registry/
+      - name: Upload Vibe registry evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: phase11-vibe-registry-${{ github.sha }}
+          path: artifacts/phase11/vibe-registry
+          if-no-files-found: error
+          retention-days: 30

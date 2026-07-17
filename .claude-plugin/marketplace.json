@@ -8,7 +8,7 @@
     {
       "name": "mellonelay-superpowers-full-harness",
       "description": "Modular reasoning, engineering, validation, assurance, UI, and agent-security harness",
-      "version": "0.2.0",
+      "version": "0.3.0-rc.1",
       "source": "./",
       "author": {
         "name": "Mellonelay"

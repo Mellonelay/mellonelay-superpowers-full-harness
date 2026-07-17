@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/external-skill-policy.schema.json",
+  "title": "Governed External Skill Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "source_repository",
+    "source_commit",
+    "core_skill_count",
+    "external_record_count",
+    "status_policy",
+    "body_loading",
+    "authority",
+    "release_constraints"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "policy_id": {"const": "external-skills.vibe.governed-v1"},
+    "source_repository": {"const": "foryourhealth111-pixel/Vibe-Skills"},
+    "source_commit": {"const": "34429a82c37a2105d9a3802052d88850a3eb2790"},
+    "core_skill_count": {"const": 51},
+    "external_record_count": {"const": 257},
+    "status_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eligible", "manual_review", "quarantined", "local_authority_alias"],
+      "properties": {
+        "eligible": {"$ref": "#/$defs/statusAllowed"},
+        "manual_review": {"$ref": "#/$defs/statusBlocked"},
+        "quarantined": {"$ref": "#/$defs/statusBlocked"},
+        "local_authority_alias": {"$ref": "#/$defs/statusBlocked"}
+      }
+    },
+    "body_loading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "source_root_must_match_commit",
+        "source_file_sha256_required",
+        "symlink_escape_denied",
+        "load_only_selected_record",
+        "network_fetch_during_selection",
+        "vendored_source_bodies"
+      ],
+      "properties": {
+        "mode": {"const": "verified_external_root"},
+        "source_root_must_match_commit": {"const": true},
+        "source_file_sha256_required": {"const": true},
+        "symlink_escape_denied": {"const": true},
+        "load_only_selected_record": {"const": true},
+        "network_fetch_during_selection": {"const": false},
+        "vendored_source_bodies": {"const": false}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "routing",
+        "approval",
+        "execution",
+        "verification",
+        "completion",
+        "external_self_routing",
+        "external_self_approval",
+        "external_direct_execution",
+        "external_self_completion"
+      ],
+      "properties": {
+        "routing": {"const": "kernel-capability-router"},
+        "approval": {"const": "local-approval-gate"},
+        "execution": {"const": "execution-fabric"},
+        "verification": {"const": "claim-verification"},
+        "completion": {"const": "quorum"},
+        "external_self_routing": {"const": false},
+        "external_self_approval": {"const": false},
+        "external_direct_execution": {"const": false},
+        "external_self_completion": {"const": false}
+      }
+    },
+    "release_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "automatic_core_promotion",
+        "production_installation",
+        "production_deployment",
+        "pilot_required_before_promotion",
+        "promotion_requires_separate_approval"
+      ],
+      "properties": {
+        "automatic_core_promotion": {"const": false},
+        "production_installation": {"const": false},
+        "production_deployment": {"const": false},
+        "pilot_required_before_promotion": {"const": true},
+        "promotion_requires_separate_approval": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "statusAllowed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discoverable",
+        "selection_allowed",
+        "explicit_approval_required",
+        "body_loading_allowed_after_selection",
+        "execution_allowed_after_approval"
+      ],
+      "properties": {
+        "discoverable": {"const": true},
+        "selection_allowed": {"const": true},
+        "explicit_approval_required": {"const": true},
+        "body_loading_allowed_after_selection": {"const": true},
+        "execution_allowed_after_approval": {"const": true}
+      }
+    },
+    "statusBlocked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discoverable",
+        "selection_allowed",
+        "explicit_approval_required",
+        "body_loading_allowed_after_selection",
+        "execution_allowed_after_approval"
+      ],
+      "properties": {
+        "discoverable": {"const": true},
+        "selection_allowed": {"const": false},
+        "explicit_approval_required": {"const": false},
+        "body_loading_allowed_after_selection": {"const": false},
+        "execution_allowed_after_approval": {"const": false}
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "mellonelay-vm-evidence-import-v1",
+  "created_at_utc": "2026-07-16T17:18:56Z",
+  "source_host": "mellonelay-worker-01",
+  "source_workspace": "/root/mellonelay-ai-harness-research",
+  "source_package_directory": "/root/mellonelay-ai-harness-research/reports/final-harness-synthesis",
+  "source_archive": "/root/mellonelay-ai-harness-research/final-harness-synthesis.tar.gz",
+  "archive_sha256": "b5477aab5f5b21610169fd0e726c3c4fd87421e55c015ef4d5a2bcb957291c42",
+  "archive_bytes": 4900536,
+  "archive_expected_regular_files": 61,
+  "overall_status": "COMPLETE_WITH_OPEN_FINDINGS",
+  "target_repository": "Mellonelay/mellonelay-superpowers-full-harness",
+  "target_base_branch": "phase11/github-native-remediation",
+  "target_import_branch": "phase11/vm-evidence-import",
+  "immutable_archive": true,
+  "expanded_package_committed": false,
+  "selected_review_files": {
+    "FINAL_EXECUTIVE_SYNTHESIS.md": {
+      "bytes": 1013,
+      "sha256": "5cb836aa23eda4f0618f6adac7e31e5e709fa2118eb0816ed339d79cc6c7cefa"
+    },
+    "FROZEN_PLAN_COMPLIANCE_AUDIT.json": {
+      "bytes": 6781,
+      "sha256": "42de94bed077a2cf33dcc2c4bf485ed5cbe15d4ab9640a7d0ce4b5bb0bc48480"
+    },
+    "FROZEN_PLAN_COMPLIANCE_AUDIT.md": {
+      "bytes": 4946,
+      "sha256": "d2d303ff25d57d87d9f7ff40e6728943d5064939d10a990f11e39d1a5353770b"
+    },
+    "PHASE_STATUS.json": {
+      "bytes": 501,
+      "sha256": "7164d9fdb9cc5cc1fc98e2bd6c0699818743879f67fcd4cc8fa45b03fa2a8215"
+    },
+    "SHA256SUMS": {
+      "bytes": 5672,
+      "sha256": "d1a259d5f464ad3b117100622dd0abc6a794eaa26fb0dc7f9486cf9dc9d72da8"
+    },
+    "final-harness-synthesis.tar.gz": {
+      "bytes": 4900536,
+      "sha256": "b5477aab5f5b21610169fd0e726c3c4fd87421e55c015ef4d5a2bcb957291c42"
+    },
+    "final-harness-synthesis.tar.gz.sha256": {
+      "bytes": 97,
+      "sha256": "67a9a9702d60925ac90faa4bebc55d7b0db96c73483b8cb7e42cacf89ea5dd9a"
+    },
+    "manifest.json": {
+      "bytes": 4444,
+      "sha256": "6cf767175a02da35416c4255007ccb10dba36f1d3eeccbcb86b6801bc557506c"
+    },
+    "plugin-eval-summary.json": {
+      "bytes": 13325,
+      "sha256": "38daa32927d00b38d59a6eee1d496a1cff61862f135d3c70215dcfcca941df0d"
+    },
+    "source-repository-state.json": {
+      "bytes": 4159,
+      "sha256": "ad080eaf86b876feed86224ec5a275512ca95c9c1b54cd418e7b3d5bbda2dd27"
+    },
+    "validation-report.json": {
+      "bytes": 2771,
+      "sha256": "b439ac3daceb8f41258e33ffadf92317b627ed2e4ab53c7d675a4a8528d32aa7"
+    }
+  },
+  "phase11_issue_mapping": [
+    {
+      "issue": 13,
+      "id": "P11-01",
+      "finding": "schema-to-read-verifier connectivity is zero",
+      "evidence": [
+        "FROZEN_PLAN_COMPLIANCE_AUDIT.json",
+        "plugin-eval-summary.json"
+      ]
+    },
+    {
+      "issue": 14,
+      "id": "P11-02",
+      "finding": "live Quorum behavioral evidence is absent",
+      "evidence": [
+        "FROZEN_PLAN_COMPLIANCE_AUDIT.json",
+        "plugin-eval-summary.json"
+      ]
+    },
+    {
+      "issue": 15,
+      "id": "P11-03",
+      "finding": "installed Serf runtime is stale relative to analyzed source",
+      "evidence": [
+        "FINAL_EXECUTIVE_SYNTHESIS.md",
+        "manifest.json"
+      ]
+    },
+    {
+      "issue": 16,
+      "id": "P11-04",
+      "finding": "Serf sandbox and network policy must be forced explicitly",
+      "evidence": [
+        "FINAL_EXECUTIVE_SYNTHESIS.md",
+        "FROZEN_PLAN_COMPLIANCE_AUDIT.json"
+      ]
+    },
+    {
+      "issue": 17,
+      "id": "P11-05",
+      "finding": "Serf ask/defer requires an approval adapter",
+      "evidence": [
+        "FINAL_EXECUTIVE_SYNTHESIS.md",
+        "FROZEN_PLAN_COMPLIANCE_AUDIT.json"
+      ]
+    },
+    {
+      "issue": 18,
+      "id": "P11-06",
+      "finding": "Gauntlet typed arguments require pre-write redaction",
+      "evidence": [
+        "FINAL_EXECUTIVE_SYNTHESIS.md",
+        "FROZEN_PLAN_COMPLIANCE_AUDIT.json"
+      ]
+    },
+    {
+      "issue": 19,
+      "id": "P11-07",
+      "finding": "LobeHub connector permission lookup must fail closed",
+      "evidence": [
+        "FINAL_EXECUTIVE_SYNTHESIS.md",
+        "FROZEN_PLAN_COMPLIANCE_AUDIT.json"
+      ]
+    },
+    {
+      "issue": 20,
+      "id": "P11-08",
+      "finding": "nanobot must not obtain independent shell authority",
+      "evidence": [
+        "FINAL_EXECUTIVE_SYNTHESIS.md",
+        "manifest.json"
+      ]
+    }
+  ],
+  "constraints": {
+    "no_merge": true,
+    "no_deploy": true,
+    "no_vibe_promotion": true,
+    "vm_used_only_for_one_time_evidence_transfer": true
+  }
+}

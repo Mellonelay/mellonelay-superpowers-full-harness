@@ -11,6 +11,9 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator
+from select_external_specialist import route as select_external_specialist
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "catalog" / "skills.json"
 GRAPH_PATH = ROOT / "catalog" / "skill-graph.json"
@@ -289,7 +292,7 @@ def compile_route(
             else:
                 authorize(requirement)
 
-    for skill_id in list(selected):
+    for skill_id in sorted(selected):
         add_requires(skill_id)
 
     if stage == "completion":
@@ -392,6 +395,62 @@ def validate_route(route: dict[str, Any]) -> list[str]:
     return errors
 
 
+def external_route(
+    *,
+    core_route: dict[str, Any],
+    registry: dict[str, Any],
+    policy: dict[str, Any],
+    query: str,
+    select_id: str | None,
+    approval: dict[str, Any] | None,
+    vibe_root: Path | None,
+    body_output: Path | None,
+    max_results: int,
+) -> dict[str, Any]:
+    core_errors = validate_route(core_route)
+    if core_errors:
+        raise RoutingError("invalid core route: " + "; ".join(core_errors))
+    if max_results < 1 or max_results > 50:
+        raise RoutingError("max-results must be between 1 and 50")
+
+    if approval is not None:
+        approval_schema = load_json(
+            ROOT / "schemas" / "external-skill-approval.schema.json"
+        )
+        approval_errors = sorted(
+            Draft202012Validator(approval_schema).iter_errors(approval),
+            key=lambda error: list(error.path),
+        )
+        if approval_errors:
+            raise RoutingError(
+                "invalid external approval: "
+                + "; ".join(error.message for error in approval_errors)
+            )
+
+    result = select_external_specialist(
+        registry=registry,
+        policy=policy,
+        core_route_sha256=core_route["route_sha256"],
+        query=query,
+        select_id=select_id,
+        approval=approval,
+        vibe_root=vibe_root,
+        body_output=body_output,
+        max_results=max_results,
+    )
+    route_schema = load_json(ROOT / "schemas" / "external-skill-route.schema.json")
+    route_errors = sorted(
+        Draft202012Validator(route_schema).iter_errors(result),
+        key=lambda error: list(error.path),
+    )
+    if route_errors:
+        raise RoutingError(
+            "invalid external route: "
+            + "; ".join(error.message for error in route_errors)
+        )
+    return result
+
+
 def write_output(value: Any, output: Path | None) -> None:
     text = json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     if output:
@@ -421,6 +480,21 @@ def build_parser() -> argparse.ArgumentParser:
     compile_cmd.add_argument("--stage", choices=["discovery", "implementation", "completion"], default="discovery")
     compile_cmd.add_argument("--approve-manual", action="append", default=[])
     compile_cmd.add_argument("--output", type=Path)
+
+    external = sub.add_parser(
+        "external",
+        help="run governed external discovery or selection after a validated core route",
+    )
+    external.add_argument("--core-route", type=Path, required=True)
+    external.add_argument("--registry", type=Path, required=True)
+    external.add_argument("--policy", type=Path, required=True)
+    external.add_argument("--query", required=True)
+    external.add_argument("--select-id")
+    external.add_argument("--approval", type=Path)
+    external.add_argument("--vibe-root", type=Path)
+    external.add_argument("--body-output", type=Path)
+    external.add_argument("--output", type=Path, required=True)
+    external.add_argument("--max-results", type=int, default=10)
 
     validate = sub.add_parser("validate-route", help="recompile and verify a persisted route artifact")
     validate.add_argument("route", type=Path)
@@ -459,6 +533,22 @@ def main() -> int:
             )
             write_output(route, args.output)
             return 0
+
+        if args.command == "external":
+            result = external_route(
+                core_route=load_json(args.core_route),
+                registry=load_json(args.registry),
+                policy=load_json(args.policy),
+                query=args.query,
+                select_id=args.select_id,
+                approval=load_json(args.approval) if args.approval else None,
+                vibe_root=args.vibe_root,
+                body_output=args.body_output,
+                max_results=args.max_results,
+            )
+            write_output(result, args.output)
+            print(json.dumps(result, sort_keys=True))
+            return 0 if result["decision"] in {"discovery", "selected", "local_alias"} else 2
 
         route = load_json(args.route)
         errors = validate_route(route)

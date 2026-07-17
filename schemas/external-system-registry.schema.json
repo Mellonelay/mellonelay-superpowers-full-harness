@@ -1,0 +1,35 @@
+{
+  "$id": "https://mellonelay.local/schemas/external-system-registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authority_chain": {"items": {"type": "string"}, "minItems": 8, "type": "array"},
+    "registry_id": {"type": "string"},
+    "schema_version": {"const": 1},
+    "systems": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {"enum": ["none", "execution-fabric-only"]},
+          "capabilities": {"items": {"type": "string"}, "type": "array"},
+          "decision": {"enum": ["ADOPT", "ADAPT", "OBSERVE", "QUARANTINE", "REJECT", "ALREADY COVERED"]},
+          "id": {"enum": ["serf", "gauntlet", "wandr", "lobehub", "nanobot"]},
+          "python_module": {"type": "string"},
+          "required_paths": {"items": {"type": "string"}, "type": "array"},
+          "restrictions": {"items": {"type": "string"}, "type": "array"},
+          "role": {"type": "string"},
+          "self_routing": {"const": false},
+          "source": {"required": ["repository", "commit"], "type": "object"}
+        },
+        "required": ["id", "decision", "role", "source", "authority", "self_routing", "python_module", "required_paths", "capabilities", "restrictions"],
+        "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array"
+    }
+  },
+  "required": ["schema_version", "registry_id", "authority_chain", "systems"],
+  "title": "Governed external system adapter registry",
+  "type": "object"
+}

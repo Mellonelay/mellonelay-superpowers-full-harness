@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/external-skill-approval.schema.json",
+  "title": "Governed External Skill Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "approval_id", "state", "binding"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "approval_id": {"type": "string", "minLength": 1},
+    "state": {"enum": ["requested", "approved", "revoked", "expired"]},
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core_route_sha256",
+        "registry_sha256",
+        "policy_sha256",
+        "policy_id",
+        "query",
+        "selected_id",
+        "source_repository",
+        "source_commit",
+        "body_sha256"
+      ],
+      "properties": {
+        "core_route_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "registry_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "policy_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "policy_id": {"type": "string", "minLength": 1},
+        "query": {"type": "string", "minLength": 1},
+        "selected_id": {"type": "string", "pattern": "^vibe:"},
+        "source_repository": {"type": "string", "minLength": 1},
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "body_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/serf-attestation.schema.json",
+  "title": "Serf Runtime Attestation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_repository",
+    "source_commit",
+    "source_tree",
+    "source_commit_time",
+    "go_version",
+    "target",
+    "build_channel",
+    "build_flags",
+    "reported_version",
+    "binary_sha256",
+    "second_build_sha256",
+    "archive_sha256",
+    "dependency_locks_sha256",
+    "build_dependencies_sha256",
+    "dependency_lock_files",
+    "reproducible",
+    "workflow_provenance",
+    "authority"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_repository": {"const": "prime-radiant-inc/serf"},
+    "source_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "source_tree": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "source_commit_time": {"type": "string", "format": "date-time"},
+    "go_version": {"const": "go1.25.6"},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["goos", "goarch", "cgo_enabled"],
+      "properties": {
+        "goos": {"const": "linux"},
+        "goarch": {"const": "amd64"},
+        "cgo_enabled": {"const": false}
+      }
+    },
+    "build_channel": {"const": "phase11-attested"},
+    "build_flags": {
+      "type": "array",
+      "minItems": 6,
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "reported_version": {"type": "string", "minLength": 1},
+    "binary_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "second_build_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "archive_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "dependency_locks_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "build_dependencies_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "dependency_lock_files": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "reproducible": {"const": true},
+    "workflow_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "workflow", "run_id", "run_attempt", "harness_commit"],
+      "properties": {
+        "repository": {"const": "Mellonelay/mellonelay-superpowers-full-harness"},
+        "workflow": {"const": "Phase 11 Serf Attestation"},
+        "run_id": {"type": "string", "pattern": "^[0-9]+$"},
+        "run_attempt": {"type": "string", "pattern": "^[0-9]+$"},
+        "harness_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_fabric_remains_authoritative",
+        "installed",
+        "deployed",
+        "provider_calls"
+      ],
+      "properties": {
+        "execution_fabric_remains_authoritative": {"const": true},
+        "installed": {"const": false},
+        "deployed": {"const": false},
+        "provider_calls": {"const": false}
+      }
+    }
+  }
+}

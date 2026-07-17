@@ -1,0 +1,30 @@
+mission_id: phase11-codex-package-readiness
+mode: full
+objective: >-
+  Make the Codex package release-candidate-ready on a new branch based exactly on
+  phase11/github-native-remediation, without merging, releasing, installing,
+  deploying, sharing, or activating it.
+current_state:
+  base_sha: 1fbeb44f4e53eb386a66016fc7a9d681c7e64e5c
+  core_skills_complete: true
+  phase11_ci_green_at_base: true
+  external_routing_integrated: false
+  codex_package_ready: false
+constraints:
+  - Preserve the frozen 51-skill core architecture.
+  - Treat the 257-record Vibe registry as governed data, not installed skills.
+  - Bind approval decisions to immutable registry and policy versions.
+  - Use GitHub as source of truth and VM as an isolated execution/evidence surface.
+  - Stop before irreversible or activation actions.
+exclusions:
+  - merge
+  - release
+  - tag
+  - install
+  - deploy
+  - share
+  - activate
+unknowns:
+  - Exact package payload gaps and manifest compatibility after repair.
+  - Whether exact-head Jules execution is available and succeeds.
+risk: high

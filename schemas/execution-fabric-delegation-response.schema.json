@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/execution-fabric-delegation-response.schema.json",
+  "title": "Execution Fabric Delegation Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "job_id",
+    "correlation_id",
+    "status",
+    "execution_authority",
+    "evidence_ref"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "job_id": {"type": "string", "minLength": 1},
+    "correlation_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["queued", "accepted"]},
+    "execution_authority": {"const": "execution-fabric"},
+    "evidence_ref": {"type": "string", "minLength": 1}
+  }
+}

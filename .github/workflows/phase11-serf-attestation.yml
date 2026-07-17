@@ -1,0 +1,326 @@
+name: Phase 11 Serf Attestation
+
+on:
+  pull_request:
+    paths:
+      - catalog/phase11-release-gate.json
+      - integrations/serf/**
+      - schemas/serf-attestation.schema.json
+      - scripts/verify_serf_attestation.py
+      - .github/workflows/phase11-serf-attestation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase11-serf-attestation-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SERF_REPOSITORY: prime-radiant-inc/serf
+  SERF_COMMIT: 504ac5491d257464ba1daba5552fa0df3649972a
+  SERF_GO_VERSION: 1.25.6
+  SERF_BUILD_CHANNEL: phase11-attested
+
+jobs:
+  attest-serf:
+    name: serf / reproducible-attestation
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out harness
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Check out approved Serf source A
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          repository: prime-radiant-inc/serf
+          ref: 504ac5491d257464ba1daba5552fa0df3649972a
+          path: _serf_a
+          fetch-depth: 1
+
+      - name: Check out approved Serf source B
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          repository: prime-radiant-inc/serf
+          ref: 504ac5491d257464ba1daba5552fa0df3649972a
+          path: _serf_b
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version: "1.25.6"
+          cache: false
+
+      - name: Install attestation validator dependencies
+        run: bash scripts/ci/install-python-deps.sh
+
+      - name: Verify pinned sources and workspace toolchain
+        run: |
+          set -euo pipefail
+          for source in _serf_a _serf_b; do
+            test "$(git -C "$source" rev-parse HEAD)" = "$SERF_COMMIT"
+            test -z "$(git -C "$source" status --porcelain)"
+            test "$(sed -n 's/^go //p' "$source/go.work")" = "$SERF_GO_VERSION"
+          done
+          test "$(git -C _serf_a rev-parse 'HEAD^{tree}')" = \
+               "$(git -C _serf_b rev-parse 'HEAD^{tree}')"
+          test "$(go env GOVERSION)" = "go$SERF_GO_VERSION"
+          git -C _serf_a show -s --format='source=%H%ntree=%T%ncommitted=%cI' HEAD
+          go version
+
+      - name: Record closed dependency lock state
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/phase11/serf
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import subprocess
+          from pathlib import Path
+
+          source_a = Path("_serf_a")
+          source_b = Path("_serf_b")
+          names = {"go.mod", "go.sum", "go.work", "go.work.sum"}
+
+          def tracked(root: Path) -> list[str]:
+              raw = subprocess.check_output(
+                  ["git", "-C", str(root), "ls-files", "-z"]
+              ).decode("utf-8")
+              return sorted(path for path in raw.split("\0") if path and Path(path).name in names)
+
+          files_a = tracked(source_a)
+          files_b = tracked(source_b)
+          if files_a != files_b or not files_a:
+              raise SystemExit("isolated checkouts expose different or empty lock-file sets")
+          lines = []
+          for relative in files_a:
+              digest_a = hashlib.sha256((source_a / relative).read_bytes()).hexdigest()
+              digest_b = hashlib.sha256((source_b / relative).read_bytes()).hexdigest()
+              if digest_a != digest_b:
+                  raise SystemExit(f"lock mismatch between checkouts: {relative}")
+              lines.append(f"{digest_a}  {relative}")
+          Path("artifacts/phase11/serf/dependency-locks.sha256").write_text(
+              "\n".join(lines) + "\n", encoding="utf-8"
+          )
+          Path("artifacts/phase11/serf/dependency-lock-files.json").write_text(
+              json.dumps(files_a, indent=2) + "\n", encoding="utf-8"
+          )
+          print(f"recorded {len(files_a)} tracked dependency lock files")
+          PY
+
+      - name: Resolve pinned build dependency graph
+        working-directory: _serf_a
+        run: |
+          set -euo pipefail
+          GOENV=off GOFLAGS= go list -deps -mod=readonly ./cmd/serf/ | sort -u > \
+            "$GITHUB_WORKSPACE/artifacts/phase11/serf/build-dependencies.txt"
+          test -s "$GITHUB_WORKSPACE/artifacts/phase11/serf/build-dependencies.txt"
+          test -z "$(git status --porcelain)"
+
+      - name: Build Serf from isolated checkouts
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/phase11/serf
+          BUILD_TIME="$(git -C _serf_a show -s --format=%cI HEAD)"
+          LDFLAGS="-s -w -X primeradiant.com/serf/buildinfo.GitSHA=$SERF_COMMIT -X primeradiant.com/serf/buildinfo.BuildTime=$BUILD_TIME -X primeradiant.com/serf/buildinfo.Channel=$SERF_BUILD_CHANNEL"
+          (
+            cd _serf_a
+            GOENV=off GOFLAGS= GOCACHE="$RUNNER_TEMP/serf-gocache-a" \
+              CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
+              -trimpath -buildvcs=false -mod=readonly -ldflags "$LDFLAGS" \
+              -o "$GITHUB_WORKSPACE/artifacts/phase11/serf/serf" ./cmd/serf/
+          )
+          (
+            cd _serf_b
+            GOENV=off GOFLAGS= GOCACHE="$RUNNER_TEMP/serf-gocache-b" \
+              CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
+              -trimpath -buildvcs=false -mod=readonly -ldflags "$LDFLAGS" \
+              -o "$GITHUB_WORKSPACE/artifacts/phase11/serf/serf.second" ./cmd/serf/
+          )
+          FIRST="$(sha256sum artifacts/phase11/serf/serf | cut -d' ' -f1)"
+          SECOND="$(sha256sum artifacts/phase11/serf/serf.second | cut -d' ' -f1)"
+          test "$FIRST" = "$SECOND"
+          test "$(artifacts/phase11/serf/serf --version)" = \
+               "serf $SERF_COMMIT ($BUILD_TIME)"
+          test -z "$(git -C _serf_a status --porcelain)"
+          test -z "$(git -C _serf_b status --porcelain)"
+
+      - name: Create deterministic distribution archive
+        run: |
+          set -euo pipefail
+          SOURCE_DATE_EPOCH="$(git -C _serf_a show -s --format=%ct HEAD)"
+          tar --sort=name --owner=0 --group=0 --numeric-owner \
+            --mtime="@$SOURCE_DATE_EPOCH" \
+            -C artifacts/phase11/serf -cf - serf | gzip -n > \
+            artifacts/phase11/serf/serf-linux-amd64.tar.gz
+
+      - name: Generate source-bound attestation manifest
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          root = Path("artifacts/phase11/serf")
+          def sha256(path: Path) -> str:
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          source_time = subprocess.check_output(
+              ["git", "-C", "_serf_a", "show", "-s", "--format=%cI", "HEAD"],
+              text=True,
+          ).strip()
+          source_tree = subprocess.check_output(
+              ["git", "-C", "_serf_a", "rev-parse", "HEAD^{tree}"], text=True
+          ).strip()
+          lock_files = json.loads(
+              (root / "dependency-lock-files.json").read_text(encoding="utf-8")
+          )
+          first_hash = sha256(root / "serf")
+          second_hash = sha256(root / "serf.second")
+          manifest = {
+              "schema_version": 1,
+              "source_repository": os.environ["SERF_REPOSITORY"],
+              "source_commit": os.environ["SERF_COMMIT"],
+              "source_tree": source_tree,
+              "source_commit_time": source_time,
+              "go_version": subprocess.check_output(
+                  ["go", "env", "GOVERSION"], text=True
+              ).strip(),
+              "target": {"goos": "linux", "goarch": "amd64", "cgo_enabled": False},
+              "build_channel": os.environ["SERF_BUILD_CHANNEL"],
+              "build_flags": [
+                  "-trimpath", "-buildvcs=false", "-mod=readonly",
+                  "CGO_ENABLED=0", "GOOS=linux", "GOARCH=amd64"
+              ],
+              "reported_version": subprocess.check_output(
+                  [str(root / "serf"), "--version"], text=True
+              ).strip(),
+              "binary_sha256": first_hash,
+              "second_build_sha256": second_hash,
+              "archive_sha256": sha256(root / "serf-linux-amd64.tar.gz"),
+              "dependency_locks_sha256": sha256(root / "dependency-locks.sha256"),
+              "build_dependencies_sha256": sha256(root / "build-dependencies.txt"),
+              "dependency_lock_files": lock_files,
+              "reproducible": first_hash == second_hash,
+              "workflow_provenance": {
+                  "repository": os.environ["GITHUB_REPOSITORY"],
+                  "workflow": os.environ["GITHUB_WORKFLOW"],
+                  "run_id": os.environ["GITHUB_RUN_ID"],
+                  "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                  "harness_commit": os.environ["GITHUB_SHA"],
+              },
+              "authority": {
+                  "execution_fabric_remains_authoritative": True,
+                  "installed": False,
+                  "deployed": False,
+                  "provider_calls": False,
+              },
+          }
+          (root / "attestation.json").write_text(
+              json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(manifest, indent=2, sort_keys=True))
+          PY
+
+      - name: Verify approved Serf attestation
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_serf_attestation.py \
+            --policy integrations/serf/attestation-policy.json \
+            --manifest artifacts/phase11/serf/attestation.json \
+            --artifact-dir artifacts/phase11/serf \
+            --source-a _serf_a --source-b _serf_b | tee \
+            artifacts/phase11/serf/verification.txt
+
+      - name: Prove stale attestation rejection
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          source = Path("artifacts/phase11/serf/attestation.json")
+          value = json.loads(source.read_text(encoding="utf-8"))
+          value["source_commit"] = "0" * 40
+          Path("artifacts/phase11/serf/stale-attestation.json").write_text(
+              json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+          )
+          PY
+          if python3 scripts/verify_serf_attestation.py \
+            --policy integrations/serf/attestation-policy.json \
+            --manifest artifacts/phase11/serf/stale-attestation.json \
+            --artifact-dir artifacts/phase11/serf \
+            --source-a _serf_a --source-b _serf_b > \
+            artifacts/phase11/serf/stale-rejection.txt 2>&1; then
+            echo "stale attestation unexpectedly passed" >&2
+            exit 1
+          fi
+          grep -F "attestation source commit does not match policy" \
+            artifacts/phase11/serf/stale-rejection.txt
+          rm artifacts/phase11/serf/stale-attestation.json
+
+      - name: Scan harness sources
+        run: python3 scripts/security_scan.py --json > artifacts/phase11/serf/security-scan.json
+
+      - name: Record and verify complete artifact checksums
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import subprocess
+          from pathlib import Path
+          root = Path("artifacts/phase11/serf")
+          files = sorted(
+              path for path in root.iterdir()
+              if path.is_file() and path.name != "SHA256SUMS"
+          )
+          lines = [
+              f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}"
+              for path in files
+          ]
+          (root / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          subprocess.run(["sha256sum", "--check", "SHA256SUMS"], cwd=root, check=True)
+          print(f"verified {len(files)} Serf attestation files")
+          PY
+
+      - name: Publish attestation summary
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(
+              Path("artifacts/phase11/serf/attestation.json").read_text(encoding="utf-8")
+          )
+          with Path("/tmp/serf-attestation-summary.md").open("w", encoding="utf-8") as stream:
+              stream.write("## Phase 11 Serf attestation\n\n")
+              stream.write(f"- Source commit: `{manifest['source_commit']}`\n")
+              stream.write(f"- Source tree: `{manifest['source_tree']}`\n")
+              stream.write(f"- Go version: `{manifest['go_version']}`\n")
+              stream.write(f"- Reported version: `{manifest['reported_version']}`\n")
+              stream.write(f"- Binary SHA-256: `{manifest['binary_sha256']}`\n")
+              stream.write(f"- Archive SHA-256: `{manifest['archive_sha256']}`\n")
+              stream.write(f"- Lock files: `{len(manifest['dependency_lock_files'])}`\n")
+              stream.write(f"- Reproducible: `{manifest['reproducible']}`\n")
+              stream.write("- Installed: `false`\n- Deployed: `false`\n")
+          PY
+          cat /tmp/serf-attestation-summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Serf attestation evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: phase11-serf-attestation-${{ github.sha }}
+          path: artifacts/phase11/serf
+          if-no-files-found: error
+          retention-days: 30

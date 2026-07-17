@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "reference_id": "phase11.release.serf-attestation.v1",
+  "release_gate": "catalog/phase11-release-gate.json",
+  "attestation_policy": "integrations/serf/attestation-policy.json",
+  "source_repository": "prime-radiant-inc/serf",
+  "approved_commit": "504ac5491d257464ba1daba5552fa0df3649972a",
+  "required_profile": "github-hosted-reproducible-build-v2",
+  "installation_allowed": false,
+  "production_deployment_allowed": false
+}

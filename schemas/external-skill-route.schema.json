@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/external-skill-route.schema.json",
+  "title": "Governed External Skill Route",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "core_route_sha256",
+    "registry_sha256",
+    "policy_sha256",
+    "query",
+    "decision",
+    "reason_codes",
+    "selected_id",
+    "selected_status",
+    "alias_target",
+    "approval_id",
+    "approval_state",
+    "approval_binding",
+    "source_verified",
+    "body_loaded",
+    "body_sha256",
+    "candidates",
+    "authority"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "core_route_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "registry_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "policy_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "query": {"type": "string", "minLength": 1},
+    "decision": {
+      "enum": ["discovery", "selected", "denied", "local_alias"]
+    },
+    "reason_codes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "selected_id": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^vibe:"}
+      ]
+    },
+    "selected_status": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "enum": [
+            "eligible",
+            "manual_review",
+            "quarantined",
+            "local_authority_alias"
+          ]
+        }
+      ]
+    },
+    "alias_target": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 1}
+      ]
+    },
+    "approval_id": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 1}
+      ]
+    },
+    "approval_state": {
+      "oneOf": [
+        {"type": "null"},
+        {"enum": ["requested", "approved", "revoked", "expired"]}
+      ]
+    },
+    "approval_binding": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "core_route_sha256",
+            "registry_sha256",
+            "policy_sha256",
+            "policy_id",
+            "query",
+            "selected_id",
+            "source_repository",
+            "source_commit",
+            "body_sha256"
+          ],
+          "properties": {
+            "core_route_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "registry_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "policy_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "policy_id": {"type": "string", "minLength": 1},
+            "query": {"type": "string", "minLength": 1},
+            "selected_id": {"type": "string", "pattern": "^vibe:"},
+            "source_repository": {"type": "string", "minLength": 1},
+            "source_commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "body_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      ]
+    },
+    "source_verified": {"type": "boolean"},
+    "body_loaded": {"type": "boolean"},
+    "body_sha256": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      ]
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "status",
+          "score",
+          "risk_score",
+          "categories"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^vibe:"},
+          "name": {"type": "string", "minLength": 1},
+          "status": {
+            "enum": [
+              "eligible",
+              "manual_review",
+              "quarantined",
+              "local_authority_alias"
+            ]
+          },
+          "score": {"type": "number", "minimum": 0},
+          "risk_score": {"type": "integer", "minimum": 0},
+          "categories": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "routing",
+        "approval",
+        "execution",
+        "verification",
+        "completion"
+      ],
+      "properties": {
+        "routing": {"const": "kernel-capability-router"},
+        "approval": {"const": "local-approval-gate"},
+        "execution": {"const": "execution-fabric"},
+        "verification": {"const": "claim-verification"},
+        "completion": {"const": "quorum"}
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mellonelay.local/schemas/serf-approval-event.schema.json",
+  "title": "Governed Serf Approval Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "job_id",
+    "correlation_id",
+    "request_id",
+    "mission_id",
+    "occurred_at",
+    "evidence_ref"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "event_id": {"type": "string", "minLength": 1},
+    "event_type": {"enum": ["request", "resolution"]},
+    "job_id": {"type": "string", "minLength": 1},
+    "correlation_id": {"type": "string", "minLength": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "mission_id": {"type": "string", "minLength": 1},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "evidence_ref": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["ask", "defer"]},
+    "mutation_request": {
+      "$ref": "https://mellonelay.dev/schemas/mutation-request.schema.json"
+    },
+    "diagnostic_message": {"type": "string"},
+    "outcome": {"enum": ["resume", "deny", "cancel", "timeout"]},
+    "actor": {"type": "string", "minLength": 1},
+    "actor_kind": {"enum": ["user", "external_policy"]}
+  },
+  "oneOf": [
+    {
+      "properties": {"event_type": {"const": "request"}},
+      "required": ["decision", "mutation_request"]
+    },
+    {
+      "properties": {"event_type": {"const": "resolution"}},
+      "required": ["outcome", "actor", "actor_kind"]
+    }
+  ]
+}

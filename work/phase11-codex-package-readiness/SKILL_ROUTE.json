@@ -1,0 +1,211 @@
+{
+  "approved_manual": [],
+  "candidates": [
+    "brainstorming",
+    "writing-plans",
+    "executing-plans",
+    "using-git-worktrees",
+    "graphify-graphify-first",
+    "instruction-integrity",
+    "addy-api-and-interface-design",
+    "addy-source-driven-development",
+    "test-driven-development",
+    "agent-behavior-observatory",
+    "drift-detection",
+    "research-intent-preservation",
+    "agnix-validate-harness",
+    "quorum-quorum-review",
+    "claim-verification",
+    "verification-before-completion"
+  ],
+  "catalog_sha256": "7c0b25d6cdf5d8917582ccfdcc746f2147f7eb172c6a1e32c10d7b4af6d2fff8",
+  "edges": [
+    {
+      "from": "claim-verification",
+      "to": "quorum-quorum-review"
+    },
+    {
+      "from": "instruction-integrity",
+      "to": "agent-behavior-observatory"
+    },
+    {
+      "from": "instruction-integrity",
+      "to": "research-intent-preservation"
+    },
+    {
+      "from": "kernel-evidence-memory",
+      "to": "agent-behavior-observatory"
+    },
+    {
+      "from": "kernel-evidence-memory",
+      "to": "drift-detection"
+    },
+    {
+      "from": "kernel-intent-contract",
+      "to": "drift-detection"
+    },
+    {
+      "from": "kernel-intent-contract",
+      "to": "instruction-integrity"
+    },
+    {
+      "from": "kernel-intent-contract",
+      "to": "kernel-capability-router"
+    },
+    {
+      "from": "kernel-intent-contract",
+      "to": "kernel-evidence-memory"
+    },
+    {
+      "from": "kernel-using-full-harness",
+      "to": "kernel-capability-router"
+    },
+    {
+      "from": "kernel-using-full-harness",
+      "to": "kernel-intent-contract"
+    },
+    {
+      "from": "using-git-worktrees",
+      "to": "executing-plans"
+    },
+    {
+      "from": "using-superpowers",
+      "to": "kernel-using-full-harness"
+    },
+    {
+      "from": "verification-before-completion",
+      "to": "claim-verification"
+    },
+    {
+      "from": "writing-plans",
+      "to": "executing-plans"
+    }
+  ],
+  "excluded_skills": [
+    "addy-ci-cd-and-automation",
+    "addy-context-engineering",
+    "addy-deprecation-and-migration",
+    "addy-doubt-driven-development",
+    "addy-observability-and-instrumentation",
+    "addy-security-and-hardening",
+    "addy-shipping-and-launch",
+    "content-mutation-approval",
+    "dexi-system-design",
+    "dispatching-parallel-agents",
+    "finishing-a-development-branch",
+    "full-read-audit",
+    "lifeos-first-principles",
+    "lifeos-root-cause-analysis",
+    "lifeos-systems-thinking",
+    "lifeos-world-threat-model",
+    "matt-code-review",
+    "matt-codebase-design",
+    "matt-domain-modeling",
+    "matt-grilling",
+    "matt-handoff",
+    "matt-prototype",
+    "matt-wayfinder",
+    "receiving-code-review",
+    "requesting-code-review",
+    "security-lab-hack-agent-systems",
+    "stitch-stitch-capability-stack",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "writing-skills"
+  ],
+  "graph_sha256": "bd3ce762d7081466b885cd5442d04aa95684724ef65afbd15be07ab5e7ffd982",
+  "mode": "full",
+  "ordered_skills": [
+    "using-superpowers",
+    "kernel-using-full-harness",
+    "kernel-intent-contract",
+    "instruction-integrity",
+    "kernel-evidence-memory",
+    "kernel-capability-router",
+    "addy-source-driven-development",
+    "graphify-graphify-first",
+    "addy-api-and-interface-design",
+    "agent-behavior-observatory",
+    "brainstorming",
+    "drift-detection",
+    "research-intent-preservation",
+    "using-git-worktrees",
+    "writing-plans",
+    "executing-plans",
+    "test-driven-development",
+    "agnix-validate-harness",
+    "verification-before-completion",
+    "claim-verification",
+    "quorum-quorum-review"
+  ],
+  "profile": "full",
+  "reasons": {
+    "addy-api-and-interface-design": [
+      "provisional candidate"
+    ],
+    "addy-source-driven-development": [
+      "provisional candidate"
+    ],
+    "agent-behavior-observatory": [
+      "provisional candidate"
+    ],
+    "agnix-validate-harness": [
+      "provisional candidate"
+    ],
+    "brainstorming": [
+      "provisional candidate"
+    ],
+    "claim-verification": [
+      "provisional candidate"
+    ],
+    "drift-detection": [
+      "provisional candidate"
+    ],
+    "executing-plans": [
+      "provisional candidate"
+    ],
+    "graphify-graphify-first": [
+      "provisional candidate"
+    ],
+    "instruction-integrity": [
+      "provisional candidate"
+    ],
+    "kernel-capability-router": [
+      "mandatory entry chain"
+    ],
+    "kernel-evidence-memory": [
+      "required by agent-behavior-observatory"
+    ],
+    "kernel-intent-contract": [
+      "mandatory for full mode"
+    ],
+    "kernel-using-full-harness": [
+      "mandatory entry chain"
+    ],
+    "quorum-quorum-review": [
+      "provisional candidate"
+    ],
+    "research-intent-preservation": [
+      "provisional candidate"
+    ],
+    "test-driven-development": [
+      "provisional candidate"
+    ],
+    "using-git-worktrees": [
+      "provisional candidate"
+    ],
+    "using-superpowers": [
+      "mandatory entry chain"
+    ],
+    "verification-before-completion": [
+      "provisional candidate"
+    ],
+    "writing-plans": [
+      "provisional candidate"
+    ]
+  },
+  "request": null,
+  "route_sha256": "fd1ea5aedabe76ed33f1317ba4a524b57c06a3e88dfd4565e5722c6060ed22dc",
+  "stage": "implementation",
+  "version": 1
+}
