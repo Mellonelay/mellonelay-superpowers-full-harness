@@ -1,8 +1,8 @@
 # Mellonelay Superpowers Full Harness
 
-An installable, modular coding-agent harness that combines focused engineering skills with repository intelligence, static validation, behavioral assurance, deterministic skill routing, and mission/approval controls.
+A skills-only Codex/ChatGPT plugin candidate that combines focused engineering skills with repository intelligence, static validation, behavioral assurance, model-guided deterministic routing, and mission/approval controls.
 
-Superpowers remains the engineering execution foundation. The routing kernel evaluates the complete installed skill registry and activates only the smallest dependency-closed set required for each task.
+Release claim: **model-guided deterministic routing with governed external selection**. After `using-superpowers` is invoked, the routing kernel evaluates the complete installed skill registry and activates only the smallest dependency-closed set required for the task. This candidate does not claim a fully hard-enforced autonomous Codex runtime.
 
 ## Current architecture
 
@@ -18,6 +18,14 @@ User mission
 → Quorum/evidence adjudication
 → externally gated merge, deployment, release, or activation
 ```
+
+`using-superpowers` bootstraps this flow at the skill-contract level; Codex startup is not forcibly hooked into it. Graphify informs repository intelligence declaratively and is not routing authority or a mechanically queried `skill_router.py` dependency. No Graphify engine or graph snapshot is bundled.
+
+## Operator usage
+
+For meaningful work, begin: **“Use using-superpowers to [goal], with [constraints and risk].”** The harness then creates an intent contract and mission anchor, compiles the minimum dependency-closed route, and applies evidence, verification, and Quorum completion gates. Let the router choose specialist skills unless you explicitly need a manual-only or known specialist skill.
+
+Run Graphify before broad repository-intelligence tasks when it is available. Treat Graphify output as structural evidence, not semantic proof or routing authority. No Codex lifecycle hooks ship in this package; host-managed hooks may exist for Claude/Cursor-style runtimes but are not part of this Codex package. Do not claim hook-enforced execution.
 
 The Hybrid Durable Observatory runtime includes a Phase 9 bounded pre-write enforcement adapter. It is qualified for isolated workspaces and physically prevents non-allow mutations from reaching its filesystem execution path. Global Codex/VM activation remains disabled until the host routes every consequential write through this adapter. See [runtime/observatory/README.md](runtime/observatory/README.md).
 
@@ -63,6 +71,122 @@ python3 scripts/skill_router.py validate-route work/example/SKILL_ROUTE.json
 Lexical suggestions only assist discovery. Candidate semantics still come from
 the complete catalog, while dependency expansion, manual authorization, profile
 enforcement, ordering, and stale-route detection remain deterministic.
+
+## Available skills (51)
+
+The router selects from this catalog; this table is a practical manual-override index, not an instruction to load every skill.
+
+| Skill | Use it for |
+|---|---|
+| `addy-api-and-interface-design` | API and public interface design |
+| `addy-ci-cd-and-automation` | CI/CD and deployment automation |
+| `addy-context-engineering` | session and agent-context setup |
+| `addy-deprecation-and-migration` | migrations and retirements |
+| `addy-doubt-driven-development` | adversarial decision review |
+| `addy-observability-and-instrumentation` | logs, metrics, traces, alerts |
+| `addy-security-and-hardening` | secure inputs, auth, and integrations |
+| `addy-shipping-and-launch` | launch, rollout, and rollback |
+| `addy-source-driven-development` | official-source-grounded implementation |
+| `agent-behavior-observatory` | evidence, drift, and mutation control |
+| `agnix-validate-harness` | skill/plugin/hook validation |
+| `brainstorming` | requirements and design exploration |
+| `claim-verification` | evidence-backed completion claims |
+| `content-mutation-approval` | scope or content mutation authorization |
+| `dexi-system-design` | architecture and alternatives |
+| `dispatching-parallel-agents` | independent parallel tasks |
+| `drift-detection` | mission and scope drift |
+| `executing-plans` | executing a written plan |
+| `finishing-a-development-branch` | integration and completion choices |
+| `full-read-audit` | whole-scope reading claims |
+| `graphify-graphify-first` | repository structure and impact intelligence |
+| `instruction-integrity` | instruction precedence and fidelity |
+| `kernel-capability-router` | minimum sufficient capability selection |
+| `kernel-evidence-memory` | durable work and evidence memory |
+| `kernel-intent-contract` | task state, constraints, and criteria |
+| `kernel-using-full-harness` | entry routing and response mode |
+| `lifeos-first-principles` | rebuild reasoning from fundamentals |
+| `lifeos-root-cause-analysis` | incident and systemic root cause analysis |
+| `lifeos-systems-thinking` | feedback loops and leverage points |
+| `lifeos-world-threat-model` | long-horizon strategy stress testing |
+| `matt-code-review` | standards and specification code review |
+| `matt-codebase-design` | deep modules and boundaries |
+| `matt-domain-modeling` | domain language and models |
+| `matt-grilling` | plan/design stress testing |
+| `matt-handoff` | compact agent handoffs |
+| `matt-prototype` | throwaway design prototypes |
+| `matt-wayfinder` | multi-session investigation maps |
+| `quorum-quorum-review` | independent evidence/release review |
+| `receiving-code-review` | assess review feedback rigorously |
+| `requesting-code-review` | request implementation review |
+| `research-intent-preservation` | preserve legitimate research objectives |
+| `security-lab-hack-agent-systems` | authorized defensive agent red-team work |
+| `stitch-stitch-capability-stack` | UI systems and visual validation |
+| `subagent-driven-development` | implementation with independent tasks |
+| `systematic-debugging` | bugs, failures, unexpected behavior |
+| `test-driven-development` | features and bug fixes before coding |
+| `using-git-worktrees` | isolated feature workspaces |
+| `using-superpowers` | conversation-level skill discovery/use |
+| `verification-before-completion` | proof before success claims |
+| `writing-plans` | multi-step implementation plans |
+| `writing-skills` | create, edit, or verify skills |
+
+## Available skills (51)
+
+The router selects from this catalog; this table is a practical manual-override index, not an instruction to load every skill.
+
+| Skill | Use it for |
+|---|---|
+| `addy-api-and-interface-design` | API and public interface design |
+| `addy-ci-cd-and-automation` | CI/CD and deployment automation |
+| `addy-context-engineering` | session and agent-context setup |
+| `addy-deprecation-and-migration` | migrations and retirements |
+| `addy-doubt-driven-development` | adversarial decision review |
+| `addy-observability-and-instrumentation` | logs, metrics, traces, alerts |
+| `addy-security-and-hardening` | secure inputs, auth, and integrations |
+| `addy-shipping-and-launch` | launch, rollout, and rollback |
+| `addy-source-driven-development` | official-source-grounded implementation |
+| `agent-behavior-observatory` | evidence, drift, and mutation control |
+| `agnix-validate-harness` | skill/plugin/hook validation |
+| `brainstorming` | requirements and design exploration |
+| `claim-verification` | evidence-backed completion claims |
+| `content-mutation-approval` | scope or content mutation authorization |
+| `dexi-system-design` | architecture and alternatives |
+| `dispatching-parallel-agents` | independent parallel tasks |
+| `drift-detection` | mission and scope drift |
+| `executing-plans` | executing a written plan |
+| `finishing-a-development-branch` | integration and completion choices |
+| `full-read-audit` | whole-scope reading claims |
+| `graphify-graphify-first` | repository structure and impact intelligence |
+| `instruction-integrity` | instruction precedence and fidelity |
+| `kernel-capability-router` | minimum sufficient capability selection |
+| `kernel-evidence-memory` | durable work and evidence memory |
+| `kernel-intent-contract` | task state, constraints, and criteria |
+| `kernel-using-full-harness` | entry routing and response mode |
+| `lifeos-first-principles` | rebuild reasoning from fundamentals |
+| `lifeos-root-cause-analysis` | incident and systemic root cause analysis |
+| `lifeos-systems-thinking` | feedback loops and leverage points |
+| `lifeos-world-threat-model` | long-horizon strategy stress testing |
+| `matt-code-review` | standards and specification code review |
+| `matt-codebase-design` | deep modules and boundaries |
+| `matt-domain-modeling` | domain language and models |
+| `matt-grilling` | plan/design stress testing |
+| `matt-handoff` | compact agent handoffs |
+| `matt-prototype` | throwaway design prototypes |
+| `matt-wayfinder` | multi-session investigation maps |
+| `quorum-quorum-review` | independent evidence/release review |
+| `receiving-code-review` | assess review feedback rigorously |
+| `requesting-code-review` | request implementation review |
+| `research-intent-preservation` | preserve legitimate research objectives |
+| `security-lab-hack-agent-systems` | authorized defensive agent red-team work |
+| `stitch-stitch-capability-stack` | UI systems and visual validation |
+| `subagent-driven-development` | implementation with independent tasks |
+| `systematic-debugging` | bugs, failures, unexpected behavior |
+| `test-driven-development` | features and bug fixes before coding |
+| `using-git-worktrees` | isolated feature workspaces |
+| `using-superpowers` | conversation-level skill discovery/use |
+| `verification-before-completion` | proof before success claims |
+| `writing-plans` | multi-step implementation plans |
+| `writing-skills` | create, edit, or verify skills |
 
 ## Governed external specialists
 
@@ -121,6 +245,7 @@ Start here:
 - [Deterministic routing](docs/architecture/DETERMINISTIC_SKILL_ROUTING.md)
 - [Evidence and verification provenance](docs/provenance/OBSERVATORY_VNEXT_EVIDENCE_INDEX.md)
 - [Current Codex package and approval-gate guide](docs/CODEX_INSTALLATION_GUIDE.md)
+- [Phase 11 Codex acceptance report](docs/provenance/PHASE11_CODEX_ACCEPTANCE.md)
 - [Phase 9 qualification evidence](docs/provenance/PHASE9_QUALIFICATION.md)
 
 ## Quick validation
@@ -232,6 +357,7 @@ Phases 0–9: evidence, architecture, durable runtime, integration, and bounded 
 Phase 10: VM evidence import and frozen-plan reconciliation complete
 Phase 11: GitHub-native governance, external registry, and authority integrations complete at the integration base
 Codex package readiness: 0.3.0-rc.1 candidate under exact-head qualification
+Release claim: model-guided deterministic routing with governed external selection
 Core skills: 51
 Governed external records: 257; not installed as core skills
 Global Codex/VM enforcement activation: not enabled

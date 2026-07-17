@@ -4,6 +4,8 @@ Version: `0.3.0-rc.1`
 Status: release-candidate qualification only
 Activation: not performed
 
+Release claim: **model-guided deterministic routing with governed external selection**. After `using-superpowers` is invoked, the candidate provides a schema-valid 51-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository-intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection. It does not claim a fully hard-enforced autonomous Codex runtime.
+
 This guide covers building and validating the Mellonelay Superpowers Full Harness
 Codex archive. Upload, installation, workspace availability, and activation remain
 separate approval-gated actions.
@@ -126,3 +128,15 @@ because the archive builds. First require:
 
 No upload, installation, activation, tag, release, or deployment is performed by
 the package-readiness workflow.
+
+## Operator usage and enforcement boundary
+
+For meaningful work, prompt: **“Use using-superpowers to [goal], with [constraints and risk].”** The skill-contract flow creates the intent contract and mission anchor, compiles the minimum dependency-closed route, and applies evidence, verification, and Quorum gates. Invoke a named specialist only for a deliberate override or a manual-only skill.
+
+Run Graphify before broad repository-intelligence tasks when it is available. It provides structural evidence and does not prove semantic reading, route authority, or runtime behavior. The archive ships Graphify guidance and metadata, not a Graphify engine or graph snapshot.
+
+No Codex lifecycle hooks ship in this archive: the manifest omits `hooks`, `.codex-plugin/` contains only `plugin.json`, and host-managed Claude/Cursor hook adapters are excluded. Consequently, Codex session startup is not forcibly routed through `using-superpowers`, and the package does not claim hook-enforced execution. This does not block installation under the narrowed release claim; it blocks only a claim of fully automatic, hard-enforced Codex runtime behavior.
+
+## Post-release milestone: Codex hard-enforcement / bootstrap integration
+
+Investigate supported Codex lifecycle hooks, plugin-bundled hook trust/review flow, startup bootstrap options, explicit route-artifact enforcement before execution, an optional Graphify query adapter, a degraded-mode contract when Graphify is unavailable, and context-budget optimization for the 51 skills.
