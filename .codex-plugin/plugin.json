@@ -1,6 +1,6 @@
 {
   "name": "mellonelay-superpowers-full-harness",
-  "version": "0.3.0-rc.1",
+  "version": "0.3.0-rc.2",
   "description": "A skills-only Codex/ChatGPT plugin candidate with model-guided deterministic 51-skill routing, evidence layers, and governed external selection after using-superpowers is invoked.",
   "author": {
     "name": "Mellonelay",
