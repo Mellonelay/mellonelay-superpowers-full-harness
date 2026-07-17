@@ -243,6 +243,7 @@ PACKAGE_PATHS=(
   THIRD_PARTY_NOTICES.md
   requirements-observatory.txt
   scripts/observatory_runtime.py
+  scripts/package-codex-plugin.sh
   scripts/skill_router.py
   scripts/select_external_specialist.py
   scripts/validate_harness.py

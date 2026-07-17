@@ -40,6 +40,7 @@ REQUIRED = {
     "schemas/external-skill-approval.schema.json",
     "schemas/external-skill-route.schema.json",
     "scripts/observatory_runtime.py",
+    "scripts/package-codex-plugin.sh",
     "scripts/select_external_specialist.py",
     "scripts/skill_router.py",
 }

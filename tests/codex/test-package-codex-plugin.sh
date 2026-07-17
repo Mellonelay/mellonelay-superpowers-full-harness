@@ -175,6 +175,7 @@ assert_contains "$archive_paths" "AGENTS.md" "archive includes Codex operating p
 assert_contains "$archive_paths" "profiles/full.json" "archive includes routing profiles"
 assert_contains "$archive_paths" "catalog/external-skills.json" "archive includes governed external registry"
 assert_contains "$archive_paths" "schemas/external-skill-approval.schema.json" "archive includes approval contract schema"
+assert_contains "$archive_paths" "scripts/package-codex-plugin.sh" "archive includes package contract implementation"
 assert_contains "$archive_paths" "scripts/select_external_specialist.py" "archive includes external selector"
 assert_contains "$archive_paths" "runtime/integrations/serf_approval.py" "archive includes runtime integrations"
 assert_contains "$archive_paths" "integrations/serf/sandbox-policy.json" "archive includes integration policy"
