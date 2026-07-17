@@ -7,7 +7,7 @@ This report presents a durable, evidence-backed engineering skill routing matrix
 1. **The Vibe external registry does not provide adequate direct engineering expertise** for building the core transactional or deployment stacks of NEXI (such as NestJS, Cloudflare Workers, or double-entry financial bookkeeping).
 2. **51 Local core skills provide a rock-solid foundation** for execution process gates (TDD, claim verification, systems thinking, and security threat modeling).
 3. **7 proposed custom NEXI skills must be created locally** to safeguard platform-level invariants (such as decimal-only currency arithmetic, ledger-derived wallet balances, idempotent settlement, and strict visual/data authority boundaries).
-4. **All local and proposed skills must adhere to structured Codex skill-discovery schema structures**, resolving immediate metadata deficiencies currently found across 48 local core skill files.
+4. **Future custom skills must include structured Codex discovery metadata**, while existing source metadata and the separately installed Desktop cache must be verified independently before any discovery claim.
 
 ---
 
@@ -47,21 +47,16 @@ Programmatic parsing of the Vibe registry (`catalog/external-skills.json`) yield
 ---
 
 ## 4. Current Codex Skill-Discovery Metadata Audit
-To enable proper discoverability by Codex Desktop, each skill must define a structured configuration block at `skills/<skill-id>/agents/openai.yaml`.
+Source-level discovery metadata belongs at `skills/<skill-id>/agents/openai.yaml`. Its presence proves repository metadata only; Codex Desktop discoverability additionally requires a fresh installed-cache inspection.
 
 ### Local Metadata Discovery Findings
-A programmatic scan of all 51 core skills reveals:
-- **Core Skills with Incomplete/Needs-Review YAML**: **48**
-- **Core Skills with Complete/Valid YAML**: **3** (Specifically: `matt-handoff`, `matt-wayfinder`, `security-lab-hack-agent-systems`).
-- **Core Skills Missing YAML**: **0** (All 51 skills have an `agents/openai.yaml` file, but 47 are missing the explicit `policy.allow_implicit_invocation` field, and 1 (`addy-shipping-and-launch`) has a truncated description field ending in "pre-la").
+A programmatic source scan found `agents/openai.yaml` in all 51 core skill folders. This is **source metadata evidence**, not proof that a packaged or Desktop-installed copy exposes every skill. `policy.allow_implicit_invocation: false` is the recommended explicit-only policy for proposed specialist/custom skills; its absence from an existing core skill is not, by itself, a universal metadata defect.
 
 ### Audit Results for Representative Core Skills
-- `using-superpowers`: **PRESENT_NEEDS_REVIEW** (Missing `policy.allow_implicit_invocation` constraint block). Codex Exposure: `CORE_IMPLICIT_ENTRY`.
-- `kernel-using-full-harness`: **PRESENT_NEEDS_REVIEW** (Missing `policy.allow_implicit_invocation` constraint block). Codex Exposure: `CORE_IMPLICIT_ENTRY`.
-- `kernel-capability-router`: **PRESENT_NEEDS_REVIEW** (Missing `policy.allow_implicit_invocation` constraint block). Codex Exposure: `CORE_IMPLICIT_ENTRY`.
-- `test-driven-development`: **PRESENT_NEEDS_REVIEW** (Missing implicit invocation blocks; must be `CORE_EXPLICIT_SPECIALIST`).
-- `addy-shipping-and-launch`: **PRESENT_NEEDS_REVIEW** (Truncated short description field).
-- `matt-handoff`: **PRESENT_VALID** (Perfect display name, complete short description, and explicit policy). Codex Exposure: `CORE_EXPLICIT_SPECIALIST`.
+- `using-superpowers`, `kernel-using-full-harness`, and `kernel-capability-router`: source metadata present; intended exposure is `CORE_IMPLICIT_ENTRY`; installed-cache discovery remains separately unverified.
+- `test-driven-development` and other specialists: source metadata present; recommended future policy is `CORE_EXPLICIT_SPECIALIST`.
+- `addy-shipping-and-launch`: source metadata present; its short description should be reviewed for completeness when preparing a future package revision.
+- `matt-handoff`: source metadata present; intended exposure is `CORE_EXPLICIT_SPECIALIST`.
 
 ---
 
@@ -402,6 +397,7 @@ VIBE_QUARANTINED_COUNT=21
 VIBE_ALIAS_COUNT=7
 CORE_SKILLS_WITH_OPENAI_YAML=51
 CORE_SKILLS_MISSING_OPENAI_YAML=0
+INSTALLED_CACHE_SKILL_DISCOVERY=UNVERIFIED
 PROPOSED_CUSTOM_NEXI_SKILLS=7
 PROPOSED_CUSTOM_SKILLS_REQUIRING_OPENAI_YAML=7
 NEXI_STACK_COVERAGE_COMPLETE=NO
