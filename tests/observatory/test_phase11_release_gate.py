@@ -31,8 +31,19 @@ def synthetic_runs(expected_sha: str) -> list[dict[str, object]]:
     ]
 
 
-def response(runs: list[dict[str, object]] | None = None) -> io.BytesIO:
-    return io.BytesIO(json.dumps({"workflow_runs": runs or []}).encode("utf-8"))
+class FakeResponse(io.BytesIO):
+    def __init__(self, payload: dict[str, object], headers: dict[str, str] | None = None):
+        super().__init__(json.dumps(payload).encode("utf-8"))
+        self.headers = headers or {}
+
+
+def response(
+    runs: list[dict[str, object]] | None = None,
+    *,
+    link: str | None = None,
+) -> FakeResponse:
+    headers = {} if link is None else {"Link": link}
+    return FakeResponse({"workflow_runs": runs or []}, headers)
 
 
 def http_error(code: int, retry_after: str | None = None) -> urllib.error.HTTPError:
@@ -105,6 +116,41 @@ def test_transport_failure_recovers() -> None:
     assert sleeps == [0.5]
 
 
+
+def test_pagination_collects_all_pages() -> None:
+    opener, calls = sequenced_opener([
+        response(
+            [{"id": 1}],
+            link='<https://api.github.test/actions/runs?page=2>; rel="next", '
+            '<https://api.github.test/actions/runs?page=2>; rel="last"',
+        ),
+        response([{"id": 2}]),
+    ])
+    runs = request_runs(
+        "owner/repo", "a" * 40, "pull_request", "token",
+        max_attempts=2, max_pages=3, opener=opener,
+    )
+    assert runs == [{"id": 1}, {"id": 2}]
+    assert len(calls) == 2
+
+
+def test_pagination_loop_fails_closed() -> None:
+    loop_url = (
+        "https://api.github.com/repos/owner/repo/actions/runs?"
+        "head_sha=" + "a" * 40 + "&event=pull_request&per_page=100&page=1"
+    )
+    link = f'<{loop_url}>; rel="next"'
+    opener, _calls = sequenced_opener([response([{"id": 1}], link=link)])
+    try:
+        request_runs(
+            "owner/repo", "a" * 40, "pull_request", "token",
+            max_attempts=2, max_pages=3, opener=opener,
+        )
+    except RuntimeError as exc:
+        assert "pagination loop" in str(exc)
+    else:
+        raise AssertionError("pagination loop did not fail")
+
 def main() -> int:
     expected_sha = "a" * 40
     happy = verify(ROOT, synthetic_runs(expected_sha), expected_sha)
@@ -134,8 +180,10 @@ def main() -> int:
     test_retry_after_503_recovers()
     test_repeated_503_fails_bounded()
     test_transport_failure_recovers()
+    test_pagination_collects_all_pages()
+    test_pagination_loop_fails_closed()
 
-    print("phase11 release gate tests: 7/7 passed")
+    print("phase11 release gate tests: 9/9 passed")
     return 0
 
 
