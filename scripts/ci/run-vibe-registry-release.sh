@@ -112,7 +112,10 @@ python3 tests/observatory/test_wandr_evidence_adapter.py
 python3 scripts/run_wandr_evidence_qualification.py --output-dir "$ARTIFACT_ROOT/wandr"
 bash tests/observatory/run-tests.sh
 
-agnix --target codex --format json . > "$ARTIFACT_ROOT/agnix.json"
+agnix_status=0
+agnix --target codex --format json . > "$ARTIFACT_ROOT/agnix.json" || agnix_status=$?
+python3 scripts/verify_agnix_codex_policy.py "$ARTIFACT_ROOT/agnix.json"
+echo "AGNIX_EXIT_STATUS=$agnix_status"
 python3 scripts/security_scan.py --json > "$ARTIFACT_ROOT/security-scan.json"
 
 graphify update . --no-cluster

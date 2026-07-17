@@ -37,4 +37,5 @@ The “plugins” page contains an index plus a marketplace inventory update. Ch
 - Recompiled and independently validated the full route with `addy-source-driven-development`.
 - Fixed cross-process route nondeterminism caused by set iteration and added a multi-`PYTHONHASHSEED` regression test.
 - Official plugin-creator validation is required after the frontmatter migration.
+- Agnix `CC-SK-006` still demands the unsupported `disable-model-invocation` field. The release gate records that diagnostic as a compatibility exception only when the affected skill has the official `agents/openai.yaml` policy set to `allow_implicit_invocation: false`; every other Agnix error remains blocking.
 - Package validation must prove hook omission, local marketplace resolution, explicit-invocation policy preservation, deterministic archives, and disposable extraction behavior.

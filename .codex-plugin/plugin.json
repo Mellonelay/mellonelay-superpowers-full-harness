@@ -44,9 +44,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Begin with using-superpowers, then invoke kernel-using-full-harness and kernel-capability-router before selecting specialist skills.",
-      "Evaluate all installed skill metadata, compile the minimum sufficient dependency-closed route from catalog/skill-graph.json, and validate full-mode route artifacts before consequential action.",
-      "Preserve my exact objective, constraints, scope, and depth; require Graphify and coverage evidence where applicable; never claim completion without fresh proof."
+      "Start with using-superpowers, then run kernel-using-full-harness and kernel-capability-router before specialist skills.",
+      "Compile the minimum dependency-closed route from catalog/skill-graph.json; validate full-mode artifacts before action.",
+      "Preserve objective, constraints, scope, and depth; require applicable Graphify and coverage proof before completion."
     ],
     "websiteURL": "https://github.com/Mellonelay/mellonelay-superpowers-full-harness",
     "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
