@@ -3,6 +3,7 @@ name: Phase 11 Vibe Registry
 on:
   pull_request:
     paths:
+      - catalog/phase11-release-gate.json
       - catalog/external-*.json
       - external-skills/vibe/**
       - runtime/integrations/**

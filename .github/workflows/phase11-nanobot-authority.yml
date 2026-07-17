@@ -3,6 +3,7 @@ name: Phase 11 Nanobot Authority
 on:
   pull_request:
     paths:
+      - catalog/phase11-release-gate.json
       - integrations/nanobot/**
       - runtime/integrations/**
       - runtime/observatory/approval_gate.py

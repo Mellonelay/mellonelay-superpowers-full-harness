@@ -3,6 +3,7 @@ name: Phase 11 Serf Policy
 on:
   pull_request:
     paths:
+      - catalog/phase11-release-gate.json
       - integrations/serf/**
       - runtime/integrations/**
       - schemas/serf-sandbox-policy.schema.json

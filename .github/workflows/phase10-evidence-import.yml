@@ -3,6 +3,7 @@ name: Phase 10 Evidence Import
 on:
   pull_request:
     paths:
+      - catalog/phase11-release-gate.json
       - evidence/phase10/**
       - scripts/verify_phase10_evidence.py
       - .github/workflows/phase10-evidence-import.yml

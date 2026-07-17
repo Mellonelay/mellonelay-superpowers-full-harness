@@ -4,12 +4,17 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
+
+RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
 
 
 def load_required(path: Path) -> list[str]:
@@ -20,10 +25,37 @@ def load_required(path: Path) -> list[str]:
     return [str(name) for name in names]
 
 
-def request_runs(repository: str, sha: str, event: str, token: str) -> list[dict[str, Any]]:
-    query = urllib.parse.urlencode(
-        {"head_sha": sha, "event": event, "per_page": 100}
-    )
+def retry_after_seconds(value: str | None, now: Callable[[], datetime]) -> float | None:
+    if not value:
+        return None
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        try:
+            target = parsedate_to_datetime(value)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if target.tzinfo is None:
+            target = target.replace(tzinfo=timezone.utc)
+        return max(0.0, (target - now()).total_seconds())
+
+
+def request_runs(
+    repository: str,
+    sha: str,
+    event: str,
+    token: str,
+    *,
+    max_attempts: int = 5,
+    base_delay: float = 1.0,
+    max_delay: float = 30.0,
+    opener: Callable[..., Any] | None = None,
+    sleeper: Callable[[float], None] = time.sleep,
+    now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+) -> list[dict[str, Any]]:
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be positive")
+    query = urllib.parse.urlencode({"head_sha": sha, "event": event, "per_page": 100})
     url = f"https://api.github.com/repos/{repository}/actions/runs?{query}"
     request = urllib.request.Request(
         url,
@@ -34,16 +66,48 @@ def request_runs(repository: str, sha: str, event: str, token: str) -> list[dict
             "User-Agent": "phase11-release-gate",
         },
     )
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = json.load(response)
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"GitHub Actions query failed with HTTP {exc.code}: {body}") from exc
-    runs = payload.get("workflow_runs", [])
-    if not isinstance(runs, list):
-        raise RuntimeError("GitHub Actions response did not contain workflow_runs")
-    return runs
+    open_url = opener or urllib.request.urlopen
+
+    for attempt in range(1, max_attempts + 1):
+        try:
+            with open_url(request, timeout=30) as response:
+                payload = json.load(response)
+            runs = payload.get("workflow_runs", [])
+            if not isinstance(runs, list):
+                raise RuntimeError("GitHub Actions response did not contain workflow_runs")
+            return runs
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt == max_attempts:
+                raise RuntimeError(
+                    f"GitHub Actions query failed with HTTP {exc.code} after {attempt} attempt(s): {body}"
+                ) from exc
+            header = exc.headers.get("Retry-After") if exc.headers else None
+            delay = retry_after_seconds(header, now)
+            if delay is None:
+                delay = min(max_delay, base_delay * (2 ** (attempt - 1)))
+            else:
+                delay = min(max_delay, delay)
+            print(
+                f"retryable GitHub Actions HTTP {exc.code}; attempt {attempt}/{max_attempts}; sleeping {delay:.3f}s",
+                file=sys.stderr,
+                flush=True,
+            )
+            sleeper(delay)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            if attempt == max_attempts:
+                raise RuntimeError(
+                    f"GitHub Actions query failed after {attempt} attempt(s): {exc}"
+                ) from exc
+            delay = min(max_delay, base_delay * (2 ** (attempt - 1)))
+            print(
+                f"retryable GitHub Actions transport failure; attempt {attempt}/{max_attempts}; sleeping {delay:.3f}s: {exc}",
+                file=sys.stderr,
+                flush=True,
+            )
+            sleeper(delay)
+
+    raise AssertionError("unreachable retry loop")
 
 
 def normalize(run: dict[str, Any]) -> dict[str, Any]:
@@ -81,6 +145,7 @@ def main() -> int:
     parser.add_argument("--event", default="pull_request")
     parser.add_argument("--timeout-seconds", type=int, default=2400)
     parser.add_argument("--poll-seconds", type=int, default=15)
+    parser.add_argument("--request-attempts", type=int, default=5)
     args = parser.parse_args()
 
     token = os.environ.get("GITHUB_TOKEN", "")
@@ -91,18 +156,22 @@ def main() -> int:
     last_snapshot: list[dict[str, Any]] = []
 
     while True:
-        runs = request_runs(args.repository, args.sha, args.event, token)
+        runs = request_runs(
+            args.repository,
+            args.sha,
+            args.event,
+            token,
+            max_attempts=args.request_attempts,
+        )
         selected = latest_by_name(runs, required)
         last_snapshot = [normalize(selected[name]) for name in required if name in selected]
         missing = [name for name in required if name not in selected]
         pending = [
-            name
-            for name in required
+            name for name in required
             if name in selected and selected[name].get("status") != "completed"
         ]
         failed = [
-            name
-            for name in required
+            name for name in required
             if name in selected
             and selected[name].get("status") == "completed"
             and selected[name].get("conclusion") != "success"
@@ -122,24 +191,15 @@ def main() -> int:
         )
         if failed:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(
-                json.dumps(last_snapshot, indent=2, sort_keys=True) + "\n",
-                encoding="utf-8",
-            )
+            args.output.write_text(json.dumps(last_snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
             return 1
         if not missing and not pending:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(
-                json.dumps(last_snapshot, indent=2, sort_keys=True) + "\n",
-                encoding="utf-8",
-            )
+            args.output.write_text(json.dumps(last_snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
             return 0
         if time.monotonic() >= deadline:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(
-                json.dumps(last_snapshot, indent=2, sort_keys=True) + "\n",
-                encoding="utf-8",
-            )
+            args.output.write_text(json.dumps(last_snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8")
             return 2
         time.sleep(args.poll_seconds)
 

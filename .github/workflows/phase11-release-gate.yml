@@ -74,8 +74,8 @@ jobs:
               raise SystemExit(json.dumps(check, sort_keys=True))
           metrics = {item["id"]: item.get("value") for item in payload.get("metrics", [])}
           expected = {
-              "phase11-release-required-workflows": 9,
-              "phase11-release-successful-workflows": 9,
+              "phase11-release-required-workflows": 10,
+              "phase11-release-successful-workflows": 10,
               "phase11-release-core-skills": 51,
               "phase11-release-errors": 0,
           }
