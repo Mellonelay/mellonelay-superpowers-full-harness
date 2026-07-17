@@ -37,5 +37,19 @@
     "quorum_completion_required": true,
     "external_skill_promotion_allowed": false,
     "production_deployment_allowed": false
+  },
+  "collector": {
+    "per_page": 100,
+    "max_pages": 20,
+    "retryable_http_codes": [
+      429,
+      500,
+      502,
+      503,
+      504
+    ],
+    "retry_after_required": true,
+    "transport_retry_required": true,
+    "fail_closed": true
   }
 }

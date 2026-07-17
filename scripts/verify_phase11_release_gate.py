@@ -127,6 +127,18 @@ def verify(root: Path, runs: list[dict[str, Any]], expected_sha: str) -> dict[st
     }:
         errors.append("release authority policy drifted")
 
+    collector = policy.get("collector", {})
+    expected_collector = {
+        "per_page": 100,
+        "max_pages": 20,
+        "retryable_http_codes": [429, 500, 502, 503, 504],
+        "retry_after_required": True,
+        "transport_retry_required": True,
+        "fail_closed": True,
+    }
+    if collector != expected_collector:
+        errors.append("release workflow collector policy drifted")
+
     required_checks = policy.get("required_check_ids", [])
     expected_checks = {
         "observatory-schema-verifier-connectivity",

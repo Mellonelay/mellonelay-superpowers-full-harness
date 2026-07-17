@@ -50,6 +50,8 @@ jobs:
           --output artifacts/phase11/release-gate/workflow-runs.json
           --timeout-seconds 2400
           --poll-seconds 15
+          --request-attempts 5
+          --max-pages 20
       - name: Verify combined release evidence
         run: >-
           python3 scripts/verify_phase11_release_gate.py
