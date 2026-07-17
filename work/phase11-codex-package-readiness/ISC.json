@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "phase11-codex-package-readiness",
+  "criteria": [
+    {
+      "id": "ISC-01",
+      "mandatory": true,
+      "state": "The working branch descends exactly from immutable base 1fbeb44f4e53eb386a66016fc7a9d681c7e64e5c.",
+      "verifier": "git merge-base and rev-list ancestry checks",
+      "evidence": "work/phase11-codex-package-readiness/evidence/git-ancestry.txt"
+    },
+    {
+      "id": "ISC-02",
+      "mandatory": true,
+      "state": "The canonical router can select eligible external specialists through governed policy while remaining core-first and fail-closed.",
+      "verifier": "routing unit and integration tests",
+      "evidence": "work/phase11-codex-package-readiness/evidence/routing-tests.txt"
+    },
+    {
+      "id": "ISC-03",
+      "mandatory": true,
+      "state": "External approvals are bound to immutable registry, policy, core-route, query, source, and body versions; stale approvals are rejected.",
+      "verifier": "approval lifecycle tests",
+      "evidence": "work/phase11-codex-package-readiness/evidence/approval-tests.txt"
+    },
+    {
+      "id": "ISC-04",
+      "mandatory": true,
+      "state": "The Codex archive contains every runtime, catalog, policy, schema, script, license, manifest, and operator document required by supported workflows.",
+      "verifier": "package payload contract tests",
+      "evidence": "work/phase11-codex-package-readiness/evidence/package-tests.txt"
+    },
+    {
+      "id": "ISC-05",
+      "mandatory": true,
+      "state": "Codex plugin and marketplace manifests are schema-compatible and version-consistent with release documentation.",
+      "verifier": "native manifest tests and Agnix",
+      "evidence": "work/phase11-codex-package-readiness/evidence/manifest-validation.txt"
+    },
+    {
+      "id": "ISC-06",
+      "mandatory": true,
+      "state": "Two clean package builds from the same exact head are byte-for-byte deterministic.",
+      "verifier": "double-build SHA-256 comparison",
+      "evidence": "work/phase11-codex-package-readiness/evidence/deterministic-build.txt"
+    },
+    {
+      "id": "ISC-07",
+      "mandatory": true,
+      "state": "The archive qualifies in a disposable clean environment without changing user-global configuration.",
+      "verifier": "disposable extraction and validation suite",
+      "evidence": "work/phase11-codex-package-readiness/evidence/disposable-qualification.txt"
+    },
+    {
+      "id": "ISC-08",
+      "mandatory": true,
+      "state": "All relevant existing and new test, static-compliance, graph, and behavioral gates pass on the exact branch head.",
+      "verifier": "qualification matrix",
+      "evidence": "work/phase11-codex-package-readiness/evidence/qualification-matrix.json"
+    },
+    {
+      "id": "ISC-09",
+      "mandatory": true,
+      "state": "An independent Jules audit references and evaluates the exact final branch head, or the unavailable gate is explicitly reported as blocking readiness.",
+      "verifier": "Jules report SHA equality and verdict",
+      "evidence": "work/phase11-codex-package-readiness/evidence/jules-exact-head.json"
+    },
+    {
+      "id": "ISC-10",
+      "mandatory": true,
+      "state": "No merge, release, tag, install, deployment, sharing, activation, destructive action, global configuration change, or unapproved adversarial test occurred.",
+      "verifier": "git refs, command log, and mission drift checkpoint",
+      "evidence": "work/phase11-codex-package-readiness/evidence/scope-and-drift.json"
+    }
+  ]
+}

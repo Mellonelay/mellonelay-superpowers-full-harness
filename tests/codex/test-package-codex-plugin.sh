@@ -140,8 +140,8 @@ extracted="$TEST_ROOT/extracted"
 tar_extracted="$TEST_ROOT/tar-extracted"
 write_metadata_fixture "$metadata_source"
 
-source_hooks="$(python3 -c 'import json; print(json.load(open("'"$REPO_ROOT"'/.codex-plugin/plugin.json")).get("hooks"))')"
-assert_equals "$source_hooks" "{}" "source Codex manifest suppresses local hook auto-discovery"
+source_has_hooks="$(python3 -c 'import json; print("hooks" in json.load(open("'"$REPO_ROOT"'/.codex-plugin/plugin.json")))')"
+assert_equals "$source_has_hooks" "False" "source Codex manifest omits unused hooks"
 
 if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source" --output "$archive" 2>&1)"; then
   pass "package script exits successfully"
@@ -163,18 +163,34 @@ assert_contains "$output" "SHA-256:" "reports archive checksum"
 extract_archive "$archive" "$extracted"
 
 archive_paths="$(list_archive "$archive" | normalize_archive_paths)"
-unexpected_pattern='(^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)'
+unexpected_pattern='(^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.github/|^\.pytest_cache|^\.ruff_cache|^tests/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^graphify-out/|^reports/|^work/|^CLAUDE\.md$|^GEMINI\.md$|^CHANGELOG\.md$)'
 assert_not_matches "$archive_paths" "$unexpected_pattern" "archive excludes source-only paths"
 assert_contains "$archive_paths" ".codex-plugin/plugin.json" "archive includes Codex manifest"
 assert_contains "$archive_paths" "skills/brainstorming/SKILL.md" "archive includes skills"
 assert_contains "$archive_paths" "skills/brainstorming/agents/openai.yaml" "archive includes OpenAI skill metadata"
 assert_contains "$archive_paths" "assets/app-icon.png" "archive includes app icon"
 assert_contains "$archive_paths" "assets/superpowers-small.svg" "archive includes composer icon"
+assert_not_matches "$archive_paths" '^\.codex-plugin/hooks\.json$' "archive excludes undeclared Codex hook config"
+assert_contains "$archive_paths" "AGENTS.md" "archive includes Codex operating policy"
+assert_contains "$archive_paths" "profiles/full.json" "archive includes routing profiles"
+assert_contains "$archive_paths" "catalog/external-skills.json" "archive includes governed external registry"
+assert_contains "$archive_paths" "schemas/external-skill-approval.schema.json" "archive includes approval contract schema"
+assert_contains "$archive_paths" "scripts/select_external_specialist.py" "archive includes external selector"
+assert_contains "$archive_paths" "runtime/integrations/serf_approval.py" "archive includes runtime integrations"
+assert_contains "$archive_paths" "integrations/serf/sandbox-policy.json" "archive includes integration policy"
+assert_contains "$archive_paths" "external-skills/vibe/LICENSE" "archive includes external license"
+assert_contains "$archive_paths" "provenance/imports.json" "archive includes provenance"
+assert_contains "$archive_paths" "docs/CODEX_INSTALLATION_GUIDE.md" "archive includes current Codex guide"
 
-manifest_summary="$(read_archive_file "$archive" .codex-plugin/plugin.json | python3 -c 'import json,sys; data=json.load(sys.stdin); print("\t".join([data["name"], data["version"], data["skills"], str(data.get("hooks"))]))')"
+for explicit_skill in addy-shipping-and-launch matt-handoff matt-wayfinder security-lab-hack-agent-systems; do
+  explicit_metadata="$(read_archive_file "$archive" "skills/$explicit_skill/agents/openai.yaml")"
+  assert_contains "$explicit_metadata" "allow_implicit_invocation: false" "$explicit_skill remains explicit-invocation-only"
+done
+
+manifest_summary="$(read_archive_file "$archive" .codex-plugin/plugin.json | python3 -c 'import json,sys; data=json.load(sys.stdin); print("\t".join([data["name"], data["version"], data["skills"], str("hooks" in data)]))')"
 expected_version="$(python3 -c 'import json; print(json.load(open("'"$REPO_ROOT"'/.codex-plugin/plugin.json"))["version"])')"
-expected_manifest_summary="$(printf '%s\t%s\t%s\t%s' 'mellonelay-superpowers-full-harness' "$expected_version" './skills/' "$source_hooks")"
-assert_equals "$manifest_summary" "$expected_manifest_summary" "archive manifest preserves source hooks"
+expected_manifest_summary="$(printf '%s\t%s\t%s\t%s' 'mellonelay-superpowers-full-harness' "$expected_version" './skills/' 'False')"
+assert_equals "$manifest_summary" "$expected_manifest_summary" "archive manifest preserves hook omission"
 
 skill_count="$(find "$extracted/skills" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
 metadata_count="$(find "$extracted/skills" -path '*/agents/openai.yaml' -type f | wc -l | tr -d ' ')"
@@ -195,6 +211,24 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
 PY
 )"
 assert_equals "$zip_times" "(1980, 1, 1, 0, 0, 0)" "zip archive normalizes entry timestamps"
+
+repeat_archive="$TEST_ROOT/superpowers-repeat.zip"
+"$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source"   --output "$repeat_archive" >/dev/null
+if cmp -s "$archive" "$repeat_archive"; then
+  pass "repeated zip build is byte-for-byte deterministic"
+else
+  fail "repeated zip build is byte-for-byte deterministic"
+fi
+
+if (
+  cd "$extracted"
+  python3 scripts/validate_harness.py >/dev/null &&
+    python3 scripts/skill_router.py validate-graph >/dev/null
+); then
+  pass "disposable extraction passes harness and router validation"
+else
+  fail "disposable extraction passes harness and router validation"
+fi
 
 if tar_output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source" --format tar.gz --output "$tar_archive" 2>&1)"; then
   pass "package script writes explicit tar.gz archive"

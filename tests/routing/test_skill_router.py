@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -117,6 +119,46 @@ class SkillRouterTests(unittest.TestCase):
         self.assertIn("security-lab-hack-agent-systems", route["ordered_skills"])
         self.assertIn("addy-security-and-hardening", route["ordered_skills"])
         self.assertIn("quorum-quorum-review", route["ordered_skills"])
+
+    def test_route_is_stable_across_python_hash_seeds(self) -> None:
+        command = [
+            sys.executable,
+            str(ROOT / "scripts" / "skill_router.py"),
+            "compile",
+            "--mode", "full",
+            "--profile", "full",
+            "--stage", "implementation",
+            "--candidate", "agent-behavior-observatory",
+            "--candidate", "drift-detection",
+            "--candidate", "addy-source-driven-development",
+        ]
+        outputs = []
+        for seed in ("1", "2", "99"):
+            environment = os.environ.copy()
+            environment["PYTHONHASHSEED"] = seed
+            outputs.append(subprocess.check_output(command, text=True, env=environment))
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertEqual(outputs[0], outputs[2])
+
+    def test_route_is_stable_across_python_hash_seeds(self) -> None:
+        command = [
+            sys.executable,
+            str(ROOT / "scripts" / "skill_router.py"),
+            "compile",
+            "--mode", "full",
+            "--profile", "full",
+            "--stage", "implementation",
+            "--candidate", "agent-behavior-observatory",
+            "--candidate", "drift-detection",
+            "--candidate", "addy-source-driven-development",
+        ]
+        outputs = []
+        for seed in ("1", "2", "99"):
+            environment = os.environ.copy()
+            environment["PYTHONHASHSEED"] = seed
+            outputs.append(subprocess.check_output(command, text=True, env=environment))
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertEqual(outputs[0], outputs[2])
 
     def test_route_digest_detects_tampering(self) -> None:
         route = compile_route(

@@ -60,7 +60,29 @@ python3 scripts/skill_router.py compile \
 python3 scripts/skill_router.py validate-route work/example/SKILL_ROUTE.json
 ```
 
-Lexical suggestions are advisory; candidate semantics still come from evaluating the full catalog. Dependency expansion, manual approval, profile enforcement, ordering, and stale-route detection are deterministic.
+Lexical suggestions only assist discovery. Candidate semantics still come from
+the complete catalog, while dependency expansion, manual authorization, profile
+enforcement, ordering, and stale-route detection remain deterministic.
+
+## Governed external specialists
+
+The 257-record Vibe registry is governance data, not an extension of the 51-skill
+core. External discovery and selection run through the canonical router only
+after a persisted core route validates:
+
+```bash
+python3 scripts/skill_router.py external \
+  --core-route work/example/SKILL_ROUTE.json \
+  --registry catalog/external-skills.json \
+  --policy catalog/external-skill-policy.json \
+  --query "specialist capability" \
+  --output work/example/EXTERNAL_ROUTE.json
+```
+
+Eligible selection requires a local approval contract bound to the exact core
+route, registry, policy, query, selected record, source commit, and body hash.
+Stale, revoked, expired, manual-review, or quarantined paths fail closed. External
+selection never grants execution or completion authority.
 
 ## Proof classes
 
@@ -98,7 +120,7 @@ Start here:
 - [Authority model](docs/architecture/AUTHORITY.md)
 - [Deterministic routing](docs/architecture/DETERMINISTIC_SKILL_ROUTING.md)
 - [Evidence and verification provenance](docs/provenance/OBSERVATORY_VNEXT_EVIDENCE_INDEX.md)
-- [Phase 9 installation and activation guide](docs/PHASE9_INSTALLATION_GUIDE.md)
+- [Current Codex package and approval-gate guide](docs/CODEX_INSTALLATION_GUIDE.md)
 - [Phase 9 qualification evidence](docs/provenance/PHASE9_QUALIFICATION.md)
 
 ## Quick validation
@@ -194,7 +216,7 @@ graphify-out/             generated structural graph artifacts
 
 ## Packaging
 
-The Codex package includes skills, catalogs, routing/runtime scripts, runtime modules, schemas, and the installation guide. Packaging does not activate or deploy the runtime.
+The Codex candidate includes the 51 skills, governed external registry, catalogs, profiles, runtime and integration policies, schemas, provenance/licenses, root validation/routing scripts, and current operator documentation. Packaging does not upload, install, activate, release, or deploy the runtime.
 
 ```bash
 scripts/package-codex-plugin.sh \
@@ -206,13 +228,14 @@ scripts/package-codex-plugin.sh \
 ## Development status
 
 ```text
-Phases 0–6: evidence, graph mining, external validation, architecture decision, baseline evaluation complete
-Phase 7: deterministic runtime implementation and verification complete
-Phase 8: clean integration, CI, provenance, and observe-only host adapter complete
-Phase 9: isolated bounded pre-write enforcement and five-scenario qualification complete
-Deterministic 51-skill routing hardening: implemented on an isolated review branch
+Phases 0–9: evidence, architecture, durable runtime, integration, and bounded enforcement complete
+Phase 10: VM evidence import and frozen-plan reconciliation complete
+Phase 11: GitHub-native governance, external registry, and authority integrations complete at the integration base
+Codex package readiness: 0.3.0-rc.1 candidate under exact-head qualification
+Core skills: 51
+Governed external records: 257; not installed as core skills
 Global Codex/VM enforcement activation: not enabled
-New release/tag: not performed
+Upload/install/release/tag/deployment: not performed
 ```
 
 ## License

@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.select_external_specialist import route
+from scripts.select_external_specialist import approval_binding, route
+from scripts.skill_router import compile_route
 
 PILOT_SKILLS = ("think-harder", "context-fundamentals", "vibe-what-do-i-want")
 
@@ -26,11 +27,17 @@ def write_json(path: Path, value: Any) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--registry", type=Path, required=True)
+    parser.add_argument("--policy", type=Path, required=True)
     parser.add_argument("--vibe-root", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
     registry = json.loads(args.registry.read_text(encoding="utf-8"))
+    policy = json.loads(args.policy.read_text(encoding="utf-8"))
+    core_route = compile_route(
+        candidates=[], mode="full", profile="engineering", stage="implementation"
+    )
+    core_digest = core_route["route_sha256"]
     by_skill = {record["skill_id"]: record for record in registry["records"]}
     cases: list[dict[str, Any]] = []
     with tempfile.TemporaryDirectory(prefix="vibe-pilot-") as temporary:
@@ -49,11 +56,25 @@ def main() -> int:
             )):
                 raise RuntimeError(f"{skill_id}: authority bypass enabled")
             body = temp_root / f"{skill_id}.md"
+            approval = {
+                "schema_version": 1,
+                "approval_id": f"pilot-approval-{skill_id}",
+                "state": "approved",
+                "binding": approval_binding(
+                    registry=registry,
+                    policy=policy,
+                    core_route_sha256=core_digest,
+                    query=record["name"],
+                    record=record,
+                ),
+            }
             decision = route(
                 registry=registry,
+                policy=policy,
+                core_route_sha256=core_digest,
                 query=record["name"],
                 select_id=record["id"],
-                approval_id=f"pilot-approval-{skill_id}",
+                approval=approval,
                 vibe_root=args.vibe_root,
                 body_output=body,
                 max_results=5,

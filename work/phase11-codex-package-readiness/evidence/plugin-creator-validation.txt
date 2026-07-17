@@ -1,0 +1,1 @@
+Plugin validation passed: /root/mellonelay-ai-harness-research/worktrees/codex-package-readiness

@@ -1,3 +1,6 @@
+policy:
+  allow_implicit_invocation: false
+
 interface:
   display_name: "Security Lab Hack Agent Systems"
   short_description: "Manual defensive red-team workflow for authorized agent systems covering prompt injection, retrieval"

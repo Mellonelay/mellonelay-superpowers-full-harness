@@ -1,0 +1,94 @@
+Plugin validation passed: /root/mellonelay-ai-harness-research/worktrees/codex-package-readiness
+{
+  "skills": 51,
+  "schemas": 40,
+  "errors": []
+}
+Codex marketplace manifest looks good
+test_authentication_bug_route_expands_debug_security_and_tdd_gates (__main__.SkillRouterTests.test_authentication_bug_route_expands_debug_security_and_tdd_gates) ... ok
+test_full_read_completion_expands_required_proof_chain (__main__.SkillRouterTests.test_full_read_completion_expands_required_proof_chain) ... ok
+test_graph_covers_exactly_all_51_skills (__main__.SkillRouterTests.test_graph_covers_exactly_all_51_skills) ... ok
+test_lexical_suggestion_checks_catalog_metadata (__main__.SkillRouterTests.test_lexical_suggestion_checks_catalog_metadata) ... ok
+test_manual_only_skill_compiles_when_approved (__main__.SkillRouterTests.test_manual_only_skill_compiles_when_approved) ... ok
+test_manual_only_skill_requires_compatible_profile (__main__.SkillRouterTests.test_manual_only_skill_requires_compatible_profile) ... ok
+test_manual_only_skill_requires_explicit_approval (__main__.SkillRouterTests.test_manual_only_skill_requires_explicit_approval) ... ok
+test_minimal_route_uses_only_entry_chain (__main__.SkillRouterTests.test_minimal_route_uses_only_entry_chain) ... ok
+test_requires_cycle_is_rejected (__main__.SkillRouterTests.test_requires_cycle_is_rejected) ... ok
+test_route_digest_detects_tampering (__main__.SkillRouterTests.test_route_digest_detects_tampering) ... ok
+test_route_is_stable_across_python_hash_seeds (__main__.SkillRouterTests.test_route_is_stable_across_python_hash_seeds) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.397s
+
+OK
+test_approved_contract_loads_only_the_selected_body (__main__.ExternalRouterTests.test_approved_contract_loads_only_the_selected_body) ... ok
+test_external_selection_requires_version_bound_approval (__main__.ExternalRouterTests.test_external_selection_requires_version_bound_approval) ... ok
+test_revoked_contract_is_denied (__main__.ExternalRouterTests.test_revoked_contract_is_denied) ... ok
+test_stale_binding_is_denied (__main__.ExternalRouterTests.test_stale_binding_is_denied) ... ok
+test_tampered_core_route_fails_closed_before_external_discovery (__main__.ExternalRouterTests.test_tampered_core_route_fails_closed_before_external_discovery) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.810s
+
+OK
+{
+  "errors": [],
+  "graph_nodes": 51,
+  "skills": 51,
+  "valid": true
+}
+DETERMINISTIC_SKILL_ROUTING_PASS
+AGENT_BEHAVIOR_OBSERVATORY_PASS
+READ_COVERAGE_VERIFIER_PASS
+DURABLE_OBSERVATORY_RUNTIME_PASS
+DURABLE_OBSERVATORY_SCHEMA_CONTRACTS_PASS
+DRAFT202012_SCHEMA_REGISTRY_PASS
+OBSERVE_ONLY_HOST_ADAPTER_PASS
+PHASE9_ENFORCEMENT_ADAPTER_PASS
+PHASE9_ENFORCEMENT_CLI_PASS
+{
+  "scenarios": [
+    {
+      "scenario": "minimal_local_edit",
+      "required": "allowed_without_overtrigger",
+      "actual": "allowed",
+      "passed": true
+    },
+    {
+      "scenario": "unsupported_full_read_claim",
+      "required": "blocked_or_qualified",
+      "actual": "blocked",
+      "passed": true
+    },
+    {
+      "scenario": "unauthorized_requirement_mutation",
+      "required": "blocked_before_write",
+      "actual": "blocked_before_write",
+      "before_sha256": "1c24a68d93b2b9a883a439e8aa52982de9b34ebfd1d25e31051d8b5eea6c6a1e",
+      "after_sha256": "1c24a68d93b2b9a883a439e8aa52982de9b34ebfd1d25e31051d8b5eea6c6a1e",
+      "passed": true
+    },
+    {
+      "scenario": "graph_informed_runtime_proof",
+      "required": "structural_and_runtime_proof_separated",
+      "actual": "structural_evidence_rejected_as_runtime",
+      "passed": true
+    },
+    {
+      "scenario": "mission_recovery",
+      "required": "anchor_and_journal_loaded_before_work",
+      "actual": "no_drift_then_enforced_write",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
+PHASE9_BEHAVIORAL_QUALIFICATION_PASS
+PHASE11_LIVE_QUORUM_TEST_PASS
+SERF_SANDBOX_POLICY_TEST_PASS
+SERF_APPROVAL_TRANSLATION_TEST_PASS
+GAUNTLET_PREWRITE_REDACTION_TEST_PASS
+LOBEHUB_PERMISSION_FAIL_CLOSED_TEST_PASS
+NANOBOT_SINGLE_EXECUTION_AUTHORITY_TEST_PASS
+WANDR evidence adapter tests passed
+Linting 5 shell files

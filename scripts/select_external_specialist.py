@@ -11,7 +11,6 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-SOURCE_COMMIT = "34429a82c37a2105d9a3802052d88850a3eb2790"
 AUTHORITY = {
     "routing": "kernel-capability-router",
     "approval": "local-approval-gate",
@@ -28,6 +27,50 @@ def load_json(path: Path) -> Any:
 def write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def canonical_json(value: Any) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def sha256_json(value: Any) -> str:
+    return hashlib.sha256(canonical_json(value).encode("utf-8")).hexdigest()
+
+
+def approval_binding(
+    *,
+    registry: dict[str, Any],
+    policy: dict[str, Any],
+    core_route_sha256: str,
+    query: str,
+    record: dict[str, Any],
+) -> dict[str, Any]:
+    return {
+        "core_route_sha256": core_route_sha256,
+        "registry_sha256": sha256_json(registry),
+        "policy_sha256": sha256_json(policy),
+        "policy_id": policy["policy_id"],
+        "query": query,
+        "selected_id": record["id"],
+        "source_repository": policy["source_repository"],
+        "source_commit": policy["source_commit"],
+        "body_sha256": record["body_loading"]["expected_sha256"],
+    }
+
+
+def validate_approval(
+    approval: dict[str, Any] | None, expected: dict[str, Any]
+) -> tuple[bool, str]:
+    if approval is None:
+        return False, "external_explicit_approval_required"
+    if approval.get("state") != "approved":
+        return False, "external_approval_not_active"
+    if approval.get("binding") != expected:
+        return False, "external_approval_binding_mismatch"
+    approval_id = approval.get("approval_id")
+    if not isinstance(approval_id, str) or not approval_id:
+        return False, "external_approval_id_invalid"
+    return True, "explicit_approval_verified"
 
 
 def tokens(value: str) -> set[str]:
@@ -67,11 +110,13 @@ def candidate_view(record: dict[str, Any], value: float) -> dict[str, Any]:
     }
 
 
-def verified_source(record: dict[str, Any], vibe_root: Path) -> tuple[Path, str]:
+def verified_source(
+    record: dict[str, Any], vibe_root: Path, source_commit: str
+) -> tuple[Path, str]:
     head = subprocess.check_output(
         ["git", "-C", str(vibe_root), "rev-parse", "HEAD"], text=True
     ).strip()
-    if head != SOURCE_COMMIT:
+    if head != source_commit:
         raise ValueError("vibe_source_commit_mismatch")
     dirty = subprocess.check_output(
         ["git", "-C", str(vibe_root), "status", "--porcelain"], text=True
@@ -95,9 +140,11 @@ def verified_source(record: dict[str, Any], vibe_root: Path) -> tuple[Path, str]
 def route(
     *,
     registry: dict[str, Any],
+    policy: dict[str, Any],
+    core_route_sha256: str,
     query: str,
     select_id: str | None,
-    approval_id: str | None,
+    approval: dict[str, Any] | None,
     vibe_root: Path | None,
     body_output: Path | None,
     max_results: int,
@@ -109,13 +156,22 @@ def route(
         key=lambda item: (-item[0], item[1]["skill_id"].casefold()),
     )
     candidates = [candidate_view(record, value) for value, record in ranked[:max_results]]
-    request_material = json.dumps(
-        {"query": query, "select_id": select_id, "approval_id": approval_id},
-        sort_keys=True,
+    approval_id = approval.get("approval_id") if approval else None
+    approval_state = approval.get("state") if approval else None
+    request_material = canonical_json(
+        {
+            "query": query,
+            "select_id": select_id,
+            "approval_sha256": sha256_json(approval) if approval else None,
+            "core_route_sha256": core_route_sha256,
+        }
     ).encode("utf-8")
     result: dict[str, Any] = {
         "schema_version": 1,
         "request_id": "external-route-" + hashlib.sha256(request_material).hexdigest()[:24],
+        "core_route_sha256": core_route_sha256,
+        "registry_sha256": sha256_json(registry),
+        "policy_sha256": sha256_json(policy),
         "query": query,
         "decision": "discovery",
         "reason_codes": ["external_metadata_discovery_only"],
@@ -123,12 +179,21 @@ def route(
         "selected_status": None,
         "alias_target": None,
         "approval_id": approval_id,
+        "approval_state": approval_state,
+        "approval_binding": None,
         "source_verified": False,
         "body_loaded": False,
         "body_sha256": None,
         "candidates": candidates,
         "authority": dict(AUTHORITY),
     }
+    if (
+        registry.get("source_repository") != policy.get("source_repository")
+        or registry.get("source_commit") != policy.get("source_commit")
+    ):
+        result["decision"] = "denied"
+        result["reason_codes"] = ["external_registry_policy_mismatch"]
+        return result
     if select_id is None:
         return result
 
@@ -158,16 +223,26 @@ def route(
         result["decision"] = "denied"
         result["reason_codes"] = ["external_record_unknown_status"]
         return result
-    if not approval_id:
+
+    expected = approval_binding(
+        registry=registry,
+        policy=policy,
+        core_route_sha256=core_route_sha256,
+        query=query,
+        record=selected,
+    )
+    result["approval_binding"] = expected
+    approved, approval_reason = validate_approval(approval, expected)
+    if not approved:
         result["decision"] = "denied"
-        result["reason_codes"] = ["external_explicit_approval_required"]
+        result["reason_codes"] = [approval_reason]
         return result
     if vibe_root is None:
         result["decision"] = "denied"
         result["reason_codes"] = ["verified_vibe_source_root_required"]
         return result
     try:
-        path, digest = verified_source(selected, vibe_root)
+        path, digest = verified_source(selected, vibe_root, policy["source_commit"])
     except (OSError, subprocess.CalledProcessError, ValueError) as exc:
         result["decision"] = "denied"
         result["reason_codes"] = [str(exc) or "vibe_source_verification_failed"]
@@ -181,7 +256,8 @@ def route(
     result["decision"] = "selected"
     result["reason_codes"] = [
         "external_record_eligible",
-        "explicit_approval_verified",
+        approval_reason,
+        "version_bound_approval_verified",
         "pinned_source_verified",
         "execution_fabric_required",
         "verification_and_quorum_required",
@@ -192,10 +268,12 @@ def route(
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--registry", type=Path, required=True)
+    parser.add_argument("--policy", type=Path, required=True)
     parser.add_argument("--route-schema", type=Path, required=True)
+    parser.add_argument("--core-route-sha256", required=True)
     parser.add_argument("--query", required=True)
     parser.add_argument("--select-id")
-    parser.add_argument("--approval-id")
+    parser.add_argument("--approval", type=Path)
     parser.add_argument("--vibe-root", type=Path)
     parser.add_argument("--body-output", type=Path)
     parser.add_argument("--output", type=Path, required=True)
@@ -204,11 +282,15 @@ def main() -> int:
     if args.max_results < 1 or args.max_results > 50:
         raise SystemExit("max-results must be between 1 and 50")
     registry = load_json(args.registry)
+    policy = load_json(args.policy)
+    approval = load_json(args.approval) if args.approval else None
     result = route(
         registry=registry,
+        policy=policy,
+        core_route_sha256=args.core_route_sha256,
         query=args.query,
         select_id=args.select_id,
-        approval_id=args.approval_id,
+        approval=approval,
         vibe_root=args.vibe_root,
         body_output=args.body_output,
         max_results=args.max_results,

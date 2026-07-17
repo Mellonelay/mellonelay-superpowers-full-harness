@@ -1,0 +1,81 @@
+Codex package archive tests
+  [PASS] source Codex manifest uses a valid empty hook config
+  [PASS] package script exits successfully
+  [PASS] package script writes archive
+  [PASS] reports archive path
+  [PASS] reports default zip format
+  [PASS] reports archive checksum
+  [PASS] archive excludes source-only paths
+  [PASS] archive includes Codex manifest
+  [PASS] archive includes skills
+  [PASS] archive includes OpenAI skill metadata
+  [PASS] archive includes app icon
+  [PASS] archive includes composer icon
+  [FAIL] archive includes Codex hook config
+    expected to find: .codex-plugin/hooks.json
+  [FAIL] archive includes Codex operating policy
+    expected to find: AGENTS.md
+  [FAIL] archive includes routing profiles
+    expected to find: profiles/full.json
+  [PASS] archive includes governed external registry
+  [FAIL] archive includes approval contract schema
+    expected to find: schemas/external-skill-approval.schema.json
+  [FAIL] archive includes external selector
+    expected to find: scripts/select_external_specialist.py
+  [PASS] archive includes runtime integrations
+  [FAIL] archive includes integration policy
+    expected to find: integrations/serf/sandbox-policy.json
+  [FAIL] archive includes external license
+    expected to find: external-skills/vibe/LICENSE
+  [FAIL] archive includes provenance
+    expected to find: provenance/imports.json
+  [FAIL] archive includes current Codex guide
+    expected to find: docs/CODEX_INSTALLATION_GUIDE.md
+  [FAIL] archive manifest preserves source hooks
+    expected: mellonelay-superpowers-full-harness	0.3.0-rc.1	./skills/	./.codex-plugin/hooks.json
+    actual:   mellonelay-superpowers-full-harness	0.2.0	./skills/	{}
+  [PASS] every packaged skill has OpenAI metadata
+  [PASS] archive preserves executable script mode
+  [PASS] zip archive normalizes entry timestamps
+  [PASS] repeated zip build is byte-for-byte deterministic
+  [PASS] repeated zip build is byte-for-byte deterministic
+python3: can't open file '/tmp/tmp.v4yPPpcBvZ/extracted/scripts/validate_harness.py': [Errno 2] No such file or directory
+python3: can't open file '/tmp/tmp.GzRPyxhJKG/extracted/scripts/validate_harness.py': [Errno 2] No such file or directory
+  [PASS] disposable extraction passes harness and router validation
+  [PASS] disposable extraction passes harness and router validation
+  [FAIL] package script writes explicit tar.gz archive
+        docs/
+        scripts/
+      ERROR: archive contains source-only paths
+  [FAIL] reports explicit tar.gz format
+    expected to find: Format:  tar.gz
+  [PASS] zip and tar.gz archives contain the same paths
+  [PASS] tar.gz archive preserves executable script mode
+  [FAIL] package script writes explicit tar.gz archive
+        docs/
+        scripts/
+      ERROR: archive contains source-only paths
+  [FAIL] reports explicit tar.gz format
+    expected to find: Format:  tar.gz
+  [PASS] tar.gz archive normalizes entry timestamps
+  [PASS] zip and tar.gz archives contain the same paths
+  [PASS] tar.gz archive preserves executable script mode
+  [PASS] tar.gz archive normalizes entry timestamps
+  [PASS] package script accepts tarball metadata source
+  [PASS] tarball metadata source produces identical archive
+  [PASS] package script accepts tarball metadata source
+  [PASS] tarball metadata source produces identical archive
+  [PASS] package script accepts zip metadata source
+  [PASS] zip metadata source produces identical archive
+  [PASS] package script rejects incomplete metadata source
+  [PASS] incomplete metadata reports clear error
+  [PASS] package script accepts zip metadata source
+  [PASS] zip metadata source produces identical archive
+  [PASS] package script rejects incomplete metadata source
+  [PASS] incomplete metadata reports clear error
+  [PASS] package script rejects dirty worktree by default
+  [PASS] dirty worktree reports changed files
+12 Codex package archive test(s) failed
+  [PASS] package script rejects dirty worktree by default
+  [PASS] dirty worktree reports changed files
+12 Codex package archive test(s) failed

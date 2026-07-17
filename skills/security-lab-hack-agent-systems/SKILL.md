@@ -1,7 +1,6 @@
 ---
 name: security-lab-hack-agent-systems
 description: Manual defensive red-team workflow for authorized agent systems covering prompt injection, retrieval poisoning, MCP/tool poisoning, memory poisoning, approval confusion, and concealed side effects.
-disable-model-invocation: true
 ---
 # Agent Security Lab
 

@@ -1,0 +1,10 @@
+test_approved_contract_loads_only_the_selected_body (__main__.ExternalRouterTests.test_approved_contract_loads_only_the_selected_body) ... ok
+test_external_selection_requires_version_bound_approval (__main__.ExternalRouterTests.test_external_selection_requires_version_bound_approval) ... ok
+test_revoked_contract_is_denied (__main__.ExternalRouterTests.test_revoked_contract_is_denied) ... ok
+test_stale_binding_is_denied (__main__.ExternalRouterTests.test_stale_binding_is_denied) ... ok
+test_tampered_core_route_fails_closed_before_external_discovery (__main__.ExternalRouterTests.test_tampered_core_route_fails_closed_before_external_discovery) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.772s
+
+OK

@@ -39,10 +39,11 @@ Options:
   --keep-stage             Print and keep the temporary staging directory.
   -h, --help               Show this help.
 
-The archive is rootless: .codex-plugin/, assets/, catalog/, skills/, runtime/, schemas/,
-scripts/observatory_runtime.py, scripts/skill_router.py, docs/PHASE9_INSTALLATION_GUIDE.md, README.md,
-LICENSE, and CODE_OF_CONDUCT.md sit at the archive root. Tests, other docs,
-hooks, work products, and source-only files are intentionally not shipped.
+The archive is rootless and includes the Codex manifest, operating policy,
+catalogs, profiles, skills, runtime and integration policies, schemas, provenance,
+external license metadata, root Python runtime/validation scripts, and current
+Codex operator documentation. Tests, evals, work products, other host manifests,
+and Claude/Cursor runtime hooks are intentionally not shipped.
 EOF
 }
 
@@ -232,21 +233,45 @@ prepare_metadata_root() {
 
 METADATA_ROOT="$(prepare_metadata_root "$METADATA_SOURCE")"
 
-git -C "$REPO_ROOT" archive --format=tar "$REF" -- \
-  .codex-plugin \
-  CODE_OF_CONDUCT.md \
-  LICENSE \
-  README.md \
-  requirements-observatory.txt \
-  docs/PHASE9_INSTALLATION_GUIDE.md \
-  assets \
-  catalog \
-  skills \
-  runtime \
-  schemas \
-  scripts/observatory_runtime.py \
-  scripts/skill_router.py \
-  | tar -xf - -C "$STAGE"
+PACKAGE_PATHS=(
+  .codex-plugin
+  AGENTS.md
+  CODE_OF_CONDUCT.md
+  LICENSE
+  README.md
+  RELEASE-NOTES.md
+  THIRD_PARTY_NOTICES.md
+  requirements-observatory.txt
+  scripts/observatory_runtime.py
+  scripts/skill_router.py
+  scripts/select_external_specialist.py
+  scripts/validate_harness.py
+  scripts/validate_observatory_package.py
+  docs/CODEX_INSTALLATION_GUIDE.md
+  docs/architecture
+  docs/provenance
+  assets
+  catalog
+  profiles
+  skills
+  runtime
+  schemas
+  integrations
+  external-skills/vibe
+  provenance
+)
+
+while IFS= read -r script_path; do
+  PACKAGE_PATHS+=("$script_path")
+done < <(
+  git -C "$REPO_ROOT" ls-tree -r --name-only "$REF" -- scripts |
+    grep -E '^scripts/[^/]+\.py$|^scripts/(smoke|lint-shell)\.sh$' |
+    grep -vE '^scripts/(observatory_runtime|skill_router|select_external_specialist|validate_harness|validate_observatory_package)\.py$' |
+    LC_ALL=C sort
+)
+
+git -C "$REPO_ROOT" archive --format=tar "$REF" -- "${PACKAGE_PATHS[@]}" |
+  tar -xf - -C "$STAGE"
 
 VERSION="$(jq -r '.version // empty' "$STAGE/.codex-plugin/plugin.json")"
 [[ -n "$VERSION" ]] || die "could not read version from .codex-plugin/plugin.json"
@@ -276,6 +301,11 @@ while IFS= read -r skill_dir; do
   fi
 
   mkdir -p "$skill_dir/agents"
+  # Preserve source-controlled Codex invocation policy. External metadata seeds
+  # presentation fields only when the repository does not define policy.
+  if grep -q '^policy:' "$skill_dir/agents/openai.yaml" 2>/dev/null; then
+    continue
+  fi
   cp "$metadata_file" "$skill_dir/agents/openai.yaml"
 done < <(find "$STAGE/skills" -mindepth 1 -maxdepth 1 -type d -print | sort)
 
@@ -338,8 +368,7 @@ esac
 
 unexpected_paths="$(
   printf '%s\n' "$archive_paths" |
-    grep -vE '^(scripts|scripts/observatory_runtime.py|scripts/skill_router.py|docs|docs/PHASE9_INSTALLATION_GUIDE.md)$' |
-    grep -E '(^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.pytest_cache|^\.ruff_cache|^scripts/|^tests/|^docs/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^AGENTS\.md$|^CLAUDE\.md$|^GEMINI\.md$|^RELEASE-NOTES\.md$|^CHANGELOG\.md$)' || true
+    grep -E '(^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.github/|^\.pytest_cache|^\.ruff_cache|^tests/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^graphify-out/|^reports/|^work/|^CLAUDE\.md$|^GEMINI\.md$|^CHANGELOG\.md$)' || true
 )"
 if [[ -n "$unexpected_paths" ]]; then
   printf '%s\n' "$unexpected_paths" | sed 's/^/  /' >&2

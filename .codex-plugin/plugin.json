@@ -1,6 +1,6 @@
 {
   "name": "mellonelay-superpowers-full-harness",
-  "version": "0.2.0",
+  "version": "0.3.0-rc.1",
   "description": "A modular Superpowers full harness with Graphify intelligence, production engineering, instruction integrity, whole-scope read proof, drift control, research-intent preservation, behavioral assurance, approval-gated mutation, and deterministic 51-skill routing.",
   "author": {
     "name": "Mellonelay",
@@ -55,6 +55,5 @@
     "composerIcon": "./assets/superpowers-small.svg",
     "logo": "./assets/app-icon.png",
     "screenshots": []
-  },
-  "hooks": {}
+  }
 }

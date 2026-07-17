@@ -53,35 +53,48 @@ python3 scripts/validate_external_registry.py \
 
 python3 tests/observatory/test_external_skill_registry.py \
   --registry "$ARTIFACT_ROOT/generated/catalog/external-skills.json" \
+  --policy catalog/external-skill-policy.json \
   --vibe-root "$VIBE_ROOT"
 
 cmp catalog/external-skills.json "$ARTIFACT_ROOT/generated/catalog/external-skills.json"
 cmp external-skills/vibe/provenance.json "$ARTIFACT_ROOT/generated/external-skills/vibe/provenance.json"
 cmp external-skills/vibe/LICENSE "$ARTIFACT_ROOT/generated/external-skills/vibe/LICENSE"
 
-mkdir -p "$ARTIFACT_ROOT/routes"
-route_schema="schemas/external-skill-route.schema.json"
+mkdir -p "$ARTIFACT_ROOT/routes" "$ARTIFACT_ROOT/contracts"
 registry="$ARTIFACT_ROOT/generated/catalog/external-skills.json"
-python3 scripts/select_external_specialist.py --registry "$registry" --route-schema "$route_schema" \
-  --query brainstorming --select-id vibe:brainstorming --output "$ARTIFACT_ROOT/routes/local-alias.json"
+policy="catalog/external-skill-policy.json"
+core_route="$ARTIFACT_ROOT/contracts/core-route.json"
+python3 scripts/skill_router.py compile --mode full --profile engineering \
+  --stage implementation --output "$core_route"
+python3 scripts/skill_router.py external --core-route "$core_route" \
+  --registry "$registry" --policy "$policy" --query brainstorming \
+  --select-id vibe:brainstorming --output "$ARTIFACT_ROOT/routes/local-alias.json"
 for spec in \
   'adaptyv|vibe:adaptyv|manual-review.json' \
   'autonomous builder|vibe:autonomous-builder|quarantined.json' \
   'think harder|vibe:think-harder|approval-required.json'; do
   IFS='|' read -r query id output <<<"$spec"
   set +e
-  python3 scripts/select_external_specialist.py --registry "$registry" --route-schema "$route_schema" \
-    --query "$query" --select-id "$id" --output "$ARTIFACT_ROOT/routes/$output"
+  python3 scripts/skill_router.py external --core-route "$core_route" \
+    --registry "$registry" --policy "$policy" --query "$query" \
+    --select-id "$id" --output "$ARTIFACT_ROOT/routes/$output"
   rc=$?
   set -e
   [[ "$rc" == "2" ]]
 done
+approval="$ARTIFACT_ROOT/contracts/approved.json"
+jq '{
+  schema_version: 1,
+  approval_id: "phase11-pilot-approval",
+  state: "approved",
+  binding: .approval_binding
+}' "$ARTIFACT_ROOT/routes/approval-required.json" > "$approval"
 selected_body="${RUNNER_TEMP:-/tmp}/phase11-selected-vibe-skill.md"
 rm -f "$selected_body"
-python3 scripts/select_external_specialist.py --registry "$registry" --route-schema "$route_schema" \
-  --query 'think harder' --select-id vibe:think-harder --approval-id phase11-pilot-approval \
-  --vibe-root "$VIBE_ROOT" --body-output "$selected_body" \
-  --output "$ARTIFACT_ROOT/routes/selected.json"
+python3 scripts/skill_router.py external --core-route "$core_route" \
+  --registry "$registry" --policy "$policy" --query 'think harder' \
+  --select-id vibe:think-harder --approval "$approval" --vibe-root "$VIBE_ROOT" \
+  --body-output "$selected_body" --output "$ARTIFACT_ROOT/routes/selected.json"
 rm -f "$selected_body"
 
 python3 scripts/validate_external_registry_schemas.py \
@@ -92,6 +105,7 @@ python3 scripts/validate_external_registry_schemas.py \
 
 python3 scripts/run_vibe_registry_pilot.py \
   --registry "$registry" \
+  --policy "$policy" \
   --vibe-root "$VIBE_ROOT" \
   --output-dir "$ARTIFACT_ROOT/pilot"
 python3 tests/observatory/test_wandr_evidence_adapter.py
