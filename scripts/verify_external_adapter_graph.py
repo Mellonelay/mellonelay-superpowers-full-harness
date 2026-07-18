@@ -13,11 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SCANNED_FILES = (
     ROOT / "scripts" / "select_external_specialist.py",
     ROOT / "runtime" / "integrations" / "wandr_evidence.py",
+    ROOT / "runtime" / "integrations" / "codebase_memory.py",
 )
 REQUIRED_LABELS = {
     "route",
     "verified_source",
     "WandrEvidenceAdapter",
+    "CodebaseMemoryAdapter",
     "SerfPolicyCompiler",
     "SerfApprovalTranslator",
     "GauntletArgumentRedactor",

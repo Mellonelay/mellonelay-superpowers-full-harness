@@ -110,6 +110,8 @@ python3 scripts/run_vibe_registry_pilot.py \
   --output-dir "$ARTIFACT_ROOT/pilot"
 python3 tests/observatory/test_wandr_evidence_adapter.py
 python3 scripts/run_wandr_evidence_qualification.py --output-dir "$ARTIFACT_ROOT/wandr"
+python3 tests/observatory/test_codebase_memory.py
+python3 scripts/run_codebase_memory_qualification.py --output-dir "$ARTIFACT_ROOT/codebase-memory"
 bash tests/observatory/run-tests.sh
 
 agnix_status=0

@@ -72,6 +72,18 @@
       "role": "minimal-agent-pattern-library",
       "self_routing": false,
       "source": {"commit": "6519737860a4b7d487ed82774e8f21a10109dcd3", "repository": "HKUDS/nanobot"}
+    },
+    {
+      "authority": "none",
+      "capabilities": ["rag-query", "source-listing", "code-example-search"],
+      "decision": "ADAPT",
+      "id": "codebase-memory",
+      "python_module": "runtime.integrations.codebase_memory",
+      "required_paths": ["runtime/integrations/codebase_memory.py", "integrations/codebase-memory/read-only-policy.json"],
+      "restrictions": ["read-only", "no-execution-authority", "no-completion-authority", "network-deny-by-default", "no-self-approval"],
+      "role": "read-only-memory-second-brain",
+      "self_routing": false,
+      "source": {"commit": "3ff76d29a639c5be2ca27c943ce2f87de141b73c", "repository": "win4r/codebase-memory-mcp-pro"}
     }
   ]
 }
