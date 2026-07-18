@@ -199,5 +199,3 @@ without understanding why it exists will be rejected.
 - One problem per PR
 - Test on at least one harness and report results in the environment table
 - Describe the problem you solved, not just what you changed
-</content>
-</invoke>
