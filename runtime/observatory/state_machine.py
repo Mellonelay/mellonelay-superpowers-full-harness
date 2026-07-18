@@ -3,6 +3,11 @@ from __future__ import annotations
 import json
 import os
 import uuid
+
+try:
+    import fcntl
+except ImportError:  # non-POSIX platforms (e.g. Windows) lack fcntl
+    fcntl = None
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
@@ -215,7 +220,13 @@ class DurableStateMachine:
         value["record_hash"] = digest_json(value)
         self.journal_path.parent.mkdir(parents=True, exist_ok=True)
         with self.journal_path.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(value, sort_keys=True, ensure_ascii=False) + "\n")
-            handle.flush()
-            os.fsync(handle.fileno())
+            if fcntl is not None:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+            try:
+                handle.write(json.dumps(value, sort_keys=True, ensure_ascii=False) + "\n")
+                handle.flush()
+                os.fsync(handle.fileno())
+            finally:
+                if fcntl is not None:
+                    fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
         return value

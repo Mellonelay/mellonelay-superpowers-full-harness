@@ -11,6 +11,7 @@ from runtime.observatory.schema_registry import SchemaRegistry
 
 _POLICY_SCHEMA = "lobehub-permission-policy.schema.json"
 _LOOKUP_SCHEMA = "lobehub-permission-lookup.schema.json"
+_LOOKUP_EXECUTOR_MAX_WORKERS = 8
 PermissionLookup = Callable[[], Any]
 
 
@@ -45,6 +46,14 @@ class LobeHubPermissionResolver:
         self.registry = registry or SchemaRegistry()
         self.registry.validate(_POLICY_SCHEMA, policy)
         self.policy = policy
+        self._executor = concurrent.futures.ThreadPoolExecutor(
+            max_workers=_LOOKUP_EXECUTOR_MAX_WORKERS,
+            thread_name_prefix="lobehub-permission-lookup",
+        )
+
+    def close(self) -> None:
+        """Release the shared lookup executor and its worker threads."""
+        self._executor.shutdown(wait=False, cancel_futures=True)
 
     @classmethod
     def from_file(
@@ -91,8 +100,7 @@ class LobeHubPermissionResolver:
                 telemetry_extra={"lookup_attempted": False},
             )
 
-        executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
-        future = executor.submit(lookup)
+        future = self._executor.submit(lookup)
         try:
             raw = future.result(timeout=self.policy["lookup_timeout_ms"] / 1000)
         except concurrent.futures.TimeoutError:
@@ -116,8 +124,6 @@ class LobeHubPermissionResolver:
                     "lookup_error_message_logged": False,
                 },
             )
-        finally:
-            executor.shutdown(wait=False, cancel_futures=True)
 
         if raw is None:
             return self._decision(
