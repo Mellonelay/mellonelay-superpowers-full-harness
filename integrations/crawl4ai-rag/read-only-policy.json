@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "system_id": "crawl4ai-rag",
+  "authority": "none",
+  "self_routing": false,
+  "execution_authority": false,
+  "completion_authority": false,
+  "network_access": false,
+  "allow_tools": [
+    "web-rag-query",
+    "web-source-listing",
+    "web-code-example-search"
+  ],
+  "upstream_read_tools": [
+    "perform_rag_query",
+    "get_available_sources",
+    "search_code_examples"
+  ],
+  "deny_tools": [
+    "crawl_single_page",
+    "smart_crawl_url",
+    "parse_github_repository",
+    "check_ai_script_hallucinations",
+    "query_knowledge_graph",
+    "index",
+    "index_repository",
+    "crawl",
+    "crawl_repository",
+    "write",
+    "mutate",
+    "delete_project",
+    "ingest_traces"
+  ]
+}

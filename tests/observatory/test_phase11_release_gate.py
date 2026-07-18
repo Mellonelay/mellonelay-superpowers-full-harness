@@ -158,7 +158,7 @@ def main() -> int:
     assert happy["core_skill_count"] == 51
     assert happy["required_workflow_count"] == 10
     assert happy["successful_workflow_count"] == 10
-    assert len(happy["required_check_ids"]) == 15
+    assert len(happy["required_check_ids"]) == 16
 
     failed_runs = synthetic_runs(expected_sha)
     failed_runs[0]["conclusion"] = "failure"

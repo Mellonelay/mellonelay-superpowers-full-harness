@@ -14,12 +14,14 @@ SCANNED_FILES = (
     ROOT / "scripts" / "select_external_specialist.py",
     ROOT / "runtime" / "integrations" / "wandr_evidence.py",
     ROOT / "runtime" / "integrations" / "codebase_memory.py",
+    ROOT / "runtime" / "integrations" / "crawl4ai_rag.py",
 )
 REQUIRED_LABELS = {
     "route",
     "verified_source",
     "WandrEvidenceAdapter",
     "CodebaseMemoryAdapter",
+    "Crawl4AiRagAdapter",
     "SerfPolicyCompiler",
     "SerfApprovalTranslator",
     "GauntletArgumentRedactor",

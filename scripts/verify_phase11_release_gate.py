@@ -151,9 +151,10 @@ def verify(root: Path, runs: list[dict[str, Any]], expected_sha: str) -> dict[st
         "nanobot-single-execution-authority",
         "vibe-governed-registry-integrity",
         "vibe-governed-low-risk-pilot",
-        "six-system-governed-adapters",
+        "seven-system-governed-adapters",
         "wandr-evidence-provenance-boundary",
         "codebase-memory-read-only-authority",
+        "crawl4ai-rag-read-only-authority",
         "single-execution-authority",
         "core-51-authority-preserved",
     }
@@ -176,8 +177,8 @@ def verify(root: Path, runs: list[dict[str, Any]], expected_sha: str) -> dict[st
     if not isinstance(records, list) or len(records) != 257:
         errors.append("external Vibe registry records are incomplete")
     systems = external_systems.get("systems", [])
-    if not isinstance(systems, list) or len(systems) != 6:
-        errors.append("six-system governed adapter registry is incomplete")
+    if not isinstance(systems, list) or len(systems) != 7:
+        errors.append("seven-system governed adapter registry is incomplete")
     elif any(item.get("self_routing") is not False for item in systems):
         errors.append("an external system has self-routing authority")
 

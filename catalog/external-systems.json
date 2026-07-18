@@ -84,6 +84,18 @@
       "role": "read-only-memory-second-brain",
       "self_routing": false,
       "source": {"commit": "3ff76d29a639c5be2ca27c943ce2f87de141b73c", "repository": "win4r/codebase-memory-mcp-pro"}
+    },
+    {
+      "authority": "none",
+      "capabilities": ["web-rag-query", "web-source-listing", "web-code-example-search"],
+      "decision": "ADAPT",
+      "id": "crawl4ai-rag",
+      "python_module": "runtime.integrations.crawl4ai_rag",
+      "required_paths": ["runtime/integrations/crawl4ai_rag.py", "integrations/crawl4ai-rag/read-only-policy.json"],
+      "restrictions": ["read-only", "no-execution-authority", "no-completion-authority", "network-deny-by-default", "no-self-approval"],
+      "role": "read-only-web-rag-second-brain",
+      "self_routing": false,
+      "source": {"commit": "a1c16f675fe0ab1b0026f4ea1103cb205080792e", "repository": "coleam00/mcp-crawl4ai-rag"}
     }
   ]
 }

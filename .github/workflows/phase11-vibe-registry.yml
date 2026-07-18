@@ -7,6 +7,7 @@ on:
       - catalog/external-*.json
       - external-skills/vibe/**
       - integrations/codebase-memory/**
+      - integrations/crawl4ai-rag/**
       - runtime/integrations/**
       - schemas/external-*.schema.json
       - scripts/ci/run-vibe-registry-release.sh
@@ -18,12 +19,14 @@ on:
       - scripts/run_vibe_registry_pilot.py
       - scripts/run_wandr_evidence_qualification.py
       - scripts/run_codebase_memory_qualification.py
+      - scripts/run_crawl4ai_rag_qualification.py
       - scripts/verify_external_registry_graph.py
       - scripts/verify_external_adapter_graph.py
       - scripts/verify_governed_external_release.py
       - tests/observatory/test_external_skill_registry.py
       - tests/observatory/test_wandr_evidence_adapter.py
       - tests/observatory/test_codebase_memory.py
+      - tests/observatory/test_crawl4ai_rag.py
       - tests/observatory/run-tests.sh
       - .github/workflows/phase11-vibe-registry.yml
   workflow_dispatch:
