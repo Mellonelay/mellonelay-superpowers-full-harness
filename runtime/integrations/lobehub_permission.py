@@ -25,6 +25,7 @@ _LOOKUP_EXECUTOR_MAX_WORKERS = 8
 PermissionLookup = Callable[[], Any]
 
 
+# Deliberately overrides CPython-internal `_adjust_thread_count`/`_worker` for daemon workers; guarded fallback remains until a public daemon-pool thread-factory API exists.
 class _DaemonThreadPoolExecutor(concurrent.futures.ThreadPoolExecutor):
     """Bounded executor whose abandoned workers cannot hold up interpreter exit."""
 
