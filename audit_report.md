@@ -158,12 +158,13 @@ No **Critical**, **High**, or **Medium** findings were detected. The codebase en
 - **Reasoning**: The `transition` method opens the journal file with mode `"a"`, flushes, and fsyncs. However, there is no concurrent-process file lock (e.g., Unix `fcntl.flock`). If multiple processes or parallel subagents attempt to append transitions simultaneously, records can interleave, corrupting the chain.
 - **Remediation**: Use Python's standard library `fcntl` module (or a cross-platform equivalent) to acquire an exclusive lock on the journal file during write transitions.
 
-### [Low-02] Thread Leakage Risk under High lookup Concurrency
+### [Low-02] Resolved: Thread Leakage Risk under High lookup Concurrency
 - **File**: `runtime/integrations/lobehub_permission.py`
 - **Line/Symbol**: `LobeHubPermissionResolver.resolve`
 - **Violated Invariant**: Computational resource determinism.
 - **Reasoning**: A new `ThreadPoolExecutor(max_workers=1)` is instantiated on every `resolve()` call, and `executor.shutdown(wait=False)` is used in the `finally` block. If parallel lookups timeout or throw errors frequently, cancelled threads or active handles may linger in the Python runtime until garbage collected, leading to high-concurrency resource exhaustion.
 - **Remediation**: Use a single, shared, persistent thread pool class member or utilize asynchronous async/await timeouts instead of raw OS thread pools per-call.
+- **Resolution**: The resolver now uses one bounded daemon lookup pool per instance, preserves timeout cancellation, and provides idempotent `close()` plus context-manager lifecycle support for deterministic per-request cleanup.
 
 ---
 

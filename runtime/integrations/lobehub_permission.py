@@ -1,9 +1,19 @@
 from __future__ import annotations
 
 import concurrent.futures
+import inspect
+import threading
+import weakref
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Callable
+
+try:
+    from concurrent.futures.thread import _worker
+
+    _THREAD_WORKER = _worker if len(inspect.signature(_worker).parameters) == 4 else None
+except (ImportError, TypeError, ValueError):
+    _THREAD_WORKER = None
 
 from runtime.observatory.common import ContractError, digest_json, load_json, parse_timestamp, utc_now
 from runtime.observatory.schema_registry import SchemaRegistry
@@ -13,6 +23,42 @@ _POLICY_SCHEMA = "lobehub-permission-policy.schema.json"
 _LOOKUP_SCHEMA = "lobehub-permission-lookup.schema.json"
 _LOOKUP_EXECUTOR_MAX_WORKERS = 8
 PermissionLookup = Callable[[], Any]
+
+
+# Deliberately overrides CPython-internal `_adjust_thread_count`/`_worker` for daemon workers; guarded fallback remains until a public daemon-pool thread-factory API exists.
+class _DaemonThreadPoolExecutor(concurrent.futures.ThreadPoolExecutor):
+    """Bounded executor whose abandoned workers cannot hold up interpreter exit."""
+
+    def _adjust_thread_count(self) -> None:
+        if _THREAD_WORKER is None:
+            super()._adjust_thread_count()
+            return
+
+        def weakref_cb(_, q=self._work_queue):
+            q.put(None)
+
+        try:
+            if self._idle_semaphore.acquire(timeout=0):
+                return
+            num_threads = len(self._threads)
+            if num_threads >= self._max_workers:
+                return
+            thread_name = "%s_%d" % (self._thread_name_prefix or self, num_threads)
+            thread = threading.Thread(
+                name=thread_name,
+                target=_THREAD_WORKER,
+                args=(
+                    weakref.ref(self, weakref_cb),
+                    self._work_queue,
+                    self._initializer,
+                    self._initargs,
+                ),
+                daemon=True,
+            )
+            thread.start()
+            self._threads.add(thread)
+        except (AttributeError, TypeError):
+            super()._adjust_thread_count()
 
 
 @dataclass(frozen=True)
@@ -46,14 +92,28 @@ class LobeHubPermissionResolver:
         self.registry = registry or SchemaRegistry()
         self.registry.validate(_POLICY_SCHEMA, policy)
         self.policy = policy
-        self._executor = concurrent.futures.ThreadPoolExecutor(
+        # Long-lived singleton usage reuses this bounded pool; per-request usage
+        # can deterministically release it with close() or a context manager.
+        self._executor = _DaemonThreadPoolExecutor(
             max_workers=_LOOKUP_EXECUTOR_MAX_WORKERS,
             thread_name_prefix="lobehub-permission-lookup",
         )
+        self._close_lock = threading.Lock()
+        self._closed = False
 
     def close(self) -> None:
-        """Release the shared lookup executor and its worker threads."""
-        self._executor.shutdown(wait=False, cancel_futures=True)
+        """Release the bounded lookup executor and its worker threads."""
+        with self._close_lock:
+            if self._closed:
+                return
+            self._closed = True
+            self._executor.shutdown(wait=False, cancel_futures=True)
+
+    def __enter__(self) -> "LobeHubPermissionResolver":
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback) -> None:
+        self.close()
 
     @classmethod
     def from_file(
