@@ -6,6 +6,38 @@ repository for Devin (and any agent) onboarding. `package.json` intentionally ha
 Python and shell scripts invoked directly. Use this page instead of guessing task
 names.
 
+## Scope boundary — Devin vs. the shipped Codex plugin
+
+Devin is used in this repository for **repository improvement, skill
+discovery/evaluation, and building the integration workflow** — it is *not* a
+mechanism for bundling Devin artifacts into the shipped plugin. The two layers
+are deliberately separate:
+
+- **Devin scope — development / integration tooling, NOT shipped.** The Devin
+  layer covers the repository development workflow only: `.agents/skills/`,
+  `AGENTS.md` policy, Devin **Knowledge**, **Playbooks**, environment /
+  devcontainer snapshot configuration, the GitHub branch/PR loop, self-testing,
+  CI, and review. These describe *how Devin develops and integrates with this
+  fork* and are **not part of the plugin distribution**.
+- **Codex plugin scope — the shipped payload.** Only the root `skills/`
+  directory ships to Codex/ChatGPT consumers: the 51-skill deterministic-routing
+  catalog and its lifecycle hooks. This is confirmed by `package.json`
+  `pi.skills` = `./skills` and `.codex-plugin/plugin.json` `skills` = `./skills/`.
+
+Migrating prior ChatGPT-based work into Devin for repository/integration
+improvement — kept separate from the plugin payload — **matches the intended
+architecture**. Devin-discovered or experimental skills live in the Devin layer
+(`.agents/skills/`) and are promoted into the root `skills/` catalog only by a
+deliberate, reviewed decision (which requires catalog/graph updates and
+validation), never automatically.
+
+This separation is enforced, not just documented:
+`scripts/package-codex-plugin.sh` stages an explicit allow-list of paths that
+does **not** include `.agents/`, and it additionally fail-closes by rejecting any
+built archive that contains an `.agents/` path. The deterministic router
+(`scripts/skill_router.py`) selects over `catalog/skills.json` /
+`catalog/skill-graph.json` and does **not** scan `.agents/skills/`.
+
 ## One-time setup
 
 The routing and Observatory scripts require a modern `jsonschema`
