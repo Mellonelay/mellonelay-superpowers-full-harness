@@ -112,6 +112,8 @@ python3 tests/observatory/test_wandr_evidence_adapter.py
 python3 scripts/run_wandr_evidence_qualification.py --output-dir "$ARTIFACT_ROOT/wandr"
 python3 tests/observatory/test_codebase_memory.py
 python3 scripts/run_codebase_memory_qualification.py --output-dir "$ARTIFACT_ROOT/codebase-memory"
+python3 tests/observatory/test_crawl4ai_rag.py
+python3 scripts/run_crawl4ai_rag_qualification.py --output-dir "$ARTIFACT_ROOT/crawl4ai-rag"
 bash tests/observatory/run-tests.sh
 
 agnix_status=0
