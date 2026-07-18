@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "system_id": "codebase-memory",
+  "authority": "none",
+  "self_routing": false,
+  "execution_authority": false,
+  "completion_authority": false,
+  "network_access": false,
+  "allow_tools": [
+    "rag-query",
+    "source-listing",
+    "code-example-search"
+  ],
+  "deny_tools": [
+    "index_repository",
+    "crawl",
+    "crawl_repository",
+    "write",
+    "manage_adr",
+    "delete_project",
+    "ingest_traces"
+  ]
+}

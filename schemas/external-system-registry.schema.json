@@ -13,7 +13,7 @@
           "authority": {"enum": ["none", "execution-fabric-only"]},
           "capabilities": {"items": {"type": "string"}, "type": "array"},
           "decision": {"enum": ["ADOPT", "ADAPT", "OBSERVE", "QUARANTINE", "REJECT", "ALREADY COVERED"]},
-          "id": {"enum": ["serf", "gauntlet", "wandr", "lobehub", "nanobot"]},
+          "id": {"enum": ["serf", "gauntlet", "wandr", "lobehub", "nanobot", "codebase-memory"]},
           "python_module": {"type": "string"},
           "required_paths": {"items": {"type": "string"}, "type": "array"},
           "restrictions": {"items": {"type": "string"}, "type": "array"},
@@ -24,8 +24,8 @@
         "required": ["id", "decision", "role", "source", "authority", "self_routing", "python_module", "required_paths", "capabilities", "restrictions"],
         "type": "object"
       },
-      "maxItems": 5,
-      "minItems": 5,
+      "maxItems": 6,
+      "minItems": 6,
       "type": "array"
     }
   },

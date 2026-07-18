@@ -38,6 +38,8 @@ def main() -> int:
     pilot_eval = load(root / "pilot" / "plugin-eval.json")
     wandr = load(root / "wandr" / "summary.json")
     wandr_eval = load(root / "wandr" / "plugin-eval.json")
+    codebase_memory = load(root / "codebase-memory" / "summary.json")
+    codebase_memory_eval = load(root / "codebase-memory" / "plugin-eval.json")
     systems = load(args.systems)
 
     expected = {
@@ -53,7 +55,7 @@ def main() -> int:
     require(validation.get("source_verified_count") == 257, "not all source records were verified")
     require(schemas.get("status") == "PASS", "schema validation failed")
     require(schemas.get("registry_records") == 257, "schema registry count drift")
-    require(schemas.get("system_records") == 5, "external system count drift")
+    require(schemas.get("system_records") == 6, "external system count drift")
     require(schemas.get("route_records", 0) >= 5, "route schema coverage incomplete")
     require(registry_graph.get("passed") is True, "registry graph failed")
     require(registry_graph.get("execution_authority") == "execution-fabric", "registry execution authority drift")
@@ -69,7 +71,12 @@ def main() -> int:
     require(wandr.get("generated_copies_counted_as_independent") is False, "generated WANDR evidence inflated independence")
     require(wandr.get("execution_authority") == "none", "WANDR obtained execution authority")
     require(wandr_eval.get("status") == "pass", "WANDR Plugin Eval check failed")
-    require(len(systems.get("systems", [])) == 5, "five-system registry incomplete")
+    require(codebase_memory.get("status") == "PASS", "codebase-memory qualification failed")
+    require(codebase_memory.get("execution_authority") == "none", "codebase-memory obtained execution authority")
+    require(codebase_memory.get("completion_authority") == "none", "codebase-memory obtained completion authority")
+    require(codebase_memory.get("untrusted_data") is True, "codebase-memory output was not tagged untrusted")
+    require(codebase_memory_eval.get("status") == "pass", "codebase-memory Plugin Eval check failed")
+    require(len(systems.get("systems", [])) == 6, "six-system registry incomplete")
     require(all(item.get("self_routing") is False for item in systems["systems"]), "external system self-routing enabled")
     require(all(item.get("authority") in {"none", "execution-fabric-only"} for item in systems["systems"]), "invalid external system authority")
 
@@ -79,8 +86,9 @@ def main() -> int:
         "checks": [
             {"id": "vibe-governed-registry-integrity", "status": "pass"},
             {"id": "vibe-governed-low-risk-pilot", "status": "pass"},
-            {"id": "five-system-governed-adapters", "status": "pass"},
+            {"id": "six-system-governed-adapters", "status": "pass"},
             {"id": "wandr-evidence-provenance-boundary", "status": "pass"},
+            {"id": "codebase-memory-read-only-authority", "status": "pass"},
             {"id": "single-execution-authority", "status": "pass"},
             {"id": "core-51-authority-preserved", "status": "pass"},
         ],
@@ -91,7 +99,7 @@ def main() -> int:
             {"id": "manual-review-count", "value": 77},
             {"id": "quarantine-count", "value": 21},
             {"id": "local-alias-count", "value": 7},
-            {"id": "external-system-count", "value": 5},
+            {"id": "external-system-count", "value": 6},
             {"id": "pilot-case-count", "value": 3},
             {"id": "external-direct-execution-edges", "value": 0},
             {"id": "execution-authority-count", "value": 1},
@@ -104,7 +112,7 @@ def main() -> int:
         "core_skills": 51,
         "external_vibe_records": 257,
         "classification_counts": expected,
-        "external_systems": 5,
+        "external_systems": 6,
         "pilot_specialists": pilot["specialists"],
         "pilot_scope": pilot["pilot_scope"],
         "instructions_executed": False,

@@ -6,6 +6,11 @@ from .gauntlet_redaction import (
     RedactionFinding,
     RedactionResult,
 )
+from .codebase_memory import (
+    CodebaseMemoryAdapter,
+    CodebaseMemoryEvidenceRecord,
+    CodebaseMemoryEvidenceResult,
+)
 from .lobehub_permission import ConnectorPermissionDecision, LobeHubPermissionResolver
 from .nanobot_execution import (
     ExecutionFabricClient,
@@ -22,6 +27,9 @@ from .wandr_evidence import WandrEvidenceAdapter, WandrEvidenceRecord, WandrEvid
 
 __all__ = [
     "ConnectorPermissionDecision",
+    "CodebaseMemoryAdapter",
+    "CodebaseMemoryEvidenceRecord",
+    "CodebaseMemoryEvidenceResult",
     "ExecutionFabricClient",
     "GauntletArgumentRedactor",
     "GauntletEvidenceBoundary",
