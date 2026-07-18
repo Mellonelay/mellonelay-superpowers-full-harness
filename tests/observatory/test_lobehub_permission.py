@@ -11,7 +11,10 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from runtime.integrations.lobehub_permission import LobeHubPermissionResolver
+from runtime.integrations.lobehub_permission import (
+    LobeHubPermissionResolver,
+    _LOOKUP_EXECUTOR_MAX_WORKERS,
+)
 
 POLICY = ROOT / "integrations" / "lobehub" / "permission-policy.json"
 NOW = "2026-07-17T00:00:00+00:00"
@@ -166,11 +169,10 @@ def main() -> None:
         assert decision.telemetry["raw_lookup_response_logged"] is False
         assert decision.telemetry["secret_values_logged"] is False
 
-    max_workers = resolver._executor._max_workers
-    for _ in range(max_workers * 4):
+    for _ in range(_LOOKUP_EXECUTOR_MAX_WORKERS * 4):
         repeated = resolve(resolver, lambda: grant("auto"))
         assert repeated.decision == "allowed"
-    assert lookup_thread_count() <= max_workers
+    assert lookup_thread_count() <= _LOOKUP_EXECUTOR_MAX_WORKERS
     resolver.close()
     assert wait_for_lookup_threads(0) == 0
 

@@ -1,13 +1,19 @@
 from __future__ import annotations
 
 import concurrent.futures
+import inspect
 import threading
 import weakref
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Callable
 
-from concurrent.futures.thread import _worker
+try:
+    from concurrent.futures.thread import _worker
+
+    _THREAD_WORKER = _worker if len(inspect.signature(_worker).parameters) == 4 else None
+except (ImportError, TypeError, ValueError):
+    _THREAD_WORKER = None
 
 from runtime.observatory.common import ContractError, digest_json, load_json, parse_timestamp, utc_now
 from runtime.observatory.schema_registry import SchemaRegistry
@@ -23,18 +29,23 @@ class _DaemonThreadPoolExecutor(concurrent.futures.ThreadPoolExecutor):
     """Bounded executor whose abandoned workers cannot hold up interpreter exit."""
 
     def _adjust_thread_count(self) -> None:
-        if self._idle_semaphore.acquire(timeout=0):
+        if _THREAD_WORKER is None:
+            super()._adjust_thread_count()
             return
 
         def weakref_cb(_, q=self._work_queue):
             q.put(None)
 
-        num_threads = len(self._threads)
-        if num_threads < self._max_workers:
+        try:
+            if self._idle_semaphore.acquire(timeout=0):
+                return
+            num_threads = len(self._threads)
+            if num_threads >= self._max_workers:
+                return
             thread_name = "%s_%d" % (self._thread_name_prefix or self, num_threads)
             thread = threading.Thread(
                 name=thread_name,
-                target=_worker,
+                target=_THREAD_WORKER,
                 args=(
                     weakref.ref(self, weakref_cb),
                     self._work_queue,
@@ -45,6 +56,8 @@ class _DaemonThreadPoolExecutor(concurrent.futures.ThreadPoolExecutor):
             )
             thread.start()
             self._threads.add(thread)
+        except (AttributeError, TypeError):
+            super()._adjust_thread_count()
 
 
 @dataclass(frozen=True)
