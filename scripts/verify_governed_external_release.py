@@ -40,6 +40,8 @@ def main() -> int:
     wandr_eval = load(root / "wandr" / "plugin-eval.json")
     codebase_memory = load(root / "codebase-memory" / "summary.json")
     codebase_memory_eval = load(root / "codebase-memory" / "plugin-eval.json")
+    crawl4ai_rag = load(root / "crawl4ai-rag" / "summary.json")
+    crawl4ai_rag_eval = load(root / "crawl4ai-rag" / "plugin-eval.json")
     systems = load(args.systems)
 
     expected = {
@@ -55,7 +57,7 @@ def main() -> int:
     require(validation.get("source_verified_count") == 257, "not all source records were verified")
     require(schemas.get("status") == "PASS", "schema validation failed")
     require(schemas.get("registry_records") == 257, "schema registry count drift")
-    require(schemas.get("system_records") == 6, "external system count drift")
+    require(schemas.get("system_records") == 7, "external system count drift")
     require(schemas.get("route_records", 0) >= 5, "route schema coverage incomplete")
     require(registry_graph.get("passed") is True, "registry graph failed")
     require(registry_graph.get("execution_authority") == "execution-fabric", "registry execution authority drift")
@@ -76,7 +78,13 @@ def main() -> int:
     require(codebase_memory.get("completion_authority") == "none", "codebase-memory obtained completion authority")
     require(codebase_memory.get("untrusted_data") is True, "codebase-memory output was not tagged untrusted")
     require(codebase_memory_eval.get("status") == "pass", "codebase-memory Plugin Eval check failed")
-    require(len(systems.get("systems", [])) == 6, "six-system registry incomplete")
+    require(crawl4ai_rag.get("status") == "PASS", "crawl4ai-rag qualification failed")
+    require(crawl4ai_rag.get("execution_authority") == "none", "crawl4ai-rag obtained execution authority")
+    require(crawl4ai_rag.get("completion_authority") == "none", "crawl4ai-rag obtained completion authority")
+    require(crawl4ai_rag.get("untrusted_data") is True, "crawl4ai-rag output was not tagged untrusted")
+    require(crawl4ai_rag.get("network_accessed") is False, "crawl4ai-rag accessed network during qualification")
+    require(crawl4ai_rag_eval.get("status") == "pass", "crawl4ai-rag Plugin Eval check failed")
+    require(len(systems.get("systems", [])) == 7, "seven-system registry incomplete")
     require(all(item.get("self_routing") is False for item in systems["systems"]), "external system self-routing enabled")
     require(all(item.get("authority") in {"none", "execution-fabric-only"} for item in systems["systems"]), "invalid external system authority")
 
@@ -86,9 +94,10 @@ def main() -> int:
         "checks": [
             {"id": "vibe-governed-registry-integrity", "status": "pass"},
             {"id": "vibe-governed-low-risk-pilot", "status": "pass"},
-            {"id": "six-system-governed-adapters", "status": "pass"},
+            {"id": "seven-system-governed-adapters", "status": "pass"},
             {"id": "wandr-evidence-provenance-boundary", "status": "pass"},
             {"id": "codebase-memory-read-only-authority", "status": "pass"},
+            {"id": "crawl4ai-rag-read-only-authority", "status": "pass"},
             {"id": "single-execution-authority", "status": "pass"},
             {"id": "core-51-authority-preserved", "status": "pass"},
         ],
@@ -99,7 +108,7 @@ def main() -> int:
             {"id": "manual-review-count", "value": 77},
             {"id": "quarantine-count", "value": 21},
             {"id": "local-alias-count", "value": 7},
-            {"id": "external-system-count", "value": 6},
+            {"id": "external-system-count", "value": 7},
             {"id": "pilot-case-count", "value": 3},
             {"id": "external-direct-execution-edges", "value": 0},
             {"id": "execution-authority-count", "value": 1},
@@ -107,12 +116,12 @@ def main() -> int:
     }
     summary = {
         "schema_version": 1,
-        "release_gate_id": "phase11-governed-external-registry-v2",
+        "release_gate_id": "phase11-governed-external-registry-v3",
         "status": "PASS",
         "core_skills": 51,
         "external_vibe_records": 257,
         "classification_counts": expected,
-        "external_systems": 6,
+        "external_systems": 7,
         "pilot_specialists": pilot["specialists"],
         "pilot_scope": pilot["pilot_scope"],
         "instructions_executed": False,
