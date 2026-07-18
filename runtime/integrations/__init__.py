@@ -11,6 +11,11 @@ from .codebase_memory import (
     CodebaseMemoryEvidenceRecord,
     CodebaseMemoryEvidenceResult,
 )
+from .crawl4ai_rag import (
+    Crawl4AiRagAdapter,
+    Crawl4AiRagEvidenceRecord,
+    Crawl4AiRagEvidenceResult,
+)
 from .lobehub_permission import ConnectorPermissionDecision, LobeHubPermissionResolver
 from .nanobot_execution import (
     ExecutionFabricClient,
@@ -30,6 +35,9 @@ __all__ = [
     "CodebaseMemoryAdapter",
     "CodebaseMemoryEvidenceRecord",
     "CodebaseMemoryEvidenceResult",
+    "Crawl4AiRagAdapter",
+    "Crawl4AiRagEvidenceRecord",
+    "Crawl4AiRagEvidenceResult",
     "ExecutionFabricClient",
     "GauntletArgumentRedactor",
     "GauntletEvidenceBoundary",
