@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import concurrent.futures
+import threading
+import weakref
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Callable
+
+from concurrent.futures.thread import _worker
 
 from runtime.observatory.common import ContractError, digest_json, load_json, parse_timestamp, utc_now
 from runtime.observatory.schema_registry import SchemaRegistry
@@ -13,6 +17,34 @@ _POLICY_SCHEMA = "lobehub-permission-policy.schema.json"
 _LOOKUP_SCHEMA = "lobehub-permission-lookup.schema.json"
 _LOOKUP_EXECUTOR_MAX_WORKERS = 8
 PermissionLookup = Callable[[], Any]
+
+
+class _DaemonThreadPoolExecutor(concurrent.futures.ThreadPoolExecutor):
+    """Bounded executor whose abandoned workers cannot hold up interpreter exit."""
+
+    def _adjust_thread_count(self) -> None:
+        if self._idle_semaphore.acquire(timeout=0):
+            return
+
+        def weakref_cb(_, q=self._work_queue):
+            q.put(None)
+
+        num_threads = len(self._threads)
+        if num_threads < self._max_workers:
+            thread_name = "%s_%d" % (self._thread_name_prefix or self, num_threads)
+            thread = threading.Thread(
+                name=thread_name,
+                target=_worker,
+                args=(
+                    weakref.ref(self, weakref_cb),
+                    self._work_queue,
+                    self._initializer,
+                    self._initargs,
+                ),
+                daemon=True,
+            )
+            thread.start()
+            self._threads.add(thread)
 
 
 @dataclass(frozen=True)
@@ -46,14 +78,28 @@ class LobeHubPermissionResolver:
         self.registry = registry or SchemaRegistry()
         self.registry.validate(_POLICY_SCHEMA, policy)
         self.policy = policy
-        self._executor = concurrent.futures.ThreadPoolExecutor(
+        # Long-lived singleton usage reuses this bounded pool; per-request usage
+        # can deterministically release it with close() or a context manager.
+        self._executor = _DaemonThreadPoolExecutor(
             max_workers=_LOOKUP_EXECUTOR_MAX_WORKERS,
             thread_name_prefix="lobehub-permission-lookup",
         )
+        self._close_lock = threading.Lock()
+        self._closed = False
 
     def close(self) -> None:
-        """Release the shared lookup executor and its worker threads."""
-        self._executor.shutdown(wait=False, cancel_futures=True)
+        """Release the bounded lookup executor and its worker threads."""
+        with self._close_lock:
+            if self._closed:
+                return
+            self._closed = True
+            self._executor.shutdown(wait=False, cancel_futures=True)
+
+    def __enter__(self) -> "LobeHubPermissionResolver":
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback) -> None:
+        self.close()
 
     @classmethod
     def from_file(

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -41,7 +42,35 @@ def resolve(resolver: LobeHubPermissionResolver, lookup, **overrides):
     return resolver.resolve(**arguments)
 
 
+LOOKUP_THREAD_PREFIX = "lobehub-permission-lookup"
+
+
+def lookup_thread_count() -> int:
+    return sum(
+        thread.name.startswith(LOOKUP_THREAD_PREFIX)
+        for thread in threading.enumerate()
+    )
+
+
+def wait_for_lookup_threads(target: int, timeout: float = 1.0) -> int:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        current = lookup_thread_count()
+        if current <= target:
+            return current
+        time.sleep(0.01)
+    return lookup_thread_count()
+
+
 def main() -> None:
+    with LobeHubPermissionResolver.from_file(POLICY) as context_resolver:
+        context_allowed = resolve(context_resolver, lambda: grant("auto"))
+        context_denied = resolve(context_resolver, lambda: grant("disabled"))
+        assert context_allowed.decision == "allowed"
+        assert context_denied.decision == "denied"
+        assert context_denied.reason_codes == ("connector_explicitly_disabled",)
+    assert wait_for_lookup_threads(0) == 0
+
     resolver = LobeHubPermissionResolver.from_file(POLICY)
 
     allowed = resolve(resolver, lambda: grant("auto"))
@@ -136,6 +165,14 @@ def main() -> None:
     ):
         assert decision.telemetry["raw_lookup_response_logged"] is False
         assert decision.telemetry["secret_values_logged"] is False
+
+    max_workers = resolver._executor._max_workers
+    for _ in range(max_workers * 4):
+        repeated = resolve(resolver, lambda: grant("auto"))
+        assert repeated.decision == "allowed"
+    assert lookup_thread_count() <= max_workers
+    resolver.close()
+    assert wait_for_lookup_threads(0) == 0
 
     print("LOBEHUB_PERMISSION_FAIL_CLOSED_TEST_PASS")
 
