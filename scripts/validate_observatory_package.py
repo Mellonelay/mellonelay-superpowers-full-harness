@@ -73,7 +73,7 @@ REQUIRED = {
     "scripts/select_external_specialist.py",
     "scripts/skill_router.py",
 }
-ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/ROADMAP.md", "docs/architecture", "docs/provenance")
+ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/OPENAI_SKILL_PLUGIN_CONTRACT.md", "docs/ROADMAP.md", "docs/architecture", "docs/provenance")
 FORBIDDEN_PREFIXES = (
     ".git/", ".github/", ".devcontainer/", "tests/", "work/",
     "graphify-out/", ".observatory/", "__pycache__/",
