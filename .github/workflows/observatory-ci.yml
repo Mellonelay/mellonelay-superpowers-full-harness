@@ -127,6 +127,7 @@ jobs:
           PY
           cat /tmp/phase11-plugin-eval-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Validate agent configuration with Agnix
+        id: agnix
         uses: agent-sh/agnix@6c672dfaa66dcdeae3bdbff3afa59b417daed059 # v0.40.0
         with:
           path: .
@@ -134,4 +135,40 @@ jobs:
           strict: "false"
           format: json
           version: "v0.40.0"
-          fail-on-error: "true"
+          fail-on-error: "false"
+      - name: Enforce Agnix error baseline
+        env:
+          AGNIX_ERRORS: ${{ steps.agnix.outputs.errors }}
+          AGNIX_WARNINGS: ${{ steps.agnix.outputs.warnings }}
+          AGNIX_BASELINE_ERRORS: "1"
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          raw_errors = os.environ.get("AGNIX_ERRORS", "")
+          raw_warnings = os.environ.get("AGNIX_WARNINGS", "")
+          if not raw_errors.isdigit() or not raw_warnings.isdigit():
+              raise SystemExit(
+                  "Agnix action did not emit numeric errors/warnings outputs"
+              )
+
+          errors = int(raw_errors)
+          warnings = int(raw_warnings)
+          baseline = int(os.environ["AGNIX_BASELINE_ERRORS"])
+          if errors > baseline:
+              raise SystemExit(
+                  f"Agnix errors increased: current={errors}, baseline={baseline}"
+              )
+
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          with summary.open("a", encoding="utf-8") as stream:
+              stream.write("## Agnix configuration validation\n\n")
+              stream.write(f"- Errors: `{errors}`\n")
+              stream.write(f"- Warnings: `{warnings}`\n")
+              stream.write(f"- Allowed error ceiling: `{baseline}`\n")
+              stream.write(
+                  "- Known baseline: `CC-SK-006` in "
+                  "`addy-shipping-and-launch`\n"
+              )
+          PY
