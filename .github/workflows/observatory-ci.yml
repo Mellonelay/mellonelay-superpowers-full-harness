@@ -133,5 +133,5 @@ jobs:
           target: codex
           strict: "false"
           format: json
-          version: "0.40.0"
+          version: "v0.40.0"
           fail-on-error: "true"
