@@ -93,6 +93,14 @@
       "sha256": "7bfbbd57e92b4961e43db8deee7901431ab7f67507d8de1f220559065eb6b848"
     }
   },
+  "codex_behavioral_evaluation": {
+    "corrected_harness_result": "PASS",
+    "evidence": "codex-behavioral-evals.json",
+    "failed_count": 0,
+    "initial_harness_constraint_refusals": 4,
+    "passed_count": 5,
+    "session_count": 5
+  },
   "counts": {
     "core_skills": 52,
     "governed_systems": 7,

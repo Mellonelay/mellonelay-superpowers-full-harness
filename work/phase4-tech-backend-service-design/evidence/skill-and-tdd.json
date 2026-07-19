@@ -1,4 +1,13 @@
 {
+  "behavioral_evaluation": {
+    "corrected_session_count": 5,
+    "evaluation_id": "phase4-tech-backend-service-design-codex-v1",
+    "evidence": "codex-behavioral-evals.json",
+    "failed_count": 0,
+    "passed_count": 5,
+    "result": "PASS",
+    "sandbox": "read-only"
+  },
   "evaluation_case_count": 5,
   "green": {
     "automatic_discovery_test_exit_code": 0,
