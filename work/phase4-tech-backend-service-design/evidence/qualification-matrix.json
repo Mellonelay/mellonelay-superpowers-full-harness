@@ -93,6 +93,16 @@
       "sha256": "7bfbbd57e92b4961e43db8deee7901431ab7f67507d8de1f220559065eb6b848"
     }
   },
+  "ci_remediation": {
+    "evidence": "ci-remediation.json",
+    "failed_run_id": 29690654843,
+    "github_rerun": "pending",
+    "new_workflows": 0,
+    "release_gate_tests": "10/10 passed",
+    "root_cause": "stale hard-coded core skill metric in existing combined-release workflow",
+    "synthetic_negative_exit_code": 1,
+    "synthetic_positive_exit_code": 0
+  },
   "codex_behavioral_evaluation": {
     "corrected_harness_result": "PASS",
     "evidence": "codex-behavioral-evals.json",

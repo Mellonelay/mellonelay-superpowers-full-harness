@@ -2,10 +2,11 @@
   "base_is_ancestor": true,
   "base_sha": "8a3f731518c3b7502e745ad50a50d1ab5b9a9a39",
   "branch": "codex/phase4-tech-backend-service-design",
-  "commit_count_from_base": 2,
+  "commit_count_from_base": 3,
   "commit_structure": [
     "implementation-and-qualification",
-    "behavioral-evaluation-evidence-only"
+    "behavioral-evaluation-evidence-only",
+    "combined-release-policy-derived-metric-fix"
   ],
   "deploy_performed": false,
   "dirty_before_commit": true,
