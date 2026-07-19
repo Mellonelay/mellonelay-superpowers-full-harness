@@ -67,7 +67,7 @@ def main() -> int:
     release_gate = load_json(ROOT / "catalog" / "phase11-release-gate.json")
     require(release_gate.get("core_skill_count") == 52, "release gate core count must be 52", errors)
     checks = release_gate.get("required_check_ids", [])
-    require(len(release_gate.get("required_workflows", [])) == 10, "workflow count must remain 10", errors)
+    require(len(release_gate.get("required_workflows", [])) == 3, "consolidated release workflow count must remain 3", errors)
     require(len(checks) == 16, "required check count must remain 16", errors)
     require("core-52-authority-preserved" in checks, "missing core-52 authority check", errors)
     require("core-51-authority-preserved" not in checks, "stale core-51 authority check", errors)

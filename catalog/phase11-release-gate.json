@@ -1,18 +1,11 @@
 {
-  "schema_version": 1,
-  "gate_id": "phase11.combined-release.v1",
+  "schema_version": 2,
+  "gate_id": "harness.consolidated-release.v2",
   "core_skill_count": 52,
   "phase10_archive_sha256": "b5477aab5f5b21610169fd0e726c3c4fd87421e55c015ef4d5a2bcb957291c42",
   "required_workflows": [
-    "Phase 10 Evidence Import",
     "Observatory CI",
-    "Phase 11 Live Quorum",
     "Phase 11 Serf Attestation",
-    "Phase 11 Serf Policy",
-    "Phase 11 Serf Approval",
-    "Phase 11 Gauntlet Redaction",
-    "Phase 11 LobeHub Permission",
-    "Phase 11 Nanobot Authority",
     "Phase 11 Vibe Registry"
   ],
   "required_check_ids": [
@@ -40,18 +33,12 @@
     "external_skill_promotion_allowed": false,
     "production_deployment_allowed": false
   },
-  "collector": {
-    "per_page": 100,
-    "max_pages": 20,
-    "retryable_http_codes": [
-      429,
-      500,
-      502,
-      503,
-      504
-    ],
-    "retry_after_required": true,
-    "transport_retry_required": true,
-    "fail_closed": true
+  "workflow_model": {
+    "mode": "consolidated",
+    "repository_workflow_file_count": 4,
+    "required_release_workflow_count": 3,
+    "manual_control_workflows": [
+      "Jules Controlled Session"
+    ]
   }
 }

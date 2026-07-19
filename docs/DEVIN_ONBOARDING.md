@@ -68,7 +68,7 @@ See `README.md` → "Quick validation" for the full list of expected PASS marker
 `READ_COVERAGE_VERIFIER_PASS`, `DURABLE_OBSERVATORY_RUNTIME_PASS`, …).
 
 The `scripts/` directory also contains release/qualification entrypoints used by
-the phase-11 release gate (e.g. `verify_phase11_release_gate.py`,
+the consolidated release gate (e.g. `scripts/ci/run-governed-contracts.sh`,
 `run_phase11_live_quorum.py`, `package-codex-plugin.sh`); see
 `catalog/phase11-release-gate.json` and the `mellonelay-plugin-release` skill.
 
