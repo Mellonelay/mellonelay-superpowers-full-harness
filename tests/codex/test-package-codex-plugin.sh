@@ -190,6 +190,10 @@ assert_contains "$archive_paths" "integrations/serf/sandbox-policy.json" "archiv
 assert_contains "$archive_paths" "external-skills/vibe/LICENSE" "archive includes external license"
 assert_contains "$archive_paths" "provenance/imports.json" "archive includes provenance"
 assert_contains "$archive_paths" "docs/CODEX_INSTALLATION_GUIDE.md" "archive includes current Codex guide"
+assert_contains "$archive_paths" "docs/ROADMAP.md" "archive includes canonical roadmap"
+assert_contains "$archive_paths" "docs/architecture/APP_BUILDER_WORKFLOW.md" "archive includes app-builder workflow"
+assert_contains "$archive_paths" "catalog/full-harness-roadmap.json" "archive includes machine-readable roadmap"
+assert_contains "$archive_paths" "catalog/app-builder-workflow.json" "archive includes machine-readable app-builder workflow"
 
 for explicit_skill in addy-shipping-and-launch matt-handoff matt-wayfinder security-lab-hack-agent-systems; do
   explicit_metadata="$(read_archive_file "$archive" "skills/$explicit_skill/agents/openai.yaml")"

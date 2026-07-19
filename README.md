@@ -181,6 +181,8 @@ Phases 7–9 add:
 
 Start here:
 
+- [Canonical full-harness roadmap](docs/ROADMAP.md)
+- [Fullstack app-builder workflow](docs/architecture/APP_BUILDER_WORKFLOW.md)
 - [Runtime README and examples](runtime/observatory/README.md)
 - [Architecture](docs/architecture/HYBRID_DURABLE_OBSERVATORY.md)
 - [Operations and GitHub Student Pack guide](docs/architecture/HYBRID_DURABLE_OBSERVATORY_OPERATIONS.md)

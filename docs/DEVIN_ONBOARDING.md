@@ -94,6 +94,10 @@ project**, so those hooks cannot resolve an `evals` project and `pre-commit run`
 fails. In other words, pre-commit is **not runnable as-is** in this repository;
 do not rely on it for validation. Use the in-repo commands above instead.
 
+## Canonical roadmap and app-builder workflow
+
+Before planning phase work, read `docs/ROADMAP.md`, `catalog/full-harness-roadmap.json`, `docs/architecture/APP_BUILDER_WORKFLOW.md`, and `catalog/app-builder-workflow.json`. Phase order is locked; the active next unit is recorded in the roadmap contract. External frameworks are pattern sources only and never become routing or execution authority implicitly.
+
 ## Branch / PR policy for agents
 
 Work on a feature branch off `main` and open a **draft** PR targeting `main`

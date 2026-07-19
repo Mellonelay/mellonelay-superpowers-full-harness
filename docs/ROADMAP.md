@@ -1,0 +1,53 @@
+# Mellonelay Full Harness Roadmap
+
+This is the canonical implementation roadmap for the ultimate harness mission. It is mirrored in `catalog/full-harness-roadmap.json` and enforced by `tests/observatory/test_full_harness_roadmap.py`.
+
+## Mission
+
+Build a backend-strong autonomous software-engineering harness that can understand an idea, clarify it, research authoritative sources, design the product and architecture, implement frontend/backend/data/infrastructure, debug failures, verify behavior, perform authorized defensive red-team review, preserve memory, and stop at mandatory human approval boundaries.
+
+The harness coordinates capability; it does not grant every subsystem authority. The deterministic router selects skills, Graphify supplies repository structure, Execution Fabric is the sole executor, Agnix validates harness configuration, Observatory and Quorum assess evidence, and a human remains final authority for merge, release, production mutation, credentials, and authorized adversarial testing.
+
+## Locked phase order
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1 | Governance foundation and audit hardening | Complete |
+| 2 | Read-only codebase-memory provider | Complete |
+| 3 | Read-only web/RAG provider | Complete |
+| 4 | Fullstack app-builder capabilities | **Active** |
+| 5 | Defensive red-team and governance hardening | Planned |
+| 6 | Browser verification | Planned |
+| 7 | Dedicated second-brain MCP in a separate repository | Planned |
+| 8 | Durable autonomous agent loop | Planned |
+| 9 | Release reconciliation and hard-enforcement roadmap | Planned |
+
+No agent may rename, reorder, replace, or start a later phase without explicit human approval.
+
+## Phase 4 — Fullstack app builder
+
+Phase 4 remains the current priority. It is not replaced by orchestration-framework integration or additional governance work.
+
+1. `tech-backend-service-design` — complete.
+2. `tech-data-and-persistence` — next.
+3. `tech-frontend-implementation` — planned.
+4. `tech-deployment-and-infra` — planned.
+5. App-builder integration gate — artifact-gated SOP, task-execution contract, deterministic fullstack route/profile, and one end-to-end benchmark.
+
+Each core skill is one bounded draft PR. The integration gate begins only after the four skill PRs are merged.
+
+## Adopted upstream patterns
+
+The project adopts patterns, not competing runtimes:
+
+- MetaGPT: required artifacts gate downstream SOP stages.
+- CrewAI: declarative flow/task contracts, structured outputs, bounded retries, and human feedback points.
+- Frontman: live browser evidence linked back to source files in Phase 6.
+- nanobot: persistent memory, MCP, and model-routing patterns in Phase 7.
+- Looper: planner/reviewer/fixer/worker state-machine patterns and isolated worktrees in Phase 8.
+
+CrewAI and MetaGPT are not dependencies and do not receive routing, execution, completion, or deployment authority.
+
+## Immediate next action
+
+After this roadmap update, continue Phase 4 with `tech-data-and-persistence`. Do not insert another governance or orchestration phase before it.
