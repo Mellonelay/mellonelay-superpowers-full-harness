@@ -7,7 +7,7 @@ description: Mandatory entry router for the Mellonelay Superpowers Full Harness.
 1. Classify the request as `minimal`, `iteration`, or `full`.
 2. For `iteration` and `full`, create an Intent Contract and binary Ideal State Criteria (ISC) with `kernel-intent-contract`.
 3. Check user/project instructions, available tools, the complete `catalog/skills.json`, `catalog/ownership.json`, the active profile, and `catalog/skill-graph.json`.
-4. Perform two-pass selection: semantic candidate discovery across all 51 descriptions, then deterministic prerequisite/profile/manual-only/order expansion with `scripts/skill_router.py`.
+4. Perform two-pass selection: semantic candidate discovery across all 52 descriptions, then deterministic prerequisite/profile/manual-only/order expansion with `scripts/skill_router.py`.
 5. Use Graphify before broad codebase scans when a graph is available.
 6. Route reasoning/design to Dexi skills; implementation to canonical Superpowers; UI work to Stitch; static harness/config checks to Agnix; behavior proof to Quorum.
 7. Route observability, read coverage, drift, research intent, and mutation-gate work to the Agent Behavior Observatory stack before claiming completion.

@@ -10,7 +10,7 @@
   "phase10_archive_sha256": "b5477aab5f5b21610169fd0e726c3c4fd87421e55c015ef4d5a2bcb957291c42",
   "record_count": 257,
   "registry_id": "vibe.external.34429a82c37a2105d9a3802052d88850a3eb2790",
-  "registry_sha256": "284746fc1905a324fa11467a6c15c029f19fe637aa41d6c536f4e1767d68fd76",
+  "registry_sha256": "0f7fa4e3e143182319e194b87061a2015bfb60598acd44e1524a88b231f5f0a1",
   "schema_version": 1,
   "source_bodies_vendored": false,
   "source_commit": "34429a82c37a2105d9a3802052d88850a3eb2790",

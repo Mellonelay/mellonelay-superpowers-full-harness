@@ -151,11 +151,22 @@ def test_pagination_loop_fails_closed() -> None:
     else:
         raise AssertionError("pagination loop did not fail")
 
+def test_workflow_metric_expectations_follow_policy() -> None:
+    workflow = (ROOT / ".github/workflows/phase11-release-gate.yml").read_text(encoding="utf-8")
+    assert 'policy = json.loads((Path("catalog/phase11-release-gate.json")' in workflow
+    assert 'required_workflow_count = len(policy["required_workflows"])' in workflow
+    assert '"phase11-release-required-workflows": required_workflow_count' in workflow
+    assert '"phase11-release-successful-workflows": required_workflow_count' in workflow
+    assert '"phase11-release-core-skills": policy["core_skill_count"]' in workflow
+    assert '"phase11-release-core-skills": 51' not in workflow
+    assert '"phase11-release-core-skills": 52' not in workflow
+
+
 def main() -> int:
     expected_sha = "a" * 40
     happy = verify(ROOT, synthetic_runs(expected_sha), expected_sha)
     assert happy["passed"] is True, happy
-    assert happy["core_skill_count"] == 51
+    assert happy["core_skill_count"] == 52
     assert happy["required_workflow_count"] == 10
     assert happy["successful_workflow_count"] == 10
     assert len(happy["required_check_ids"]) == 16
@@ -182,8 +193,9 @@ def main() -> int:
     test_transport_failure_recovers()
     test_pagination_collects_all_pages()
     test_pagination_loop_fails_closed()
+    test_workflow_metric_expectations_follow_policy()
 
-    print("phase11 release gate tests: 9/9 passed")
+    print("phase11 release gate tests: 10/10 passed")
     return 0
 
 

@@ -286,7 +286,7 @@ def main() -> int:
             "source_path": "LICENSE",
             "sha256": sha256_bytes(license_raw),
         },
-        "core_skill_count": 51,
+        "core_skill_count": 52,
         "record_count": len(records),
         "status_counts": status_counts,
         "authority_chain": [

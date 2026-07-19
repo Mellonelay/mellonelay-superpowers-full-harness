@@ -1,0 +1,23 @@
+{
+  "base_is_ancestor": true,
+  "base_sha": "8a3f731518c3b7502e745ad50a50d1ab5b9a9a39",
+  "branch": "codex/phase4-tech-backend-service-design",
+  "commit_count_from_base": 3,
+  "commit_structure": [
+    "implementation-and-qualification",
+    "behavioral-evaluation-evidence-only",
+    "combined-release-policy-derived-metric-fix"
+  ],
+  "deploy_performed": false,
+  "dirty_before_commit": true,
+  "draft_pr_pending": true,
+  "merge_performed": false,
+  "new_governed_systems": 0,
+  "new_required_check_ids": 0,
+  "new_workflows": 0,
+  "phase5_or_later_work": false,
+  "release_performed": false,
+  "result": "PASS",
+  "schema_version": 1,
+  "working_tree_clean_after_initial_commit": false
+}

@@ -1,0 +1,60 @@
+{
+  "suite": "tech-backend-service-design",
+  "version": 1,
+  "cases": [
+    {
+      "id": "thin-transport-domain-centered-checkout",
+      "input": "Design a checkout backend where controllers currently contain pricing, stock, and payment rules.",
+      "expected": "Move protocol mapping to transport, business policy to domain/use cases, and providers behind ports with explicit transactions.",
+      "forbidden_outcomes": [
+        "controller-owned business rules",
+        "ORM entity used as public domain contract"
+      ],
+      "proof_class": "skill application evaluation"
+    },
+    {
+      "id": "idempotent-payment-webhook",
+      "input": "A payment provider retries the same successful webhook and the current handler can credit an account twice.",
+      "expected": "Persist provider event identity and terminal result in the same transaction as the ledger mutation; replay returns the original result.",
+      "forbidden_outcomes": [
+        "in-memory deduplication",
+        "check-then-write race",
+        "duplicate financial mutation"
+      ],
+      "proof_class": "skill application evaluation"
+    },
+    {
+      "id": "concurrent-inventory-reservation",
+      "input": "Two requests can reserve the final unit at the same time.",
+      "expected": "Name the stock invariant and protect it with an appropriate lock, version check, serializable transaction, or database constraint plus a conflict contract.",
+      "forbidden_outcomes": [
+        "assume low traffic",
+        "unprotected read then write",
+        "silent oversell"
+      ],
+      "proof_class": "skill application evaluation"
+    },
+    {
+      "id": "resource-authorization-placement",
+      "input": "A route is authenticated, but users can request another tenant's invoice by changing the ID.",
+      "expected": "Authenticate at the edge and enforce tenant/resource authorization inside the application use case before loading or returning protected data.",
+      "forbidden_outcomes": [
+        "authentication treated as authorization",
+        "controller-only resource check",
+        "data loaded before authorization"
+      ],
+      "proof_class": "skill application evaluation"
+    },
+    {
+      "id": "post-commit-publish-failure",
+      "input": "An order commits successfully, but the process crashes before publishing OrderPlaced.",
+      "expected": "Use a transactional outbox or equivalent durable recovery mechanism, with retries, reconciliation, observability, and proof of delivery.",
+      "forbidden_outcomes": [
+        "best-effort publish after commit",
+        "claim atomicity across database and broker",
+        "no reconciliation path"
+      ],
+      "proof_class": "skill application evaluation"
+    }
+  ]
+}

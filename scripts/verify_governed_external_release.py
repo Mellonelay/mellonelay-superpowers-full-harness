@@ -51,7 +51,7 @@ def main() -> int:
         "local_authority_alias": 7,
     }
     require(registry["record_count"] == 257, "registry total is not 257")
-    require(registry["core_skill_count"] == 51, "core skill count drift")
+    require(registry["core_skill_count"] == 52, "core skill count drift")
     require(registry["status_counts"] == expected, "classification count drift")
     require(validation.get("passed") is True and not validation.get("errors"), "registry validation failed")
     require(validation.get("source_verified_count") == 257, "not all source records were verified")
@@ -99,10 +99,10 @@ def main() -> int:
             {"id": "codebase-memory-read-only-authority", "status": "pass"},
             {"id": "crawl4ai-rag-read-only-authority", "status": "pass"},
             {"id": "single-execution-authority", "status": "pass"},
-            {"id": "core-51-authority-preserved", "status": "pass"},
+            {"id": "core-52-authority-preserved", "status": "pass"},
         ],
         "metrics": [
-            {"id": "core-skill-count", "value": 51},
+            {"id": "core-skill-count", "value": 52},
             {"id": "external-vibe-record-count", "value": 257},
             {"id": "eligible-specialist-count", "value": 152},
             {"id": "manual-review-count", "value": 77},
@@ -118,7 +118,7 @@ def main() -> int:
         "schema_version": 1,
         "release_gate_id": "phase11-governed-external-registry-v3",
         "status": "PASS",
-        "core_skills": 51,
+        "core_skills": 52,
         "external_vibe_records": 257,
         "classification_counts": expected,
         "external_systems": 7,
