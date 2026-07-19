@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 
 REQUIRED = {
+    ".agent-prompts/mellonelay-fast-repo-execution.md",
     ".codex-plugin/plugin.json",
     "AGENTS.md",
     "catalog/app-builder-workflow.json",
@@ -43,6 +44,10 @@ REQUIRED = {
     "schemas/skill-route.schema.json",
     "schemas/external-skill-approval.schema.json",
     "schemas/external-skill-route.schema.json",
+    "scripts/agent/bootstrap-worktree.sh",
+    "scripts/agent/run-quick-gate.sh",
+    "scripts/agent/run-full-gate.sh",
+    "scripts/agent/collect-pr-evidence.sh",
     "scripts/observatory_runtime.py",
     "scripts/package-codex-plugin.sh",
     "scripts/select_external_specialist.py",
@@ -105,7 +110,7 @@ def main() -> int:
         not missing
         and not forbidden
         and not duplicates
-        and len(skill_roots) == len(metadata) == 52
+        and len(skill_roots) == len(metadata) == 53
     )
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0 if result["passed"] else 1

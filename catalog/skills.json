@@ -179,7 +179,7 @@
     "native_name": "kernel-using-full-harness",
     "path": "skills/kernel-using-full-harness/SKILL.md",
     "description": "Mandatory entry router for the Mellonelay Superpowers Full Harness. Classifies response mode, creates an intent contract, validates capability selection, and routes to the smallest sufficient skill graph.",
-    "sha256": "b4ecc397e65513aa6ddff1b50a34b69bb3feab970f9be03b343b54ee98031fea"
+    "sha256": "cb8677544f7311b53e40da8ba6f28d8602d2397a88e3d9784d3e4549257afccf"
   },
   {
     "id": "lifeos-first-principles",
@@ -257,6 +257,13 @@
     "path": "skills/matt-wayfinder/SKILL.md",
     "description": "Plan a huge chunk of work — more than one agent session can hold — as a shared map of investigation tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
     "sha256": "56fbf18f22d75c69d73be3f043ee29ec834fbaa5295357c902f51933f48c526e"
+  },
+  {
+    "id": "mellonelay-fast-desktop-execution",
+    "native_name": "mellonelay-fast-desktop-execution",
+    "path": "skills/mellonelay-fast-desktop-execution/SKILL.md",
+    "description": "Use when implementing, debugging, validating, or preparing a repository change through Desktop Commander and GitHub where execution speed, bounded tool calls, isolated worktrees, exact evidence, and human approval matter.",
+    "sha256": "01b6a3962ccf8140733edacfbc37b1ecbc6113d28be8797e760a73ce2598eb54"
   },
   {
     "id": "quorum-quorum-review",

@@ -235,6 +235,7 @@ if [[ -n "$METADATA_SOURCE" ]]; then
 fi
 
 PACKAGE_PATHS=(
+  .agent-prompts
   .codex-plugin
   AGENTS.md
   CODE_OF_CONDUCT.md
@@ -243,6 +244,7 @@ PACKAGE_PATHS=(
   RELEASE-NOTES.md
   THIRD_PARTY_NOTICES.md
   requirements-observatory.txt
+  scripts/agent
   scripts/observatory_runtime.py
   scripts/package-codex-plugin.sh
   scripts/skill_router.py

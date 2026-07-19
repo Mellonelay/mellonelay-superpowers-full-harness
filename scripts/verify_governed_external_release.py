@@ -51,7 +51,7 @@ def main() -> int:
         "local_authority_alias": 7,
     }
     require(registry["record_count"] == 257, "registry total is not 257")
-    require(registry["core_skill_count"] == 52, "core skill count drift")
+    require(registry["core_skill_count"] == 53, "core skill count drift")
     require(registry["status_counts"] == expected, "classification count drift")
     require(validation.get("passed") is True and not validation.get("errors"), "registry validation failed")
     require(validation.get("source_verified_count") == 257, "not all source records were verified")
@@ -99,7 +99,7 @@ def main() -> int:
             {"id": "codebase-memory-read-only-authority", "status": "pass"},
             {"id": "crawl4ai-rag-read-only-authority", "status": "pass"},
             {"id": "single-execution-authority", "status": "pass"},
-            {"id": "core-52-authority-preserved", "status": "pass"},
+            {"id": "core-53-authority-preserved", "status": "pass"},
         ],
         "metrics": [
             {"id": "core-skill-count", "value": 52},

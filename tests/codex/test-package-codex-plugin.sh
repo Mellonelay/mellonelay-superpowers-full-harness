@@ -194,6 +194,9 @@ assert_contains "$archive_paths" "docs/ROADMAP.md" "archive includes canonical r
 assert_contains "$archive_paths" "docs/architecture/APP_BUILDER_WORKFLOW.md" "archive includes app-builder workflow"
 assert_contains "$archive_paths" "catalog/full-harness-roadmap.json" "archive includes machine-readable roadmap"
 assert_contains "$archive_paths" "catalog/app-builder-workflow.json" "archive includes machine-readable app-builder workflow"
+assert_contains "$archive_paths" ".agent-prompts/mellonelay-fast-repo-execution.md" "archive includes fast execution prompt"
+assert_contains "$archive_paths" "scripts/agent/run-quick-gate.sh" "archive includes fast quick gate"
+assert_contains "$archive_paths" "scripts/agent/run-full-gate.sh" "archive includes fast full gate"
 
 for explicit_skill in addy-shipping-and-launch matt-handoff matt-wayfinder security-lab-hack-agent-systems; do
   explicit_metadata="$(read_archive_file "$archive" "skills/$explicit_skill/agents/openai.yaml")"
@@ -306,23 +309,23 @@ else
   fail "zip metadata source produces identical archive"
 fi
 
-prior_51_metadata="$TEST_ROOT/prior-51-metadata"
-cp -a "$metadata_source" "$prior_51_metadata"
-rm -rf "$prior_51_metadata/skills/tech-backend-service-design"
-archive_from_prior_51="$TEST_ROOT/superpowers-from-prior-51.zip"
-if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$prior_51_metadata" --output "$archive_from_prior_51" 2>&1)"; then
-  pass "51-skill prior package can seed a 52-skill package"
+prior_52_metadata="$TEST_ROOT/prior-52-metadata"
+cp -a "$metadata_source" "$prior_52_metadata"
+rm -rf "$prior_52_metadata/skills/mellonelay-fast-desktop-execution"
+archive_from_prior_52="$TEST_ROOT/superpowers-from-prior-52.zip"
+if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$prior_52_metadata" --output "$archive_from_prior_52" 2>&1)"; then
+  pass "52-skill prior package can seed a 53-skill package"
 else
-  fail "51-skill prior package can seed a 52-skill package"
+  fail "52-skill prior package can seed a 53-skill package"
   printf '%s\n' "$output" | sed 's/^/      /'
 fi
-if cmp -s "$archive" "$archive_from_prior_51"; then
-  pass "51-to-52 metadata promotion preserves deterministic package bytes"
+if cmp -s "$archive" "$archive_from_prior_52"; then
+  pass "52-to-53 metadata promotion preserves deterministic package bytes"
 else
-  fail "51-to-52 metadata promotion preserves deterministic package bytes"
+  fail "52-to-53 metadata promotion preserves deterministic package bytes"
 fi
-backend_metadata="$(read_archive_file "$archive_from_prior_51" "skills/tech-backend-service-design/agents/openai.yaml")"
-assert_contains "$backend_metadata" "Tech Backend Service Design" "new skill uses checked-in metadata"
+fast_metadata="$(read_archive_file "$archive_from_prior_52" "skills/mellonelay-fast-desktop-execution/agents/openai.yaml")"
+assert_contains "$fast_metadata" "Mellonelay Fast Desktop Execution" "new skill uses checked-in metadata"
 
 missing_repo="$TEST_ROOT/missing-metadata-repo"
 git clone -q --no-local "$REPO_ROOT" "$missing_repo"
