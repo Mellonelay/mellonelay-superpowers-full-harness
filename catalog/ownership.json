@@ -15,7 +15,8 @@
     "drift-detection": "core-kernel",
     "full-read-audit": "core-kernel",
     "instruction-integrity": "core-kernel",
-    "research-intent-preservation": "core-kernel"
+    "research-intent-preservation": "core-kernel",
+    "tech-backend-service-design": "superpowers"
   },
   "durable-observatory-runtime": "core-kernel"
 }

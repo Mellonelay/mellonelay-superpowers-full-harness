@@ -4,7 +4,7 @@ Version: `0.3.0-rc.1`
 Status: release-candidate qualification only
 Activation: not performed
 
-Release claim: **model-guided deterministic routing with governed external selection**. After `using-superpowers` is invoked, the candidate provides a schema-valid 51-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository-intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection. It does not claim a fully hard-enforced autonomous Codex runtime.
+Release claim: **model-guided deterministic routing with governed external selection**. After `using-superpowers` is invoked, the candidate provides a schema-valid 52-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository-intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection. It does not claim a fully hard-enforced autonomous Codex runtime.
 
 This guide covers building and validating the Mellonelay Superpowers Full Harness
 Codex archive. Upload, installation, workspace availability, and activation remain
@@ -15,7 +15,7 @@ separate approval-gated actions.
 The archive contains:
 
 - the Codex manifest, icons, and AGENTS policy;
-- exactly 51 core skills plus their OpenAI agent metadata;
+- exactly 52 core skills plus their OpenAI agent metadata;
 - deterministic routing catalogs and profiles;
 - the governed 257-record external registry and policy;
 - Observatory runtime, integration policies, schemas, and provenance;
@@ -139,4 +139,4 @@ No Codex lifecycle hooks ship in this archive: the manifest omits `hooks`, `.cod
 
 ## Post-release milestone: Codex hard-enforcement / bootstrap integration
 
-Investigate supported Codex lifecycle hooks, plugin-bundled hook trust/review flow, startup bootstrap options, explicit route-artifact enforcement before execution, an optional Graphify query adapter, a degraded-mode contract when Graphify is unavailable, and context-budget optimization for the 51 skills.
+Investigate supported Codex lifecycle hooks, plugin-bundled hook trust/review flow, startup bootstrap options, explicit route-artifact enforcement before execution, an optional Graphify query adapter, a degraded-mode contract when Graphify is unavailable, and context-budget optimization for the 52 skills.

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "phase4-tech-backend-service-design",
+  "objective": "Promote tech-backend-service-design as the 52nd governed core skill and prove deterministic discovery, routing, evaluation, packaging, and authority preservation.",
+  "research_mode": "implementation-and-qualification",
+  "exclusions": [
+    "phase-5-or-later-work",
+    "new-governed-system",
+    "new-workflow",
+    "merge",
+    "release",
+    "deploy"
+  ],
+  "approval_gates": {
+    "merge": "human-review-required",
+    "scope_change": "record-request-and-stop",
+    "irreversible_actions": "explicit-user-approval-required"
+  },
+  "frozen_invariants": [
+    "Phase 4 remains the coding and app-builder capability lane",
+    "governed external systems remain 7",
+    "required workflows remain 10",
+    "required check IDs remain 16",
+    "Execution Fabric remains sole execution authority",
+    "agent-created PR remains draft until human review"
+  ]
+}

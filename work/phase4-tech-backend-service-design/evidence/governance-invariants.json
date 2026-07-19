@@ -1,0 +1,14 @@
+{
+  "core_authority_check": "core-52-authority-preserved",
+  "core_skills": 52,
+  "execution_authority": "execution-fabric",
+  "governed_systems": 7,
+  "graph_nodes": 52,
+  "new_governed_systems": 0,
+  "new_required_check_ids": 0,
+  "new_workflows": 0,
+  "required_check_ids": 16,
+  "required_workflows": 10,
+  "result": "PASS",
+  "schema_version": 1
+}

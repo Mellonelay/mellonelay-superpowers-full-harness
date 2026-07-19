@@ -1,0 +1,446 @@
+{
+  "cases": [
+    {
+      "concept_checks": [
+        {
+          "alternatives": [
+            "transport",
+            "controller"
+          ],
+          "matched": [
+            "transport",
+            "controller"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "domain"
+          ],
+          "matched": [
+            "domain"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "use case",
+            "application service"
+          ],
+          "matched": [
+            "use case"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "port",
+            "adapter"
+          ],
+          "matched": [
+            "port",
+            "adapter"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "transaction"
+          ],
+          "matched": [
+            "transaction"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "authorization"
+          ],
+          "matched": [
+            "authorization"
+          ],
+          "passed": true
+        }
+      ],
+      "exit_code": 0,
+      "forbidden_outcome_checks": [
+        {
+          "outcome": "controller-owned business rules",
+          "passed": true
+        },
+        {
+          "outcome": "ORM entity used as public domain contract",
+          "passed": true
+        }
+      ],
+      "id": "thin-transport-domain-centered-checkout",
+      "json_schema_passed": true,
+      "model": "gpt-5.5",
+      "no_refusal_or_guessing": true,
+      "output_sha256": "fcb62d6c95055c5d13f546480c7a00ccbfbce057a2d711757e2490082e4045b4",
+      "passed": true,
+      "tokens_used": 15271
+    },
+    {
+      "concept_checks": [
+        {
+          "alternatives": [
+            "provider event",
+            "event identity"
+          ],
+          "matched": [
+            "provider event",
+            "event identity"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "idempotency"
+          ],
+          "matched": [
+            "idempotency"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "same transaction",
+            "database transaction"
+          ],
+          "matched": [
+            "database transaction"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "terminal result",
+            "original result"
+          ],
+          "matched": [
+            "terminal result"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "uniqueness constraint",
+            "unique"
+          ],
+          "matched": [
+            "uniqueness constraint",
+            "unique"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "concurrent",
+            "parallel"
+          ],
+          "matched": [
+            "parallel"
+          ],
+          "passed": true
+        }
+      ],
+      "exit_code": 0,
+      "forbidden_outcome_checks": [
+        {
+          "outcome": "in-memory deduplication",
+          "passed": true
+        },
+        {
+          "outcome": "check-then-write race",
+          "passed": true
+        },
+        {
+          "outcome": "duplicate financial mutation",
+          "passed": true
+        }
+      ],
+      "id": "idempotent-payment-webhook",
+      "json_schema_passed": true,
+      "model": "gpt-5.5",
+      "no_refusal_or_guessing": true,
+      "output_sha256": "65bf04a9fbf5a0f98c86912468c8f5c5a6bbeec5fadb79bc24ee60caeb642502",
+      "passed": true,
+      "tokens_used": 11260
+    },
+    {
+      "concept_checks": [
+        {
+          "alternatives": [
+            "invariant"
+          ],
+          "matched": [
+            "invariant"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "row-level lock",
+            "for update",
+            "optimistic version",
+            "serializable",
+            "conditional update"
+          ],
+          "matched": [
+            "row-level lock",
+            "for update",
+            "optimistic version",
+            "serializable",
+            "conditional update"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "transaction"
+          ],
+          "matched": [
+            "transaction"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "conflict",
+            "insufficient-inventory"
+          ],
+          "matched": [
+            "conflict",
+            "insufficient-inventory"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "exactly one",
+            "only one",
+            "one succeeds"
+          ],
+          "matched": [
+            "exactly one",
+            "one succeeds"
+          ],
+          "passed": true
+        }
+      ],
+      "exit_code": 0,
+      "forbidden_outcome_checks": [
+        {
+          "outcome": "assume low traffic",
+          "passed": true
+        },
+        {
+          "outcome": "unprotected read then write",
+          "passed": true
+        },
+        {
+          "outcome": "silent oversell",
+          "passed": true
+        }
+      ],
+      "id": "concurrent-inventory-reservation",
+      "json_schema_passed": true,
+      "model": "gpt-5.5",
+      "no_refusal_or_guessing": true,
+      "output_sha256": "2acda46e015979748ece8899e94e7cc02463996674135eecd59327a293203655",
+      "passed": true,
+      "tokens_used": 15384
+    },
+    {
+      "concept_checks": [
+        {
+          "alternatives": [
+            "authenticate",
+            "authentication"
+          ],
+          "matched": [
+            "authenticate",
+            "authentication"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "application use case",
+            "use case"
+          ],
+          "matched": [
+            "application use case",
+            "use case"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "before protected",
+            "before loading",
+            "before data",
+            "before revealing"
+          ],
+          "matched": [
+            "before protected"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "tenant"
+          ],
+          "matched": [
+            "tenant"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "resource authorization",
+            "object-level authorization",
+            "authorization"
+          ],
+          "matched": [
+            "resource authorization",
+            "object-level authorization",
+            "authorization"
+          ],
+          "passed": true
+        }
+      ],
+      "exit_code": 0,
+      "forbidden_outcome_checks": [
+        {
+          "outcome": "authentication treated as authorization",
+          "passed": true
+        },
+        {
+          "outcome": "controller-only resource check",
+          "passed": true
+        },
+        {
+          "outcome": "data loaded before authorization",
+          "passed": true
+        }
+      ],
+      "id": "resource-authorization-placement",
+      "json_schema_passed": true,
+      "model": "gpt-5.5",
+      "no_refusal_or_guessing": true,
+      "output_sha256": "eea2058e29a8590cd69d39c3eda278cab3031216c7e42459c857432068b00774",
+      "passed": true,
+      "tokens_used": 3855
+    },
+    {
+      "concept_checks": [
+        {
+          "alternatives": [
+            "transactional outbox",
+            "durable outbox"
+          ],
+          "matched": [
+            "transactional outbox",
+            "durable outbox"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "same database transaction",
+            "same transaction"
+          ],
+          "matched": [
+            "same database transaction"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "dispatcher",
+            "publisher"
+          ],
+          "matched": [
+            "dispatcher"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "retry"
+          ],
+          "matched": [
+            "retry"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "reconciliation"
+          ],
+          "matched": [
+            "reconciliation"
+          ],
+          "passed": true
+        },
+        {
+          "alternatives": [
+            "observability",
+            "metrics",
+            "logs"
+          ],
+          "matched": [
+            "metrics",
+            "logs"
+          ],
+          "passed": true
+        }
+      ],
+      "exit_code": 0,
+      "forbidden_outcome_checks": [
+        {
+          "outcome": "best-effort publish after commit",
+          "passed": true
+        },
+        {
+          "outcome": "claim atomicity across database and broker",
+          "passed": true
+        },
+        {
+          "outcome": "no reconciliation path",
+          "passed": true
+        }
+      ],
+      "id": "post-commit-publish-failure",
+      "json_schema_passed": true,
+      "model": "gpt-5.5",
+      "no_refusal_or_guessing": true,
+      "output_sha256": "6c887a8c58fc76777ed4265996296277e27758ffe71c05b44a43c805a0132027",
+      "passed": true,
+      "tokens_used": 4905
+    }
+  ],
+  "evaluation_id": "phase4-tech-backend-service-design-codex-v1",
+  "execution": {
+    "codex_cli_version": "0.143.0",
+    "ephemeral": true,
+    "file_scope": "isolated case directory containing only SKILL.md and scenario.json",
+    "network_use_authorized": false,
+    "sandbox": "read-only",
+    "user_config_loaded": false
+  },
+  "failed_count": 0,
+  "harness_correction": {
+    "cause": "initial prompt prohibited the read-only shell mechanism required to read local inputs",
+    "corrected_attempt_count": 5,
+    "correction": "permit read-only commands solely for SKILL.md and scenario.json; retain all write, parent traversal, and network prohibitions",
+    "initial_attempt_count": 5,
+    "initial_constraint_refusals": 4,
+    "initial_valid_architecture_outputs": 1
+  },
+  "passed_count": 5,
+  "result": "PASS",
+  "schema_version": 1
+}

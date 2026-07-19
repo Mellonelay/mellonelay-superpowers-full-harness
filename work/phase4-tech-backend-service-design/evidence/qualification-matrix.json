@@ -1,0 +1,150 @@
+{
+  "checks": {
+    "diff_check": {
+      "exit_code": 0,
+      "last_lines": [],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "graph_validate": {
+      "exit_code": 0,
+      "last_lines": [
+        "{",
+        "  \"errors\": [],",
+        "  \"graph_nodes\": 52,",
+        "  \"skills\": 52,",
+        "  \"valid\": true",
+        "}"
+      ],
+      "sha256": "7cb38658f836f1762ab6220e4aae1d8a66f16a4edccad25c4082385d39b59cbb"
+    },
+    "harness_validate": {
+      "exit_code": 0,
+      "last_lines": [
+        "{",
+        "  \"skills\": 52,",
+        "  \"schemas\": 40,",
+        "  \"errors\": []",
+        "}"
+      ],
+      "sha256": "f81bd3f1ff1b1c843444a0ba67d8b0d4c4dce127679df2b442d482655c4d0e71"
+    },
+    "observatory_tests": {
+      "exit_code": 0,
+      "last_lines": [
+        "SERF_SANDBOX_POLICY_TEST_PASS",
+        "SERF_APPROVAL_TRANSLATION_TEST_PASS",
+        "GAUNTLET_PREWRITE_REDACTION_TEST_PASS",
+        "LOBEHUB_PERMISSION_FAIL_CLOSED_TEST_PASS",
+        "NANOBOT_SINGLE_EXECUTION_AUTHORITY_TEST_PASS",
+        "WANDR evidence adapter tests passed",
+        "CODEBASE_MEMORY_READ_ONLY_ADAPTER_PASS",
+        "CRAWL4AI_RAG_READ_ONLY_ADAPTER_PASS"
+      ],
+      "sha256": "9352d2884891bc52e7fa510bff93effa9220c3f3a1c949247e9c9343f423de15"
+    },
+    "phase11_gate_tests": {
+      "exit_code": 0,
+      "last_lines": [
+        "retryable GitHub Actions HTTP 503; attempt 1/3; sleeping 2.000s",
+        "retryable GitHub Actions HTTP 503; attempt 1/3; sleeping 0.250s",
+        "retryable GitHub Actions HTTP 503; attempt 2/3; sleeping 0.500s",
+        "retryable GitHub Actions transport failure; attempt 1/3; sleeping 0.500s: <urlopen error temporary timeout>",
+        "phase11 release gate tests: 9/9 passed"
+      ],
+      "sha256": "974c142348dab56d6b8b6e2e8ea7c13448d04ea57c85a5fff72aa2fd6472ebec"
+    },
+    "route_validate": {
+      "exit_code": 0,
+      "last_lines": [
+        "{",
+        "  \"errors\": [],",
+        "  \"route\": \"work/phase4-tech-backend-service-design/SKILL_ROUTE.json\",",
+        "  \"valid\": true",
+        "}"
+      ],
+      "sha256": "6bdb4facbe1ac3cb17402133f22d240836c5dc66a86d29ae94c5ba1e6bfa808a"
+    },
+    "routing_tests": {
+      "exit_code": 0,
+      "last_lines": [
+        "OK",
+        "{",
+        "  \"errors\": [],",
+        "  \"graph_nodes\": 52,",
+        "  \"skills\": 52,",
+        "  \"valid\": true",
+        "}",
+        "DETERMINISTIC_SKILL_ROUTING_PASS"
+      ],
+      "sha256": "96b899d304d63b0b57557443263318861908a0aa929288ce61ff7b538e741dc1"
+    },
+    "smoke": {
+      "exit_code": 0,
+      "last_lines": [
+        "SERF_APPROVAL_TRANSLATION_TEST_PASS",
+        "GAUNTLET_PREWRITE_REDACTION_TEST_PASS",
+        "LOBEHUB_PERMISSION_FAIL_CLOSED_TEST_PASS",
+        "NANOBOT_SINGLE_EXECUTION_AUTHORITY_TEST_PASS",
+        "WANDR evidence adapter tests passed",
+        "CODEBASE_MEMORY_READ_ONLY_ADAPTER_PASS",
+        "CRAWL4AI_RAG_READ_ONLY_ADAPTER_PASS",
+        "HARNESS_SMOKE_PASS"
+      ],
+      "sha256": "7bfbbd57e92b4961e43db8deee7901431ab7f67507d8de1f220559065eb6b848"
+    }
+  },
+  "ci_remediation": {
+    "evidence": "ci-remediation.json",
+    "failed_run_id": 29690654843,
+    "github_rerun": "pending",
+    "new_workflows": 0,
+    "release_gate_tests": "10/10 passed",
+    "root_cause": "stale hard-coded core skill metric in existing combined-release workflow",
+    "synthetic_negative_exit_code": 1,
+    "synthetic_positive_exit_code": 0
+  },
+  "codex_behavioral_evaluation": {
+    "corrected_harness_result": "PASS",
+    "evidence": "codex-behavioral-evals.json",
+    "failed_count": 0,
+    "initial_harness_constraint_refusals": 4,
+    "passed_count": 5,
+    "session_count": 5
+  },
+  "counts": {
+    "core_skills": 52,
+    "governed_systems": 7,
+    "graph_nodes": 52,
+    "required_check_ids": 16,
+    "required_workflows": 10
+  },
+  "governed_registry_release": {
+    "command": "VIBE_ROOT=<fresh pinned checkout> ARTIFACT_ROOT=<temporary evidence> bash scripts/ci/run-vibe-registry-release.sh",
+    "core_skill_count": 52,
+    "edges": 9607,
+    "exit_code": 0,
+    "external_record_count": 257,
+    "external_system_count": 7,
+    "graph_sha256": "c514cd60b8583670f68b2b1a926ebbe27777c8216aca512d87b398fd0867ea02",
+    "nodes": 7521,
+    "terminal_marker": "PHASE11_VIBE_REGISTRY_RELEASE_PASS"
+  },
+  "package": {
+    "archive_format": "zip",
+    "backend_skill_present": true,
+    "build_a_sha256": "12d2ec21a0e6ceefaf8342bc78c4391c9e120241b41898e27832189d9704416c",
+    "build_b_sha256": "12d2ec21a0e6ceefaf8342bc78c4391c9e120241b41898e27832189d9704416c",
+    "deterministic": true,
+    "entries": 468,
+    "forbidden_path_hits": 0,
+    "metadata_files": 52,
+    "result": "PASS",
+    "schema_version": 1,
+    "skills": 52,
+    "validator_passed": true,
+    "version": "0.3.0-rc.1"
+  },
+  "result": "PASS",
+  "schema_version": 1,
+  "stage": "committed-package-qualified"
+}
