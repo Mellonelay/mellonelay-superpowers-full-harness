@@ -81,7 +81,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "20"
-      - name: Install pinned analysis tools
+      - name: Install pinned Graphify
+        env:
+          INSTALL_AGNIX: "0"
         run: bash scripts/ci/install-tools.sh
       - name: Refresh and verify structural graph
         run: |
@@ -124,7 +126,12 @@ jobs:
               )
           PY
           cat /tmp/phase11-plugin-eval-summary.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Validate agent configuration
-        run: |
-          export PATH="$HOME/.local/bin:$PATH"
-          agnix --target codex --format json . | tee /tmp/agnix.json
+      - name: Validate agent configuration with Agnix
+        uses: agent-sh/agnix@6c672dfaa66dcdeae3bdbff3afa59b417daed059 # v0.40.0
+        with:
+          path: .
+          target: codex
+          strict: "false"
+          format: json
+          version: "0.40.0"
+          fail-on-error: "true"
