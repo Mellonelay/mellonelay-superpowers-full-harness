@@ -5,7 +5,7 @@ triggers: ["user"]
 ---
 # Mellonelay External Skill Audit
 
-The 51 core skills are authoritative. External specialists come from the governed Vibe registry and are subject to a fail-closed selection policy — discovery is not approval.
+The 52 core skills are authoritative. External specialists come from the governed Vibe registry and are subject to a fail-closed selection policy — discovery is not approval.
 
 ## Sources of truth
 - `catalog/external-skills.json` — the imported external records (registry pinned by `source_repository` + `source_commit`).

@@ -179,7 +179,7 @@
     "native_name": "kernel-using-full-harness",
     "path": "skills/kernel-using-full-harness/SKILL.md",
     "description": "Mandatory entry router for the Mellonelay Superpowers Full Harness. Classifies response mode, creates an intent contract, validates capability selection, and routes to the smallest sufficient skill graph.",
-    "sha256": "ba2be1bf368b70359f948e58412fade78b00345a69b2546d47517276ed10be01"
+    "sha256": "b4ecc397e65513aa6ddff1b50a34b69bb3feab970f9be03b343b54ee98031fea"
   },
   {
     "id": "lifeos-first-principles",
@@ -313,6 +313,13 @@
     "path": "skills/systematic-debugging/SKILL.md",
     "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
     "sha256": "3b20719eca4f0461cb51a195221320d775dcf03b6859271066a03a5132a6ce7a"
+  },
+  {
+    "id": "tech-backend-service-design",
+    "native_name": "tech-backend-service-design",
+    "path": "skills/tech-backend-service-design/SKILL.md",
+    "description": "Use when building or restructuring a backend service, API, worker, or server-side module where domain boundaries, transactions, concurrency, authorization, reliability, or production behavior matter.",
+    "sha256": "65a6e50145f6eae7319f12069af8822313a6d2dda3e14e11b09cc3802653ed3f"
   },
   {
     "id": "test-driven-development",

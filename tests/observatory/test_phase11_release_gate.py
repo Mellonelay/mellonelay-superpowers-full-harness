@@ -155,7 +155,7 @@ def main() -> int:
     expected_sha = "a" * 40
     happy = verify(ROOT, synthetic_runs(expected_sha), expected_sha)
     assert happy["passed"] is True, happy
-    assert happy["core_skill_count"] == 51
+    assert happy["core_skill_count"] == 52
     assert happy["required_workflow_count"] == 10
     assert happy["successful_workflow_count"] == 10
     assert len(happy["required_check_ids"]) == 16

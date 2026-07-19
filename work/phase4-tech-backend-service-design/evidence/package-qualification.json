@@ -1,0 +1,15 @@
+{
+  "archive_format": "zip",
+  "backend_skill_present": true,
+  "build_a_sha256": "12d2ec21a0e6ceefaf8342bc78c4391c9e120241b41898e27832189d9704416c",
+  "build_b_sha256": "12d2ec21a0e6ceefaf8342bc78c4391c9e120241b41898e27832189d9704416c",
+  "deterministic": true,
+  "entries": 468,
+  "forbidden_path_hits": 0,
+  "metadata_files": 52,
+  "result": "PASS",
+  "schema_version": 1,
+  "skills": 52,
+  "validator_passed": true,
+  "version": "0.3.0-rc.1"
+}

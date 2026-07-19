@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "phase4-tech-backend-service-design",
+  "criteria": [
+    {
+      "id": "ISC-01",
+      "mandatory": true,
+      "state": "The branch descends from merged Phase 3 head 8a3f731518c3b7502e745ad50a50d1ab5b9a9a39.",
+      "verifier": "git ancestry check",
+      "evidence": "work/phase4-tech-backend-service-design/evidence/git-and-scope.json"
+    },
+    {
+      "id": "ISC-02",
+      "mandatory": true,
+      "state": "tech-backend-service-design exists with OpenAI metadata and covers the locked backend engineering contract.",
+      "verifier": "skill integrity test and Agnix",
+      "evidence": "work/phase4-tech-backend-service-design/evidence/skill-and-tdd.json"
+    },
+    {
+      "id": "ISC-03",
+      "mandatory": true,
+      "state": "A backend-building request automatically discovers the new skill and compiles the required prerequisite and completion chain.",
+      "verifier": "routing unit tests and persisted route validation",
+      "evidence": "work/phase4-tech-backend-service-design/SKILL_ROUTE.json"
+    },
+    {
+      "id": "ISC-04",
+      "mandatory": true,
+      "state": "The authoritative catalog and graph contain exactly 52 unique core skills with matching SHA-256 metadata.",
+      "verifier": "graph and harness validators",
+      "evidence": "work/phase4-tech-backend-service-design/evidence/qualification-matrix.json"
+    },
+    {
+      "id": "ISC-05",
+      "mandatory": true,
+      "state": "Governed external systems remain 7, workflows remain 10, required check IDs remain 16, and authority invariants remain unchanged.",
+      "verifier": "Phase 11 and governed-registry verifiers",
+      "evidence": "work/phase4-tech-backend-service-design/evidence/governance-invariants.json"
+    },
+    {
+      "id": "ISC-06",
+      "mandatory": true,
+      "state": "The full local fallback surface and deterministic Vibe registry release pipeline pass.",
+      "verifier": "qualification matrix",
+      "evidence": "work/phase4-tech-backend-service-design/evidence/qualification-matrix.json"
+    },
+    {
+      "id": "ISC-07",
+      "mandatory": true,
+      "state": "The plugin archive contains exactly 52 skills and metadata files and excludes .agents, vendor, tests, evals, work, Graphify output, and other source-only paths.",
+      "verifier": "double package build and archive validator",
+      "evidence": "work/phase4-tech-backend-service-design/evidence/package-qualification.json"
+    },
+    {
+      "id": "ISC-08",
+      "mandatory": true,
+      "state": "Agnix introduces no new diagnostics relative to baseline and Graphify authority checks pass.",
+      "verifier": "Agnix delta and Graphify release checks",
+      "evidence": "work/phase4-tech-backend-service-design/evidence/static-analysis.json"
+    },
+    {
+      "id": "ISC-09",
+      "mandatory": true,
+      "state": "The feature branch is pushed and one draft PR targets main; no merge, release, deploy, or Phase 5 work occurs.",
+      "verifier": "Git refs and GitHub PR state",
+      "evidence": "work/phase4-tech-backend-service-design/evidence/git-and-scope.json"
+    }
+  ]
+}

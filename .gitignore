@@ -12,6 +12,8 @@ evals/*
 !evals/README.md
 !evals/agent-behavior-observatory/
 !evals/agent-behavior-observatory/cases.json
+!evals/tech-backend-service-design/
+!evals/tech-backend-service-design/cases.json
 
 # Generated Graphify artifacts
 graphify-out/cache/

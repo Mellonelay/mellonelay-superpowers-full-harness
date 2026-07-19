@@ -55,7 +55,7 @@ def fixtures():
 def main():
  errors=[]; catalog=load(ROOT/'catalog/skills.json'); bypath={e['path']:e for e in catalog}; ownership=load(ROOT/'catalog/ownership.json')['skill-ownership']
  skill_files=sorted(SKILLS.glob('*/SKILL.md'))
- if len(skill_files)!=51:errors.append(f'expected 51 skills, got {len(skill_files)}')
+ if len(skill_files)!=52:errors.append(f'expected 52 skills, got {len(skill_files)}')
  for p in skill_files:
   rel=str(p.relative_to(ROOT)); entry=bypath.get(rel)
   if skill_name(p)!=p.parent.name:errors.append(f'name mismatch {rel}')

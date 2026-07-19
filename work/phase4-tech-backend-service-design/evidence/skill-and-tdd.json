@@ -1,0 +1,22 @@
+{
+  "evaluation_case_count": 5,
+  "green": {
+    "automatic_discovery_test_exit_code": 0,
+    "full_routing_suite_exit_code": 0,
+    "routing_contract_exit_code": 0,
+    "skill_contract_exit_code": 0
+  },
+  "red": {
+    "confirmed_before_implementation": true,
+    "expected_failures": [
+      "missing skill and metadata",
+      "catalog and graph remained at 51",
+      "unknown candidate skill"
+    ],
+    "routing_contract_exit_code": 1,
+    "skill_contract_exit_code": 1
+  },
+  "result": "PASS",
+  "schema_version": 1,
+  "skill_sha256": "65a6e50145f6eae7319f12069af8822313a6d2dda3e14e11b09cc3802653ed3f"
+}
