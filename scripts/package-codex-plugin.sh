@@ -250,6 +250,7 @@ PACKAGE_PATHS=(
   scripts/validate_harness.py
   scripts/validate_observatory_package.py
   docs/CODEX_INSTALLATION_GUIDE.md
+  docs/ROADMAP.md
   docs/architecture
   docs/provenance
   assets

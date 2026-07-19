@@ -10,6 +10,10 @@ Start here for non-trivial work in this repository, then hand off to a specialis
 - `.agents/skills/` (this directory): Devin-discoverable skills — thin, repository-specific procedures for how Devin should operate in *this* fork.
 - Root `skills/`: the harness's 52 Codex skills, packaged for the Codex portal. They are the authoritative behavior-shaping content and are enumerated in `catalog/skills.json` and wired in `catalog/skill-graph.json`. The deterministic router (`scripts/skill_router.py`) selects a dependency-closed chain over that graph — it does **not** scan `.agents/skills/`. Do not restructure or reword root skills without eval evidence (see `CLAUDE.md`).
 
+## Roadmap lock
+- For phase planning or fullstack app-builder work, read `docs/ROADMAP.md` and `docs/architecture/APP_BUILDER_WORKFLOW.md`, then validate the matching contracts in `catalog/`.
+- Do not reorder phases or substitute orchestration-framework adoption for the active Phase 4 skill sequence.
+
 ## Route by intent
 - Investigating / understanding the repo → `mellonelay-repository-investigation`.
 - About to open a PR, or need to know what "green" means → `mellonelay-test-before-pr`.

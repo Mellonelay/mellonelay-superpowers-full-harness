@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "roadmap_id": "mellonelay-full-harness-v1",
+  "mission": "Build a backend-strong autonomous software-engineering harness that understands, researches, designs, implements, debugs, verifies, red-teams, and prepares complete applications while preserving mandatory human approval at consequential boundaries.",
+  "current_phase": 4,
+  "authority": {
+    "routing": "deterministic-core-skill-router",
+    "repository_intelligence": "graphify",
+    "execution": "execution-fabric",
+    "static_validation": "agnix",
+    "behavioral_assurance": "quorum-and-observatory",
+    "human_final_authority": true,
+    "external_framework_runtime_adoption": false
+  },
+  "phases": [
+    {
+      "id": 1,
+      "name": "governance-foundation",
+      "status": "complete",
+      "evidence": [
+        "PR-54"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "read-only-codebase-second-brain-provider",
+      "status": "complete",
+      "evidence": [
+        "PR-55"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "read-only-web-rag-provider",
+      "status": "complete",
+      "evidence": [
+        "PR-56"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "fullstack-app-builder",
+      "status": "active",
+      "objective": "Add backend, persistence, frontend, deployment, and integrated idea-to-application capability without changing execution authority.",
+      "units": [
+        {
+          "order": 1,
+          "id": "tech-backend-service-design",
+          "status": "complete",
+          "evidence": [
+            "PR-57",
+            "PR-64"
+          ]
+        },
+        {
+          "order": 2,
+          "id": "tech-data-and-persistence",
+          "status": "next"
+        },
+        {
+          "order": 3,
+          "id": "tech-frontend-implementation",
+          "status": "planned"
+        },
+        {
+          "order": 4,
+          "id": "tech-deployment-and-infra",
+          "status": "planned"
+        },
+        {
+          "order": 5,
+          "id": "app-builder-integration-gate",
+          "status": "planned",
+          "deliverables": [
+            "artifact-gated-sop",
+            "task-execution-contract",
+            "fullstack-route-profile",
+            "end-to-end-benchmark"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "defensive-red-team-and-governance",
+      "status": "planned"
+    },
+    {
+      "id": 6,
+      "name": "browser-verification",
+      "status": "planned"
+    },
+    {
+      "id": 7,
+      "name": "dedicated-second-brain-mcp",
+      "status": "planned",
+      "repository_boundary": "separate-repository"
+    },
+    {
+      "id": 8,
+      "name": "durable-autonomous-agent-loop",
+      "status": "planned"
+    },
+    {
+      "id": 9,
+      "name": "release-reconciliation-and-hard-enforcement-roadmap",
+      "status": "planned"
+    }
+  ],
+  "adopted_patterns": [
+    {
+      "source": "MetaGPT",
+      "pattern": "artifact-gated-SOP dependencies",
+      "destination": "phase-4-integration-gate",
+      "runtime_dependency": false
+    },
+    {
+      "source": "CrewAI",
+      "pattern": "declarative flow contract and schema-validated task outputs",
+      "destination": "phase-4-integration-gate",
+      "runtime_dependency": false
+    },
+    {
+      "source": "Frontman",
+      "pattern": "live browser-to-source feedback",
+      "destination": "phase-6",
+      "runtime_dependency": false
+    },
+    {
+      "source": "nanobot",
+      "pattern": "persistent memory, MCP, model routing, and automation",
+      "destination": "phase-7",
+      "runtime_dependency": false
+    },
+    {
+      "source": "Looper",
+      "pattern": "planner-reviewer-fixer-worker durable loop with isolated worktrees",
+      "destination": "phase-8",
+      "runtime_dependency": false
+    }
+  ],
+  "explicit_rejections": [
+    "crewai-as-runtime",
+    "metagpt-as-runtime",
+    "parallel-execution-authority",
+    "automatic-phase-reordering",
+    "production-deploy-without-human-approval"
+  ]
+}

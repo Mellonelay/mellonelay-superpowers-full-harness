@@ -10,10 +10,14 @@ from pathlib import Path
 REQUIRED = {
     ".codex-plugin/plugin.json",
     "AGENTS.md",
+    "catalog/app-builder-workflow.json",
+    "catalog/full-harness-roadmap.json",
     "catalog/ownership.json",
     "catalog/skill-graph.json",
     "catalog/skills.json",
     "docs/CODEX_INSTALLATION_GUIDE.md",
+    "docs/ROADMAP.md",
+    "docs/architecture/APP_BUILDER_WORKFLOW.md",
     "external-skills/vibe/LICENSE",
     "external-skills/vibe/provenance.json",
     "integrations/serf/sandbox-policy.json",
@@ -44,7 +48,7 @@ REQUIRED = {
     "scripts/select_external_specialist.py",
     "scripts/skill_router.py",
 }
-ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/architecture", "docs/provenance")
+ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/ROADMAP.md", "docs/architecture", "docs/provenance")
 FORBIDDEN_PREFIXES = (
     ".git/", ".github/", ".devcontainer/", "tests/", "work/",
     "graphify-out/", ".observatory/", "__pycache__/",

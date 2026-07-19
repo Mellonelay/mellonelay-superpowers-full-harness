@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "workflow_id": "fullstack-app-builder-target-v1",
+  "current_phase": 4,
+  "execution_authority": "execution-fabric",
+  "completion_authority": "quorum-and-human",
+  "task_contract": {
+    "required_fields": [
+      "task_id",
+      "stage",
+      "objective",
+      "required_inputs",
+      "expected_outputs",
+      "allowed_tools",
+      "evidence_requirements",
+      "retry_budget",
+      "approval_gate",
+      "execution_authority",
+      "rollback"
+    ],
+    "rules": {
+      "structured_outputs_required": true,
+      "unbounded_retries_allowed": false,
+      "self_approval_allowed": false,
+      "direct_production_authority_allowed": false,
+      "tool_scope_must_be_explicit": true
+    }
+  },
+  "stages": [
+    {
+      "order": 1,
+      "id": "intent-and-mission-anchor",
+      "phase": 1,
+      "requires": [
+        "user-mission"
+      ],
+      "produces": [
+        "intent-contract",
+        "mission-anchor"
+      ]
+    },
+    {
+      "order": 2,
+      "id": "research-and-source-plan",
+      "phase": 4,
+      "requires": [
+        "intent-contract"
+      ],
+      "produces": [
+        "source-plan",
+        "evidence-ledger"
+      ]
+    },
+    {
+      "order": 3,
+      "id": "product-and-system-architecture",
+      "phase": 4,
+      "requires": [
+        "intent-contract",
+        "source-plan"
+      ],
+      "produces": [
+        "architecture-decision",
+        "system-design"
+      ]
+    },
+    {
+      "order": 4,
+      "id": "backend-implementation",
+      "phase": 4,
+      "skill": "tech-backend-service-design",
+      "requires": [
+        "system-design",
+        "task-execution-contract"
+      ],
+      "produces": [
+        "backend-code",
+        "backend-tests",
+        "runtime-evidence"
+      ]
+    },
+    {
+      "order": 5,
+      "id": "data-and-persistence",
+      "phase": 4,
+      "skill": "tech-data-and-persistence",
+      "requires": [
+        "system-design",
+        "backend-contracts",
+        "task-execution-contract"
+      ],
+      "produces": [
+        "data-model",
+        "migrations",
+        "persistence-tests"
+      ]
+    },
+    {
+      "order": 6,
+      "id": "frontend-implementation",
+      "phase": 4,
+      "skill": "tech-frontend-implementation",
+      "requires": [
+        "product-design",
+        "api-contracts",
+        "task-execution-contract"
+      ],
+      "produces": [
+        "frontend-code",
+        "frontend-tests",
+        "accessibility-evidence"
+      ]
+    },
+    {
+      "order": 7,
+      "id": "deployment-preparation",
+      "phase": 4,
+      "skill": "tech-deployment-and-infra",
+      "requires": [
+        "backend-code",
+        "data-model",
+        "frontend-code",
+        "task-execution-contract"
+      ],
+      "produces": [
+        "deployment-plan",
+        "rollback-plan",
+        "staging-config"
+      ]
+    },
+    {
+      "order": 8,
+      "id": "integrated-verification",
+      "phase": 4,
+      "requires": [
+        "backend-tests",
+        "persistence-tests",
+        "frontend-tests",
+        "deployment-plan"
+      ],
+      "produces": [
+        "integration-evidence",
+        "completion-candidate"
+      ]
+    },
+    {
+      "order": 9,
+      "id": "defensive-red-team",
+      "phase": 5,
+      "requires": [
+        "completion-candidate",
+        "authorization-scope"
+      ],
+      "produces": [
+        "findings",
+        "remediation-evidence"
+      ]
+    },
+    {
+      "order": 10,
+      "id": "browser-verification",
+      "phase": 6,
+      "requires": [
+        "frontend-code",
+        "staging-runtime"
+      ],
+      "produces": [
+        "browser-evidence",
+        "source-linked-findings"
+      ]
+    },
+    {
+      "order": 11,
+      "id": "second-brain-record-and-retrieve",
+      "phase": 7,
+      "requires": [
+        "evidence-ledger"
+      ],
+      "produces": [
+        "decision-memory",
+        "failure-memory",
+        "handoff"
+      ]
+    },
+    {
+      "order": 12,
+      "id": "durable-agent-loop",
+      "phase": 8,
+      "requires": [
+        "approved-plan",
+        "task-execution-contracts"
+      ],
+      "produces": [
+        "checkpointed-workflow",
+        "retry-and-escalation-history"
+      ]
+    },
+    {
+      "order": 13,
+      "id": "human-release-approval",
+      "phase": 1,
+      "mandatory": true,
+      "requires": [
+        "integration-evidence",
+        "required-phase-evidence"
+      ],
+      "produces": [
+        "approval-record"
+      ]
+    },
+    {
+      "order": 14,
+      "id": "execution-fabric-release",
+      "phase": 9,
+      "requires": [
+        "approval-record"
+      ],
+      "produces": [
+        "deployment-evidence",
+        "rollback-state"
+      ]
+    }
+  ],
+  "phase_4_pr_workflow": [
+    "branch-from-current-main",
+    "persist-intent-and-route",
+    "write-red-tests",
+    "implement-one-bounded-unit",
+    "run-graphify-impact-analysis",
+    "run-agnix-static-validation",
+    "run-routing-observatory-package-and-security-tests",
+    "open-draft-pr",
+    "review-complete-diff-and-ci",
+    "human-merge-decision"
+  ]
+}
