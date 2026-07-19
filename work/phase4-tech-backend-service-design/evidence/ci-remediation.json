@@ -1,0 +1,36 @@
+{
+  "failed_step": "Enforce aggregate Plugin Eval-compatible metric",
+  "fix": {
+    "new_workflows": 0,
+    "strategy": "Derive required workflow count and core skill count from catalog/phase11-release-gate.json instead of any literal 51 or 52.",
+    "workflow": ".github/workflows/phase11-release-gate.yml",
+    "workflow_count_after_fix": 10
+  },
+  "github_job_id": 88202650843,
+  "github_rerun_status": "pending new commit",
+  "github_run_id": 29690654843,
+  "incident_id": "pr57-phase11-combined-release-stale-core-metric",
+  "observed_metrics": {
+    "phase11-release-core-skills": 52,
+    "phase11-release-errors": 0,
+    "phase11-release-required-workflows": 10,
+    "phase11-release-successful-workflows": 10
+  },
+  "preceding_release_verifier_passed": true,
+  "result": "LOCAL_PASS",
+  "root_cause": "The workflow inline assertion retained a literal expected core-skill count of 51 after the governed catalog promotion to 52.",
+  "schema_version": 1,
+  "tdd": {
+    "green_exit_code": 0,
+    "red_exit_code": 1,
+    "red_reason": "Regression test could not find policy-derived workflow expectations.",
+    "release_gate_tests": "10/10 passed"
+  },
+  "tested_head_sha": "4bb1ebf021a91555f3c6bcdda3e1103225314376",
+  "workflow_logic_evaluation": {
+    "fail_closed": "PASS",
+    "negative_policy_53_with_metric_52_exit_code": 1,
+    "positive_policy_52_exit_code": 0,
+    "yaml_parse": "PASS"
+  }
+}

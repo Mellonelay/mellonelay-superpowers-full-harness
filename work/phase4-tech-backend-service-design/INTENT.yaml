@@ -1,0 +1,36 @@
+mission_id: phase4-tech-backend-service-design
+mode: full
+objective: >-
+  Add tech-backend-service-design as the first Phase 4 generic app-builder core skill,
+  integrate it into deterministic routing, promote current core authority from 51 to 52,
+  validate the full repository and package surface, and open one draft PR for human review.
+current_state:
+  base_sha: 8a3f731518c3b7502e745ad50a50d1ab5b9a9a39
+  phases_1_to_3_merged: true
+  core_skill_count: 51
+  governed_system_count: 7
+  workflow_count: 10
+  required_check_count: 16
+  backend_app_builder_skill_present: false
+constraints:
+  - Preserve Devin's original Phase 4 fullstack app-builder roadmap.
+  - Implement only tech-backend-service-design in this PR.
+  - Keep governed systems at 7, required workflows at 10, and required checks at 16.
+  - Preserve Execution Fabric as the sole execution authority.
+  - Do not grant execution, completion, self-routing, or network authority.
+  - Never push directly to main; open a draft PR and stop for human review.
+  - Do not package .agents, vendor, evals, tests, work products, or Graphify output.
+exclusions:
+  - phase-5-browser-work
+  - phase-6-agent-loop-governance
+  - phase-7-red-team-hardening
+  - phase-8-nexi-or-second-brain
+  - new-governed-system
+  - new-workflow
+  - merge
+  - release
+  - deploy
+unknowns:
+  - GitHub-hosted CI outcome on the final pushed head.
+  - Human merge decision after complete diff review.
+risk: high

@@ -156,7 +156,7 @@ def verify(root: Path, runs: list[dict[str, Any]], expected_sha: str) -> dict[st
         "codebase-memory-read-only-authority",
         "crawl4ai-rag-read-only-authority",
         "single-execution-authority",
-        "core-51-authority-preserved",
+        "core-52-authority-preserved",
     }
     if len(required_checks) != len(expected_checks) or set(required_checks) != expected_checks:
         errors.append("release policy blocker checks are incomplete or drifted")
@@ -169,7 +169,7 @@ def verify(root: Path, runs: list[dict[str, Any]], expected_sha: str) -> dict[st
     }
     if external_skills.get("record_count") != 257:
         errors.append("external Vibe registry count is not 257")
-    if external_skills.get("core_skill_count") != 51:
+    if external_skills.get("core_skill_count") != 52:
         errors.append("external registry core skill authority drifted")
     if external_skills.get("status_counts") != expected_status_counts:
         errors.append("external Vibe classification counts drifted")

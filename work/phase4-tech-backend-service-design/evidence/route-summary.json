@@ -1,0 +1,11 @@
+{
+  "excluded_skill_count": 27,
+  "mode": "full",
+  "ordered_skill_count": 25,
+  "profile": "full",
+  "route_sha256": "aa801a4c1aee92d6eafc3c8fa9228ef2dffe829e5d11d288649a0bcd3d08c6c9",
+  "route_valid": true,
+  "schema_version": 1,
+  "selected_backend_skill": true,
+  "stage": "completion"
+}

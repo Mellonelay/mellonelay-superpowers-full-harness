@@ -101,7 +101,7 @@ def main() -> int:
         not missing
         and not forbidden
         and not duplicates
-        and len(skill_roots) == len(metadata) == 51
+        and len(skill_roots) == len(metadata) == 52
     )
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0 if result["passed"] else 1

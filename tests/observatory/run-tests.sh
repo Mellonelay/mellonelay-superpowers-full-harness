@@ -3,6 +3,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 python3 "$ROOT/tests/observatory/test_agent_behavior_observatory.py"
+python3 "$ROOT/tests/observatory/test_tech_backend_service_design.py"
 python3 "$ROOT/tests/observatory/test_agnix_codex_policy.py"
 python3 "$ROOT/tests/observatory/test_read_coverage_verifier.py"
 python3 "$ROOT/tests/observatory/test_durable_runtime.py"

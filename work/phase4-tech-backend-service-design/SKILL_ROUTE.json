@@ -1,0 +1,313 @@
+{
+  "approved_manual": [],
+  "candidates": [
+    "brainstorming",
+    "kernel-intent-contract",
+    "instruction-integrity",
+    "graphify-graphify-first",
+    "addy-source-driven-development",
+    "dexi-system-design",
+    "matt-domain-modeling",
+    "matt-codebase-design",
+    "addy-api-and-interface-design",
+    "writing-plans",
+    "using-git-worktrees",
+    "executing-plans",
+    "test-driven-development",
+    "writing-skills",
+    "tech-backend-service-design",
+    "agnix-validate-harness",
+    "requesting-code-review",
+    "verification-before-completion",
+    "claim-verification",
+    "quorum-quorum-review"
+  ],
+  "catalog_sha256": "181cc03b380863d6c767e574e870d37d106f5336382654a551c2c698286941db",
+  "edges": [
+    {
+      "from": "addy-api-and-interface-design",
+      "to": "tech-backend-service-design"
+    },
+    {
+      "from": "addy-observability-and-instrumentation",
+      "to": "claim-verification"
+    },
+    {
+      "from": "addy-observability-and-instrumentation",
+      "to": "verification-before-completion"
+    },
+    {
+      "from": "addy-security-and-hardening",
+      "to": "claim-verification"
+    },
+    {
+      "from": "addy-security-and-hardening",
+      "to": "verification-before-completion"
+    },
+    {
+      "from": "addy-source-driven-development",
+      "to": "addy-security-and-hardening"
+    },
+    {
+      "from": "addy-source-driven-development",
+      "to": "tech-backend-service-design"
+    },
+    {
+      "from": "brainstorming",
+      "to": "tech-backend-service-design"
+    },
+    {
+      "from": "claim-verification",
+      "to": "quorum-quorum-review"
+    },
+    {
+      "from": "dexi-system-design",
+      "to": "tech-backend-service-design"
+    },
+    {
+      "from": "executing-plans",
+      "to": "claim-verification"
+    },
+    {
+      "from": "executing-plans",
+      "to": "requesting-code-review"
+    },
+    {
+      "from": "executing-plans",
+      "to": "verification-before-completion"
+    },
+    {
+      "from": "graphify-graphify-first",
+      "to": "dexi-system-design"
+    },
+    {
+      "from": "graphify-graphify-first",
+      "to": "matt-codebase-design"
+    },
+    {
+      "from": "kernel-intent-contract",
+      "to": "instruction-integrity"
+    },
+    {
+      "from": "kernel-intent-contract",
+      "to": "kernel-capability-router"
+    },
+    {
+      "from": "kernel-using-full-harness",
+      "to": "kernel-capability-router"
+    },
+    {
+      "from": "kernel-using-full-harness",
+      "to": "kernel-intent-contract"
+    },
+    {
+      "from": "matt-codebase-design",
+      "to": "tech-backend-service-design"
+    },
+    {
+      "from": "matt-domain-modeling",
+      "to": "tech-backend-service-design"
+    },
+    {
+      "from": "tech-backend-service-design",
+      "to": "addy-observability-and-instrumentation"
+    },
+    {
+      "from": "tech-backend-service-design",
+      "to": "addy-security-and-hardening"
+    },
+    {
+      "from": "tech-backend-service-design",
+      "to": "claim-verification"
+    },
+    {
+      "from": "tech-backend-service-design",
+      "to": "requesting-code-review"
+    },
+    {
+      "from": "tech-backend-service-design",
+      "to": "verification-before-completion"
+    },
+    {
+      "from": "test-driven-development",
+      "to": "claim-verification"
+    },
+    {
+      "from": "test-driven-development",
+      "to": "tech-backend-service-design"
+    },
+    {
+      "from": "test-driven-development",
+      "to": "verification-before-completion"
+    },
+    {
+      "from": "using-git-worktrees",
+      "to": "executing-plans"
+    },
+    {
+      "from": "using-superpowers",
+      "to": "kernel-using-full-harness"
+    },
+    {
+      "from": "verification-before-completion",
+      "to": "claim-verification"
+    },
+    {
+      "from": "writing-plans",
+      "to": "executing-plans"
+    },
+    {
+      "from": "writing-skills",
+      "to": "agnix-validate-harness"
+    },
+    {
+      "from": "writing-skills",
+      "to": "claim-verification"
+    },
+    {
+      "from": "writing-skills",
+      "to": "verification-before-completion"
+    }
+  ],
+  "excluded_skills": [
+    "addy-ci-cd-and-automation",
+    "addy-context-engineering",
+    "addy-deprecation-and-migration",
+    "addy-doubt-driven-development",
+    "addy-shipping-and-launch",
+    "agent-behavior-observatory",
+    "content-mutation-approval",
+    "dispatching-parallel-agents",
+    "drift-detection",
+    "finishing-a-development-branch",
+    "full-read-audit",
+    "kernel-evidence-memory",
+    "lifeos-first-principles",
+    "lifeos-root-cause-analysis",
+    "lifeos-systems-thinking",
+    "lifeos-world-threat-model",
+    "matt-code-review",
+    "matt-grilling",
+    "matt-handoff",
+    "matt-prototype",
+    "matt-wayfinder",
+    "receiving-code-review",
+    "research-intent-preservation",
+    "security-lab-hack-agent-systems",
+    "stitch-stitch-capability-stack",
+    "subagent-driven-development",
+    "systematic-debugging"
+  ],
+  "graph_sha256": "b3a7a45c059ea8225fac49cbb511efe367b22d0f359c611806c1872897ac1f51",
+  "mode": "full",
+  "ordered_skills": [
+    "using-superpowers",
+    "kernel-using-full-harness",
+    "kernel-intent-contract",
+    "instruction-integrity",
+    "kernel-capability-router",
+    "addy-source-driven-development",
+    "graphify-graphify-first",
+    "addy-api-and-interface-design",
+    "brainstorming",
+    "dexi-system-design",
+    "matt-codebase-design",
+    "matt-domain-modeling",
+    "using-git-worktrees",
+    "writing-plans",
+    "executing-plans",
+    "test-driven-development",
+    "tech-backend-service-design",
+    "addy-observability-and-instrumentation",
+    "addy-security-and-hardening",
+    "requesting-code-review",
+    "writing-skills",
+    "agnix-validate-harness",
+    "verification-before-completion",
+    "claim-verification",
+    "quorum-quorum-review"
+  ],
+  "profile": "full",
+  "reasons": {
+    "addy-api-and-interface-design": [
+      "provisional candidate"
+    ],
+    "addy-observability-and-instrumentation": [
+      "completion gate for tech-backend-service-design"
+    ],
+    "addy-security-and-hardening": [
+      "completion gate for tech-backend-service-design"
+    ],
+    "addy-source-driven-development": [
+      "provisional candidate"
+    ],
+    "agnix-validate-harness": [
+      "provisional candidate"
+    ],
+    "brainstorming": [
+      "provisional candidate"
+    ],
+    "claim-verification": [
+      "provisional candidate"
+    ],
+    "dexi-system-design": [
+      "provisional candidate"
+    ],
+    "executing-plans": [
+      "provisional candidate"
+    ],
+    "graphify-graphify-first": [
+      "provisional candidate"
+    ],
+    "instruction-integrity": [
+      "provisional candidate"
+    ],
+    "kernel-capability-router": [
+      "mandatory entry chain"
+    ],
+    "kernel-intent-contract": [
+      "mandatory for full mode",
+      "provisional candidate"
+    ],
+    "kernel-using-full-harness": [
+      "mandatory entry chain"
+    ],
+    "matt-codebase-design": [
+      "provisional candidate"
+    ],
+    "matt-domain-modeling": [
+      "provisional candidate"
+    ],
+    "quorum-quorum-review": [
+      "provisional candidate"
+    ],
+    "requesting-code-review": [
+      "provisional candidate"
+    ],
+    "tech-backend-service-design": [
+      "provisional candidate"
+    ],
+    "test-driven-development": [
+      "provisional candidate"
+    ],
+    "using-git-worktrees": [
+      "provisional candidate"
+    ],
+    "using-superpowers": [
+      "mandatory entry chain"
+    ],
+    "verification-before-completion": [
+      "provisional candidate"
+    ],
+    "writing-plans": [
+      "provisional candidate"
+    ],
+    "writing-skills": [
+      "provisional candidate"
+    ]
+  },
+  "request": "Phase 4 PR 1: add and verify tech-backend-service-design as the 52nd generic core skill without changing governed-system, workflow, or required-check counts.",
+  "route_sha256": "aa801a4c1aee92d6eafc3c8fa9228ef2dffe829e5d11d288649a0bcd3d08c6c9",
+  "stage": "completion",
+  "version": 1
+}

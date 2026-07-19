@@ -1,0 +1,39 @@
+{
+  "agnix": {
+    "base_summary": {
+      "errors": 1,
+      "info": 17,
+      "warnings": 27
+    },
+    "head_summary": {
+      "errors": 1,
+      "info": 17,
+      "warnings": 27
+    },
+    "new_diagnostics": 0,
+    "new_errors": 0,
+    "path_normalization": "repository-relative",
+    "policy_result": "PASS",
+    "preexisting_compatibility_error": "CC-SK-006 skills/addy-shipping-and-launch/SKILL.md",
+    "resolved_diagnostics": 0
+  },
+  "governed_release": {
+    "core_skills": 52,
+    "external_systems": 7,
+    "single_execution_authority": "execution-fabric",
+    "status": "PASS"
+  },
+  "graphify": {
+    "adapter_graph_passed": true,
+    "direct_external_execution_edges": 0,
+    "edges": 9607,
+    "execution_authority": "Execution Fabric",
+    "external_direct_execution_edges": 0,
+    "external_self_routing_edges": 0,
+    "graph_sha256": "c514cd60b8583670f68b2b1a926ebbe27777c8216aca512d87b398fd0867ea02",
+    "nodes": 7521,
+    "registry_graph_passed": true
+  },
+  "result": "PASS",
+  "schema_version": 1
+}
