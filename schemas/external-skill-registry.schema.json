@@ -36,7 +36,7 @@
         "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
       }
     },
-    "core_skill_count": {"const": 52},
+    "core_skill_count": {"const": 53},
     "record_count": {"const": 257},
     "status_counts": {
       "type": "object",

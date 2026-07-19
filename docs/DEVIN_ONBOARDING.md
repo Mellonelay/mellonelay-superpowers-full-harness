@@ -20,7 +20,7 @@ are deliberately separate:
   CI, and review. These describe *how Devin develops and integrates with this
   fork* and are **not part of the plugin distribution**.
 - **Codex plugin scope — the shipped payload.** Only the root `skills/`
-  directory ships to Codex/ChatGPT consumers: the 52-skill deterministic-routing
+  directory ships to Codex/ChatGPT consumers: the 53-skill deterministic-routing
   catalog and its lifecycle hooks. This is confirmed by `package.json`
   `pi.skills` = `./skills` and `.codex-plugin/plugin.json` `skills` = `./skills/`.
 
@@ -56,7 +56,7 @@ These are the real entrypoints. All are runnable with only the Python deps above
 
 | Command | Purpose | Notes |
 | --- | --- | --- |
-| `python3 scripts/skill_router.py validate-graph` | Validate the 52-skill catalog + dependency graph | Prints `DETERMINISTIC_SKILL_ROUTING_PASS`; reads `catalog/skills.json` and `catalog/skill-graph.json` |
+| `python3 scripts/skill_router.py validate-graph` | Validate the 53-skill catalog + dependency graph | Prints `DETERMINISTIC_SKILL_ROUTING_PASS`; reads `catalog/skills.json` and `catalog/skill-graph.json` |
 | `bash tests/routing/run-tests.sh` | Router + external-router unit tests | `tests/routing/test_skill_router.py`, `test_external_router.py` |
 | `python3 scripts/validate_harness.py` | Skills/schemas integrity check | Reports skill and schema counts, errors |
 | `bash tests/observatory/run-tests.sh` | Durable Observatory runtime tests | Emits `DURABLE_OBSERVATORY_RUNTIME_PASS` markers |

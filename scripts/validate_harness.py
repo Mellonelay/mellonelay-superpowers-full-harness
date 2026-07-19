@@ -198,7 +198,7 @@ def main() -> int:
                 errors.append(f"invalid Python {rel}: {exc}")
 
     package_script = (ROOT / "scripts/package-codex-plugin.sh").read_text(errors="ignore")
-    for required_payload in ("runtime", "schemas", "catalog", "scripts/observatory_runtime.py", "scripts/skill_router.py"):
+    for required_payload in ("runtime", "schemas", "catalog", "scripts/agent", "scripts/observatory_runtime.py", "scripts/skill_router.py"):
         if required_payload not in package_script:
             errors.append(f"Codex package script omits required payload: {required_payload}")
 

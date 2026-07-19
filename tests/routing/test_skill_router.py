@@ -29,10 +29,10 @@ class SkillRouterTests(unittest.TestCase):
     def setUp(self) -> None:
         self.catalog, self.graph = load_inputs()
 
-    def test_graph_covers_exactly_all_52_skills(self) -> None:
+    def test_graph_covers_exactly_all_53_skills(self) -> None:
         self.assertEqual([], validate_graph(self.catalog, self.graph))
-        self.assertEqual(52, len(self.catalog))
-        self.assertEqual(52, len(self.graph["nodes"]))
+        self.assertEqual(53, len(self.catalog))
+        self.assertEqual(53, len(self.graph["nodes"]))
         self.assertEqual(
             {entry["id"] for entry in self.catalog},
             set(self.graph["nodes"]),
@@ -41,7 +41,7 @@ class SkillRouterTests(unittest.TestCase):
     def test_minimal_route_uses_only_entry_chain(self) -> None:
         route = compile_route(candidates=[], mode="minimal", profile="minimal", stage="discovery")
         self.assertEqual(self.graph["entry_chain"], route["ordered_skills"])
-        self.assertEqual(49, len(route["excluded_skills"]))
+        self.assertEqual(50, len(route["excluded_skills"]))
 
     def test_full_read_completion_expands_required_proof_chain(self) -> None:
         route = compile_route(
@@ -69,7 +69,7 @@ class SkillRouterTests(unittest.TestCase):
         self.assertLess(ordered.index("instruction-integrity"), ordered.index("full-read-audit"))
         self.assertLess(ordered.index("full-read-audit"), ordered.index("claim-verification"))
         self.assertLess(ordered.index("claim-verification"), ordered.index("quorum-quorum-review"))
-        self.assertLess(len(ordered), 52)
+        self.assertLess(len(ordered), 53)
 
     def test_authentication_bug_route_expands_debug_security_and_tdd_gates(self) -> None:
         route = compile_route(
@@ -120,6 +120,17 @@ class SkillRouterTests(unittest.TestCase):
         self.assertLess(ordered.index("test-driven-development"), ordered.index("tech-backend-service-design"))
         self.assertLess(ordered.index("tech-backend-service-design"), ordered.index("addy-security-and-hardening"))
         self.assertLess(ordered.index("tech-backend-service-design"), ordered.index("requesting-code-review"))
+
+    def test_fast_desktop_request_discovers_fast_execution_skill(self) -> None:
+        suggestions = suggest_candidates(
+            "Use Desktop Commander to implement this repository task quickly with a persistent shell and bounded VM workflow.",
+            self.catalog,
+            self.graph,
+            "engineering",
+        )
+        self.assertGreater(len(suggestions), 0)
+        self.assertEqual("mellonelay-fast-desktop-execution", suggestions[0]["id"])
+        self.assertIn("desktop commander repository work", suggestions[0]["matched_triggers"])
 
     def test_manual_only_skill_requires_explicit_approval(self) -> None:
         with self.assertRaisesRegex(RoutingError, "manual-only skill lacks explicit approval"):
