@@ -91,6 +91,10 @@ def main() -> int:
     require(".agent-prompts" in package_script, "package must include custom prompts", errors)
     require("scripts/agent" in package_script, "package must include agent scripts", errors)
 
+    release_source = (ROOT / "scripts" / "verify_governed_external_release.py").read_text(encoding="utf-8")
+    require('"value": core_skill_count' in release_source, "release metric must derive the core count", errors)
+    require('"core_skills": core_skill_count' in release_source, "release summary must derive the core count", errors)
+
     runner = (ROOT / "tests" / "observatory" / "run-tests.sh").read_text(encoding="utf-8")
     require("test_mellonelay_fast_desktop_execution.py" in runner, "observatory runner must execute fast workflow test", errors)
 

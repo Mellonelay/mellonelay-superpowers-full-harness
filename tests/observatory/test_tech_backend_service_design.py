@@ -69,7 +69,7 @@ def main() -> int:
     checks = release_gate.get("required_check_ids", [])
     require(len(release_gate.get("required_workflows", [])) == 3, "consolidated release workflow count must remain 3", errors)
     require(len(checks) == 16, "required check count must remain 16", errors)
-    require("core-53-authority-preserved" in checks, "missing core-52 authority check", errors)
+    require("core-53-authority-preserved" in checks, "missing core-53 authority check", errors)
     require("core-52-authority-preserved" not in checks, "stale core-52 authority check", errors)
     external_registry = load_json(ROOT / "catalog" / "external-skills.json")
     external_policy = load_json(ROOT / "catalog" / "external-skill-policy.json")
