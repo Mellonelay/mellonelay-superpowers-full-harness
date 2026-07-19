@@ -53,12 +53,18 @@ def main() -> int:
         "github connector",
         "draft pull request",
         "human approval",
+        "explain codebase",
+        "generate missing tests",
+        "document architecture",
+        "find todos",
     ]:
         require(term in lower, f"missing fast-execution term: {term}", errors)
 
     prompt_body = PROMPT.read_text(encoding="utf-8").lower() if PROMPT.is_file() else ""
     require("one persistent shell per worktree" in prompt_body, "prompt must require one persistent shell", errors)
     require("do not poll github actions through the vm" in prompt_body, "prompt must prohibit VM CI polling", errors)
+    require("prompt routing" in prompt_body, "prompt must route reusable Desktop Commander prompt patterns", errors)
+    require("todo/fixme/hack" in prompt_body, "prompt must bound TODO debt scanning", errors)
 
     catalog = load_json(ROOT / "catalog" / "skills.json")
     entries = [item for item in catalog if item.get("id") == SKILL_ID]
@@ -101,6 +107,11 @@ def main() -> int:
     for script in SCRIPTS:
         if script.is_file():
             require(script.stat().st_mode & 0o111 != 0, f"script is not executable: {script.relative_to(ROOT)}", errors)
+            script_body = script.read_text(encoding="utf-8")
+            if script.name in {"run-quick-gate.sh", "run-full-gate.sh"}:
+                require("sync_skill_catalog.py --check" in script_body, f"{script.name} must check catalog drift", errors)
+                require("sync_openai_skill_metadata.py --check" in script_body, f"{script.name} must check OpenAI metadata drift", errors)
+                require("validate_openai_plugin_contract.py" in script_body, f"{script.name} must validate OpenAI authoring contract", errors)
 
     if errors:
         raise SystemExit("\n".join(errors))

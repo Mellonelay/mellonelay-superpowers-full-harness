@@ -1,3 +1,3 @@
 interface:
   display_name: "Deployment and Infrastructure"
-  short_description: "Prepare reproducible, least-privilege, observable deployment paths without granting the agent direct production authorit"
+  short_description: "Use when preparing CI/CD, Cloudflare, Vercel, containers, infrastructure configuration…"

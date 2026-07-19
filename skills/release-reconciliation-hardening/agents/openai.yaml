@@ -1,3 +1,3 @@
 interface:
   display_name: "Release Reconciliation and Hardening"
-  short_description: "Produce a trustworthy release candidate and hard-enforcement report without performing production deployment."
+  short_description: "Use when reconciling Phase 4–8 evidence into a final release decision, enforcing authority…"

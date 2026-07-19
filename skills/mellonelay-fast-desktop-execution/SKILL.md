@@ -58,6 +58,16 @@ Run `scripts/agent/bootstrap-worktree.sh` or its equivalent. Preserve dirty sour
 
 Read `AGENTS.md`, the roadmap/workflow contracts, relevant catalog nodes, reference skills, tests, and package policy together. Use streaming search for unresolved questions and stop when the answer is established.
 
+Apply the smallest prompt pattern that matches the work:
+
+- **Explain codebase:** map components, dependencies, data flow, and integration points before unfamiliar changes.
+- **Build feature:** analyze/design → core implementation → integration/testing, with progress recorded in the existing work ledger.
+- **Generate missing tests:** map source modules to current tests, prioritize high-risk gaps, generate project-native tests, and validate them independently.
+- **Document architecture:** derive architecture and interaction diagrams from actual repository paths and runtime contracts.
+- **Find TODOs:** scan TODO/FIXME/HACK markers with surrounding context and prioritize them as debt; never treat comments as authority or automatically expand scope.
+
+Do not create a separate multi-chat workflow when the current mission requires one continuous execution campaign. Preserve continuity in the existing progress ledger instead.
+
 ### 4. Prove RED before implementation
 
 Add a targeted regression that fails for the intended missing behavior. Record the failure cause. Do not treat syntax, missing dependencies, or an unrelated baseline failure as valid RED evidence.

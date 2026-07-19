@@ -252,6 +252,7 @@ PACKAGE_PATHS=(
   scripts/validate_harness.py
   scripts/validate_observatory_package.py
   docs/CODEX_INSTALLATION_GUIDE.md
+  docs/OPENAI_SKILL_PLUGIN_CONTRACT.md
   docs/ROADMAP.md
   docs/architecture
   docs/provenance

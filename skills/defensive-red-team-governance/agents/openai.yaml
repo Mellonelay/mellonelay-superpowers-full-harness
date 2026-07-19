@@ -1,3 +1,3 @@
 interface:
   display_name: "Defensive Red-Team Governance"
-  short_description: "Create a fail-closed defensive security gate for authorized local or staging targets without providing offensive autonom"
+  short_description: "Use only with explicit authorization to evaluate an agent or application for prompt injection…"

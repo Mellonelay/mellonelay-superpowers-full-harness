@@ -29,3 +29,4 @@ All retries are bounded, all task tools are explicit, self-approval is forbidden
 ## Validation assets
 
 The integrated build is enforced by the Phase 4 SOP schema and compiler, the task-execution validator, dedicated Observatory tests, nine skill evaluation suites, two app-builder contract suites, package assertions, Graphify structure checks, Agnix policy checks, security scans, and governed-release validation.
+The installable package is additionally checked against `docs/OPENAI_SKILL_PLUGIN_CONTRACT.md`, including manifest placement, root-relative component paths, skill frontmatter, progressive-disclosure descriptions, and deterministic `agents/openai.yaml` metadata.
