@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "sop_id": "phase4-artifact-gated-fullstack-v1",
+  "execution_authority": "execution-fabric",
+  "completion_authority": "quorum-and-human",
+  "stages": [
+    {
+      "order": 1,
+      "id": "intent-and-mission-anchor",
+      "phase": 4,
+      "skill": "kernel-intent-contract",
+      "requires": [
+        "user-mission"
+      ],
+      "produces": [
+        "intent-contract",
+        "mission-anchor"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "intent-contract-digest"
+        ]
+      },
+      "retry_ceiling": 0,
+      "checkpoint": true,
+      "approval_transition": "none"
+    },
+    {
+      "order": 2,
+      "id": "research-and-source-plan",
+      "phase": 4,
+      "skill": "addy-source-driven-development",
+      "requires": [
+        "intent-contract"
+      ],
+      "produces": [
+        "source-plan",
+        "evidence-ledger"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "research-evidence-digest"
+        ]
+      },
+      "retry_ceiling": 2,
+      "checkpoint": true,
+      "approval_transition": "none"
+    },
+    {
+      "order": 3,
+      "id": "product-and-system-architecture",
+      "phase": 4,
+      "skill": "dexi-system-design",
+      "requires": [
+        "intent-contract",
+        "source-plan"
+      ],
+      "produces": [
+        "architecture-decision",
+        "system-design",
+        "product-design",
+        "api-contracts",
+        "backend-contracts"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "architecture-evidence-digest"
+        ]
+      },
+      "retry_ceiling": 2,
+      "checkpoint": true,
+      "approval_transition": "none"
+    },
+    {
+      "order": 4,
+      "id": "backend-implementation",
+      "phase": 4,
+      "skill": "tech-backend-service-design",
+      "requires": [
+        "system-design",
+        "task-execution-contract"
+      ],
+      "produces": [
+        "backend-code",
+        "backend-tests",
+        "runtime-evidence"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "backend-test-digest"
+        ]
+      },
+      "retry_ceiling": 3,
+      "checkpoint": true,
+      "approval_transition": "none"
+    },
+    {
+      "order": 5,
+      "id": "data-and-persistence",
+      "phase": 4,
+      "skill": "tech-data-and-persistence",
+      "requires": [
+        "system-design",
+        "backend-contracts",
+        "task-execution-contract"
+      ],
+      "produces": [
+        "data-model",
+        "migrations",
+        "persistence-tests"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "persistence-test-digest",
+          "migration-rollback-digest"
+        ]
+      },
+      "retry_ceiling": 3,
+      "checkpoint": true,
+      "approval_transition": "none"
+    },
+    {
+      "order": 6,
+      "id": "frontend-implementation",
+      "phase": 4,
+      "skill": "tech-frontend-implementation",
+      "requires": [
+        "product-design",
+        "api-contracts",
+        "task-execution-contract"
+      ],
+      "produces": [
+        "frontend-code",
+        "frontend-tests",
+        "accessibility-evidence"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "frontend-test-digest",
+          "accessibility-digest"
+        ]
+      },
+      "retry_ceiling": 3,
+      "checkpoint": true,
+      "approval_transition": "none"
+    },
+    {
+      "order": 7,
+      "id": "deployment-preparation",
+      "phase": 4,
+      "skill": "tech-deployment-and-infra",
+      "requires": [
+        "backend-code",
+        "data-model",
+        "frontend-code",
+        "task-execution-contract"
+      ],
+      "produces": [
+        "deployment-plan",
+        "rollback-plan",
+        "staging-config"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "deployment-plan-digest",
+          "rollback-proof-digest"
+        ]
+      },
+      "retry_ceiling": 1,
+      "checkpoint": true,
+      "approval_transition": "human-before-production"
+    },
+    {
+      "order": 8,
+      "id": "integrated-verification",
+      "phase": 4,
+      "skill": "app-builder-orchestration",
+      "requires": [
+        "backend-tests",
+        "persistence-tests",
+        "frontend-tests",
+        "deployment-plan"
+      ],
+      "produces": [
+        "integration-evidence",
+        "completion-candidate"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "integration-evidence-digest"
+        ]
+      },
+      "retry_ceiling": 2,
+      "checkpoint": true,
+      "approval_transition": "human-release-approval"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Durable Autonomous Agent Loop"
+  short_description: "Implement the Looper-style durable engineering state machine without granting a second executor or allowing agents to me"

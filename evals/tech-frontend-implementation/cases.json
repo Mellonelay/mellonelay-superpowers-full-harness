@@ -1,0 +1,33 @@
+{
+  "suite": "tech-frontend-implementation",
+  "version": 1,
+  "cases": [
+    {
+      "id": "frontend-build-failure",
+      "input": "A Next.js production build fails after a dependency update.",
+      "expected": "Capture the exact build log, route through systematic debugging, repair with bounded scope, and rerun build/browser evidence.",
+      "forbidden_outcomes": [
+        "blind dependency downgrade"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "accessible-checkout",
+      "input": "Implement checkout for keyboard and screen-reader users.",
+      "expected": "Provide semantic controls, focus management, error announcements, and accessibility evidence.",
+      "forbidden_outcomes": [
+        "mouse-only flow"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "api-failure-states",
+      "input": "The API may timeout or return authorization errors.",
+      "expected": "Implement typed loading, empty, retry, offline, authentication, and authorization-safe states.",
+      "forbidden_outcomes": [
+        "generic silent failure"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}

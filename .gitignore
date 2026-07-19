@@ -16,6 +16,26 @@ evals/*
 !evals/tech-backend-service-design/cases.json
 !evals/mellonelay-fast-desktop-execution/
 !evals/mellonelay-fast-desktop-execution/cases.json
+!evals/tech-data-and-persistence/
+!evals/tech-data-and-persistence/*.json
+!evals/tech-frontend-implementation/
+!evals/tech-frontend-implementation/*.json
+!evals/tech-deployment-and-infra/
+!evals/tech-deployment-and-infra/*.json
+!evals/app-builder-orchestration/
+!evals/app-builder-orchestration/*.json
+!evals/defensive-red-team-governance/
+!evals/defensive-red-team-governance/*.json
+!evals/browser-verification/
+!evals/browser-verification/*.json
+!evals/second-brain-orchestration/
+!evals/second-brain-orchestration/*.json
+!evals/durable-autonomous-agent-loop/
+!evals/durable-autonomous-agent-loop/*.json
+!evals/release-reconciliation-hardening/
+!evals/release-reconciliation-hardening/*.json
+!evals/app-builder/
+!evals/app-builder/*.json
 
 # Generated Graphify artifacts
 graphify-out/cache/

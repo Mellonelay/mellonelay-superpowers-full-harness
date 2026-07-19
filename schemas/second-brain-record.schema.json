@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "generated": {
+      "type": "boolean"
+    },
+    "independent": {
+      "type": "boolean"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "provider": {
+      "enum": [
+        "codebase-memory",
+        "crawl4ai-rag",
+        "documentation",
+        "runtime",
+        "ci",
+        "database"
+      ]
+    },
+    "source_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "source_id",
+    "claim_id",
+    "payload"
+  ],
+  "type": "object"
+}

@@ -15,26 +15,26 @@ The harness coordinates capability; it does not grant every subsystem authority.
 | 1 | Governance foundation and audit hardening | Complete |
 | 2 | Read-only codebase-memory provider | Complete |
 | 3 | Read-only web/RAG provider | Complete |
-| 4 | Fullstack app-builder capabilities | **Active** |
-| 5 | Defensive red-team and governance hardening | Planned |
-| 6 | Browser verification | Planned |
-| 7 | Dedicated second-brain MCP in a separate repository | Planned |
-| 8 | Durable autonomous agent loop | Planned |
-| 9 | Release reconciliation and hard-enforcement roadmap | Planned |
+| 4 | Fullstack app-builder capabilities | Complete |
+| 5 | Defensive red-team and governance hardening | Complete |
+| 6 | Browser verification | Complete |
+| 7 | Dedicated second-brain MCP composition and separate-repository handoff | Complete |
+| 8 | Durable autonomous agent loop | Complete |
+| 9 | Release reconciliation and hard-enforcement | Complete |
 
 No agent may rename, reorder, replace, or start a later phase without explicit human approval.
 
 ## Phase 4 — Fullstack app builder
 
-Phase 4 remains the current priority. It is not replaced by orchestration-framework integration or additional governance work.
+Phase 4 is implemented as a schema-validated, artifact-gated software-company lane without importing CrewAI or MetaGPT as runtimes.
 
 1. `tech-backend-service-design` — complete.
-2. `tech-data-and-persistence` — next.
-3. `tech-frontend-implementation` — planned.
-4. `tech-deployment-and-infra` — planned.
-5. App-builder integration gate — artifact-gated SOP, task-execution contract, deterministic fullstack route/profile, and one end-to-end benchmark.
+2. `tech-data-and-persistence` — complete.
+3. `tech-frontend-implementation` — complete.
+4. `tech-deployment-and-infra` — complete.
+5. `app-builder-orchestration` — complete.
 
-Each core skill is one bounded draft PR. The integration gate begins only after the four skill PRs are merged.
+The implementation includes `catalog/app-builder-sop.json`, `schemas/app-builder-sop.schema.json`, `schemas/task-execution-contract.schema.json`, `scripts/compile_app_builder_sop.py`, `scripts/validate_task_execution_contract.py`, the deterministic fullstack profile, dedicated Observatory tests, and tracked behavioral evaluation suites.
 
 ## Adopted upstream patterns
 

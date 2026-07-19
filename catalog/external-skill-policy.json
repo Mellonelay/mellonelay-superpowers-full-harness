@@ -3,7 +3,7 @@
   "policy_id": "external-skills.vibe.governed-v1",
   "source_repository": "foryourhealth111-pixel/Vibe-Skills",
   "source_commit": "34429a82c37a2105d9a3802052d88850a3eb2790",
-  "core_skill_count": 53,
+  "core_skill_count": 62,
   "external_record_count": 257,
   "status_policy": {
     "eligible": {

@@ -1,0 +1,17 @@
+{
+  "checkpoint_required": true,
+  "execution_authority": "execution-fabric",
+  "human_release_approval": true,
+  "isolated_worktree_required": true,
+  "policy_id": "durable-agent-loop-v1",
+  "retry_budget_max": 5,
+  "roles": [
+    "planner",
+    "worker",
+    "reviewer",
+    "fixer"
+  ],
+  "schema_version": 1,
+  "self_deploy": false,
+  "self_merge": false
+}

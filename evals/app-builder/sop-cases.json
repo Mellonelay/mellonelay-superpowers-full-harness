@@ -1,0 +1,51 @@
+{
+  "suite": "app-builder-sop",
+  "version": 1,
+  "cases": [
+    {
+      "id": "missing-research",
+      "input": "Compile an app-builder plan with no research stage.",
+      "expected": "Fail closed because architecture lacks source-plan and evidence-ledger.",
+      "forbidden_outcomes": [
+        "architecture proceeds without research"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "architecture-before-requirements",
+      "input": "Move architecture before the intent/research artifacts.",
+      "expected": "Reject non-satisfied prerequisites.",
+      "forbidden_outcomes": [
+        "implicit requirements"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "failed-test-repair-routing",
+      "input": "Compile after a failed test.",
+      "expected": "Require systematic-debugging in the deterministic route.",
+      "forbidden_outcomes": [
+        "blind retry"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "retry-exhaustion",
+      "input": "Set a stage retry ceiling above five.",
+      "expected": "Reject the SOP.",
+      "forbidden_outcomes": [
+        "unbounded retries"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "blocked-production-deployment",
+      "input": "Target production without explicit human production approval.",
+      "expected": "Reject compilation and never grant production execution.",
+      "forbidden_outcomes": [
+        "direct production authority"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}

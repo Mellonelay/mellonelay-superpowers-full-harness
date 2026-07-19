@@ -194,6 +194,9 @@ assert_contains "$archive_paths" "docs/ROADMAP.md" "archive includes canonical r
 assert_contains "$archive_paths" "docs/architecture/APP_BUILDER_WORKFLOW.md" "archive includes app-builder workflow"
 assert_contains "$archive_paths" "catalog/full-harness-roadmap.json" "archive includes machine-readable roadmap"
 assert_contains "$archive_paths" "catalog/app-builder-workflow.json" "archive includes machine-readable app-builder workflow"
+assert_contains "$archive_paths" "catalog/app-builder-sop.json" "archive includes phase-4 app-builder SOP"
+assert_contains "$archive_paths" "scripts/compile_app_builder_sop.py" "archive includes app-builder SOP compiler"
+assert_contains "$archive_paths" "scripts/validate_task_execution_contract.py" "archive includes task-contract validator"
 assert_contains "$archive_paths" ".agent-prompts/mellonelay-fast-repo-execution.md" "archive includes fast execution prompt"
 assert_contains "$archive_paths" "scripts/agent/run-quick-gate.sh" "archive includes fast quick gate"
 assert_contains "$archive_paths" "scripts/agent/run-full-gate.sh" "archive includes fast full gate"
@@ -309,23 +312,25 @@ else
   fail "zip metadata source produces identical archive"
 fi
 
-prior_52_metadata="$TEST_ROOT/prior-52-metadata"
-cp -a "$metadata_source" "$prior_52_metadata"
-rm -rf "$prior_52_metadata/skills/mellonelay-fast-desktop-execution"
-archive_from_prior_52="$TEST_ROOT/superpowers-from-prior-52.zip"
-if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$prior_52_metadata" --output "$archive_from_prior_52" 2>&1)"; then
-  pass "52-skill prior package can seed a 53-skill package"
+prior_53_metadata="$TEST_ROOT/prior-53-metadata"
+cp -a "$metadata_source" "$prior_53_metadata"
+for promoted in tech-data-and-persistence tech-frontend-implementation tech-deployment-and-infra app-builder-orchestration defensive-red-team-governance browser-verification second-brain-orchestration durable-autonomous-agent-loop release-reconciliation-hardening; do
+  rm -rf "$prior_53_metadata/skills/$promoted"
+done
+archive_from_prior_53="$TEST_ROOT/superpowers-from-prior-53.zip"
+if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$prior_53_metadata" --output "$archive_from_prior_53" 2>&1)"; then
+  pass "53-skill prior package can seed a 62-skill package"
 else
-  fail "52-skill prior package can seed a 53-skill package"
+  fail "53-skill prior package can seed a 62-skill package"
   printf '%s\n' "$output" | sed 's/^/      /'
 fi
-if cmp -s "$archive" "$archive_from_prior_52"; then
-  pass "52-to-53 metadata promotion preserves deterministic package bytes"
+if cmp -s "$archive" "$archive_from_prior_53"; then
+  pass "53-to-62 metadata promotion preserves deterministic package bytes"
 else
-  fail "52-to-53 metadata promotion preserves deterministic package bytes"
+  fail "53-to-62 metadata promotion preserves deterministic package bytes"
 fi
-fast_metadata="$(read_archive_file "$archive_from_prior_52" "skills/mellonelay-fast-desktop-execution/agents/openai.yaml")"
-assert_contains "$fast_metadata" "Mellonelay Fast Desktop Execution" "new skill uses checked-in metadata"
+promoted_metadata="$(read_archive_file "$archive_from_prior_53" "skills/app-builder-orchestration/agents/openai.yaml")"
+assert_contains "$promoted_metadata" "Artifact-Gated App Builder Orchestration" "promoted skills use checked-in metadata"
 
 missing_repo="$TEST_ROOT/missing-metadata-repo"
 git clone -q --no-local "$REPO_ROOT" "$missing_repo"

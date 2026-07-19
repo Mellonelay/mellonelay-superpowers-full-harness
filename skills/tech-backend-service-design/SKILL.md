@@ -204,3 +204,9 @@ Before claiming a backend service ready:
 ## Stop Conditions
 
 Stop and return to design when the service boundary is ambiguous, an invariant has no owner, a mutation lacks a transaction boundary, repeated delivery has undefined behavior, authorization depends on controller convention, or recovery cannot be proven. Do not hide these gaps behind framework scaffolding.
+
+## Machine-readable task-execution contract
+
+Before implementation, emit a contract conforming to `schemas/task-execution-contract.schema.json` and validate it with `scripts/validate_task_execution_contract.py`. It must declare `task_id`, `stage`, `objective`, `required_inputs`, `expected_outputs`, `expected_output_schema`, `allowed_tools`, `evidence_requirements`, a bounded `retry_budget`, `approval_gate`, `execution_authority`, and `rollback`.
+
+Tool scope must be explicit. Shell, repository mutation, tests, migration, browser, infrastructure, and deployment operations remain delegated through Execution Fabric. The skill may not self-approve, expand its own tools, use unbounded retries, or acquire direct production authority.

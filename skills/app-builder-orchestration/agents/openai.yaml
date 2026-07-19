@@ -1,0 +1,3 @@
+interface:
+  display_name: "Artifact-Gated App Builder Orchestration"
+  short_description: "Coordinate the fullstack engineering lane through explicit artifacts and schema-validated task contracts rather than ado"

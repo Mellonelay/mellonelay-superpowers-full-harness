@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "gate_id": "harness.consolidated-release.v2",
-  "core_skill_count": 53,
+  "core_skill_count": 62,
   "phase10_archive_sha256": "b5477aab5f5b21610169fd0e726c3c4fd87421e55c015ef4d5a2bcb957291c42",
   "required_workflows": [
     "Observatory CI",
@@ -24,7 +24,7 @@
     "codebase-memory-read-only-authority",
     "crawl4ai-rag-read-only-authority",
     "single-execution-authority",
-    "core-53-authority-preserved"
+    "core-62-authority-preserved"
   ],
   "authority": {
     "core_catalog_authoritative": true,

@@ -62,7 +62,7 @@ def main() -> int:
 
     catalog = load_json(ROOT / "catalog" / "skills.json")
     entries = [item for item in catalog if item.get("id") == SKILL_ID]
-    require(len(catalog) == 53, f"expected 53 catalog skills, got {len(catalog)}", errors)
+    require(len(catalog) == 62, f"expected 62 catalog skills, got {len(catalog)}", errors)
     require(len(entries) == 1, f"expected one catalog entry for {SKILL_ID}", errors)
     if entries and SKILL.is_file():
         require(entries[0].get("path") == f"skills/{SKILL_ID}/SKILL.md", "catalog path mismatch", errors)
@@ -70,7 +70,7 @@ def main() -> int:
 
     graph = load_json(ROOT / "catalog" / "skill-graph.json")
     nodes = graph.get("nodes", {})
-    require(len(nodes) == 53, f"expected 53 graph nodes, got {len(nodes)}", errors)
+    require(len(nodes) == 62, f"expected 62 graph nodes, got {len(nodes)}", errors)
     node = nodes.get(SKILL_ID, {})
     require(node.get("phase") == "execution", "fast execution skill must be in execution phase", errors)
     require("using-git-worktrees" in node.get("requires", []), "missing worktree prerequisite", errors)
@@ -80,8 +80,8 @@ def main() -> int:
     require(ownership.get(SKILL_ID) == "superpowers", "skill ownership must be superpowers", errors)
 
     release_gate = load_json(ROOT / "catalog" / "phase11-release-gate.json")
-    require(release_gate.get("core_skill_count") == 53, "release gate core count must be 53", errors)
-    require("core-53-authority-preserved" in release_gate.get("required_check_ids", []), "missing core-53 authority check", errors)
+    require(release_gate.get("core_skill_count") == 62, "release gate core count must be 62", errors)
+    require("core-62-authority-preserved" in release_gate.get("required_check_ids", []), "missing core-62 authority check", errors)
 
     suite = load_json(EVALS) if EVALS.is_file() else {}
     require(suite.get("suite") == SKILL_ID, "eval suite id mismatch", errors)

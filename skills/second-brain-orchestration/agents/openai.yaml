@@ -1,0 +1,3 @@
+interface:
+  display_name: "Dedicated Second-Brain Orchestration"
+  short_description: "Compose existing read-only memory and RAG providers into a dedicated knowledge contract that preserves source provenance"

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "accessibility": {
+      "type": "object"
+    },
+    "console_errors": {
+      "type": "array"
+    },
+    "environment": {
+      "enum": [
+        "local",
+        "test",
+        "staging"
+      ]
+    },
+    "network_failures": {
+      "type": "array"
+    },
+    "screenshots": {
+      "minItems": 1,
+      "type": "array"
+    },
+    "source_links": {
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "environment",
+    "console_errors",
+    "network_failures",
+    "screenshots",
+    "accessibility",
+    "source_links"
+  ],
+  "type": "object"
+}

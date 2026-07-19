@@ -4,13 +4,13 @@
 
 ### Release claim
 
-The Mellonelay Superpowers Full Harness is a skills-only Codex/ChatGPT plugin candidate providing **model-guided deterministic routing with governed external selection** after `using-superpowers` is invoked. It includes a schema-valid 53-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection.
+The Mellonelay Superpowers Full Harness is a skills-only Codex/ChatGPT plugin candidate providing **model-guided deterministic routing with governed external selection** after `using-superpowers` is invoked. It includes a schema-valid 62-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection.
 
 It does not bundle Codex lifecycle hooks, force Codex startup through `using-superpowers`, hard-enforce every Codex task by runtime hooks, mechanically query Graphify from `skill_router.py`, bundle a Graphify engine/graph snapshot, or install/auto-load external Vibe bodies.
 
 ### Follow-up milestone
 
-**Codex hard-enforcement / bootstrap integration** will investigate supported lifecycle hooks and trust flow, startup bootstrap, route-artifact enforcement, an optional Graphify query adapter, Graphify degraded mode, and 53-skill context-budget optimization.
+**Codex hard-enforcement / bootstrap integration** will investigate supported lifecycle hooks and trust flow, startup bootstrap, route-artifact enforcement, an optional Graphify query adapter, Graphify degraded mode, and 62-skill context-budget optimization.
 
 ## v6.1.1 (2026-07-02)
 

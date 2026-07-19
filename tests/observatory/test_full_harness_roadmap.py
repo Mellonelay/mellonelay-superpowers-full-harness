@@ -18,7 +18,7 @@ assert [item["name"] for item in phases[3:]] == [
     "durable-autonomous-agent-loop",
     "release-reconciliation-and-hard-enforcement-roadmap",
 ]
-assert roadmap["current_phase"] == 4
+assert roadmap["current_phase"] == 9
 assert roadmap["authority"]["execution"] == "execution-fabric"
 assert roadmap["authority"]["human_final_authority"] is True
 assert roadmap["authority"]["external_framework_runtime_adoption"] is False
@@ -32,7 +32,8 @@ assert [item["id"] for item in phase4["units"]] == [
     "app-builder-integration-gate",
 ]
 assert phase4["units"][0]["status"] == "complete"
-assert phase4["units"][1]["status"] == "next"
+assert all(item["status"] == "complete" for item in phase4["units"])
+assert all(item["status"] == "complete" for item in phases[3:])
 
 assert workflow["execution_authority"] == "execution-fabric"
 assert workflow["completion_authority"] == "quorum-and-human"
@@ -54,5 +55,15 @@ for rejected in ("crewai-as-runtime", "metagpt-as-runtime", "parallel-execution-
 
 for path in (ROOT / "docs/ROADMAP.md", ROOT / "docs/architecture/APP_BUILDER_WORKFLOW.md"):
     assert path.is_file() and path.stat().st_size > 500
+
+sop = json.loads((ROOT / "catalog/app-builder-sop.json").read_text(encoding="utf-8"))
+assert sop["execution_authority"] == "execution-fabric"
+assert [stage["order"] for stage in sop["stages"]] == list(range(1, 9))
+assert all(stage["phase"] == 4 for stage in sop["stages"])
+for required in ("scripts/compile_app_builder_sop.py", "scripts/validate_task_execution_contract.py", "tests/observatory/test_app_builder_sop.py", "tests/observatory/test_task_execution_contract.py"):
+    assert (ROOT / required).is_file()
+for suite in ("tech-data-and-persistence", "tech-frontend-implementation", "tech-deployment-and-infra", "app-builder-orchestration", "defensive-red-team-governance", "browser-verification", "second-brain-orchestration", "durable-autonomous-agent-loop", "release-reconciliation-hardening"):
+    path = ROOT / "evals" / suite / "cases.json"
+    assert path.is_file() and len(json.loads(path.read_text(encoding="utf-8"))["cases"]) >= 3
 
 print("FULL_HARNESS_ROADMAP_AND_WORKFLOW_PASS")

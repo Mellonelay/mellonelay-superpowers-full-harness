@@ -2,7 +2,7 @@
   "schema_version": 1,
   "roadmap_id": "mellonelay-full-harness-v1",
   "mission": "Build a backend-strong autonomous software-engineering harness that understands, researches, designs, implements, debugs, verifies, red-teams, and prepares complete applications while preserving mandatory human approval at consequential boundaries.",
-  "current_phase": 4,
+  "current_phase": 9,
   "authority": {
     "routing": "deterministic-core-skill-router",
     "repository_intelligence": "graphify",
@@ -40,7 +40,7 @@
     {
       "id": 4,
       "name": "fullstack-app-builder",
-      "status": "active",
+      "status": "complete",
       "objective": "Add backend, persistence, frontend, deployment, and integrated idea-to-application capability without changing execution authority.",
       "units": [
         {
@@ -49,62 +49,96 @@
           "status": "complete",
           "evidence": [
             "PR-57",
-            "PR-64"
+            "PR-64",
+            "integrated-phase4-9-build"
           ]
         },
         {
           "order": 2,
           "id": "tech-data-and-persistence",
-          "status": "next"
+          "status": "complete",
+          "evidence": [
+            "integrated-phase4-9-build"
+          ]
         },
         {
           "order": 3,
           "id": "tech-frontend-implementation",
-          "status": "planned"
+          "status": "complete",
+          "evidence": [
+            "integrated-phase4-9-build"
+          ]
         },
         {
           "order": 4,
           "id": "tech-deployment-and-infra",
-          "status": "planned"
+          "status": "complete",
+          "evidence": [
+            "integrated-phase4-9-build"
+          ]
         },
         {
           "order": 5,
           "id": "app-builder-integration-gate",
-          "status": "planned",
+          "status": "complete",
           "deliverables": [
             "artifact-gated-sop",
             "task-execution-contract",
             "fullstack-route-profile",
             "end-to-end-benchmark"
+          ],
+          "evidence": [
+            "integrated-phase4-9-build"
           ]
         }
+      ],
+      "evidence": [
+        "integrated-phase4-9-build"
       ]
     },
     {
       "id": 5,
       "name": "defensive-red-team-and-governance",
-      "status": "planned"
+      "status": "complete",
+      "evidence": [
+        "integrated-phase4-9-build"
+      ]
     },
     {
       "id": 6,
       "name": "browser-verification",
-      "status": "planned"
+      "status": "complete",
+      "evidence": [
+        "integrated-phase4-9-build"
+      ]
     },
     {
       "id": 7,
       "name": "dedicated-second-brain-mcp",
-      "status": "planned",
-      "repository_boundary": "separate-repository"
+      "status": "complete",
+      "repository_boundary": "separate-repository",
+      "evidence": [
+        "integrated-phase4-9-build"
+      ],
+      "implementation": "read-only-composition-adapter-and-separate-repository-export-contract"
     },
     {
       "id": 8,
       "name": "durable-autonomous-agent-loop",
-      "status": "planned"
+      "status": "complete",
+      "evidence": [
+        "integrated-phase4-9-build"
+      ],
+      "implementation": "planner-reviewer-fixer-worker-hash-chained-checkpoint-runtime"
     },
     {
       "id": 9,
       "name": "release-reconciliation-and-hard-enforcement-roadmap",
-      "status": "planned"
+      "status": "complete",
+      "evidence": [
+        "integrated-phase4-9-build"
+      ],
+      "implementation": "release-hardening-gate-and-integrated-qualification"
     }
   ],
   "adopted_patterns": [

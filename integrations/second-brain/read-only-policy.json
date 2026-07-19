@@ -1,0 +1,18 @@
+{
+  "completion_authority": "none",
+  "execution_authority": "none",
+  "policy_id": "mellonelay-second-brain-v1",
+  "providers": [
+    "codebase-memory",
+    "crawl4ai-rag",
+    "documentation",
+    "runtime",
+    "ci",
+    "database"
+  ],
+  "read_only": true,
+  "repository_boundary": "separate-repository-export-contract",
+  "schema_version": 1,
+  "self_routing": false,
+  "untrusted_outputs": true
+}

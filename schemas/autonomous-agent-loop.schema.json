@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "execution_authority": {
+      "const": "execution-fabric"
+    },
+    "human_approval_required": {
+      "const": true
+    },
+    "mission_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "retry_budget": {
+      "maximum": 5,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "stages": {
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "mission_id",
+    "stages",
+    "retry_budget",
+    "execution_authority",
+    "human_approval_required"
+  ],
+  "type": "object"
+}

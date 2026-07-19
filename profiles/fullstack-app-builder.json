@@ -1,0 +1,20 @@
+{
+  "bounded_retry_budget": 5,
+  "completion_authority": "quorum-and-human",
+  "execution_authority": "execution-fabric",
+  "human_release_approval": true,
+  "name": "fullstack-app-builder",
+  "production_deployment": false,
+  "schema_version": 1,
+  "skills": [
+    "tech-data-and-persistence",
+    "tech-frontend-implementation",
+    "tech-deployment-and-infra",
+    "app-builder-orchestration",
+    "defensive-red-team-governance",
+    "browser-verification",
+    "second-brain-orchestration",
+    "durable-autonomous-agent-loop",
+    "release-reconciliation-hardening"
+  ]
+}
