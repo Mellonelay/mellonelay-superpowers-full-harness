@@ -1,143 +1,104 @@
 <!--
-BEFORE SUBMITTING: Read every word of this template. PRs that leave
-sections blank, contain multiple unrelated changes, or show no evidence
-of human involvement will be closed without review.
+Read AGENTS.md before submitting. Automated and agent-generated pull requests
+must be opened as drafts and remain drafts until a human reviews the complete
+diff, all required checks pass, and the human explicitly marks the PR ready.
 -->
 
-> **This PR MUST target the `dev` branch, not `main`.** `main` is the
-> released branch; active work lands on `dev` first. PRs opened against
-> `main` will be asked to retarget `dev` before review.
+> **This fork targets `main`.** Do not retarget work to an inherited `dev`
+> branch. Never push directly to `main`.
 
-## Who is submitting this PR? (required)
-<!-- Required. PRs that omit this will be closed. We assume an agent wrote
-     this PR — tell us which one and where it ran. We weigh contributions by
-     what produced them: content reasoned from documentation is held to a
-     different bar than work grounded in a real session. -->
+## Submission identity
 
 | Field | Value |
-|-------|-------|
-| Your model + version | |
-| Harness + version | |
-| All plugins installed | |
-| Human partner who reviewed this diff | |
+|---|---|
+| Model or agent | |
+| Harness and version | |
+| Execution environment | |
+| Human owner | @Mellonelay |
+| Human who reviewed the complete diff | Pending while draft |
 
-## What problem are you trying to solve?
-<!-- Describe the specific problem you encountered. If this was a session
-     issue, include: what you were doing, what went wrong, the model's
-     exact failure mode, and ideally a transcript or session log.
+## Mission and phase
 
-     "Improving" something is not a problem statement. What broke? What
-     failed? What was the user experience that motivated this? -->
+- Mission anchor:
+- Locked phase:
+- Bounded PR unit:
+- Explicitly excluded work:
 
-## What does this PR change?
-<!-- 1-3 sentences. What, not why — the "why" belongs above. -->
+## Problem
 
-## Is this change appropriate for the core library?
-<!-- Superpowers core contains general-purpose skills and infrastructure
-     that benefit all users. Ask yourself:
+Describe the exact failure, missing capability, or governance defect. Include the
+observed behavior and why the current system is insufficient.
 
-     - Would this be useful to someone working on a completely different
-       kind of project than yours?
-     - Is this project-specific, team-specific, or tool-specific?
-     - Does this integrate or promote a third-party service?
+## Change
 
-     If your change is a new skill for a specific domain, workflow tool,
-     or third-party integration, it belongs in its own plugin — not here.
-     See the plugin development docs for how to publish it separately. -->
+Describe the bounded implementation. State whether this changes behavior,
+authority, packaging, workflows, schemas, catalogs, or documentation.
 
-## What alternatives did you consider?
-<!-- What other approaches did you try or evaluate before landing on this
-     one? Why were they worse? If you didn't consider alternatives, say so
-     — but know that's a red flag. -->
+## Core-library suitability
 
-## Does this PR contain multiple unrelated changes?
-<!-- If yes: stop. Split it into separate PRs. Bundled PRs will be closed.
-     If you believe the changes are related, explain the dependency. -->
+Explain why the change is generic and belongs in the shipped root plugin rather
+than a project-specific skill, Devin procedure, external connector, or separate
+plugin.
 
-## Existing PRs
-- [ ] I have reviewed all open AND closed PRs for duplicates or prior art
-- Related PRs: <!-- #number, #number, or "none found" -->
+## Alternatives and prior art
 
-<!-- If a related closed PR exists, explain what's different about your
-     approach and why it should succeed where the other didn't. -->
+- Alternatives considered:
+- Open and closed PRs reviewed:
+- Related PRs or issues:
 
-## Environment tested
+## Authority impact
 
-| Harness (e.g. Claude Code, Cursor) | Harness version | Model | Model version/ID |
-|-------------------------------------|-----------------|-------|------------------|
-|                                     |                 |       |                  |
+| Authority | Changed? | Evidence |
+|---|---|---|
+| Execution authority | NO / YES | |
+| Completion authority | NO / YES | |
+| Self-routing authority | NO / YES | |
+| Network authority | NO / YES | |
+| Human approval gates | NO / YES | |
 
-## New harness support (required if this PR adds a new harness)
+Any `YES` requires a dedicated security and governance review.
 
-<!-- If this PR adds support for a new harness (IDE, CLI tool, agent
-     runner), you MUST include a session transcript proving the
-     integration actually works.
+## Governance invariants
 
-     A real integration loads the `using-superpowers` bootstrap at session
-     start. The bootstrap is what causes skills to auto-trigger. Without
-     it, the skills are dead weight — present on disk but never invoked
-     at the right moments.
+- Core skill count:
+- Governed-system count:
+- Required-workflow count:
+- Required-check count:
+- New workflow added: YES / NO
+- Package exclusions preserved:
+- `.agents/` excluded: YES / NO
+- `vendor/` excluded: YES / NO
 
-     ACCEPTANCE TEST: Open a clean session in the new harness and send
-     exactly this user message:
+## Evaluation and validation
 
-         Let's make a react todo list
+- Exact head SHA:
+- Baseline established:
+- RED test or failure reproduced:
+- GREEN implementation verified:
+- Behavioral evaluations:
+- Adversarial/security validation:
+- Graphify evidence:
+- Agnix result and baseline comparison:
+- Package SHA-256:
+- GitHub Actions result:
 
-     A working integration auto-triggers the `brainstorming` skill before
-     any code is written. Paste the complete transcript below.
+## Known risks and rollback
 
-     These are NOT real integrations and PRs that ship them will be closed:
-
-     - Manually copying skill files into the harness
-     - Wrapping with `npx skills` or similar at-runtime shims
-     - Anything that requires the user to opt in to skills per-session
-     - Anything where brainstorming does not auto-trigger on the test above
-
-     If you are not sure whether your integration loads the bootstrap at
-     session start, it does not.
--->
-
-<details>
-<summary>Clean-session transcript for "Let's make a react todo list"</summary>
-
-```
-paste the complete transcript here
-```
-
-</details>
-
-## Evaluation
-- What was the initial prompt you (or your human partner) used to start
-  the session that led to this change?
-- How many eval sessions did you run AFTER making the change?
-- How did outcomes change compared to before the change?
-
-<!-- "It works" is not evaluation. Describe the before/after difference
-     you observed across multiple sessions. -->
-
-## Rigor
-
-- [ ] If this is a skills change: I used `superpowers:writing-skills` and
-      completed adversarial pressure testing (paste results below)
-- [ ] This change was tested adversarially, not just on the happy path
-- [ ] I did not modify carefully-tuned content (Red Flags table,
-      rationalizations, "human partner" language) without extensive evals
-      showing the change is an improvement
-
-<!-- If you changed wording in skills that shape agent behavior, show your
-     eval methodology and results. These are not prose — they are code. -->
+- Unresolved risks:
+- Compatibility constraints:
+- Rollback procedure:
 
 ## Human review
-- [ ] A human has reviewed the COMPLETE proposed diff before submission
 
-<!--
-STOP. If the checkbox above is not checked, do not submit this PR.
+- [ ] A human has reviewed the complete proposed diff.
+- [ ] All required same-head checks are terminal and successful.
+- [ ] Conversations are resolved.
+- [ ] The PR still matches the locked phase and bounded scope.
 
-PRs will be closed without review if they:
-- Show no evidence of human involvement
-- Contain multiple unrelated changes
-- Promote or integrate third-party services or tools
-- Submit project-specific or personal configuration as core changes
-- Leave required sections blank or use placeholder text
-- Modify behavior-shaping content without eval evidence
--->
+**Merge recommendation:**
+
+- [ ] SAFE TO MERGE
+- [ ] SAFE AFTER SPECIFIC FIX
+- [ ] DO NOT MERGE
+
+Agent-created PRs leave the human-review boxes unchecked and remain drafts.

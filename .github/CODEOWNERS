@@ -1,0 +1,24 @@
+# Human ownership of the complete repository.
+* @Mellonelay
+
+# Repository authority and GitHub governance.
+/AGENTS.md @Mellonelay
+/.github/ @Mellonelay
+/.github/CODEOWNERS @Mellonelay
+/.codex-plugin/ @Mellonelay
+
+# Core routing, policy, and package authority.
+/catalog/ @Mellonelay
+/profiles/ @Mellonelay
+/schemas/ @Mellonelay
+/policies/ @Mellonelay
+/scripts/ @Mellonelay
+
+# Runtime and governed external-system authority.
+/runtime/ @Mellonelay
+/integrations/ @Mellonelay
+/external-skills/ @Mellonelay
+/vendor/ @Mellonelay
+
+# Behavior-shaping core skills.
+/skills/ @Mellonelay
