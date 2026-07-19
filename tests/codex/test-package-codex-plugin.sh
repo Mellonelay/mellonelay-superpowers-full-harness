@@ -140,6 +140,14 @@ extracted="$TEST_ROOT/extracted"
 tar_extracted="$TEST_ROOT/tar-extracted"
 write_metadata_fixture "$metadata_source"
 
+archive_without_seed="$TEST_ROOT/superpowers-without-seed.zip"
+if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --output "$archive_without_seed" 2>&1)"; then
+  pass "package script uses checked-in metadata without a prior package"
+else
+  fail "package script uses checked-in metadata without a prior package"
+  printf '%s\n' "$output" | sed 's/^/      /'
+fi
+
 source_has_hooks="$(python3 -c 'import json; print("hooks" in json.load(open("'"$REPO_ROOT"'/.codex-plugin/plugin.json")))')"
 assert_equals "$source_has_hooks" "False" "source Codex manifest omits unused hooks"
 
@@ -294,21 +302,43 @@ else
   fail "zip metadata source produces identical archive"
 fi
 
-incomplete_metadata="$TEST_ROOT/incomplete-metadata"
-mkdir -p "$incomplete_metadata/skills/brainstorming/agents"
-cp "$metadata_source/skills/brainstorming/agents/openai.yaml" \
-  "$incomplete_metadata/skills/brainstorming/agents/openai.yaml"
+prior_51_metadata="$TEST_ROOT/prior-51-metadata"
+cp -a "$metadata_source" "$prior_51_metadata"
+rm -rf "$prior_51_metadata/skills/tech-backend-service-design"
+archive_from_prior_51="$TEST_ROOT/superpowers-from-prior-51.zip"
+if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$prior_51_metadata" --output "$archive_from_prior_51" 2>&1)"; then
+  pass "51-skill prior package can seed a 52-skill package"
+else
+  fail "51-skill prior package can seed a 52-skill package"
+  printf '%s\n' "$output" | sed 's/^/      /'
+fi
+if cmp -s "$archive" "$archive_from_prior_51"; then
+  pass "51-to-52 metadata promotion preserves deterministic package bytes"
+else
+  fail "51-to-52 metadata promotion preserves deterministic package bytes"
+fi
+backend_metadata="$(read_archive_file "$archive_from_prior_51" "skills/tech-backend-service-design/agents/openai.yaml")"
+assert_contains "$backend_metadata" "Tech Backend Service Design" "new skill uses checked-in metadata"
 
+missing_repo="$TEST_ROOT/missing-metadata-repo"
+git clone -q --no-local "$REPO_ROOT" "$missing_repo"
+rm -f "$missing_repo/skills/brainstorming/agents/openai.yaml"
+git -C "$missing_repo" add -u
+git -C "$missing_repo" -c user.name=test -c user.email=test@example.invalid commit -q -m "test: remove metadata"
+cp "$SCRIPT_UNDER_TEST" "$missing_repo/scripts/package-codex-plugin.sh"
 set +e
-missing_output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$incomplete_metadata" --output "$TEST_ROOT/missing.tar.gz" 2>&1)"
+missing_output="$(
+  cd "$missing_repo"
+  scripts/package-codex-plugin.sh --allow-dirty --output "$TEST_ROOT/missing.zip" 2>&1
+)"
 missing_status=$?
 set -e
 if [[ "$missing_status" -ne 0 ]]; then
-  pass "package script rejects incomplete metadata source"
+  pass "package script rejects metadata missing from both sources"
 else
-  fail "package script rejects incomplete metadata source"
+  fail "package script rejects metadata missing from both sources"
 fi
-assert_contains "$missing_output" "ERROR: metadata source is incomplete" "incomplete metadata reports clear error"
+assert_contains "$missing_output" "metadata unavailable from both source control and prior package" "missing metadata reports both-source failure"
 
 dirty_repo="$TEST_ROOT/dirty-repo"
 git clone -q --no-local "$REPO_ROOT" "$dirty_repo"

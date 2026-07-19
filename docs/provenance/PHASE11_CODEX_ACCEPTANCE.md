@@ -3,13 +3,15 @@
 Date: 2026-07-17  
 Audited functional baseline: c7fa85b33449634b3798fe141bda4936653d8943  
 Documentation update: this report is released with the current Phase 11 candidate branch.  
-Purpose: record the Graphify, hooks, and automatic-routing acceptance decision.
+Purpose: record the historical Graphify, hooks, and automatic-routing acceptance decision at the 51-skill Phase 11 baseline.
+
+> Historical baseline: this report records the 51-skill Phase 11 candidate. The current governed skill count is defined by `catalog/phase11-release-gate.json` and may be higher.
 
 ## Accepted release claim
 
 The Mellonelay Superpowers Full Harness is a skills-only Codex/ChatGPT plugin candidate that provides **model-guided deterministic routing with governed external selection** after `using-superpowers` is invoked.
 
-It includes a schema-valid 51-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository-intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection.
+At that baseline, it included a schema-valid 51-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository-intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection.
 
 ## Classification
 
@@ -35,7 +37,7 @@ ORIGINAL_AUTONOMOUS_SKILL_OS_SURVIVED=PARTIALLY
 ## Evidence summary
 
 - `.codex-plugin/plugin.json` contains the skills declaration and omits `hooks`.
-- The package contains the 51 skills, catalogs, profiles, router, schemas, policies, and governed external registry; it excludes `hooks/` and `graphify-out/`.
+- The audited baseline package contained 51 skills, catalogs, profiles, router, schemas, policies, and governed external registry; it excludes `hooks/` and `graphify-out/`.
 - `using-superpowers`, `kernel-using-full-harness`, and `kernel-capability-router` define the model-guided entry chain.
 - `scripts/skill_router.py` compiles and validates minimum dependency-closed route artifacts.
 - Graphify is repository-intelligence guidance and structural evidence, not route authority or a mechanical `skill_router.py` query.
@@ -63,7 +65,7 @@ Run Graphify before broad repository-intelligence work when available. Treat it 
 - explicit route-artifact enforcement before execution;
 - an optional Graphify query adapter;
 - a degraded-mode contract when Graphify is unavailable; and
-- context-budget optimization for the 51 skills.
+- context-budget optimization for the authoritative core skills.
 
 ## Remaining gates
 
@@ -91,7 +93,7 @@ Run Graphify before broad repository-intelligence work when available. Treat it 
 - explicit route-artifact enforcement before execution;
 - an optional Graphify query adapter;
 - a degraded-mode contract when Graphify is unavailable; and
-- context-budget optimization for the 51 skills.
+- context-budget optimization for the authoritative core skills.
 
 ## Remaining gates
 

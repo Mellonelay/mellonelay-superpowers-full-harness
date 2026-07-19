@@ -2,10 +2,10 @@
 #
 # Package the Superpowers Codex plugin as a rootless archive for portal upload.
 #
-# The Codex portal artifact differs from the old openai/plugins sync flow:
-# it is a standalone archive, but it still needs the OpenAI-owned
-# skills/*/agents/openai.yaml metadata that used to be preserved from the
-# destination plugin repo. Seed that metadata from a prior official package.
+# The Codex portal artifact is standalone. Source-controlled
+# skills/*/agents/openai.yaml metadata is canonical. A prior official package
+# may optionally seed metadata only for historical skills that lack a checked-in
+# metadata file; it must never block promotion of a newly added skill.
 
 set -euo pipefail
 
@@ -30,10 +30,10 @@ Options:
   --format FORMAT          Archive format: zip or tar.gz. Default: zip.
                            If --output ends in .zip, .tar.gz, or .tgz, that
                            extension is used when --format is omitted.
-  --metadata-source PATH   Prior official package directory, .zip, or .tar.gz used to
-                           seed skills/*/agents/openai.yaml.
-                           Default: ../_tmp/sup-codex-packaging/superpowers,
-                           falling back to superpowers.zip, then superpowers.tar.gz
+  --metadata-source PATH   Optional prior official package directory, .zip, or
+                           .tar.gz. Used only as a fallback when a packaged skill
+                           lacks checked-in agents/openai.yaml metadata.
+                           Default: auto-detect a prior package under ../_tmp when present.
   --ref REF                Git ref to package. Default: HEAD.
   --allow-dirty            Permit a dirty working tree. The archive still uses --ref.
   --keep-stage             Print and keep the temporary staging directory.
@@ -163,8 +163,6 @@ if [[ -z "$METADATA_SOURCE" ]]; then
     METADATA_SOURCE="$REPO_ROOT/../_tmp/sup-codex-packaging/superpowers.zip"
   elif [[ -f "$REPO_ROOT/../_tmp/sup-codex-packaging/superpowers.tar.gz" ]]; then
     METADATA_SOURCE="$REPO_ROOT/../_tmp/sup-codex-packaging/superpowers.tar.gz"
-  else
-    die "no metadata source found; pass --metadata-source <prior package dir, zip, or tar.gz>"
   fi
 fi
 
@@ -231,7 +229,10 @@ prepare_metadata_root() {
     die "metadata source does not contain a skills/ directory: $source"
 }
 
-METADATA_ROOT="$(prepare_metadata_root "$METADATA_SOURCE")"
+METADATA_ROOT=""
+if [[ -n "$METADATA_SOURCE" ]]; then
+  METADATA_ROOT="$(prepare_metadata_root "$METADATA_SOURCE")"
+fi
 
 PACKAGE_PATHS=(
   .codex-plugin
@@ -293,25 +294,31 @@ OUTPUT="$(cd "$(dirname "$OUTPUT")" && pwd)/$(basename "$OUTPUT")"
 missing_metadata=0
 while IFS= read -r skill_dir; do
   skill_name="${skill_dir##*/}"
-  metadata_file="$METADATA_ROOT/skills/$skill_name/agents/openai.yaml"
+  staged_metadata="$skill_dir/agents/openai.yaml"
+  seeded_metadata=""
+  if [[ -n "$METADATA_ROOT" ]]; then
+    seeded_metadata="$METADATA_ROOT/skills/$skill_name/agents/openai.yaml"
+  fi
 
-  if [[ ! -f "$metadata_file" ]]; then
-    echo "Missing OpenAI agent metadata for skill: $skill_name" >&2
-    missing_metadata=1
+  # Checked-in metadata is canonical and allows a new skill to be packaged
+  # before any prior official package could contain that skill.
+  if [[ -f "$staged_metadata" ]]; then
     continue
   fi
 
-  mkdir -p "$skill_dir/agents"
-  # Preserve source-controlled Codex invocation policy. External metadata seeds
-  # presentation fields only when the repository does not define policy.
-  if grep -q '^policy:' "$skill_dir/agents/openai.yaml" 2>/dev/null; then
+  # Historical package fallback for older refs that did not check metadata in.
+  if [[ -n "$seeded_metadata" && -f "$seeded_metadata" ]]; then
+    mkdir -p "$skill_dir/agents"
+    cp "$seeded_metadata" "$staged_metadata"
     continue
   fi
-  cp "$metadata_file" "$skill_dir/agents/openai.yaml"
+
+  echo "Missing OpenAI agent metadata for skill: $skill_name" >&2
+  missing_metadata=1
 done < <(find "$STAGE/skills" -mindepth 1 -maxdepth 1 -type d -print | sort)
 
 if [[ "$missing_metadata" -ne 0 ]]; then
-  die "metadata source is incomplete"
+  die "metadata unavailable from both source control and prior package"
 fi
 
 # Normalize package permissions deterministically across source filesystems.

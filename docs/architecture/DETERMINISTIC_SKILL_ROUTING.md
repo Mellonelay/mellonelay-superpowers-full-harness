@@ -1,4 +1,4 @@
-# Deterministic 51-Skill Routing
+# Deterministic Core-Skill Routing
 
 ## Objective
 
