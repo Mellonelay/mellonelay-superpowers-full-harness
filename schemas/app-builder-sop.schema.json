@@ -102,6 +102,10 @@
               "human-before-production",
               "human-release-approval"
             ]
+          },
+          "task_contract_artifact": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }

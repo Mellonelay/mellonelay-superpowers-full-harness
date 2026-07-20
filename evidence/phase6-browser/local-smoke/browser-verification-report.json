@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "environment": "local",
+  "base_url": "http://127.0.0.1:18765",
+  "console_errors": [],
+  "network_failures": [],
+  "screenshots": [
+    "/root/mellonelay-superpowers-worktrees/phase4-9-full-build/evidence/phase6-browser/local-smoke/form-flow.png"
+  ],
+  "accessibility": {
+    "violations": 0,
+    "details": []
+  },
+  "source_links": [
+    "tests/browser/index.html:1"
+  ],
+  "journeys": [
+    {
+      "id": "form-flow",
+      "url": "http://127.0.0.1:18765/index.html",
+      "title": "Mellonelay Browser Fixture",
+      "screenshot": "/root/mellonelay-superpowers-worktrees/phase4-9-full-build/evidence/phase6-browser/local-smoke/form-flow.png"
+    }
+  ],
+  "trace": "/root/mellonelay-superpowers-worktrees/phase4-9-full-build/evidence/phase6-browser/local-smoke/trace.zip",
+  "execution_performed": true,
+  "execution_authority": "execution-fabric-test-adapter",
+  "production_allowed": false,
+  "passed": true
+}

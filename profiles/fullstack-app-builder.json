@@ -1,20 +1,22 @@
 {
-  "bounded_retry_budget": 5,
-  "completion_authority": "quorum-and-human",
-  "execution_authority": "execution-fabric",
-  "human_release_approval": true,
-  "name": "fullstack-app-builder",
-  "production_deployment": false,
   "schema_version": 1,
+  "name": "fullstack-app-builder",
+  "scope": "phase-4-only",
+  "execution_authority": "execution-fabric",
+  "completion_authority": "quorum-and-human",
+  "bounded_retry_budget": 5,
+  "production_deployment": false,
+  "human_release_approval": true,
   "skills": [
+    "kernel-intent-contract",
+    "addy-source-driven-development",
+    "dexi-system-design",
+    "tech-backend-service-design",
     "tech-data-and-persistence",
     "tech-frontend-implementation",
     "tech-deployment-and-infra",
     "app-builder-orchestration",
-    "defensive-red-team-governance",
-    "browser-verification",
-    "second-brain-orchestration",
-    "durable-autonomous-agent-loop",
-    "release-reconciliation-hardening"
+    "systematic-debugging",
+    "verification-before-completion"
   ]
 }

@@ -44,14 +44,18 @@ def main() -> None:
 
     roadmap = load("catalog/full-harness-roadmap.json")
     assert roadmap["current_phase"] == 9
-    assert all(item["status"] == "complete" for item in roadmap["phases"][3:])
+    assert {item["id"]: item["status"] for item in roadmap["phases"][3:]} == {4: "partial", 5: "partial", 6: "incomplete", 7: "complete", 8: "complete", 9: "partial"}
     phase4 = roadmap["phases"][3]
-    assert all(item["status"] == "complete" for item in phase4["units"])
+    assert phase4["units"][-1]["status"] == "partial"
 
     profile = load("profiles/fullstack-app-builder.json")
     assert profile["execution_authority"] == "execution-fabric"
     assert profile["human_release_approval"] is True
-    assert profile["skills"] == list(NEW_SKILLS)
+    assert profile["scope"] == "phase-4-only"
+    assert "tech-backend-service-design" in profile["skills"]
+    assert "defensive-red-team-governance" not in profile["skills"]
+    full_profile = load("profiles/engineering-os-full.json")
+    assert set(full_profile["skills"]) == {"defensive-red-team-governance", "browser-verification", "second-brain-orchestration", "durable-autonomous-agent-loop", "release-reconciliation-hardening"}
 
     from runtime.app_builder import AppBuilderSOP, TaskExecutionContract
     from runtime.autonomous_loop import DurableAgentLoop

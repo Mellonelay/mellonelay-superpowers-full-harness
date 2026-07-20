@@ -40,47 +40,59 @@
     {
       "id": 4,
       "name": "fullstack-app-builder",
-      "status": "complete",
+      "status": "partial",
       "objective": "Add backend, persistence, frontend, deployment, and integrated idea-to-application capability without changing execution authority.",
       "units": [
         {
           "order": 1,
           "id": "tech-backend-service-design",
-          "status": "complete",
+          "status": "implementation-complete",
           "evidence": [
             "PR-57",
             "PR-64",
             "integrated-phase4-9-build"
+          ],
+          "blockers": [
+            "live-benchmark-evidence"
           ]
         },
         {
           "order": 2,
           "id": "tech-data-and-persistence",
-          "status": "complete",
+          "status": "implementation-complete",
           "evidence": [
             "integrated-phase4-9-build"
+          ],
+          "blockers": [
+            "live-benchmark-evidence"
           ]
         },
         {
           "order": 3,
           "id": "tech-frontend-implementation",
-          "status": "complete",
+          "status": "implementation-complete",
           "evidence": [
             "integrated-phase4-9-build"
+          ],
+          "blockers": [
+            "live-benchmark-evidence"
           ]
         },
         {
           "order": 4,
           "id": "tech-deployment-and-infra",
-          "status": "complete",
+          "status": "implementation-complete",
           "evidence": [
             "integrated-phase4-9-build"
+          ],
+          "blockers": [
+            "live-benchmark-evidence"
           ]
         },
         {
           "order": 5,
           "id": "app-builder-integration-gate",
-          "status": "complete",
+          "status": "partial",
           "deliverables": [
             "artifact-gated-sop",
             "task-execution-contract",
@@ -89,27 +101,42 @@
           ],
           "evidence": [
             "integrated-phase4-9-build"
+          ],
+          "blockers": [
+            "live-end-to-end-benchmark"
           ]
         }
       ],
       "evidence": [
-        "integrated-phase4-9-build"
+        "PR-67-source-candidate"
+      ],
+      "blockers": [
+        "corrected-profile-and-contract-lifecycle",
+        "real-end-to-end-application-benchmark"
       ]
     },
     {
       "id": 5,
       "name": "defensive-red-team-and-governance",
-      "status": "complete",
+      "status": "partial",
       "evidence": [
-        "integrated-phase4-9-build"
+        "PR-67-source-candidate"
+      ],
+      "blockers": [
+        "live-authorized-red-team-campaign",
+        "remediation-and-retest-evidence"
       ]
     },
     {
       "id": 6,
       "name": "browser-verification",
-      "status": "complete",
+      "status": "incomplete",
       "evidence": [
-        "integrated-phase4-9-build"
+        "PR-67-source-candidate"
+      ],
+      "blockers": [
+        "playwright-runtime-installation",
+        "live-browser-evidence-campaign"
       ]
     },
     {
@@ -118,27 +145,38 @@
       "status": "complete",
       "repository_boundary": "separate-repository",
       "evidence": [
-        "integrated-phase4-9-build"
+        "PR-67-source-candidate",
+        "mellonelay-second-brain@18403dd",
+        "PHASE7_COMPLETE_OPERATOR_ACCEPTED"
       ],
-      "implementation": "read-only-composition-adapter-and-separate-repository-export-contract"
+      "implementation": "read-only-composition-adapter-and-separate-repository-export-contract",
+      "blockers": []
     },
     {
       "id": 8,
       "name": "durable-autonomous-agent-loop",
       "status": "complete",
       "evidence": [
-        "integrated-phase4-9-build"
+        "PR-67-source-candidate",
+        "PHASE8_CODEX_EXECUTOR_ACCEPTANCE_PASS",
+        "PHASE8_RESTART_RESUME_ACCEPTANCE_PASS"
       ],
-      "implementation": "planner-reviewer-fixer-worker-hash-chained-checkpoint-runtime"
+      "implementation": "planner-reviewer-fixer-worker-hash-chained-checkpoint-runtime",
+      "blockers": []
     },
     {
       "id": 9,
       "name": "release-reconciliation-and-hard-enforcement-roadmap",
-      "status": "complete",
+      "status": "partial",
       "evidence": [
-        "integrated-phase4-9-build"
+        "PR-67-source-candidate"
       ],
-      "implementation": "release-hardening-gate-and-integrated-qualification"
+      "implementation": "release-hardening-gate-and-integrated-qualification",
+      "blockers": [
+        "current-candidate-marketplace-installation",
+        "installed-skill-discovery-and-trigger-evaluation",
+        "versioned-release-after-phase4-6-live-evidence"
+      ]
     }
   ],
   "adopted_patterns": [
@@ -179,5 +217,10 @@
     "parallel-execution-authority",
     "automatic-phase-reordering",
     "production-deploy-without-human-approval"
-  ]
+  ],
+  "completion_semantics": {
+    "complete": "implementation, installation, and live acceptance evidence all pass",
+    "partial": "substantial implementation exists but live acceptance or integration evidence is missing",
+    "incomplete": "required runtime, installation, repository, or activation work remains"
+  }
 }

@@ -1,0 +1,18 @@
+{
+  "current_stage": "verify",
+  "execution_authority": "execution-fabric",
+  "human_approval_required": true,
+  "last_record_hash": "e47c10494996bf634b3ba3080dafd184f8ffd15464682d094485996b2fadd43e",
+  "merge_authority": "human",
+  "mission_id": "phase8-live-acceptance",
+  "production_authority": "human",
+  "record_count": 2,
+  "retry_budget": 2,
+  "retry_count": 0,
+  "schema_version": 1,
+  "stages": [
+    "plan",
+    "build",
+    "verify"
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "form-flow",
+    "path": "/index.html",
+    "actions": [
+      {"type": "fill", "selector": "#name", "value": "Mellonelay"},
+      {"type": "click", "selector": "#submit"},
+      {"type": "expect-text", "selector": "#result", "text": "Hello Mellonelay"}
+    ]
+  }
+]

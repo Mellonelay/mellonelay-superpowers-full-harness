@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mellonelay Browser Fixture</title></head>
+<body>
+  <main>
+    <h1>Browser verification fixture</h1>
+    <label for="name">Name</label>
+    <input id="name" name="name">
+    <button id="submit" type="button">Submit</button>
+    <p id="result" aria-live="polite"></p>
+  </main>
+  <script>
+    document.getElementById('submit').addEventListener('click', () => {
+      document.getElementById('result').textContent = `Hello ${document.getElementById('name').value}`;
+    });
+  </script>
+</body>
+</html>
