@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sop_id",
+    "execution_authority",
+    "completion_authority",
+    "stages"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "sop_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_authority": {
+      "const": "execution-fabric"
+    },
+    "completion_authority": {
+      "const": "quorum-and-human"
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order",
+          "id",
+          "phase",
+          "requires",
+          "produces",
+          "completion_gate",
+          "retry_ceiling",
+          "checkpoint",
+          "approval_transition"
+        ],
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "phase": {
+            "const": 4
+          },
+          "skill": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "produces": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "completion_gate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evidence"
+            ],
+            "properties": {
+              "evidence": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              }
+            }
+          },
+          "retry_ceiling": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "checkpoint": {
+            "type": "boolean"
+          },
+          "approval_transition": {
+            "enum": [
+              "none",
+              "human-before-production",
+              "human-release-approval"
+            ]
+          },
+          "task_contract_artifact": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "mellonelay-superpowers-full-harness",
   "version": "0.3.0-rc.1",
-  "description": "A skills-only Codex/ChatGPT plugin candidate with model-guided deterministic 53-skill routing, evidence layers, and governed external selection after using-superpowers is invoked.",
+  "description": "A skills-only Codex/ChatGPT plugin candidate with model-guided deterministic 62-skill routing, evidence layers, and governed external selection after using-superpowers is invoked.",
   "author": {
     "name": "Mellonelay",
     "url": "https://github.com/Mellonelay"
@@ -34,8 +34,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Mellonelay Superpowers Full Harness",
-    "shortDescription": "Deterministic 53-skill routing with evidence-backed engineering and assurance",
-    "longDescription": "After using-superpowers is invoked, model-guided routing evaluates the installed 53-skill catalog, deterministically expands prerequisites and completion gates, and selects the minimum sufficient route. Graphify provides repository-intelligence guidance; Agnix, Observatory, and Quorum provide evidence layers. Codex lifecycle hooks, Graphify engine/graphs, and external Vibe bodies are not bundled.",
+    "shortDescription": "Deterministic 62-skill routing with evidence-backed engineering and assurance",
+    "longDescription": "After using-superpowers is invoked, model-guided routing evaluates the installed 62-skill catalog, deterministically expands prerequisites and completion gates, and selects the minimum sufficient route. Graphify provides repository-intelligence guidance; Agnix, Observatory, and Quorum provide evidence layers. Codex lifecycle hooks, Graphify engine/graphs, and external Vibe bodies are not bundled.",
     "developerName": "Mellonelay",
     "category": "Developer Tools",
     "capabilities": [

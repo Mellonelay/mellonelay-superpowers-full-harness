@@ -89,7 +89,7 @@ def main() -> int:
     core_ids = {
         str(item.get("id")) for item in core if isinstance(item, dict) and item.get("id")
     }
-    if len(core) != 53 or len(core_ids) != 53:
+    if len(core) != 62 or len(core_ids) != 62:
         errors.append(f"core catalog must contain 52 unique skills, got {len(core_ids)}")
 
     ids = [record.get("id") for record in records if isinstance(record, dict)]

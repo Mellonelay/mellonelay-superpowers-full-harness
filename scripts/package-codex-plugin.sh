@@ -252,6 +252,7 @@ PACKAGE_PATHS=(
   scripts/validate_harness.py
   scripts/validate_observatory_package.py
   docs/CODEX_INSTALLATION_GUIDE.md
+  docs/OPENAI_SKILL_PLUGIN_CONTRACT.md
   docs/ROADMAP.md
   docs/architecture
   docs/provenance
@@ -277,6 +278,11 @@ done < <(
 
 git -C "$REPO_ROOT" archive --format=tar "$REF" -- "${PACKAGE_PATHS[@]}" |
   tar -xf - -C "$STAGE"
+
+# The Playwright/Axe executor is a VM-installed qualification runtime, not a
+# portable skills-plugin payload. Keep the Python contracts and evidence
+# normalizers, but exclude its npm project and browser dependencies.
+rm -rf "$STAGE/runtime/browser_executor"
 
 VERSION="$(jq -r '.version // empty' "$STAGE/.codex-plugin/plugin.json")"
 [[ -n "$VERSION" ]] || die "could not read version from .codex-plugin/plugin.json"

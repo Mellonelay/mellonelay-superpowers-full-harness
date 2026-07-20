@@ -1,0 +1,3 @@
+interface:
+  display_name: "Dedicated Second-Brain Orchestration"
+  short_description: "Use when retrieving, deduplicating, recording, and handing off codebase, web, documentation…"

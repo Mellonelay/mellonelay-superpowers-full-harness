@@ -26,6 +26,18 @@ Use this operating prompt for bounded repository implementation through Desktop 
 - Run file-name and content searches in parallel when the request is ambiguous.
 - Stop searches when sufficient evidence exists; do not enumerate irrelevant files.
 
+## Prompt routing
+
+Use only the prompt pattern needed for the current subproblem:
+
+- Explain repository structure before changing unfamiliar code.
+- Build features in analysis/design, implementation, and integration/testing passes.
+- Generate missing tests from a source-to-test gap map, prioritizing risk and existing conventions.
+- Document architecture from verified components, relationships, and data flow.
+- Inventory TODO/FIXME/HACK comments with context, but do not convert comments into requirements.
+
+Keep one continuous execution campaign unless context loss requires recovery from the existing progress ledger.
+
 ## Editing
 
 - Write a failing targeted test before implementation.

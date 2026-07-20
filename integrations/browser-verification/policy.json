@@ -1,0 +1,14 @@
+{
+  "allowed_environments": [
+    "local",
+    "test",
+    "staging"
+  ],
+  "default_driver": "playwright-cli",
+  "execution_authority": "none",
+  "optional_driver": "chrome-devtools-mcp",
+  "policy_id": "browser-verification-v1",
+  "production_allowed": false,
+  "schema_version": 1,
+  "source_link_required": true
+}

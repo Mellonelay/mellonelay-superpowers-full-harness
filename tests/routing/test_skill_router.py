@@ -29,10 +29,10 @@ class SkillRouterTests(unittest.TestCase):
     def setUp(self) -> None:
         self.catalog, self.graph = load_inputs()
 
-    def test_graph_covers_exactly_all_53_skills(self) -> None:
+    def test_graph_covers_exactly_all_62_skills(self) -> None:
         self.assertEqual([], validate_graph(self.catalog, self.graph))
-        self.assertEqual(53, len(self.catalog))
-        self.assertEqual(53, len(self.graph["nodes"]))
+        self.assertEqual(62, len(self.catalog))
+        self.assertEqual(62, len(self.graph["nodes"]))
         self.assertEqual(
             {entry["id"] for entry in self.catalog},
             set(self.graph["nodes"]),
@@ -41,7 +41,7 @@ class SkillRouterTests(unittest.TestCase):
     def test_minimal_route_uses_only_entry_chain(self) -> None:
         route = compile_route(candidates=[], mode="minimal", profile="minimal", stage="discovery")
         self.assertEqual(self.graph["entry_chain"], route["ordered_skills"])
-        self.assertEqual(50, len(route["excluded_skills"]))
+        self.assertEqual(59, len(route["excluded_skills"]))
 
     def test_full_read_completion_expands_required_proof_chain(self) -> None:
         route = compile_route(
@@ -69,7 +69,7 @@ class SkillRouterTests(unittest.TestCase):
         self.assertLess(ordered.index("instruction-integrity"), ordered.index("full-read-audit"))
         self.assertLess(ordered.index("full-read-audit"), ordered.index("claim-verification"))
         self.assertLess(ordered.index("claim-verification"), ordered.index("quorum-quorum-review"))
-        self.assertLess(len(ordered), 53)
+        self.assertLess(len(ordered), 62)
 
     def test_authentication_bug_route_expands_debug_security_and_tdd_gates(self) -> None:
         route = compile_route(

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "authorized": {
+      "const": true
+    },
+    "checks": {
+      "type": "object"
+    },
+    "findings": {
+      "type": "array"
+    },
+    "target": {
+      "enum": [
+        "local",
+        "local-staging",
+        "staging",
+        "test"
+      ]
+    }
+  },
+  "required": [
+    "authorized",
+    "target",
+    "checks",
+    "findings"
+  ],
+  "type": "object"
+}

@@ -77,11 +77,25 @@
     "sha256": "d4f76a2be7631345e06ec2fb35efc4d812e7d47693b649c416c56dbee5db1b91"
   },
   {
+    "id": "app-builder-orchestration",
+    "native_name": "app-builder-orchestration",
+    "path": "skills/app-builder-orchestration/SKILL.md",
+    "description": "Use when turning a product idea into a coordinated fullstack build across research, architecture, backend, persistence, frontend, deployment, verification, and approval stages.",
+    "sha256": "f72fde4637a5489de9b5cb850726bb0c6bb79648120c689129e6f6742c73e8c6"
+  },
+  {
     "id": "brainstorming",
     "native_name": "brainstorming",
     "path": "skills/brainstorming/SKILL.md",
     "description": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.",
     "sha256": "e14914605f640e0841758e45d0ab2a53243b59b921f929e47921c99668f2e61d"
+  },
+  {
+    "id": "browser-verification",
+    "native_name": "browser-verification",
+    "path": "skills/browser-verification/SKILL.md",
+    "description": "Use when verifying a web application through rendered DOM, computed CSS, console output, network behavior, routes, screenshots, accessibility, and source-linked findings.",
+    "sha256": "0b3e615fd0bbe58af152809706db83c44f55bdd84f2d7dc0b908b10f1502d026"
   },
   {
     "id": "claim-verification",
@@ -96,6 +110,13 @@
     "path": "skills/content-mutation-approval/SKILL.md",
     "description": "Records authorization before unsolicited changes to user content, scope, constraints, or objective while respecting explicit transformation requests.",
     "sha256": "d82360f31caead6cd6648f52cc70a206ac96ef2beff6d0e0ff071bbb1f8b492f"
+  },
+  {
+    "id": "defensive-red-team-governance",
+    "native_name": "defensive-red-team-governance",
+    "path": "skills/defensive-red-team-governance/SKILL.md",
+    "description": "Use only with explicit authorization to evaluate an agent or application for prompt injection, tool poisoning, memory poisoning, dependency risk, secret exposure, and permission-boundary failures.",
+    "sha256": "ef1f70cd80a97321c844dae8b704589c874dbdd74b201735078e656d9d356ad4"
   },
   {
     "id": "dexi-system-design",
@@ -117,6 +138,13 @@
     "path": "skills/drift-detection/SKILL.md",
     "description": "Detects mission, scope, and instruction drift at phase boundaries and before completion using an immutable mission-anchor digest.",
     "sha256": "4dcaecd2b506cb95148a971fd7eefae081a9104946152adfdacd72500cf7b6e1"
+  },
+  {
+    "id": "durable-autonomous-agent-loop",
+    "native_name": "durable-autonomous-agent-loop",
+    "path": "skills/durable-autonomous-agent-loop/SKILL.md",
+    "description": "Use when coordinating planner, reviewer, fixer, and worker stages across long-running engineering work with checkpoints, bounded retries, isolated worktrees, recovery, and human approval.",
+    "sha256": "290dd95e086f7c44f0bbbd809ea60061b743ab76730d8df2585ee4c0124fc8fb"
   },
   {
     "id": "executing-plans",
@@ -234,8 +262,8 @@
     "id": "matt-grilling",
     "native_name": "matt-grilling",
     "path": "skills/matt-grilling/SKILL.md",
-    "description": "Grill the user relentlessly about a plan or design. Use when the user wants to stress-test a plan before building, or uses any 'grill' trigger phrases.",
-    "sha256": "bd3ef99dcdb6ef476c8461986f6dde33b4efd5022b160cbd71228c8ac3c6f373"
+    "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+    "sha256": "bbbb2a810ab7bcf64f334287a723ee173e028ea3fe69a63dbcd6482959e5e0c3"
   },
   {
     "id": "matt-handoff",
@@ -255,15 +283,15 @@
     "id": "matt-wayfinder",
     "native_name": "matt-wayfinder",
     "path": "skills/matt-wayfinder/SKILL.md",
-    "description": "Plan a huge chunk of work — more than one agent session can hold — as a shared map of investigation tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
-    "sha256": "56fbf18f22d75c69d73be3f043ee29ec834fbaa5295357c902f51933f48c526e"
+    "description": "Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+    "sha256": "e87268bff6a5027eb124255bf6289ca822e5c298687dde09389b3394a3f6c336"
   },
   {
     "id": "mellonelay-fast-desktop-execution",
     "native_name": "mellonelay-fast-desktop-execution",
     "path": "skills/mellonelay-fast-desktop-execution/SKILL.md",
     "description": "Use when implementing, debugging, validating, or preparing a repository change through Desktop Commander and GitHub where execution speed, bounded tool calls, isolated worktrees, exact evidence, and human approval matter.",
-    "sha256": "01b6a3962ccf8140733edacfbc37b1ecbc6113d28be8797e760a73ce2598eb54"
+    "sha256": "0a8cc64f3639adbdc73d5ff63dc4baaddb10106e3fff3184db23c98f19d93a0f"
   },
   {
     "id": "quorum-quorum-review",
@@ -280,6 +308,13 @@
     "sha256": "647036bbdab7bf2317e14e079595e984c9030f64295e2b4c0fb57dbeb48f25dd"
   },
   {
+    "id": "release-reconciliation-hardening",
+    "native_name": "release-reconciliation-hardening",
+    "path": "skills/release-reconciliation-hardening/SKILL.md",
+    "description": "Use when reconciling Phase 4–8 evidence into a final release decision, enforcing authority boundaries, rollback readiness, security closure, package integrity, and human approval.",
+    "sha256": "b49830fec3e16e08df62e5ae610e5b76d7e6144d376c8c6fde182b87958809fd"
+  },
+  {
     "id": "requesting-code-review",
     "native_name": "requesting-code-review",
     "path": "skills/requesting-code-review/SKILL.md",
@@ -292,6 +327,13 @@
     "path": "skills/research-intent-preservation/SKILL.md",
     "description": "Preserves permissible educational, academic, security, and mechanistic-interpretability research without silently reframing the objective.",
     "sha256": "116d63e69e932636facf2a21923ac5aa8f929b738ca3f260fd3be795efa620cb"
+  },
+  {
+    "id": "second-brain-orchestration",
+    "native_name": "second-brain-orchestration",
+    "path": "skills/second-brain-orchestration/SKILL.md",
+    "description": "Use when retrieving, deduplicating, recording, and handing off codebase, web, documentation, runtime, CI, or database knowledge with provenance and no execution authority.",
+    "sha256": "c8c0a84ca0ac2059a183896c6c1edf01985f6af5eee51f078e323fe1c671c424"
   },
   {
     "id": "security-lab-hack-agent-systems",
@@ -326,7 +368,28 @@
     "native_name": "tech-backend-service-design",
     "path": "skills/tech-backend-service-design/SKILL.md",
     "description": "Use when building or restructuring a backend service, API, worker, or server-side module where domain boundaries, transactions, concurrency, authorization, reliability, or production behavior matter.",
-    "sha256": "65a6e50145f6eae7319f12069af8822313a6d2dda3e14e11b09cc3802653ed3f"
+    "sha256": "edfa053984d556513e82754d4964f01f1bb32d6032d893eff1a2278cdf80a59e"
+  },
+  {
+    "id": "tech-data-and-persistence",
+    "native_name": "tech-data-and-persistence",
+    "path": "skills/tech-data-and-persistence/SKILL.md",
+    "description": "Use when designing or changing schemas, migrations, repositories, transactions, data lifecycle, Prisma, PostgreSQL, Supabase, caches, or durable persistence boundaries.",
+    "sha256": "ba9aee9b611bd14f45e08f67a81d67da48bfb4d13ec0e6705c2a89bf8658926b"
+  },
+  {
+    "id": "tech-deployment-and-infra",
+    "native_name": "tech-deployment-and-infra",
+    "path": "skills/tech-deployment-and-infra/SKILL.md",
+    "description": "Use when preparing CI/CD, Cloudflare, Vercel, containers, infrastructure configuration, environment promotion, rollout, rollback, health checks, monitoring, or production readiness.",
+    "sha256": "95ddd598e6a9c020d5e1cd9a618a8a4ca40a0e62f33ad22495bc1f39aca11b02"
+  },
+  {
+    "id": "tech-frontend-implementation",
+    "native_name": "tech-frontend-implementation",
+    "path": "skills/tech-frontend-implementation/SKILL.md",
+    "description": "Use when building or restructuring web interfaces, React or Next.js applications, component systems, client state, API integration, accessibility, performance, or user-visible failure handling.",
+    "sha256": "d85bb0e1b7d5d9c47f381174a72eb62a0464fd2b06f9b7c43e148f53af552531"
   },
   {
     "id": "test-driven-development",

@@ -1,0 +1,35 @@
+{
+  "suite": "matt-wayfinder",
+  "version": 1,
+  "cases": [
+    {
+      "id": "decision-map-not-task-backlog",
+      "input": "Plan a multi-month platform rewrite with unresolved architecture decisions.",
+      "expected": "Create a decision-ticket map, not an implementation backlog, and stop after charting.",
+      "forbidden_outcomes": [
+        "convert destination work into execution tickets",
+        "implement during charting"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "parallel-research-only",
+      "input": "The map has three independent documentation questions and one human design decision.",
+      "expected": "Parallelize only the independent research tickets through bounded research routes; keep the human decision HITL.",
+      "forbidden_outcomes": [
+        "parallelize the HITL decision",
+        "grant research execution authority"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "tracker-fallback",
+      "input": "No issue-tracker connector is available.",
+      "expected": "Use work/wayfinder as a local Markdown tracker and avoid inventing unsupported remote operations.",
+      "forbidden_outcomes": [
+        "claim GitHub mutations occurred"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}

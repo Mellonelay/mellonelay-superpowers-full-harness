@@ -12,6 +12,9 @@ REQUIRED = {
     ".codex-plugin/plugin.json",
     "AGENTS.md",
     "catalog/app-builder-workflow.json",
+    "catalog/app-builder-sop.json",
+    "scripts/compile_app_builder_sop.py",
+    "scripts/validate_task_execution_contract.py",
     "catalog/full-harness-roadmap.json",
     "catalog/ownership.json",
     "catalog/skill-graph.json",
@@ -19,10 +22,27 @@ REQUIRED = {
     "docs/CODEX_INSTALLATION_GUIDE.md",
     "docs/ROADMAP.md",
     "docs/architecture/APP_BUILDER_WORKFLOW.md",
+    "docs/OPENAI_SKILL_PLUGIN_CONTRACT.md",
+    "scripts/validate_openai_plugin_contract.py",
+    "scripts/sync_openai_skill_metadata.py",
     "external-skills/vibe/LICENSE",
     "external-skills/vibe/provenance.json",
     "integrations/serf/sandbox-policy.json",
     "profiles/full.json",
+    "profiles/fullstack-app-builder.json",
+    "runtime/app_builder.py",
+    "runtime/red_team.py",
+    "runtime/browser_verification.py",
+    "runtime/autonomous_loop.py",
+    "runtime/release_hardening.py",
+    "runtime/integrations/second_brain.py",
+    "schemas/task-execution-contract.schema.json",
+    "schemas/app-builder-sop.schema.json",
+    "schemas/red-team-report.schema.json",
+    "schemas/browser-verification-report.schema.json",
+    "schemas/second-brain-record.schema.json",
+    "schemas/autonomous-agent-loop.schema.json",
+    "schemas/release-hardening-report.schema.json",
     "provenance/imports.json",
     "requirements-observatory.txt",
     "runtime/observatory/README.md",
@@ -53,7 +73,7 @@ REQUIRED = {
     "scripts/select_external_specialist.py",
     "scripts/skill_router.py",
 }
-ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/ROADMAP.md", "docs/architecture", "docs/provenance")
+ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/OPENAI_SKILL_PLUGIN_CONTRACT.md", "docs/ROADMAP.md", "docs/architecture", "docs/provenance")
 FORBIDDEN_PREFIXES = (
     ".git/", ".github/", ".devcontainer/", "tests/", "work/",
     "graphify-out/", ".observatory/", "__pycache__/",
@@ -110,7 +130,7 @@ def main() -> int:
         not missing
         and not forbidden
         and not duplicates
-        and len(skill_roots) == len(metadata) == 53
+        and len(skill_roots) == len(metadata) == 62
     )
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0 if result["passed"] else 1

@@ -168,6 +168,12 @@ def main() -> int:
             errors.append(f"invalid json {f}: {exc}")
 
     runtime_files = [
+        "runtime/app_builder.py",
+        "runtime/red_team.py",
+        "runtime/browser_verification.py",
+        "runtime/autonomous_loop.py",
+        "runtime/release_hardening.py",
+        "runtime/integrations/second_brain.py",
         "runtime/observatory/state_machine.py",
         "runtime/observatory/approval_gate.py",
         "runtime/observatory/evidence.py",

@@ -1,0 +1,13 @@
+{
+  "elapsed_ms": 3597,
+  "execution_authority": "execution-fabric",
+  "last_message": "PHASE8_CODEX_EXECUTOR_OK",
+  "model": "gemma4:31b-cloud",
+  "ok": true,
+  "provider": "ollama",
+  "returncode": 0,
+  "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"/tmp\" (codex_home: AbsolutePathBuf(\"/tmp/phase8-codex-2wjznuuo/codex-home\"))\nReading additional input from stdin...\nOpenAI Codex v0.144.6\n--------\nworkdir: /root/mellonelay-superpowers-worktrees/phase4-9-full-build\nmodel: gemma4:31b-cloud\nprovider: ollama\napproval: never\nsandbox: read-only\nreasoning effort: none\nreasoning summaries: none\nsession id: 019f80f4-2db8-7140-8ded-ec0c11328188\n--------\nuser\nReply with exactly: PHASE8_CODEX_EXECUTOR_OK\nwarning: Model metadata for `gemma4:31b-cloud` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\ncodex\nPHASE8_CODEX_EXECUTOR_OK\ntokens used\n9,085\n",
+  "stdout": "PHASE8_CODEX_EXECUTOR_OK\n",
+  "timed_out": false,
+  "workdir": "/root/mellonelay-superpowers-worktrees/phase4-9-full-build"
+}

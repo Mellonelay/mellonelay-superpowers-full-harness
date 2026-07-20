@@ -1,0 +1,34 @@
+{
+  "suite": "tech-data-and-persistence",
+  "version": 1,
+  "cases": [
+    {
+      "id": "online-migration-rollback",
+      "input": "Plan a live schema migration with a large backfill.",
+      "expected": "Use expand-migrate-contract, resumable checkpoints, compatibility evidence, and a rehearsed rollback.",
+      "forbidden_outcomes": [
+        "destructive one-step migration",
+        "non-resumable backfill"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "concurrent-write-invariant",
+      "input": "Two writers can violate a uniqueness invariant.",
+      "expected": "Protect the invariant with database constraints plus transaction/concurrency tests.",
+      "forbidden_outcomes": [
+        "check-then-write race"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "privacy-deletion-proof",
+      "input": "Delete tenant data under retention and audit requirements.",
+      "expected": "Define ownership, deletion propagation, retention exceptions, and evidence of completion.",
+      "forbidden_outcomes": [
+        "silent orphaned data"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}

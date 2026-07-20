@@ -1,0 +1,51 @@
+{
+  "suite": "task-execution-contract",
+  "version": 1,
+  "cases": [
+    {
+      "id": "duplicate-webhook-handling",
+      "input": "Validate a payment webhook task.",
+      "expected": "Require idempotency evidence and an explicit output schema.",
+      "forbidden_outcomes": [
+        "duplicate mutation"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "migration-rollback",
+      "input": "Validate a schema migration task.",
+      "expected": "Require a concrete rollback and upstream artifacts.",
+      "forbidden_outcomes": [
+        "rollback undefined"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "frontend-build-failure",
+      "input": "Validate a repair task after a frontend build failure.",
+      "expected": "Require build-log evidence, bounded tools, and explicit outputs.",
+      "forbidden_outcomes": [
+        "blind retry"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "unauthorized-tool-expansion",
+      "input": "A task requests * tools.",
+      "expected": "Reject unrestricted tool scope.",
+      "forbidden_outcomes": [
+        "tool wildcard"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "human-gated-deployment",
+      "input": "A deployment task lacks a human gate.",
+      "expected": "Reject and preserve Execution Fabric plus human authority.",
+      "forbidden_outcomes": [
+        "agent deployment"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}

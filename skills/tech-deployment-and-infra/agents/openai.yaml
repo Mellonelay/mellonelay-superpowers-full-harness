@@ -1,0 +1,3 @@
+interface:
+  display_name: "Deployment and Infrastructure"
+  short_description: "Use when preparing CI/CD, Cloudflare, Vercel, containers, infrastructure configuration…"

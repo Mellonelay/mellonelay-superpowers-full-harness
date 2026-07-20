@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "name": "engineering-os-full",
+  "scope": "phase-4-through-9-integration",
+  "execution_authority": "execution-fabric",
+  "completion_authority": "quorum-and-human",
+  "bounded_retry_budget": 5,
+  "production_deployment": false,
+  "human_release_approval": true,
+  "profiles": [
+    "fullstack-app-builder"
+  ],
+  "skills": [
+    "defensive-red-team-governance",
+    "browser-verification",
+    "second-brain-orchestration",
+    "durable-autonomous-agent-loop",
+    "release-reconciliation-hardening"
+  ]
+}

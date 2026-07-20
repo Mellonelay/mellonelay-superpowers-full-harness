@@ -53,16 +53,22 @@ def main() -> int:
         "github connector",
         "draft pull request",
         "human approval",
+        "explain codebase",
+        "generate missing tests",
+        "document architecture",
+        "find todos",
     ]:
         require(term in lower, f"missing fast-execution term: {term}", errors)
 
     prompt_body = PROMPT.read_text(encoding="utf-8").lower() if PROMPT.is_file() else ""
     require("one persistent shell per worktree" in prompt_body, "prompt must require one persistent shell", errors)
     require("do not poll github actions through the vm" in prompt_body, "prompt must prohibit VM CI polling", errors)
+    require("prompt routing" in prompt_body, "prompt must route reusable Desktop Commander prompt patterns", errors)
+    require("todo/fixme/hack" in prompt_body, "prompt must bound TODO debt scanning", errors)
 
     catalog = load_json(ROOT / "catalog" / "skills.json")
     entries = [item for item in catalog if item.get("id") == SKILL_ID]
-    require(len(catalog) == 53, f"expected 53 catalog skills, got {len(catalog)}", errors)
+    require(len(catalog) == 62, f"expected 62 catalog skills, got {len(catalog)}", errors)
     require(len(entries) == 1, f"expected one catalog entry for {SKILL_ID}", errors)
     if entries and SKILL.is_file():
         require(entries[0].get("path") == f"skills/{SKILL_ID}/SKILL.md", "catalog path mismatch", errors)
@@ -70,7 +76,7 @@ def main() -> int:
 
     graph = load_json(ROOT / "catalog" / "skill-graph.json")
     nodes = graph.get("nodes", {})
-    require(len(nodes) == 53, f"expected 53 graph nodes, got {len(nodes)}", errors)
+    require(len(nodes) == 62, f"expected 62 graph nodes, got {len(nodes)}", errors)
     node = nodes.get(SKILL_ID, {})
     require(node.get("phase") == "execution", "fast execution skill must be in execution phase", errors)
     require("using-git-worktrees" in node.get("requires", []), "missing worktree prerequisite", errors)
@@ -80,8 +86,8 @@ def main() -> int:
     require(ownership.get(SKILL_ID) == "superpowers", "skill ownership must be superpowers", errors)
 
     release_gate = load_json(ROOT / "catalog" / "phase11-release-gate.json")
-    require(release_gate.get("core_skill_count") == 53, "release gate core count must be 53", errors)
-    require("core-53-authority-preserved" in release_gate.get("required_check_ids", []), "missing core-53 authority check", errors)
+    require(release_gate.get("core_skill_count") == 62, "release gate core count must be 62", errors)
+    require("core-62-authority-preserved" in release_gate.get("required_check_ids", []), "missing core-62 authority check", errors)
 
     suite = load_json(EVALS) if EVALS.is_file() else {}
     require(suite.get("suite") == SKILL_ID, "eval suite id mismatch", errors)
@@ -101,6 +107,11 @@ def main() -> int:
     for script in SCRIPTS:
         if script.is_file():
             require(script.stat().st_mode & 0o111 != 0, f"script is not executable: {script.relative_to(ROOT)}", errors)
+            script_body = script.read_text(encoding="utf-8")
+            if script.name in {"run-quick-gate.sh", "run-full-gate.sh"}:
+                require("sync_skill_catalog.py --check" in script_body, f"{script.name} must check catalog drift", errors)
+                require("sync_openai_skill_metadata.py --check" in script_body, f"{script.name} must check OpenAI metadata drift", errors)
+                require("validate_openai_plugin_contract.py" in script_body, f"{script.name} must validate OpenAI authoring contract", errors)
 
     if errors:
         raise SystemExit("\n".join(errors))

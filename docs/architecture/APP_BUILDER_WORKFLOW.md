@@ -1,6 +1,6 @@
 # Fullstack App-Builder Workflow
 
-The machine-readable contract is `catalog/app-builder-workflow.json`. This document explains how the final workflow is assembled without importing CrewAI or MetaGPT as runtimes.
+The end-to-end machine-readable workflow is `catalog/app-builder-workflow.json`; the Phase 4-only artifact gate is `catalog/app-builder-sop.json`. This document explains how the final workflow is assembled without importing CrewAI or MetaGPT as runtimes.
 
 ## Control model
 
@@ -31,7 +31,7 @@ Every implementation task must declare:
 
 - task and stage identifiers;
 - objective and required input artifacts;
-- expected structured outputs;
+- expected structured outputs and an explicit output schema;
 - explicitly allowed tools;
 - evidence requirements;
 - finite retry budget;
@@ -41,24 +41,15 @@ Every implementation task must declare:
 
 The contract must fail closed when tools are unrestricted, retries are unbounded, output is undefined, self-approval is requested, or production authority is assigned directly to an agent.
 
-## Current Phase 4 execution
+## Implemented execution model
 
-Only the Phase 4 implementation lane is active:
+The Phase 4 compiler consumes the deterministic route, verifies required artifacts and evidence digests, enforces stage retry ceilings and checkpoints, requires human approval before any production transition, and never grants production execution. `scripts/validate_task_execution_contract.py` rejects unrestricted tools, missing output schemas, absent upstream artifacts, self-approval, direct production tools, undefined migration rollback, and webhook work without idempotency evidence.
 
-```text
-branch from current main
-→ persist intent, mission anchor, and deterministic route
-→ write failing tests
-→ implement one bounded skill or integration unit
-→ Graphify structural impact analysis
-→ Agnix static validation
-→ routing, Observatory, package, and security validation
-→ draft PR
-→ complete technical review
-→ human merge decision
-```
+Phases 5–9 extend the same authority model through authorized defensive red-team review, source-linked browser verification, read-only second-brain composition, a hash-chained durable loop, and a release-hardening decision gate. Execution Fabric remains the sole consequential executor; Quorum and humans remain completion authorities.
 
-The next unit is `tech-data-and-persistence`. Red-team, browser, second-brain, and durable-loop runtime work remain scheduled in their locked later phases.
+## Test and evaluation coverage
+
+Dedicated Observatory tests cover missing research, architecture-before-requirements, failed-test repair routing, retry exhaustion, production blocking, duplicate-webhook idempotency, migration rollback, frontend build failure, unauthorized tool expansion, and human-gated deployment. Nine tracked skill suites plus two cross-cutting app-builder suites provide behavioral evaluation inputs.
 
 ## Completion rule
 

@@ -1,3 +1,3 @@
 interface:
   display_name: "Kernel Intent Contract"
-  short_description: "Converts a significant request into current state, ideal state, constraints, exclusions, assumptions"
+  short_description: "Converts a significant request into current state, ideal state, constraints, exclusions…"

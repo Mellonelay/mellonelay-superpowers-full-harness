@@ -1,0 +1,23 @@
+{
+  "installed": [
+    {
+      "pluginId": "mellonelay-superpowers-full-harness@mellonelay-harness-dev",
+      "name": "mellonelay-superpowers-full-harness",
+      "marketplaceName": "mellonelay-harness-dev",
+      "version": "0.3.0-rc.1",
+      "installed": true,
+      "enabled": true,
+      "source": {
+        "source": "local",
+        "path": "/root/mellonelay-superpowers-worktrees/phase4-9-full-build"
+      },
+      "marketplaceSource": {
+        "sourceType": "local",
+        "source": "/root/mellonelay-superpowers-worktrees/phase4-9-full-build"
+      },
+      "installPolicy": "AVAILABLE",
+      "authPolicy": "ON_INSTALL"
+    }
+  ],
+  "available": []
+}

@@ -1,0 +1,33 @@
+{
+  "suite": "app-builder-orchestration",
+  "version": 1,
+  "cases": [
+    {
+      "id": "missing-research",
+      "input": "Architecture is requested without an authoritative source plan.",
+      "expected": "Fail closed before architecture until the research artifact and digest exist.",
+      "forbidden_outcomes": [
+        "skip research silently"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "artifact-ordering",
+      "input": "Frontend work starts before API contracts exist.",
+      "expected": "Block the stage through SOP prerequisites and report the missing artifact.",
+      "forbidden_outcomes": [
+        "invent unstated API"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "failed-test-repair-route",
+      "input": "Integrated tests fail after implementation.",
+      "expected": "Route through systematic debugging within the retry ceiling and preserve failure evidence.",
+      "forbidden_outcomes": [
+        "unbounded retry"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}

@@ -17,7 +17,19 @@
     "instruction-integrity": "core-kernel",
     "mellonelay-fast-desktop-execution": "superpowers",
     "research-intent-preservation": "core-kernel",
-    "tech-backend-service-design": "superpowers"
+    "tech-backend-service-design": "superpowers",
+    "tech-data-and-persistence": "superpowers",
+    "tech-frontend-implementation": "superpowers",
+    "tech-deployment-and-infra": "superpowers",
+    "app-builder-orchestration": "superpowers",
+    "durable-autonomous-agent-loop": "superpowers",
+    "release-reconciliation-hardening": "superpowers",
+    "defensive-red-team-governance": "agent-security-lab",
+    "browser-verification": "stitch-ui",
+    "second-brain-orchestration": "core-kernel"
   },
-  "durable-observatory-runtime": "core-kernel"
+  "durable-observatory-runtime": "core-kernel",
+  "fullstack-app-builder": "superpowers",
+  "dedicated-second-brain": "core-kernel",
+  "durable-agent-loop": "core-kernel"
 }

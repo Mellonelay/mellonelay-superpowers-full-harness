@@ -41,7 +41,7 @@ assert_contains() {
   local needle="$2"
   local description="$3"
 
-  if printf '%s' "$haystack" | grep -Fq -- "$needle"; then
+  if grep -Fq -- "$needle" <<<"$haystack"; then
     pass "$description"
   else
     fail "$description"
@@ -54,7 +54,7 @@ assert_not_matches() {
   local pattern="$2"
   local description="$3"
 
-  if printf '%s' "$haystack" | grep -Eq -- "$pattern"; then
+  if grep -Eq -- "$pattern" <<<"$haystack"; then
     fail "$description"
     echo "    did not expect to match: $pattern"
   else
@@ -186,14 +186,22 @@ assert_contains "$archive_paths" "schemas/external-skill-approval.schema.json" "
 assert_contains "$archive_paths" "scripts/package-codex-plugin.sh" "archive includes package contract implementation"
 assert_contains "$archive_paths" "scripts/select_external_specialist.py" "archive includes external selector"
 assert_contains "$archive_paths" "runtime/integrations/serf_approval.py" "archive includes runtime integrations"
+assert_contains "$archive_paths" "runtime/codex_executor.py" "archive includes bounded Codex executor contract"
+assert_not_matches "$archive_paths" "^runtime/browser_executor/" "archive excludes VM-installed browser runtime"
 assert_contains "$archive_paths" "integrations/serf/sandbox-policy.json" "archive includes integration policy"
 assert_contains "$archive_paths" "external-skills/vibe/LICENSE" "archive includes external license"
 assert_contains "$archive_paths" "provenance/imports.json" "archive includes provenance"
 assert_contains "$archive_paths" "docs/CODEX_INSTALLATION_GUIDE.md" "archive includes current Codex guide"
 assert_contains "$archive_paths" "docs/ROADMAP.md" "archive includes canonical roadmap"
 assert_contains "$archive_paths" "docs/architecture/APP_BUILDER_WORKFLOW.md" "archive includes app-builder workflow"
+assert_contains "$archive_paths" "docs/OPENAI_SKILL_PLUGIN_CONTRACT.md" "archive includes OpenAI authoring contract"
+assert_contains "$archive_paths" "scripts/validate_openai_plugin_contract.py" "archive includes OpenAI contract validator"
+assert_contains "$archive_paths" "scripts/sync_openai_skill_metadata.py" "archive includes OpenAI metadata synchronizer"
 assert_contains "$archive_paths" "catalog/full-harness-roadmap.json" "archive includes machine-readable roadmap"
 assert_contains "$archive_paths" "catalog/app-builder-workflow.json" "archive includes machine-readable app-builder workflow"
+assert_contains "$archive_paths" "catalog/app-builder-sop.json" "archive includes phase-4 app-builder SOP"
+assert_contains "$archive_paths" "scripts/compile_app_builder_sop.py" "archive includes app-builder SOP compiler"
+assert_contains "$archive_paths" "scripts/validate_task_execution_contract.py" "archive includes task-contract validator"
 assert_contains "$archive_paths" ".agent-prompts/mellonelay-fast-repo-execution.md" "archive includes fast execution prompt"
 assert_contains "$archive_paths" "scripts/agent/run-quick-gate.sh" "archive includes fast quick gate"
 assert_contains "$archive_paths" "scripts/agent/run-full-gate.sh" "archive includes fast full gate"
@@ -309,23 +317,25 @@ else
   fail "zip metadata source produces identical archive"
 fi
 
-prior_52_metadata="$TEST_ROOT/prior-52-metadata"
-cp -a "$metadata_source" "$prior_52_metadata"
-rm -rf "$prior_52_metadata/skills/mellonelay-fast-desktop-execution"
-archive_from_prior_52="$TEST_ROOT/superpowers-from-prior-52.zip"
-if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$prior_52_metadata" --output "$archive_from_prior_52" 2>&1)"; then
-  pass "52-skill prior package can seed a 53-skill package"
+prior_53_metadata="$TEST_ROOT/prior-53-metadata"
+cp -a "$metadata_source" "$prior_53_metadata"
+for promoted in tech-data-and-persistence tech-frontend-implementation tech-deployment-and-infra app-builder-orchestration defensive-red-team-governance browser-verification second-brain-orchestration durable-autonomous-agent-loop release-reconciliation-hardening; do
+  rm -rf "$prior_53_metadata/skills/$promoted"
+done
+archive_from_prior_53="$TEST_ROOT/superpowers-from-prior-53.zip"
+if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$prior_53_metadata" --output "$archive_from_prior_53" 2>&1)"; then
+  pass "53-skill prior package can seed a 62-skill package"
 else
-  fail "52-skill prior package can seed a 53-skill package"
+  fail "53-skill prior package can seed a 62-skill package"
   printf '%s\n' "$output" | sed 's/^/      /'
 fi
-if cmp -s "$archive" "$archive_from_prior_52"; then
-  pass "52-to-53 metadata promotion preserves deterministic package bytes"
+if cmp -s "$archive" "$archive_from_prior_53"; then
+  pass "53-to-62 metadata promotion preserves deterministic package bytes"
 else
-  fail "52-to-53 metadata promotion preserves deterministic package bytes"
+  fail "53-to-62 metadata promotion preserves deterministic package bytes"
 fi
-fast_metadata="$(read_archive_file "$archive_from_prior_52" "skills/mellonelay-fast-desktop-execution/agents/openai.yaml")"
-assert_contains "$fast_metadata" "Mellonelay Fast Desktop Execution" "new skill uses checked-in metadata"
+promoted_metadata="$(read_archive_file "$archive_from_prior_53" "skills/app-builder-orchestration/agents/openai.yaml")"
+assert_contains "$promoted_metadata" "Artifact-Gated App Builder Orchestration" "promoted skills use checked-in metadata"
 
 missing_repo="$TEST_ROOT/missing-metadata-repo"
 git clone -q --no-local "$REPO_ROOT" "$missing_repo"

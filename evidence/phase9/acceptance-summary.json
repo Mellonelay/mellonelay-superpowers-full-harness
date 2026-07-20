@@ -1,0 +1,20 @@
+{
+  "branch": "feat/phase4-9-full-build",
+  "discovery_passed": true,
+  "expected_skills": 62,
+  "head_sha": "67b8cd8ba54aca570ce9a08b4ee811590878ed78",
+  "install_passed": true,
+  "installed_skills": 62,
+  "marketplace": "mellonelay-harness-dev",
+  "model": "gemma4:31b-cloud",
+  "package": "/tmp/phase9-current-candidate-20260720T193531Z/mellonelay-superpowers-full-harness-0.3.0-rc.1.zip",
+  "package_sha256": "cd45d198702e0be4fe9ff32e05d563c17d525ae300e5cb968c5ad4d3a6aa63c7",
+  "plugin_id": "mellonelay-superpowers-full-harness@mellonelay-harness-dev",
+  "production_deployed": false,
+  "provider": "ollama",
+  "release_tag_created": false,
+  "status": "PHASE9_CURRENT_CANDIDATE_ACCEPTANCE_PASS",
+  "trigger_passed": true,
+  "uninstall_passed": true,
+  "version": "0.3.0-rc.1"
+}

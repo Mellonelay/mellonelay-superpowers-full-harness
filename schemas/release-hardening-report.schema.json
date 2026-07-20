@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "execution_authority": {
+      "const": "execution-fabric"
+    },
+    "human_approval": {
+      "type": "boolean"
+    },
+    "phase_evidence": {
+      "type": "object"
+    },
+    "rollback_ready": {
+      "type": "boolean"
+    },
+    "security_findings_open": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "phase_evidence",
+    "human_approval",
+    "execution_authority",
+    "rollback_ready",
+    "security_findings_open"
+  ],
+  "type": "object"
+}

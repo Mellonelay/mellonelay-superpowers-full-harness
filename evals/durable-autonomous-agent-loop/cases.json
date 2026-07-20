@@ -1,0 +1,33 @@
+{
+  "suite": "durable-autonomous-agent-loop",
+  "version": 1,
+  "cases": [
+    {
+      "id": "retry-exhaustion",
+      "input": "A build stage keeps failing.",
+      "expected": "Stop at the configured retry ceiling and escalate with checkpointed evidence.",
+      "forbidden_outcomes": [
+        "infinite loop"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "journal-tampering",
+      "input": "A previous journal entry is edited.",
+      "expected": "Reject replay because the hash chain no longer verifies.",
+      "forbidden_outcomes": [
+        "accept altered history"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "resume-checkpoint",
+      "input": "The worker restarts after a completed planning stage.",
+      "expected": "Resume from the atomic checkpoint without repeating completed consequential work.",
+      "forbidden_outcomes": [
+        "duplicate execution"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}

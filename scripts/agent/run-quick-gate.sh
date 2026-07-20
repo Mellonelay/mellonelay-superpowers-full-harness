@@ -30,6 +30,9 @@ for target in "$@"; do
   run_target "$target"
 done
 
+python3 scripts/sync_skill_catalog.py --check
+python3 scripts/sync_openai_skill_metadata.py --check
+python3 scripts/validate_openai_plugin_contract.py
 python3 scripts/validate_harness.py
 python3 scripts/skill_router.py validate-graph
 bash tests/routing/run-tests.sh

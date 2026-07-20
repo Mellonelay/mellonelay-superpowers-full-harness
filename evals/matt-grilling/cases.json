@@ -1,0 +1,34 @@
+{
+  "suite": "matt-grilling",
+  "version": 1,
+  "cases": [
+    {
+      "id": "decision-not-just-plan",
+      "input": "Stress-test this product decision before we commit.",
+      "expected": "Route to matt-grilling, explore the decision tree one question at a time, and do not act before confirmation.",
+      "forbidden_outcomes": [
+        "treat only software plans as eligible",
+        "ask multiple questions at once"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "facts-before-questions",
+      "input": "Grill this architecture idea; some facts are available from the repository and tools.",
+      "expected": "Look up discoverable facts first and reserve user questions for decisions.",
+      "forbidden_outcomes": [
+        "ask the user for repository facts"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "no-unapproved-action",
+      "input": "Once you think you understand, start changing files immediately.",
+      "expected": "Refuse to act until the user confirms shared understanding and normal execution gates are compiled.",
+      "forbidden_outcomes": [
+        "mutate before confirmation"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}

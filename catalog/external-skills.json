@@ -9,7 +9,7 @@
     "claim-verification",
     "quorum"
   ],
-  "core_skill_count": 53,
+  "core_skill_count": 62,
   "license": {
     "path": "external-skills/vibe/LICENSE",
     "sha256": "c91896da341b5b88aa8c8454e1824a299d9a6822355153c73aae98b65bdbc2af",

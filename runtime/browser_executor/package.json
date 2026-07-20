@@ -1,0 +1,15 @@
+{
+  "name": "mellonelay-browser-verification-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bounded Playwright browser evidence executor for local, test, and staging environments.",
+  "scripts": {
+    "verify": "node run.mjs",
+    "install:chromium": "playwright install chromium"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "playwright": "^1.54.1"
+  }
+}

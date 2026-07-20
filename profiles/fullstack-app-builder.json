@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "fullstack-app-builder",
+  "scope": "phase-4-only",
+  "execution_authority": "execution-fabric",
+  "completion_authority": "quorum-and-human",
+  "bounded_retry_budget": 5,
+  "production_deployment": false,
+  "human_release_approval": true,
+  "skills": [
+    "kernel-intent-contract",
+    "addy-source-driven-development",
+    "dexi-system-design",
+    "tech-backend-service-design",
+    "tech-data-and-persistence",
+    "tech-frontend-implementation",
+    "tech-deployment-and-infra",
+    "app-builder-orchestration",
+    "systematic-debugging",
+    "verification-before-completion"
+  ]
+}

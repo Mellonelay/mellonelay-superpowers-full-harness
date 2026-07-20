@@ -10,7 +10,7 @@ Release claim: **model-guided deterministic routing with governed external selec
 User mission
 → using-superpowers bootstrap
 → intent contract and mission anchor
-→ deterministic 53-skill capability routing
+→ deterministic 62-skill capability routing
 → Graphify repository intelligence when needed
 → Hybrid Durable Observatory for coupled integrity risks
 → Superpowers engineering execution
@@ -29,9 +29,9 @@ Run Graphify before broad repository-intelligence tasks when it is available. Tr
 
 The Hybrid Durable Observatory runtime includes a Phase 9 bounded pre-write enforcement adapter. It is qualified for isolated workspaces and physically prevents non-allow mutations from reaching its filesystem execution path. Global Codex/VM activation remains disabled until the host routes every consequential write through this adapter. See [runtime/observatory/README.md](runtime/observatory/README.md).
 
-## Deterministic 53-skill routing
+## Deterministic 62-skill routing
 
-The plugin contains 53 skills, but it does not load or run all 53 for every request.
+The plugin contains 62 skills, but it does not load or run all 62 for every request.
 
 ```text
 using-superpowers
@@ -134,7 +134,7 @@ The router selects from this catalog; this table is a practical manual-override 
 
 ## Governed external specialists
 
-The 257-record Vibe registry is governance data, not an extension of the 53-skill
+The 257-record Vibe registry is governance data, not an extension of the 62-skill
 core. External discovery and selection run through the canonical router only
 after a persisted core route validates:
 
@@ -287,7 +287,7 @@ graphify-out/             generated structural graph artifacts
 
 ## Packaging
 
-The Codex candidate includes the 53 skills, governed external registry, catalogs, profiles, runtime and integration policies, schemas, provenance/licenses, root validation/routing scripts, and current operator documentation. Packaging does not upload, install, activate, release, or deploy the runtime.
+The Codex candidate includes the 62 skills, governed external registry, catalogs, profiles, runtime and integration policies, schemas, provenance/licenses, root validation/routing scripts, and current operator documentation. Packaging does not upload, install, activate, release, or deploy the runtime.
 
 ```bash
 scripts/package-codex-plugin.sh \
@@ -302,9 +302,9 @@ scripts/package-codex-plugin.sh \
 Phases 0–9: evidence, architecture, durable runtime, integration, and bounded enforcement complete
 Phase 10: VM evidence import and frozen-plan reconciliation complete
 Phase 11: GitHub-native governance, external registry, and authority integrations complete at the integration base
-Codex package readiness: 0.3.0-rc.1 candidate under exact-head qualification
+Codex package readiness: 0.3.0-rc.1 exact-head package/install/discovery/trigger qualification passed
 Release claim: model-guided deterministic routing with governed external selection
-Core skills: 53
+Core skills: 62
 Governed external records: 257; not installed as core skills
 Global Codex/VM enforcement activation: not enabled
 Upload/install/release/tag/deployment: not performed

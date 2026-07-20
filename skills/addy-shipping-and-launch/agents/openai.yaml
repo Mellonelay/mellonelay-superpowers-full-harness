@@ -3,4 +3,4 @@ policy:
 
 interface:
   display_name: "Addy Shipping And Launch"
-  short_description: "Prepares production launches. Use when preparing to deploy to production. Use when you need a pre-la"
+  short_description: "Prepares production launches. Use when preparing to deploy to production. Use when you need a…"

@@ -3,4 +3,4 @@ policy:
 
 interface:
   display_name: "Security Lab Hack Agent Systems"
-  short_description: "Manual defensive red-team workflow for authorized agent systems covering prompt injection, retrieval"
+  short_description: "Manual defensive red-team workflow for authorized agent systems covering prompt injection…"
