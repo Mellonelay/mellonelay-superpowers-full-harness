@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "mattpocock/skills",
+  "upstream_commit": "9603c1cc8118d08bc1b3bf34cf714f62178dea3b",
+  "checked_skills": {
+    "matt-code-review": "skills/engineering/code-review/SKILL.md",
+    "matt-codebase-design": "skills/engineering/codebase-design/SKILL.md",
+    "matt-domain-modeling": "skills/engineering/domain-modeling/SKILL.md",
+    "matt-grilling": "skills/productivity/grilling/SKILL.md",
+    "matt-handoff": "skills/productivity/handoff/SKILL.md",
+    "matt-prototype": "skills/engineering/prototype/SKILL.md",
+    "matt-wayfinder": "skills/engineering/wayfinder/SKILL.md"
+  },
+  "updated": [
+    "matt-grilling",
+    "matt-wayfinder"
+  ],
+  "unchanged": [
+    "matt-code-review",
+    "matt-codebase-design",
+    "matt-domain-modeling",
+    "matt-handoff",
+    "matt-prototype"
+  ],
+  "adaptations": [
+    "preserve Mellonelay skill IDs",
+    "map upstream slash-skill references to governed core skills",
+    "preserve no-execution-authority and human approval boundaries"
+  ]
+}

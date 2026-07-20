@@ -63,7 +63,7 @@
     "lifeos-root-cause-analysis": {"phase":"reasoning","profiles":["engineering","security","full"],"triggers":["root cause","five whys","incident analysis","postmortem","recurring failure"]},
     "lifeos-systems-thinking": {"phase":"reasoning","triggers":["systems thinking","feedback loops","second-order effects","leverage points","recurring system"]},
     "lifeos-world-threat-model": {"phase":"reasoning","triggers":["long-term threat model","future analysis","time horizons","geopolitical risk"]},
-    "matt-grilling": {"phase":"reasoning","triggers":["grill this plan","stress-test plan","challenge design"]},
+    "matt-grilling": {"phase":"reasoning","triggers":["grill this plan","grill this decision","grill this idea","stress-test plan","stress-test decision","stress-test idea","challenge design","challenge thinking"]},
     "matt-domain-modeling": {"phase":"reasoning","triggers":["domain model","ubiquitous language","bounded context","domain terminology"]},
     "matt-codebase-design": {"phase":"reasoning","triggers":["module boundary","deep module","interface depth","codebase design","testability seam"],"requires":["graphify-graphify-first"]},
     "matt-prototype": {"phase":"reasoning","triggers":["throwaway prototype","sanity-check design","explore ui","test state model"]},
@@ -78,7 +78,7 @@
 
     "writing-plans": {"phase":"planning","triggers":["implementation plan","multi-step implementation","write plan"]},
     "using-git-worktrees": {"phase":"planning","triggers":["isolated feature work","git worktree","separate workspace"]},
-    "matt-wayfinder": {"phase":"planning","triggers":["huge project","multiple sessions","investigation map","issue map"],"requires":["kernel-intent-contract","kernel-evidence-memory"]},
+    "matt-wayfinder": {"phase":"planning","triggers":["huge project","multiple sessions","decision map","issue map","wayfinder","fog of war"],"requires":["kernel-intent-contract","kernel-evidence-memory","matt-grilling","matt-domain-modeling"]},
     "dispatching-parallel-agents": {"phase":"planning","triggers":["parallel independent tasks","multiple independent agents"]},
     "addy-doubt-driven-development": {"phase":"planning","profiles":["engineering","security","full"],"triggers":["high-stakes decision","irreversible operation","adversarial fresh-context review"],"completion_gates":["quorum-quorum-review"]},
 

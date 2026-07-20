@@ -262,8 +262,8 @@
     "id": "matt-grilling",
     "native_name": "matt-grilling",
     "path": "skills/matt-grilling/SKILL.md",
-    "description": "Grill the user relentlessly about a plan or design. Use when the user wants to stress-test a plan before building, or uses any 'grill' trigger phrases.",
-    "sha256": "bd3ef99dcdb6ef476c8461986f6dde33b4efd5022b160cbd71228c8ac3c6f373"
+    "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+    "sha256": "bbbb2a810ab7bcf64f334287a723ee173e028ea3fe69a63dbcd6482959e5e0c3"
   },
   {
     "id": "matt-handoff",
@@ -283,8 +283,8 @@
     "id": "matt-wayfinder",
     "native_name": "matt-wayfinder",
     "path": "skills/matt-wayfinder/SKILL.md",
-    "description": "Plan a huge chunk of work — more than one agent session can hold — as a shared map of investigation tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
-    "sha256": "56fbf18f22d75c69d73be3f043ee29ec834fbaa5295357c902f51933f48c526e"
+    "description": "Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+    "sha256": "e87268bff6a5027eb124255bf6289ca822e5c298687dde09389b3394a3f6c336"
   },
   {
     "id": "mellonelay-fast-desktop-execution",

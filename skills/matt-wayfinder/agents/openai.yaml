@@ -3,4 +3,4 @@ policy:
 
 interface:
   display_name: "Matt Wayfinder"
-  short_description: "Plan a huge chunk of work — more than one agent session can hold — as a shared map of…"
+  short_description: "Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision…"

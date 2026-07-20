@@ -36,6 +36,10 @@ evals/*
 !evals/release-reconciliation-hardening/*.json
 !evals/app-builder/
 !evals/app-builder/*.json
+!evals/matt-grilling/
+!evals/matt-grilling/*.json
+!evals/matt-wayfinder/
+!evals/matt-wayfinder/*.json
 
 # Generated Graphify artifacts
 graphify-out/cache/
