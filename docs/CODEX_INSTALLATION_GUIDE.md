@@ -1,8 +1,8 @@
 # Codex Package Guide
 
 Version: `0.3.0-rc.1`
-Status: release-candidate qualification only
-Activation: not performed
+Status: release-candidate qualification complete
+Activation: disposable isolated marketplace install/uninstall passed; user-wide activation not performed
 
 Release claim: **model-guided deterministic routing with governed external selection**. After `using-superpowers` is invoked, the candidate provides a schema-valid 62-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository-intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection. It does not claim a fully hard-enforced autonomous Codex runtime.
 

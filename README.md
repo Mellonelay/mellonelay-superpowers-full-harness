@@ -302,7 +302,7 @@ scripts/package-codex-plugin.sh \
 Phases 0–9: evidence, architecture, durable runtime, integration, and bounded enforcement complete
 Phase 10: VM evidence import and frozen-plan reconciliation complete
 Phase 11: GitHub-native governance, external registry, and authority integrations complete at the integration base
-Codex package readiness: 0.3.0-rc.1 candidate under exact-head qualification
+Codex package readiness: 0.3.0-rc.1 exact-head package/install/discovery/trigger qualification passed
 Release claim: model-guided deterministic routing with governed external selection
 Core skills: 62
 Governed external records: 257; not installed as core skills

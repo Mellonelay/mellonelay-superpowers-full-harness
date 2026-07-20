@@ -167,16 +167,20 @@
     {
       "id": 9,
       "name": "release-reconciliation-and-hard-enforcement-roadmap",
-      "status": "partial",
+      "status": "complete",
       "evidence": [
-        "PR-67-source-candidate"
+        "PR-67-source-candidate",
+        "PHASE9_CURRENT_CANDIDATE_ACCEPTANCE_PASS",
+        "PHASE9_PACKAGE_PASS",
+        "PHASE9_MARKETPLACE_INSTALL_PASS",
+        "PHASE9_SKILL_DISCOVERY_PASS",
+        "PHASE9_TRIGGER_EVALUATION_PASS",
+        "PHASE9_UNINSTALL_PASS",
+        "implementation@67b8cd8ba54aca570ce9a08b4ee811590878ed78"
       ],
       "implementation": "release-hardening-gate-and-integrated-qualification",
-      "blockers": [
-        "current-candidate-marketplace-installation",
-        "installed-skill-discovery-and-trigger-evaluation",
-        "versioned-release-after-phase4-6-live-evidence"
-      ]
+      "blockers": [],
+      "release_boundary": "Merge, Git tag, GitHub Release, user-wide activation, and production deployment remain final-integration human approval actions."
     }
   ],
   "adopted_patterns": [
@@ -222,5 +226,14 @@
     "complete": "implementation, installation, and live acceptance evidence all pass",
     "partial": "substantial implementation exists but live acceptance or integration evidence is missing",
     "incomplete": "required runtime, installation, repository, or activation work remains"
+  },
+  "final_integration": {
+    "status": "pending-live-phase4-6-campaigns",
+    "required_before_merge_or_release": [
+      "live-end-to-end-application-benchmark",
+      "authorized-red-team-campaign-and-retest",
+      "live-benchmark-application-browser-campaign",
+      "human-merge-and-release-approval"
+    ]
   }
 }

@@ -18,11 +18,12 @@ assert roadmap["authority"]["execution"] == "execution-fabric"
 assert roadmap["authority"]["human_final_authority"] is True
 assert roadmap["authority"]["external_framework_runtime_adoption"] is False
 assert {p["id"]: p["status"] for p in phases[3:]} == {
-    4: "partial", 5: "partial", 6: "incomplete", 7: "complete", 8: "complete", 9: "partial"
+    4: "partial", 5: "partial", 6: "incomplete", 7: "complete", 8: "complete", 9: "complete"
 }
-assert all(p.get("blockers") for p in phases[3:] if p["id"] not in {7, 8})
+assert all(p.get("blockers") for p in phases[3:] if p["id"] not in {7, 8, 9})
 assert phases[6].get("blockers") == []
 assert phases[7].get("blockers") == []
+assert phases[8].get("blockers") == []
 phase4 = phases[3]
 assert [item["id"] for item in phase4["units"]] == [
     "tech-backend-service-design", "tech-data-and-persistence",

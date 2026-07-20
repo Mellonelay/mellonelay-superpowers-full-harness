@@ -50,4 +50,4 @@ CrewAI and MetaGPT are not dependencies and do not receive routing, execution, c
 
 ## Immediate next action
 
-After this roadmap update, continue Phase 4 with `tech-data-and-persistence`. Do not insert another governance or orchestration phase before it.
+Phases 7–9 are complete. Run the remaining integrated live campaigns in order: the Phase 4 end-to-end application benchmark, the authorized Phase 5 defensive red-team and remediation retest, and the Phase 6 benchmark-application browser campaign. Merge, tag, user-wide activation, and release remain human approval actions after those campaigns pass.

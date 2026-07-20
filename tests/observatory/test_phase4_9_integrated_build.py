@@ -44,7 +44,7 @@ def main() -> None:
 
     roadmap = load("catalog/full-harness-roadmap.json")
     assert roadmap["current_phase"] == 9
-    assert {item["id"]: item["status"] for item in roadmap["phases"][3:]} == {4: "partial", 5: "partial", 6: "incomplete", 7: "complete", 8: "complete", 9: "partial"}
+    assert {item["id"]: item["status"] for item in roadmap["phases"][3:]} == {4: "partial", 5: "partial", 6: "incomplete", 7: "complete", 8: "complete", 9: "complete"}
     phase4 = roadmap["phases"][3]
     assert phase4["units"][-1]["status"] == "partial"
 

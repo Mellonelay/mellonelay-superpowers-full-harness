@@ -1,0 +1,8 @@
+{
+  "pluginId": "mellonelay-superpowers-full-harness@mellonelay-harness-dev",
+  "name": "mellonelay-superpowers-full-harness",
+  "marketplaceName": "mellonelay-harness-dev",
+  "version": "0.3.0-rc.1",
+  "installedPath": "/root/phase9-codex-home.srubIT/plugins/cache/mellonelay-harness-dev/mellonelay-superpowers-full-harness/0.3.0-rc.1",
+  "authPolicy": "ON_INSTALL"
+}
