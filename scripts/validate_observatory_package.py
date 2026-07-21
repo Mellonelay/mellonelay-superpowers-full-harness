@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 
 REQUIRED = {
+    ".mcp.json",
     ".agent-prompts/mellonelay-fast-repo-execution.md",
     ".codex-plugin/plugin.json",
     "AGENTS.md",
@@ -26,6 +27,9 @@ REQUIRED = {
     "scripts/validate_openai_plugin_contract.py",
     "scripts/sync_openai_skill_metadata.py",
     "external-skills/vibe/LICENSE",
+    "evals/manifest.json",
+    "hooks/codex_hook.py",
+    "hooks/hooks.json",
     "external-skills/vibe/provenance.json",
     "integrations/serf/sandbox-policy.json",
     "profiles/full.json",
@@ -70,6 +74,7 @@ REQUIRED = {
     "scripts/agent/collect-pr-evidence.sh",
     "scripts/observatory_runtime.py",
     "scripts/package-codex-plugin.sh",
+    "scripts/validate_codex_plugin_bundle.py",
     "scripts/select_external_specialist.py",
     "scripts/skill_router.py",
 }
@@ -77,6 +82,7 @@ ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/OPENAI_SKILL_PLUGIN_CO
 FORBIDDEN_PREFIXES = (
     ".git/", ".github/", ".devcontainer/", "tests/", "work/",
     "graphify-out/", ".observatory/", "__pycache__/",
+    "external-skills/vibe/bundled/", "external-skills/vibe/skills/",
 )
 
 

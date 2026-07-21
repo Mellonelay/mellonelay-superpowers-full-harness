@@ -1,6 +1,6 @@
 # Mellonelay Superpowers Full Harness
 
-A skills-only Codex/ChatGPT plugin candidate that combines focused engineering skills with repository intelligence, static validation, behavioral assurance, model-guided deterministic routing, and mission/approval controls.
+A Codex/ChatGPT plugin candidate that combines 62 routed skills, lifecycle hooks, Second Brain MCP context, repository intelligence, static validation, behavioral assurance, and mission/approval controls.
 
 Release claim: **model-guided deterministic routing with governed external selection**. After `using-superpowers` is invoked, the routing kernel evaluates the complete installed skill registry and activates only the smallest dependency-closed set required for the task. This candidate does not claim a fully hard-enforced autonomous Codex runtime.
 
@@ -19,13 +19,13 @@ User mission
 → externally gated merge, deployment, release, or activation
 ```
 
-`using-superpowers` bootstraps this flow at the skill-contract level; Codex startup is not forcibly hooked into it. Graphify informs repository intelligence declaratively and is not routing authority or a mechanically queried `skill_router.py` dependency. No Graphify engine or graph snapshot is bundled.
+`using-superpowers` defines the skill-contract entry flow. Bundled Codex lifecycle hooks inject authority and verification context, but they do not mechanically execute the router and are not a security boundary. Graphify informs repository intelligence declaratively and is not routing authority or a mechanically queried `skill_router.py` dependency. No Graphify engine or graph snapshot is bundled.
 
 ## Operator usage
 
 For meaningful work, begin: **“Use using-superpowers to [goal], with [constraints and risk].”** The harness then creates an intent contract and mission anchor, compiles the minimum dependency-closed route, and applies evidence, verification, and Quorum completion gates. Let the router choose specialist skills unless you explicitly need a manual-only or known specialist skill.
 
-Run Graphify before broad repository-intelligence tasks when it is available. Treat Graphify output as structural evidence, not semantic proof or routing authority. No Codex lifecycle hooks ship in this package; host-managed hooks may exist for Claude/Cursor-style runtimes but are not part of this Codex package. Do not claim hook-enforced execution.
+Run Graphify before broad repository-intelligence tasks when it is available. Treat Graphify output as structural evidence, not semantic proof or routing authority. The package ships ten Codex lifecycle hook events through `hooks/hooks.json`; they inject context and fail-closed signals but do not replace Execution Fabric, human approval, or runtime verification.
 
 The Hybrid Durable Observatory runtime includes a Phase 9 bounded pre-write enforcement adapter. It is qualified for isolated workspaces and physically prevents non-allow mutations from reaching its filesystem execution path. Global Codex/VM activation remains disabled until the host routes every consequential write through this adapter. See [runtime/observatory/README.md](runtime/observatory/README.md).
 
@@ -72,7 +72,7 @@ Lexical suggestions only assist discovery. Candidate semantics still come from
 the complete catalog, while dependency expansion, manual authorization, profile
 enforcement, ordering, and stale-route detection remain deterministic.
 
-## Available skills (52)
+## Available core skills (62)
 
 The router selects from this catalog; this table is a practical manual-override index, not an instruction to load every skill.
 
@@ -285,6 +285,14 @@ graphify-out/             generated structural graph artifacts
 - Manual-only skills require explicit approval.
 - Merge, deployment, release, tagging, and global activation require separate approval.
 
+## Second Brain MCP endpoints
+
+The harness bundles the direct Worker endpoint under the server name `mellonelay-second-brain`. It reads `MELLONELAY_SECOND_BRAIN_TOKEN` from the environment inherited when Codex starts. `MCP_TOKEN` is not an alias unless the operator explicitly exports it into that namespaced variable before launch.
+
+Cloudflare also has a separate OAuth MCP portal at `https://second-brain.mloneslot99.com/mcp`. The Access application of type `mcp_portal` is the client-facing portal; the linked application of type `mcp` secures the upstream server through that portal. They are complementary, not duplicate applications. Keep the direct bearer-token Worker and the OAuth portal as separately named Codex MCP configurations.
+
+Use `codex mcp get mellonelay-second-brain` to inspect configuration. For runtime proof, list that server's tools or invoke a read-only tool such as `memory_health`. A global `list_mcp_resources` call is insufficient because an MCP server may expose tools while exposing no resources.
+
 ## Packaging
 
 The Codex candidate includes the 62 skills, governed external registry, catalogs, profiles, runtime and integration policies, schemas, provenance/licenses, root validation/routing scripts, and current operator documentation. Packaging does not upload, install, activate, release, or deploy the runtime.
@@ -302,7 +310,7 @@ scripts/package-codex-plugin.sh \
 Phases 0–9: evidence, architecture, durable runtime, integration, and bounded enforcement complete
 Phase 10: VM evidence import and frozen-plan reconciliation complete
 Phase 11: GitHub-native governance, external registry, and authority integrations complete at the integration base
-Codex package readiness: 0.3.0-rc.1 exact-head package/install/discovery/trigger qualification passed
+Codex package candidate: 0.3.0-rc.2; activation requires same-head CI and explicit approval
 Release claim: model-guided deterministic routing with governed external selection
 Core skills: 62
 Governed external records: 257; not installed as core skills
@@ -313,3 +321,15 @@ Upload/install/release/tag/deployment: not performed
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+<!-- MELLONELAY-CURRENT-STATE -->
+
+## Canonical current state
+
+- Core runtime skills: **62** from `catalog/skills.json` and `skills/`.
+- Governed external Vibe records: **257** records; these are provenance/governance records, not installed runtime skill bodies.
+- Graphify role: advisory repository intelligence only; it is not routing, execution, approval, or completion authority.
+- Second Brain MCP role: memory/context/provenance only; it has no shell, deploy, routing, self-approval, or completion authority.
+- Execution Fabric remains the sole consequential execution authority.
+- Human/quorum gates remain mandatory for merge, release, deployment, destructive operations, credential use, and governance changes.
+

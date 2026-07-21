@@ -1,0 +1,2779 @@
+{
+  "audit_repairs": [
+    {
+      "added_manifest_entries_count": 58,
+      "generated_at": "2026-07-21T10:33:55.382695+00:00",
+      "no_source_files_modified": true,
+      "reason": "Post-cleanup verification found intentional deletions that were covered by folder-level cleanup scope but missing from parsed manifest evidence."
+    }
+  ],
+  "original_manifest": [
+    {
+      "label": "KEEP",
+      "path": "catalog/app-builder-sop.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "catalog/app-builder-workflow.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "catalog/current-state.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "catalog/external-skill-policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "catalog/external-skills.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "catalog/external-systems.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "catalog/full-harness-roadmap.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "catalog/ownership.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "catalog/phase11-release-gate.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "catalog/skill-graph.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "catalog/skills.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "profiles/engineering-os-full.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "profiles/engineering.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "profiles/full.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "profiles/fullstack-app-builder.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "profiles/minimal.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "profiles/security.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/__init__.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/app_builder.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/autonomous_loop.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/browser_executor/package-lock.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/browser_executor/package.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/browser_executor/run.mjs",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/browser_verification.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/codex_executor.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/__init__.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/codebase_memory.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/crawl4ai_rag.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/gauntlet_redaction.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/lobehub_permission.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/nanobot_execution.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/phase11-release-contract.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/second_brain.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/serf_approval.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/serf_policy.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/integrations/wandr_evidence.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/README.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/__init__.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/__main__.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/adjudication.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/approval_gate.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/cli.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/common.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/enforcement.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/evidence.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/examples/README.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/examples/adjudication-case.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/examples/approval-contracts.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/examples/graph-routing-request.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/examples/host-action-request.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/examples/host-approval-contracts.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/examples/host-enforcement-action.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/examples/host-enforcement-approval-contracts.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/examples/mutation-request.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/examples/phase9-mission-anchor.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/graph_router.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/host_adapter.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/models.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/read_coverage.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/recovery.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/schema_registry.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/observatory/state_machine.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/red_team.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "runtime/release_hardening.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/adjudication-case.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/adjudication-verdict.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/app-builder-sop.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/approval-contract.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/approval-decision.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/autonomous-agent-loop.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/behavior-observation.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/browser-verification-report.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/content-mutation-approval.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/current-state.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/evidence.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/execution-fabric-delegation-response.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/external-skill-approval.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/external-skill-policy.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/external-skill-record.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/external-skill-registry.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/external-skill-route.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/external-system-registry.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/gauntlet-redaction-policy.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/graph-routing-decision.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/graph-routing-request.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/host-action-request.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/host-enforcement-action.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/host-enforcement-record.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/host-enforcement-result.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/host-observation.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/intent-contract.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/isc.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/lobehub-permission-lookup.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/lobehub-permission-policy.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/mission-anchor.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/mutation-request.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/nanobot-execution-policy.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/nanobot-execution-request.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/read-coverage-ledger.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/recovery-checkpoint.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/recovery-report.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/red-team-report.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/release-hardening-report.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/scope-change-request.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/second-brain-record.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/serf-approval-event.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/serf-attestation.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/serf-sandbox-policy.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/skill-route.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/task-execution-contract.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/workflow-state.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "schemas/workflow-transition.schema.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/autonomous-loop/policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/browser-verification/policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/codebase-memory/read-only-policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/crawl4ai-rag/read-only-policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/gauntlet/redaction-policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/lobehub/permission-policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/nanobot/execution-authority-policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/second-brain/read-only-policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/serf/attestation-policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/serf/phase11-release-reference.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "integrations/serf/sandbox-policy.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "DELETE",
+      "path": "scripts/__pycache__/select_external_specialist.cpython-312.pyc",
+      "reason": "generated runtime artifact"
+    },
+    {
+      "label": "DELETE",
+      "path": "scripts/__pycache__/skill_router.cpython-312.pyc",
+      "reason": "generated runtime artifact"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/agent/bootstrap-worktree.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/agent/collect-pr-evidence.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/agent/run-full-gate.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/agent/run-quick-gate.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/bump-version.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/ci/install-python-deps.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/ci/install-tools.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/ci/run-governed-contracts.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/ci/run-vibe-registry-release.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/ci/validate-cleanroom.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/compile_app_builder_sop.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/compile_task_execution_contracts.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/evaluate_app_builder_stage.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/import_vibe_registry.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/inspect_phase10_vibe_evidence.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/install_browser_runtime.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/lint-shell.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/observatory_runtime.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/package-codex-plugin.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/phase8-codex-executor-acceptance.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/phase9-current-candidate-acceptance.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_codebase_memory_qualification.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_crawl4ai_rag_qualification.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_evaluations.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_gauntlet_redaction_qualification.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_lobehub_permission_qualification.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_nanobot_authority_qualification.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_phase11_completion_transition.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_phase11_live_quorum.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_serf_approval_qualification.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_serf_policy_qualification.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_vibe_registry_pilot.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/run_wandr_evidence_qualification.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/security_scan.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/select_external_specialist.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/skill_router.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/smoke.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/sync_openai_skill_metadata.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/sync_skill_catalog.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/validate_external_registry.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/validate_external_registry_schemas.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/validate_harness.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/validate_observatory_package.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/validate_openai_plugin_contract.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/validate_task_execution_contract.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/verify_agnix_codex_policy.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/verify_external_adapter_graph.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/verify_external_registry_graph.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/verify_governed_external_release.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/verify_nanobot_authority_graph.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/verify_observatory_graph.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/verify_phase10_evidence.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/verify_read_coverage.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "scripts/verify_serf_attestation.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/antigravity/run-tests.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/antigravity/test-antigravity-tools.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/auth.test.js",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/branding.test.js",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/browser-launcher.test.js",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/helper.test.js",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/lifecycle.test.js",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/package-lock.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/package.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/server.test.js",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/start-server.test.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/stop-server.test.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/windows-lifecycle.test.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/brainstorm-server/ws-protocol.test.js",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/browser/index.html",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/browser/journeys.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/browser/run-local-acceptance.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/claude-code/README.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/claude-code/analyze-token-usage.py",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/claude-code/run-skill-tests.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/claude-code/test-helpers.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/claude-code/test-sdd-workspace.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/claude-code/test-subagent-driven-development-integration.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/claude-code/test-subagent-driven-development.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/claude-code/test-worktree-native-preference.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/claude-code/test-worktree-path-policy.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/codex/test-marketplace-manifest.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/codex/test-package-codex-plugin.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/prompts/action-oriented.txt",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/prompts/after-planning-flow.txt",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/prompts/claude-suggested-it.txt",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/prompts/i-know-what-sdd-means.txt",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/prompts/mid-conversation-execute-plan.txt",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/prompts/please-use-brainstorming.txt",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/prompts/skip-formalities.txt",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/prompts/subagent-driven-development-please.txt",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/prompts/use-systematic-debugging.txt",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/run-all.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/run-extended-multiturn-test.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/run-haiku-test.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/run-multiturn-test.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/explicit-skill-requests/run-test.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/hooks/test-session-start.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/kimi/run-tests.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/kimi/test-plugin-manifest.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-duplicate-path.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-falsey-nonlist-fields.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-freeform-source-id.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-image-metadata-only.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-incomplete-byte-line.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-missing-evidence.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-nonobject-evidence.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-nonstring-path-entry.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-not-structurally-parsed.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-partial-scan.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-short-digest.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-stale-content-identity.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-status-media-mismatch.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-structural-only.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-unhashable-path-entry.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-unsupported-media.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/invalid-zero-coverage.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/fixtures/valid-full-read.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/run-tests.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_agent_behavior_observatory.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_agnix_codex_policy.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_app_builder_sop.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_codebase_memory.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_crawl4ai_rag.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_durable_runtime.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_enforcement.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_enforcement_cli.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_external_skill_registry.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_full_harness_roadmap.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_gauntlet_redaction.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_host_adapter.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_lobehub_permission.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_matt_upstream_sync.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_mellonelay_fast_desktop_execution.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_nanobot_execution_authority.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_openai_plugin_contract.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_phase11_live_quorum.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_phase4_9_integrated_build.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_phase8_codex_executor.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_phase9_behavioral_qualification.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_read_coverage_verifier.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_runtime_schema_contracts.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_schema_registry.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_serf_approval_translation.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_serf_policy.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_task_contract_compiler.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_task_execution_contract.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_tech_backend_service_design.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_wandr_evidence_adapter.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/observatory/test_workflow_consolidation.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/opencode/run-tests.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/opencode/setup.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/opencode/test-bootstrap-caching.mjs",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/opencode/test-bootstrap-caching.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/opencode/test-plugin-loading.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/opencode/test-priority.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/opencode/test-tools.sh",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "tests/pi/test-pi-extension.mjs",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/routing/run-tests.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/routing/test_external_router.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/routing/test_skill_router.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "tests/shell-lint/test-lint-shell.sh",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/README.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/agent-behavior-observatory/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/app-builder/sop-cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/app-builder/task-contract-cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/app-builder-orchestration/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/browser-verification/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/defensive-red-team-governance/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/durable-autonomous-agent-loop/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/manifest.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/matt-grilling/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/matt-wayfinder/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/mellonelay-fast-desktop-execution/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/plugin-eval/phase11-schema-connectivity/emit_metrics.py",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/plugin-eval/phase11-schema-connectivity/manifest.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/quorum/phase11-live-scenarios.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/release-reconciliation-hardening/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/second-brain-orchestration/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/tech-backend-service-design/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/tech-data-and-persistence/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/tech-deployment-and-infra/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "evals/tech-frontend-implementation/cases.json",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "REWRITE",
+      "path": "docs/CODEX_INSTALLATION_GUIDE.md",
+      "reason": "must reflect canonical current state"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/DEVIN_ONBOARDING.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/GITHUB_REPOSITORY_SETTINGS.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "REWRITE",
+      "path": "docs/OPENAI_SKILL_PLUGIN_CONTRACT.md",
+      "reason": "must reflect canonical current state"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/PHASE9_INSTALLATION_GUIDE.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/README.kimi.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/README.opencode.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "REWRITE",
+      "path": "docs/ROADMAP.md",
+      "reason": "must reflect canonical current state"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/architecture/AGENT_BEHAVIOR_OBSERVATORY.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/architecture/APP_BUILDER_WORKFLOW.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/architecture/AUTHORITY.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/architecture/DETERMINISTIC_SKILL_ROUTING.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/architecture/HYBRID_DURABLE_OBSERVATORY.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/architecture/HYBRID_DURABLE_OBSERVATORY_OPERATIONS.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/architecture/PHASE4_9_ENGINEERING_OS.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/architecture/UPSTREAM_BOUNDARIES.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/plans/2025-11-22-opencode-support-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/plans/2025-11-22-opencode-support-implementation.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/plans/2025-11-28-skills-improvements-from-user-feedback.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/plans/2026-01-17-visual-brainstorming.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/plans/2026-07-16-phase11-github-native-remediation.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/porting-to-a-new-harness.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/provenance/AGENT_BEHAVIOR_OBSERVATORY_OBLITERATUS.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/provenance/OBSERVATORY_VNEXT_EVIDENCE_INDEX.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/provenance/PHASE11_CODEX_ACCEPTANCE.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/provenance/PHASE8_CLOSURE.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/provenance/PHASE9_CURRENT_CANDIDATE_ACCEPTANCE.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/provenance/PHASE9_QUALIFICATION.json",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/provenance/PHASE9_QUALIFICATION.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/provenance/README.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/research/GRAPHIFY_CROSS_REPO_ANALYSIS.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-01-22-document-review-system.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-02-19-visual-brainstorming-refactor.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-03-11-zero-dep-brainstorm-server.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-03-23-codex-app-compatibility.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-04-06-worktree-rototill.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-05-06-lift-drill-into-evals.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-05-07-pi-extension-and-evals.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-06-09-sdd-task-scoped-review-dispatch.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-06-09-visual-companion-issues.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-06-10-visual-companion-auth-hardening.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-06-11-visual-companion-final-hardening-fixup.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/plans/2026-07-17-codex-package-readiness.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-01-22-document-review-system-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-02-19-visual-brainstorming-refactor-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-03-23-codex-app-compatibility-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-04-06-worktree-rototill-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-05-05-platform-neutral-config-refs-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-05-05-platform-neutral-prose-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-05-05-platform-neutral-readme-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-05-06-lift-drill-into-evals-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-06-09-sdd-task-scoped-review-dispatch-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-06-10-strict-cost-sdd-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-06-10-visual-companion-auth-hardening-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-06-11-visual-companion-final-hardening-fixup-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/superpowers/specs/2026-07-17-codex-package-readiness-design.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "KEEP",
+      "path": "docs/testing.md",
+      "reason": "active architecture/control-plane surface"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": "docs/windows/polyglot-hooks.md",
+      "reason": "historical/compatibility/onboarding surface outside current Codex+Kimi authority"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": ".claude-plugin/",
+      "reason": "legacy platform compatibility, not current Codex+Kimi primary"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": ".cursor-plugin/",
+      "reason": "legacy platform compatibility, not current Codex+Kimi primary"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": ".opencode/",
+      "reason": "legacy platform compatibility, not current Codex+Kimi primary"
+    },
+    {
+      "label": "ARCHIVE",
+      "path": ".pi/",
+      "reason": "legacy platform compatibility, not current Codex+Kimi primary"
+    }
+  ],
+  "post_cleanup_manifest_coverage": {
+    "actual_deleted_count": 129,
+    "archive_violation_count": 0,
+    "entries": [
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": ".claude-plugin/marketplace.json",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": ".claude-plugin/plugin.json",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": ".cursor-plugin/plugin.json",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": ".opencode/INSTALL.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": ".opencode/plugins/superpowers.js",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": ".pi/extensions/superpowers.ts",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/DEVIN_ONBOARDING.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/PHASE9_INSTALLATION_GUIDE.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/README.opencode.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/plans/2025-11-22-opencode-support-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/plans/2025-11-22-opencode-support-implementation.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/plans/2025-11-28-skills-improvements-from-user-feedback.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/plans/2026-01-17-visual-brainstorming.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/plans/2026-07-16-phase11-github-native-remediation.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/porting-to-a-new-harness.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/provenance/AGENT_BEHAVIOR_OBSERVATORY_OBLITERATUS.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/provenance/OBSERVATORY_VNEXT_EVIDENCE_INDEX.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/provenance/PHASE11_CODEX_ACCEPTANCE.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/provenance/PHASE8_CLOSURE.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/provenance/PHASE9_CURRENT_CANDIDATE_ACCEPTANCE.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/provenance/PHASE9_QUALIFICATION.json",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/provenance/PHASE9_QUALIFICATION.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/provenance/README.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/research/GRAPHIFY_CROSS_REPO_ANALYSIS.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-01-22-document-review-system.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-02-19-visual-brainstorming-refactor.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-03-11-zero-dep-brainstorm-server.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-03-23-codex-app-compatibility.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-04-06-worktree-rototill.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-05-06-lift-drill-into-evals.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-05-07-pi-extension-and-evals.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-06-09-sdd-task-scoped-review-dispatch.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-06-09-visual-companion-issues.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-06-10-visual-companion-auth-hardening.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-06-11-visual-companion-final-hardening-fixup.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/plans/2026-07-17-codex-package-readiness.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-01-22-document-review-system-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-02-19-visual-brainstorming-refactor-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-03-23-codex-app-compatibility-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-04-06-worktree-rototill-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-05-05-platform-neutral-config-refs-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-05-05-platform-neutral-prose-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-05-05-platform-neutral-readme-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-05-06-lift-drill-into-evals-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-06-09-sdd-task-scoped-review-dispatch-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-06-10-strict-cost-sdd-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-06-10-visual-companion-auth-hardening-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-06-11-visual-companion-final-hardening-fixup-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/superpowers/specs/2026-07-17-codex-package-readiness-design.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "docs/windows/polyglot-hooks.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "graphify-out/.graphify_labels.json",
+        "reason": "generated Graphify output removed from active tree; refreshed later, not active package surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "graphify-out/.graphify_root",
+        "reason": "generated Graphify output removed from active tree; refreshed later, not active package surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "graphify-out/GRAPH_REPORT.md",
+        "reason": "generated Graphify output removed from active tree; refreshed later, not active package surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "graphify-out/graph.json",
+        "reason": "generated Graphify output removed from active tree; refreshed later, not active package surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "graphify-out/manifest.json",
+        "reason": "generated Graphify output removed from active tree; refreshed later, not active package surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/BUILD_SUMMARY.json",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/CLOUD_BASELINE_RECOVERY.md",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/FINAL_VALIDATION.md",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/agnix-final.json",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/agnix-findings-classified.json",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/agnix-flattened.json",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/agnix-pass2.json",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/agnix-release.json",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/agnix.json",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/agnix.stderr",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/graphify-routing-query.txt",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/graphify-update-flattened.txt",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/graphify-update.txt",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/native-tests/codex-marketplace.txt",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/native-tests/codex-package.txt",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/native-tests/hooks-session.txt",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/native-tests/shell-lint.txt",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/npm-test.txt",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/package-zip.txt",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "reports/smoke-final.txt",
+        "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/antigravity/run-tests.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/antigravity/test-antigravity-tools.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/claude-code/README.md",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/claude-code/analyze-token-usage.py",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/claude-code/run-skill-tests.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/claude-code/test-helpers.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/claude-code/test-sdd-workspace.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/claude-code/test-subagent-driven-development-integration.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/claude-code/test-subagent-driven-development.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/claude-code/test-worktree-native-preference.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/claude-code/test-worktree-path-policy.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/opencode/run-tests.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/opencode/setup.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/opencode/test-bootstrap-caching.mjs",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/opencode/test-bootstrap-caching.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/opencode/test-plugin-loading.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/opencode/test-priority.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/opencode/test-tools.sh",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "KEEP_REMOVED",
+        "path": "tests/pi/test-pi-extension.mjs",
+        "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/INTENT.yaml",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/ISC.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/MISSION_ANCHOR.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/SKILL_ROUTE.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/approval-tests.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/baseline-isolated.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/baseline-tests.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/harness-source-reconciled.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/manifest-red.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/manifest-validation.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/package-red.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/plugin-creator-validation.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/precommit-focused.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/precommit-source-reconciled.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/routing-red.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/routing-tests-source-reconciled.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/routing-tests.txt",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/security-precommit.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase11-codex-package-readiness/evidence/source-reconciliation.md",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-9-integrated/technical-debt-progress.md",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/INTENT.yaml",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/ISC.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/MISSION_ANCHOR.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/SKILL_ROUTE.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/evidence/ci-remediation.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/evidence/codex-behavioral-evals.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/evidence/git-and-scope.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/evidence/governance-invariants.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/evidence/package-qualification.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/evidence/qualification-matrix.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/evidence/route-summary.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/evidence/skill-and-tdd.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      },
+      {
+        "action": "DELETE",
+        "archive_destination_detected": true,
+        "category": "MANIFEST_MISSING",
+        "path": "work/phase4-tech-backend-service-design/evidence/static-analysis.json",
+        "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+      }
+    ],
+    "keep_removed_count": 71,
+    "manifest_missing_added_count": 58,
+    "restore_required_count": 0
+  }
+}

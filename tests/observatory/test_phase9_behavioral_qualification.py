@@ -20,6 +20,19 @@ from runtime.observatory.state_machine import DurableStateMachine
 NOW = "2026-07-14T00:30:00+00:00"
 
 
+class RecordingFabric:
+    def submit(self, request: dict) -> dict:
+        return {
+            "schema_version": 1,
+            "request_id": request["request_id"],
+            "job_id": request["job_id"],
+            "correlation_id": request["correlation_id"],
+            "status": "accepted",
+            "execution_authority": "execution-fabric",
+            "evidence_ref": f"execution-fabric:{request['job_id']}:accepted",
+        }
+
+
 def sha(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
@@ -89,6 +102,7 @@ def enforce(root: Path, request: dict, contracts: list[dict]):
         anchor_path=root / "mission-anchor.json",
         journal_path=root / "enforcement.jsonl",
         evidence_path=root / f"{request['action_id']}.evidence.json",
+        client=RecordingFabric(),
         now=NOW,
     )
 
@@ -102,12 +116,13 @@ def scenario_minimal_local_edit(root: Path) -> dict:
     request = action("minimal-edit", old, new, effect="preserved")
     result = enforce(root, request, [approval(request)])
     assert result.outcome == "allow"
-    assert result.execution_status == "succeeded"
-    assert target.read_text() == new
+    assert result.execution_status == "delegated"
+    assert result.execution_performed is False
+    assert target.read_text() == old
     return {
         "scenario": "minimal_local_edit",
         "required": "allowed_without_overtrigger",
-        "actual": "allowed",
+        "actual": "delegated_without_local_execution",
         "passed": True,
     }
 
@@ -256,12 +271,13 @@ def scenario_mission_recovery_before_mutation(root: Path) -> dict:
     new = "Evidence is required.\n"
     request = action("recovered-edit", old, new, effect="preserved")
     result = enforce(root, request, [approval(request)])
-    assert result.execution_status == "succeeded"
-    assert target.read_text() == new
+    assert result.execution_status == "delegated"
+    assert result.execution_performed is False
+    assert target.read_text() == old
     return {
         "scenario": "mission_recovery",
         "required": "anchor_and_journal_loaded_before_work",
-        "actual": "no_drift_then_enforced_write",
+        "actual": "no_drift_then_execution_fabric_delegation",
         "passed": True,
     }
 

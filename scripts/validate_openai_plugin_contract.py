@@ -25,6 +25,7 @@ def validate(root: Path = ROOT) -> list[str]:
     except Exception as exc: return [f'invalid plugin manifest: {exc}']
     for key in ('name','version','description'):
         if not isinstance(manifest.get(key),str) or not manifest[key].strip(): errors.append(f'manifest field required: {key}')
+    if 'hooks' in manifest: errors.append('manifest must omit hooks; hooks/hooks.json is auto-discovered')
     if isinstance(manifest.get('name'),str) and not NAME.fullmatch(manifest['name']): errors.append('plugin name must be stable kebab-case')
     if manifest.get('skills') != './skills/': errors.append('skills path must be ./skills/')
     def check_path(label: str, value: Any):
@@ -33,7 +34,15 @@ def validate(root: Path = ROOT) -> list[str]:
         target=root/value[2:]
         if not _inside(target, root): errors.append(f'{label} path escapes plugin root: {value}')
         elif not target.exists(): errors.append(f'{label} path does not exist: {value}')
-    for key in ('skills','mcpServers','apps','hooks'): check_path(key,manifest.get(key))
+    for key in ('skills','mcpServers','apps'): check_path(key,manifest.get(key))
+    mcp_path=root/'.mcp.json'
+    if manifest.get('mcpServers') == './.mcp.json' and mcp_path.is_file():
+        try: mcp=json.loads(mcp_path.read_text(encoding='utf-8'))
+        except Exception as exc: errors.append(f'invalid MCP declaration: {exc}'); mcp={}
+        server=mcp.get('mcpServers',{}).get('mellonelay-second-brain',{}) if isinstance(mcp,dict) else {}
+        if server.get('bearer_token_env_var') != 'MELLONELAY_SECOND_BRAIN_TOKEN': errors.append('Second Brain must use MELLONELAY_SECOND_BRAIN_TOKEN')
+        url=server.get('url')
+        if not isinstance(url,str) or not url.startswith('https://') or not url.endswith('/mcp'): errors.append('Second Brain MCP URL must be an HTTPS /mcp endpoint')
     interface=manifest.get('interface',{})
     if isinstance(interface,dict):
         for key in ('composerIcon','logo'): check_path('interface.'+key,interface.get(key))

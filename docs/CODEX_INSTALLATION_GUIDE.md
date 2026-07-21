@@ -1,8 +1,8 @@
 # Codex Package Guide
 
-Version: `0.3.0-rc.1`
-Status: release-candidate qualification complete
-Activation: disposable isolated marketplace install/uninstall passed; user-wide activation not performed
+Version: `0.3.0-rc.2`
+Status: release candidate; verify same-head CI before activation
+Activation: local developer marketplace installation is supported; restart Codex after each version change
 
 Release claim: **model-guided deterministic routing with governed external selection**. After `using-superpowers` is invoked, the candidate provides a schema-valid 62-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository-intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection. It does not claim a fully hard-enforced autonomous Codex runtime.
 
@@ -20,11 +20,10 @@ The archive contains:
 - the governed 257-record external registry and policy;
 - Observatory runtime, integration policies, schemas, and provenance;
 - root Python routing, validation, qualification, and security scripts;
-- current architecture, provenance, and operator documentation.
+- current architecture, provenance, and operator documentation;
+- ten lifecycle hook events and the Second Brain MCP declaration.
 
-It excludes tests, evals, work products, GitHub workflows, other host manifests,
-and all lifecycle hooks. The package does not declare `hooks`; `.codex-plugin/`
-contains only `plugin.json`, as required by the official plugin structure.
+It excludes tests, work products, GitHub workflows, generated graphs, external skill bodies, secrets, and other host manifests. Lifecycle hooks are auto-discovered from `hooks/hooks.json`; the manifest intentionally omits a `hooks` field and `.codex-plugin/` contains only `plugin.json`.
 
 ## Prerequisites
 
@@ -43,7 +42,7 @@ From the repository root:
 scripts/package-codex-plugin.sh \
   --ref HEAD \
   --metadata-source /path/to/prior/official/package \
-  --output /tmp/mellonelay-superpowers-0.3.0-rc.1.zip
+  --output /tmp/mellonelay-superpowers-0.3.0-rc.2.zip
 ```
 
 For the deterministic tarball form:
@@ -53,7 +52,7 @@ scripts/package-codex-plugin.sh \
   --ref HEAD \
   --metadata-source /path/to/prior/official/package \
   --format tar.gz \
-  --output /tmp/mellonelay-superpowers-0.3.0-rc.1.tar.gz
+  --output /tmp/mellonelay-superpowers-0.3.0-rc.2.tar.gz
 ```
 
 The packager refuses a dirty worktree by default and always archives the resolved
@@ -63,7 +62,7 @@ commit, not uncommitted filesystem content.
 
 ```bash
 python3 scripts/validate_observatory_package.py \
-  /tmp/mellonelay-superpowers-0.3.0-rc.1.zip
+  /tmp/mellonelay-superpowers-0.3.0-rc.2.zip
 bash tests/codex/test-marketplace-manifest.sh
 bash tests/codex/test-package-codex-plugin.sh
 agnix --target codex --format json .
@@ -73,7 +72,7 @@ For a disposable extraction:
 
 ```bash
 tmpdir="$(mktemp -d)"
-unzip -q /tmp/mellonelay-superpowers-0.3.0-rc.1.zip -d "$tmpdir"
+unzip -q /tmp/mellonelay-superpowers-0.3.0-rc.2.zip -d "$tmpdir"
 (
   cd "$tmpdir"
   python3 scripts/validate_harness.py
@@ -135,8 +134,8 @@ For meaningful work, prompt: **“Use using-superpowers to [goal], with [constra
 
 Run Graphify before broad repository-intelligence tasks when it is available. It provides structural evidence and does not prove semantic reading, route authority, or runtime behavior. The archive ships Graphify guidance and metadata, not a Graphify engine or graph snapshot.
 
-No Codex lifecycle hooks ship in this archive: the manifest omits `hooks`, `.codex-plugin/` contains only `plugin.json`, and host-managed Claude/Cursor hook adapters are excluded. Consequently, Codex session startup is not forcibly routed through `using-superpowers`, and the package does not claim hook-enforced execution. This does not block installation under the narrowed release claim; it blocks only a claim of fully automatic, hard-enforced Codex runtime behavior.
+The archive ships ten lifecycle hook events in `hooks/hooks.json`. Codex auto-discovers those hooks and may require a trust prompt. They inject authority, routing, and verification context and can issue defense-in-depth deny signals, but they do not mechanically execute the router, undo completed side effects, or replace Execution Fabric and human approval.
 
-## Post-release milestone: Codex hard-enforcement / bootstrap integration
+## Remaining hard-enforcement milestone
 
-Investigate supported Codex lifecycle hooks, plugin-bundled hook trust/review flow, startup bootstrap options, explicit route-artifact enforcement before execution, an optional Graphify query adapter, a degraded-mode contract when Graphify is unavailable, and context-budget optimization for the 62 skills.
+Investigate host-wide interception of every consequential path, explicit route-artifact enforcement before execution, optional Graphify query integration, degraded mode when Graphify is unavailable, authenticated Second Brain runtime verification, and context-budget optimization for the 62 skills.

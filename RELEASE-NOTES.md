@@ -1,5 +1,17 @@
 # Superpowers Release Notes
 
+## 0.3.0-rc.2 — Router and Second Brain MCP runtime repair (2026-07-21)
+
+- Accept one quoted free-form router request as a suggestion-only compatibility path while preserving strict errors for unknown single-token subcommands.
+- Document the canonical `suggest --request` and `compile --request --use-suggestions` command forms and update the kernel catalog count to 62.
+- Enforce the exact `MELLONELAY_SECOND_BRAIN_TOKEN` declaration in plugin validation. `MCP_TOKEN` is not consumed unless explicitly aliased before Codex starts.
+- Distinguish MCP tool discovery from resource discovery: absence from `list_mcp_resources` is not evidence that a tool-only server is disconnected.
+- Document the direct Worker bearer-token endpoint and the separate Cloudflare OAuth MCP portal as complementary configurations.
+- Correct package documentation to reflect the ten auto-discovered lifecycle hook events and their defense-in-depth authority limits.
+- Bump the plugin, marketplace, package, and Kimi manifests to RC2 so Codex does not reuse the RC1 cache.
+
+Authenticated Second Brain tool execution remains a separate runtime proof and is not claimed by this release note.
+
 ## 0.3.0-rc.1 — Codex package-readiness clarification (2026-07-17)
 
 ### Release claim

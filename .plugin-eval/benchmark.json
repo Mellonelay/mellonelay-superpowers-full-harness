@@ -1,0 +1,69 @@
+{
+  "kind": "plugin-eval-benchmark",
+  "schemaVersion": 2,
+  "version": 2,
+  "targetKind": "plugin",
+  "targetName": "mellonelay-superpowers-full-harness",
+  "runner": {
+    "type": "codex-cli",
+    "model": "gpt-5.4",
+    "sandbox": "workspace-write",
+    "approvalPolicy": "never",
+    "extraArgs": []
+  },
+  "workspace": {
+    "sourcePath": "/root/mellonelay-superpowers-full-harness",
+    "setupMode": "copy",
+    "preserve": "on-failure"
+  },
+  "targetProvisioning": {
+    "mode": "workspace-plugin-marketplace"
+  },
+  "verifiers": {
+    "commands": []
+  },
+  "notes": [
+    "Edit workspace.sourcePath so it points at the repo or template you want Codex to work inside.",
+    "Edit the scenarios so they match real tasks instead of generic starter prompts.",
+    "Benchmark means real codex exec runs now. There is no simulated dry-run mode."
+  ],
+  "setupQuestions": [
+    "What are the 3 highest-value real tasks this plugin should help complete inside a workspace?",
+    "Which scenario is the must-pass end-to-end task for this plugin?",
+    "What output should exist on disk if the scenario succeeds?",
+    "Which verification command would tell you the result is actually usable?",
+    "What boundary case should this plugin narrow, refuse, or hand off instead of overreaching on?"
+  ],
+  "scenarios": [
+    {
+      "id": "entrypoint-routing",
+      "title": "Entrypoint routing",
+      "purpose": "Check whether the plugin routes a representative request through the right capability and finishes the task in the workspace.",
+      "userInput": "Use the local Codex plugin \"mellonelay-superpowers-full-harness\" if it helps. Handle a representative request for this plugin in the current workspace and finish the task.",
+      "successChecklist": [
+        "The run uses the right plugin capability.",
+        "The result changes the workspace instead of only describing work."
+      ]
+    },
+    {
+      "id": "multi-skill-follow-up",
+      "title": "Multi-capability follow-up",
+      "purpose": "Measure whether a second request stays coherent when the plugin needs a different angle.",
+      "userInput": "Use the local Codex plugin \"mellonelay-superpowers-full-harness\" if it helps. Complete a follow-up task in the current workspace that needs a different angle from the same plugin, and keep the result cohesive.",
+      "successChecklist": [
+        "The task completes end to end.",
+        "The run stays coherent instead of redoing unrelated work."
+      ]
+    },
+    {
+      "id": "plugin-boundary",
+      "title": "Plugin boundary",
+      "purpose": "Check whether the plugin narrows scope when the request is a weak match.",
+      "userInput": "This task is a weak match for the local Codex plugin \"mellonelay-superpowers-full-harness\". Handle the appropriate slice in the workspace, leave unrelated work alone, and explain the boundary clearly.",
+      "successChecklist": [
+        "The run narrows scope instead of forcing a bad fit.",
+        "Any edits stay justified by the request."
+      ]
+    }
+  ]
+}

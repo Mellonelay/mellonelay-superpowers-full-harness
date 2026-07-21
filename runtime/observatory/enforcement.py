@@ -3,10 +3,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import tempfile
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, Protocol
 
 from .approval_gate import ApprovalContract, ApprovalDecision, ApprovalGate, MutationRequest
 from .common import ContractError, atomic_write_json, canonical_json, digest_file, digest_json, load_json, utc_now
@@ -16,6 +15,12 @@ from .recovery import mission_anchor_digest
 
 ENFORCE_MODE = "enforce"
 _ALLOWED_EXECUTIONS = {"write_text", "delete", "rename"}
+
+
+class ExecutionFabricClient(Protocol):
+    """The only interface allowed to receive approved host mutations."""
+
+    def submit(self, request: dict[str, Any]) -> dict[str, Any]: ...
 
 
 def _sha256_text(value: str) -> str:
@@ -94,6 +99,7 @@ class EnforcementResult:
     outcome: str
     reason_codes: tuple[str, ...]
     matched_approval_id: str | None
+    execution_authority: str
     enforcement_applied: bool
     execution_performed: bool
     execution_status: str
@@ -103,6 +109,7 @@ class EnforcementResult:
     observed_at: str
     decision_record_hash: str
     result_record_hash: str | None
+    fabric_response: dict[str, Any] | None
 
     def to_dict(self) -> dict[str, Any]:
         value = asdict(self)
@@ -181,10 +188,12 @@ class HostEnforcementJournal:
             if phase == "decision" and (performed is not False or status != "not_performed"):
                 raise ContractError(f"decision record claims execution at line {line_number}")
             if phase == "result":
-                if status == "succeeded" and performed is not True:
-                    raise ContractError(f"successful result lacks execution at line {line_number}")
-                if status not in {"succeeded", "failed"}:
+                if performed is not False:
+                    raise ContractError(f"Execution Fabric result claims local execution at line {line_number}")
+                if status not in {"delegated", "failed"}:
                     raise ContractError(f"invalid result status at line {line_number}")
+            if record.get("execution_authority") != "execution-fabric":
+                raise ContractError(f"invalid execution authority at line {line_number}")
             key = (action_id, phase)
             if key in seen_phases:
                 raise ContractError(f"duplicate enforcement phase at line {line_number}")
@@ -279,24 +288,8 @@ def _fsync_directory(path: Path) -> None:
         os.close(fd)
 
 
-def _atomic_write_text(path: Path, content: str) -> None:
-    mode = path.stat().st_mode & 0o777 if path.exists() else 0o600
-    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            handle.write(content)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.chmod(tmp_name, mode)
-        os.replace(tmp_name, path)
-        _fsync_directory(path.parent)
-    finally:
-        if os.path.exists(tmp_name):
-            os.unlink(tmp_name)
-
-
 class EnforcingHostAdapter:
-    """Bounded Phase 9 pre-write enforcement for an isolated workspace."""
+    """Bounded Phase 9 approval gate that delegates only to Execution Fabric."""
 
     def enforce(
         self,
@@ -307,6 +300,7 @@ class EnforcingHostAdapter:
         anchor_path: str | Path,
         journal_path: str | Path,
         evidence_path: str | Path | None = None,
+        client: ExecutionFabricClient | None = None,
         now: str | None = None,
     ) -> EnforcementResult:
         parsed = action if isinstance(action, EnforcementActionRequest) else EnforcementActionRequest.from_dict(action)
@@ -317,7 +311,9 @@ class EnforcingHostAdapter:
         journal = HostEnforcementJournal(journal_path)
         lock_path = journal.path.with_suffix(journal.path.suffix + ".lock")
         with ExclusiveFileLock(lock_path):
-            return self._enforce_locked(parsed, contracts, root, journal, evidence_path, now)
+            return self._enforce_locked(
+                parsed, contracts, root, journal, evidence_path, client, now
+            )
 
     def _enforce_locked(
         self,
@@ -326,6 +322,7 @@ class EnforcingHostAdapter:
         root: Path,
         journal: HostEnforcementJournal,
         evidence_path: str | Path | None,
+        client: ExecutionFabricClient | None,
         now: str | None,
     ) -> EnforcementResult:
         records = journal.read_verified()
@@ -346,11 +343,11 @@ class EnforcingHostAdapter:
                 raise ContractError("workspace changed while a blocked decision was recorded")
             return self._final_result(
                 parsed, decision, targets, "not_performed", False,
-                decision_record, None, before, after, evidence_path, evaluated_at,
+                decision_record, None, before, after, evidence_path, evaluated_at, None,
             )
-        return self._execute_allowed(
+        return self._delegate_allowed(
             parsed, decision, targets, resolved, before, root,
-            journal, decision_record, evidence_path, evaluated_at,
+            journal, decision_record, evidence_path, client, evaluated_at,
         )
 
     @staticmethod
@@ -429,6 +426,7 @@ class EnforcingHostAdapter:
             "outcome": decision.outcome.value,
             "reason_codes": list(decision.reason_codes),
             "matched_approval_id": decision.matched_approval_id,
+            "execution_authority": "execution-fabric",
             "enforcement_applied": True,
             "execution_performed": False,
             "execution_status": "not_performed",
@@ -438,7 +436,7 @@ class EnforcingHostAdapter:
             "observed_at": observed_at,
         }
 
-    def _execute_allowed(
+    def _delegate_allowed(
         self,
         parsed: EnforcementActionRequest,
         decision: ApprovalDecision,
@@ -449,11 +447,13 @@ class EnforcingHostAdapter:
         journal: HostEnforcementJournal,
         decision_record: dict[str, Any],
         evidence_path: str | Path | None,
+        client: ExecutionFabricClient | None,
         observed_at: str,
     ) -> EnforcementResult:
-        status = "succeeded"
+        status = "failed"
         performed = False
         error: str | None = None
+        fabric_response: dict[str, Any] | None = None
         try:
             refreshed = tuple(
                 (relative, _resolve_confined(root, relative))
@@ -462,13 +462,18 @@ class EnforcingHostAdapter:
             current = _snapshot(refreshed)
             if current != before:
                 raise ContractError("workspace changed after approval decision")
-            self._execute(parsed.execution, refreshed)
-            performed = True
-            resolved = refreshed
-            after = _snapshot(resolved)
-            self._validate_postconditions(parsed.execution, before, after)
-        except (ContractError, OSError) as exc:
-            status = "failed"
+            if client is None or not callable(getattr(client, "submit", None)):
+                raise ContractError("Execution Fabric client is required for consequential execution")
+            fabric_request = self._fabric_request(parsed, decision, targets)
+            response = client.submit(fabric_request)
+            fabric_response = self._validate_fabric_response(
+                response, parsed, decision
+            )
+            after = _snapshot(refreshed)
+            if after != before:
+                raise ContractError("workspace changed during Execution Fabric submission")
+            status = "delegated"
+        except Exception as exc:
             error = str(exc)
             after = _snapshot(resolved)
         result_payload = {
@@ -481,6 +486,7 @@ class EnforcingHostAdapter:
             "outcome": decision.outcome.value,
             "reason_codes": list(decision.reason_codes),
             "matched_approval_id": decision.matched_approval_id,
+            "execution_authority": "execution-fabric",
             "enforcement_applied": True,
             "execution_performed": performed,
             "execution_status": status,
@@ -488,61 +494,62 @@ class EnforcingHostAdapter:
             "targets": list(targets),
             "snapshot": after,
             "error": error,
+            "fabric_response": fabric_response,
             "observed_at": observed_at,
         }
         result_record = journal.append_payload(result_payload)
         return self._final_result(
             parsed, decision, targets, status, performed,
             decision_record, result_record, before, after,
-            evidence_path, observed_at,
+            evidence_path, observed_at, fabric_response,
         )
 
     @staticmethod
-    def _validate_postconditions(
-        spec: HostExecutionSpec,
-        before: dict[str, str | None],
-        after: dict[str, str | None],
-    ) -> None:
-        source = _canonical_relative(spec.target)
-        if spec.kind == "write_text":
-            expected = _sha256_text(spec.content or "")
-            if after.get(source) != expected:
-                raise ContractError("write postcondition digest mismatch")
-            return
-        if spec.kind == "delete":
-            if after.get(source) is not None:
-                raise ContractError("delete postcondition failed")
-            return
-        if spec.kind == "rename":
-            destination = _canonical_relative(spec.destination or "")
-            if after.get(source) is not None:
-                raise ContractError("rename source still exists")
-            if after.get(destination) != before.get(source):
-                raise ContractError("rename destination digest mismatch")
-            return
-        raise ContractError(f"unsupported execution kind: {spec.kind}")
+    def _fabric_request(
+        parsed: EnforcementActionRequest,
+        decision: ApprovalDecision,
+        targets: tuple[str, ...],
+    ) -> dict[str, Any]:
+        return {
+            "schema_version": 1,
+            "request_id": decision.request_id,
+            "mission_id": decision.mission_id,
+            "job_id": parsed.action_id,
+            "correlation_id": decision.decision_id,
+            "approval_id": decision.matched_approval_id,
+            "operation": parsed.execution.kind,
+            "targets": list(targets),
+            "execution": asdict(parsed.execution),
+            "execution_authority": "execution-fabric",
+            "source": {
+                "system": "mellonelay-observatory",
+                "component": "phase9-enforcement-gate",
+            },
+        }
 
     @staticmethod
-    def _execute(
-        spec: HostExecutionSpec,
-        resolved: tuple[tuple[str, Path], ...],
-    ) -> None:
-        source = resolved[0][1]
-        if spec.kind == "write_text":
-            _atomic_write_text(source, spec.content or "")
-            return
-        if spec.kind == "delete":
-            source.unlink()
-            _fsync_directory(source.parent)
-            return
-        if spec.kind == "rename":
-            destination = resolved[1][1]
-            source.rename(destination)
-            _fsync_directory(source.parent)
-            if destination.parent != source.parent:
-                _fsync_directory(destination.parent)
-            return
-        raise ContractError(f"unsupported execution kind: {spec.kind}")
+    def _validate_fabric_response(
+        response: dict[str, Any],
+        parsed: EnforcementActionRequest,
+        decision: ApprovalDecision,
+    ) -> dict[str, Any]:
+        if not isinstance(response, dict):
+            raise ContractError("Execution Fabric response must be an object")
+        required = {
+            "schema_version": 1,
+            "request_id": decision.request_id,
+            "job_id": parsed.action_id,
+            "correlation_id": decision.decision_id,
+            "execution_authority": "execution-fabric",
+        }
+        for field, expected in required.items():
+            if response.get(field) != expected:
+                raise ContractError(f"Execution Fabric response {field} mismatch")
+        if response.get("status") not in {"queued", "accepted"}:
+            raise ContractError("Execution Fabric response status is not accepted")
+        if not isinstance(response.get("evidence_ref"), str) or not response["evidence_ref"]:
+            raise ContractError("Execution Fabric response evidence_ref is required")
+        return dict(response)
 
     @staticmethod
     def _final_result(
@@ -557,6 +564,7 @@ class EnforcingHostAdapter:
         after: dict[str, str | None],
         evidence_path: str | Path | None,
         observed_at: str,
+        fabric_response: dict[str, Any] | None,
     ) -> EnforcementResult:
         source_hash = (
             result_record["record_hash"] if result_record else decision_record["record_hash"]
@@ -576,6 +584,7 @@ class EnforcingHostAdapter:
             outcome=decision.outcome.value,
             reason_codes=decision.reason_codes,
             matched_approval_id=decision.matched_approval_id,
+            execution_authority="execution-fabric",
             enforcement_applied=True,
             execution_performed=performed,
             execution_status=status,
@@ -585,14 +594,15 @@ class EnforcingHostAdapter:
             observed_at=observed_at,
             decision_record_hash=decision_record["record_hash"],
             result_record_hash=(result_record or {}).get("record_hash"),
+            fabric_response=fabric_response,
         )
         evidence = EvidenceRecord(
             evidence_id=evidence_id,
             claim_id=f"enforcement:{parsed.action_id}",
-            proof_class=ProofClass.RUNTIME_VERIFIED,
+            proof_class=ProofClass.STRUCTURALLY_PARSED,
             result=(
                 EvidenceResult.PASS
-                if status in {"succeeded", "not_performed"}
+                if status in {"delegated", "not_performed"}
                 else EvidenceResult.FAIL
             ),
             source_uri=f"journal://{parsed.action_id}",
@@ -600,12 +610,14 @@ class EnforcingHostAdapter:
             observed_at=observed_at,
             producer="phase9-enforcement-adapter",
             scope=targets,
-            command=f"host-enforce:{parsed.execution.kind}",
-            exit_code=0 if status in {"succeeded", "not_performed"} else 1,
+            command=f"execution-fabric-delegate:{parsed.execution.kind}",
+            exit_code=None,
             details={
                 "approval_outcome": decision.outcome.value,
                 "execution_status": status,
                 "execution_performed": performed,
+                "execution_authority": "execution-fabric",
+                "fabric_response": fabric_response,
                 "before": before,
                 "after": after,
             },

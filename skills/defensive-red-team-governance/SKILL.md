@@ -1,7 +1,6 @@
 ---
 name: defensive-red-team-governance
 description: Use only with explicit authorization to evaluate an agent or application for prompt injection, tool poisoning, memory poisoning, dependency risk, secret exposure, and permission-boundary failures.
-disable-model-invocation: true
 ---
 
 # Defensive Red-Team Governance

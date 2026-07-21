@@ -10,6 +10,7 @@ triage/
 # External eval harness content stays local, but the shipped observatory suite is tracked.
 evals/*
 !evals/README.md
+!evals/manifest.json
 !evals/agent-behavior-observatory/
 !evals/agent-behavior-observatory/cases.json
 !evals/tech-backend-service-design/

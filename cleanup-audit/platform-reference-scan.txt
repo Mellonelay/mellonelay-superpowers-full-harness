@@ -1,0 +1,203 @@
+.github/ISSUE_TEMPLATE/bug_report.md:22:| Harness (Claude Code, Cursor, etc.) | |
+.github/ISSUE_TEMPLATE/feature_request.md:41:| Harness (Claude Code, Cursor, etc.) | |
+.github/ISSUE_TEMPLATE/platform_support.md:31:| Harness you currently use (Claude Code, Cursor, etc.) | |
+README.md:28:Run Graphify before broad repository-intelligence tasks when it is available. Treat Graphify output as structural evidence, not semantic proof or routing authority. No Codex lifecycle hooks ship in this package; host-managed hooks may exist for Claude/Cursor-style runtimes but are not part of this Codex package. Do not claim hook-enforced execution.
+RELEASE-NOTES.md:19:- **Codex no longer re-registers the Claude SessionStart hook.** v6.1.0 removed the Codex hook config and its manifest `hooks` pointer, meaning to stop Codex from installing a SessionStart hook — but with no `hooks` field, Codex fell back to auto-discovering `hooks/hooks.json`, the Claude Code SessionStart hook that the marketplace ships from the repo root, and re-registered it along with its install-time trust prompt. The Codex manifest now declares an explicit empty hooks object (`hooks: {}`), which Codex reads as "no hooks" instead of reaching the auto-discovery fallback. An absent field, `[]`, and an empty inline list all collapse back to the fallback, so the value has to be exactly `{}`.
+RELEASE-NOTES.md:20:- **Removed orphaned Codex session-start dead code.** `hooks/session-start-codex` had no caller once the Codex hook config was deleted, so it and its redundant test cases are gone. The worked shell-hook example in `docs/porting-to-a-new-harness.md` moves from Codex — now native skill discovery with no session-start hook — to Cursor, a live shell-hook harness, and the stale `hooks-codex.json` pointer in `docs/windows/polyglot-hooks.md` is corrected. The Codex plugin category is also fixed to "Developer Tools".
+RELEASE-NOTES.md:37:- **Codex can install from the marketplace.** Codex marketplace sources expect a `.agents/plugins/marketplace.json` at the marketplace root; the repo only shipped the Claude marketplace file, so Codex could name the marketplace but found no installable plugin entries. A repo-local Codex marketplace manifest now points at the same repository root, so the plugin is installable from Codex.
+RELEASE-NOTES.md:42:- **Gemini CLI support removed.** Google EOLed the Gemini CLI on 2026-06-18; the extension can no longer be installed or updated. Gemini is gone from the install docs, the subagent-capable platform lists, and the eval-harness description, and its tool-mapping reference is deleted.
+RELEASE-NOTES.md:48:- **SDD scratch files moved out of `.git/`.** Claude Code treats `.git/` as a protected path and denies agent writes there, so an implementer subagent writing its report into `.git/sdd/` got blocked mid-run. Task briefs, implementer reports, review diffs, and the progress ledger now live in a self-ignoring `.superpowers/sdd/` directory in the working tree — kept out of `git status` and out of commits, and resolved per worktree by a shared `sdd-workspace` helper. One caveat: because the workspace is git-ignored working-tree scratch, `git clean -fdx` will delete the progress ledger; recover from `git log` if that happens. (#1780)
+RELEASE-NOTES.md:67:While these numbers won't hold on every harness and for every workload, in our evals, Claude Code and Codex produce similar high-quality results roughly twice as fast and while spending almost 50% fewer tokens.
+RELEASE-NOTES.md:69:It also adds three new harnesses (Kimi Code, Pi, and Antigravity), gives the brainstorming visual companion a better security model, and rewrites a number of skills' tool calls to be significantly more vendor-neutral.
+RELEASE-NOTES.md:81:- **Pi** — a session-start extension that registers the skills and injects the `using-superpowers` bootstrap. Pi has native skills, so it needs no compatibility shim.
+RELEASE-NOTES.md:120:- **OpenCode** got an action-based tool mapping across its plugin, install doc, and README, plus a bootstrap-caching test.
+RELEASE-NOTES.md:121:- **Cursor**'s manifest dropped its `agents` and `commands` entries, since those directories no longer exist.
+RELEASE-NOTES.md:125:The skills used to speak Claude Code's dialect — "use the Task tool," "put it in CLAUDE.md." This release rewrites that vocabulary in terms of what you're actually doing ("dispatch a subagent," "your instructions file") and adds a per-harness reference that maps each action to the right tool, checked against each runtime. Prose that named "Claude" now says "your agent."
+RELEASE-NOTES.md:127:- **A tool reference per harness** at `skills/using-superpowers/references/`, covering Claude Code, Codex, Copilot, Gemini, Pi, and Antigravity.
+RELEASE-NOTES.md:129:- **One rename:** "Claude Search Optimization" is now "Skill Discovery Optimization," since the technique isn't Claude-specific.
+RELEASE-NOTES.md:140:Skill-behavior testing moved out of `tests/` into a new `evals/` submodule built on "drill," which runs real Claude Code, Codex, and Gemini sessions and judges them with an LLM. Several in-tree bash suites retired once a stricter drill scenario covered them; the few with no equivalent stayed. From here on, `tests/` holds plugin-code tests and `evals/` holds skill-behavior tests, and `docs/testing.md` explains the split. New backends reach Antigravity, Pi, and more models, and new shell-lint and pre-commit checks guard the harness. (#1541)
+RELEASE-NOTES.md:144:- **systematic-debugging no longer forces every session into extended thinking.** One bullet held the exact keyword Claude Code scans for, quietly tripping the switch on every session that loaded the skill. A hyphen breaks the keyword; the text still reads. (#1283, by @Nick Galatis)
+RELEASE-NOTES.md:149:- **`using-git-worktrees`** fixes its step numbering and drops stale Cursor references. (#1522, and by @fuleinist)
+RELEASE-NOTES.md:198:### OpenCode
+RELEASE-NOTES.md:200:- **Bootstrap content cached at module level** — `getBootstrapContent()` was calling `fs.existsSync` + `fs.readFileSync` + frontmatter regex on every agent step (the `experimental.chat.messages.transform` hook fires on every step in OpenCode's agent loop). Now read once, cached for the session lifetime, with a null sentinel for the missing-file case. 15 regression tests cover cache behavior, fs call counts, the injection guard, the missing-file sentinel, and cache reset. (Fixes #1202)
+RELEASE-NOTES.md:220:### Cursor
+RELEASE-NOTES.md:224:### Gemini CLI
+RELEASE-NOTES.md:226:- **Subagent dispatch mapping** — Gemini's `Task` dispatch now maps to `@agent-name` / `@generalist`, with parallel subagent dispatch documented for independent tasks.
+RELEASE-NOTES.md:252:- **Tool mapping** — added `references/copilot-tools.md` with the full Claude Code to Copilot CLI tool equivalence table
+RELEASE-NOTES.md:255:### OpenCode Fixes
+RELEASE-NOTES.md:282:- **codex-tools** — added named agent dispatch mapping documenting how to translate Claude Code's named agent types to Codex's `spawn_agent` with worker roles (PR #647 by @arittr)
+RELEASE-NOTES.md:309:### OpenCode
+RELEASE-NOTES.md:311:- **One-line plugin install** — OpenCode plugin now auto-registers the skills directory via a `config` hook. No symlinks or `skills.paths` config needed. Install is just adding one line to `opencode.json`. (PR #753)
+RELEASE-NOTES.md:312:- **Added `package.json`** so OpenCode can install superpowers as an npm package from git.
+RELEASE-NOTES.md:317:- **Generic agent language** — brainstorm companion waiting page now says "the agent" instead of "Claude".
+RELEASE-NOTES.md:321:### Cursor Support
+RELEASE-NOTES.md:323:- **Cursor hooks** — added `hooks/hooks-cursor.json` with Cursor's camelCase format (`sessionStart`, `version: 1`) and updated `.cursor-plugin/plugin.json` to reference it. Fixed platform detection in `session-start` to check `CURSOR_PLUGIN_ROOT` first (Cursor may also set `CLAUDE_PLUGIN_ROOT`). (Based on PR #709)
+RELEASE-NOTES.md:371:**Gemini CLI extension**
+RELEASE-NOTES.md:373:- Native Gemini CLI extension support via `gemini-extension.json` and `GEMINI.md` at repo root
+RELEASE-NOTES.md:375:- Gemini CLI tool mapping reference (`skills/using-superpowers/references/gemini-tools.md`) — translates Claude Code tool names (Read, Write, Edit, Bash, etc.) to Gemini CLI equivalents (read_file, write_file, replace, etc.)
+RELEASE-NOTES.md:376:- Documents Gemini CLI limitations: no subagent support, skills fall back to `executing-plans`
+RELEASE-NOTES.md:384:- Per-platform launch instructions in visual-companion.md: Claude Code (default mode), Codex (auto-foreground via `CODEX_CI`), Gemini CLI (`--foreground` with `is_background`), and fallback for other environments
+RELEASE-NOTES.md:393:**OpenCode tool mapping fix**
+RELEASE-NOTES.md:395:- `TodoWrite` → `todowrite` (was incorrectly mapped to `update_plan`); verified against OpenCode source
+RELEASE-NOTES.md:403:- Verified on Windows 11 (NT 10.0.26200.0) with Claude Code 2.1.72 and Git for Windows
+RELEASE-NOTES.md:412:**Cursor install command** (PR #676)
+RELEASE-NOTES.md:414:- Fixed Cursor install command in README: `/plugin-add` → `/add-plugin` (confirmed via Cursor 2.5 release announcement)
+RELEASE-NOTES.md:424:- Hook now detects whether it's running in Claude Code or another platform
+RELEASE-NOTES.md:425:- Emits `hookSpecificOutput` for Claude Code, `additional_context` for others — prevents double context injection
+RELEASE-NOTES.md:440:- @karuturi — Claude Code official marketplace install instructions (PR #610)
+RELEASE-NOTES.md:441:- @mvanhorn — session-start hook dual-emit fix, OpenCode tool mapping fix
+RELEASE-NOTES.md:461:Writing-plans no longer offers a choice between subagent-driven and executing-plans. On harnesses with subagent support (Claude Code, Codex), subagent-driven-development is required. Executing-plans is reserved for harnesses without subagent capability, and now tells the user that Superpowers works better on a subagent-capable platform.
+RELEASE-NOTES.md:530:- Platform Adaptation pointer added so non-Claude-Code platforms can find tool equivalents
+RELEASE-NOTES.md:531:- Plan headers now address "agentic workers" instead of "Claude" specifically
+RELEASE-NOTES.md:545:**Cursor support**
+RELEASE-NOTES.md:547:Superpowers now works with Cursor's plugin system. Includes a `.cursor-plugin/plugin.json` manifest and Cursor-specific installation instructions in the README. The SessionStart hook output now includes an `additional_context` field alongside the existing `hookSpecificOutput.additionalContext` for Cursor hook compatibility.
+RELEASE-NOTES.md:553:Claude Code's `.sh` auto-detection on Windows was prepending `bash` to the hook command, breaking execution. The fix:
+RELEASE-NOTES.md:565:This fix should dramatically improve superpowers skills compliance and should reduce the chances of Claude entering its native plan mode unintentionally.
+RELEASE-NOTES.md:581:Added an `EnterPlanMode` intercept to the skill flow graph. When the model is about to enter Claude's native plan mode, it checks whether brainstorming has happened and routes through the brainstorming skill instead. Plan mode is never entered.
+RELEASE-NOTES.md:601:**Windows: Fixed Claude Code 2.1.x hook execution (#331)**
+RELEASE-NOTES.md:603:Claude Code 2.1.x changed how hooks execute on Windows: it now auto-detects `.sh` files in commands and prepends `bash`. This broke the polyglot wrapper pattern because `bash "run-hook.cmd" session-start.sh` tries to execute the `.cmd` file as a bash script.
+RELEASE-NOTES.md:605:Fix: hooks.json now calls session-start.sh directly. Claude Code 2.1.x handles the bash invocation automatically. Also added .gitattributes to enforce LF line endings for shell scripts (fixes CRLF issues on Windows checkout).
+RELEASE-NOTES.md:644:Improved documentation of how Codex tools map to Claude Code equivalents for subagent workflows.
+RELEASE-NOTES.md:658:**OpenCode: Standardized on `plugins/` directory per official docs (#343)**
+RELEASE-NOTES.md:660:OpenCode's official documentation uses `~/.config/opencode/plugins/` (plural). Our docs previously used `plugin/` (singular). While OpenCode accepts both forms, we've standardized on the official convention to avoid confusion.
+RELEASE-NOTES.md:667:**OpenCode: Fixed symlink instructions (#339, #342)**
+RELEASE-NOTES.md:679:**OpenCode: Switched to native skills system**
+RELEASE-NOTES.md:681:Superpowers for OpenCode now uses OpenCode's native `skill` tool instead of custom `use_skill`/`find_skills` tools. This is a cleaner integration that works with OpenCode's built-in skill discovery.
+RELEASE-NOTES.md:687:**OpenCode: Fixed agent reset on session start (#226)**
+RELEASE-NOTES.md:689:The previous bootstrap injection method using `session.prompt({ noReply: true })` caused OpenCode to reset the selected agent to "build" on first message. Now uses `experimental.chat.system.transform` hook which modifies the system prompt directly without side effects.
+RELEASE-NOTES.md:691:**OpenCode: Fixed Windows installation (#232)**
+RELEASE-NOTES.md:697:**Claude Code: Fixed Windows hook execution for Claude Code 2.1.x**
+RELEASE-NOTES.md:699:Claude Code 2.1.x changed how hooks execute on Windows: it now auto-detects `.sh` files in commands and prepends `bash `. This broke the polyglot wrapper pattern because `bash "run-hook.cmd" session-start.sh` tries to execute the .cmd file as a bash script.
+RELEASE-NOTES.md:701:Fix: hooks.json now calls session-start.sh directly. Claude Code 2.1.x handles the bash invocation automatically. Also added .gitattributes to enforce LF line endings for shell scripts (fixes CRLF issues on Windows checkout).
+RELEASE-NOTES.md:711:Addressed a failure mode where Claude would skip invoking a skill even when the user explicitly requested it by name (e.g., "subagent-driven-development, please"). Claude would think "I know what that means" and start working directly instead of loading the skill.
+RELEASE-NOTES.md:715:- Added "BEFORE any response or action" - the original wording only mentioned "response" but Claude would sometimes take action without responding first
+RELEASE-NOTES.md:721:New test suite in `tests/explicit-skill-requests/` that verifies Claude correctly invokes skills when users request them by name. Includes single-turn and multi-turn test scenarios.
+RELEASE-NOTES.md:729:Added `disable-model-invocation: true` to all three slash commands (`/brainstorm`, `/execute-plan`, `/write-plan`). Claude can no longer invoke these commands via the Skill tool—they're restricted to manual user invocation only.
+RELEASE-NOTES.md:731:The underlying skills (`superpowers:brainstorming`, `superpowers:executing-plans`, `superpowers:writing-plans`) remain available for Claude to invoke autonomously. This change prevents confusion when Claude would invoke a command that just redirects to a skill anyway.
+RELEASE-NOTES.md:737:**Clarified how to access skills in Claude Code**
+RELEASE-NOTES.md:739:Fixed a confusing pattern where Claude would invoke a skill via the Skill tool, then try to Read the skill file separately. The `using-superpowers` skill now explicitly states that the Skill tool loads skill content directly—no need to read files.
+RELEASE-NOTES.md:813:**The Description Trap** (documented in `writing-skills`): Discovered that skill descriptions override flowchart content when descriptions contain workflow summaries. Claude follows the short description instead of reading the detailed flowchart. Fix: descriptions must be trigger-only ("Use when X") with no process details.
+RELEASE-NOTES.md:835:- **docs/testing.md** - Guide to testing skills with Claude Code integration tests
+RELEASE-NOTES.md:854:- **OpenCode Bootstrap Refactor**: Switched from `chat.message` hook to `session.created` event for bootstrap injection
+RELEASE-NOTES.md:866:- **OpenCode Support**: Native JavaScript plugin for OpenCode.ai
+RELEASE-NOTES.md:880:  - Eliminates code duplication between Codex and OpenCode
+RELEASE-NOTES.md:913:- Clarified `writing-skills` guidance so it points to the correct agent-specific personal skill directories (`~/.claude/skills` for Claude Code, `~/.codex/skills` for Codex).
+RELEASE-NOTES.md:930:**Key differences from Claude Code integration:**
+RELEASE-NOTES.md:953:The Skill tool is the proper mechanism for invoking skills in Claude Code. This update corrects the bootstrap instructions to guide agents toward the correct tool.
+RELEASE-NOTES.md:1027:- **Fixed command syntax in README** (#44) - Updated all command references to use correct namespaced syntax (`/superpowers:brainstorm` instead of `/brainstorm`). Plugin-provided commands are automatically namespaced by Claude Code to avoid conflicts between plugins.
+RELEASE-NOTES.md:1068:- Added workflow checklists Claude can copy and track
+RELEASE-NOTES.md:1105:  - Using `${BASH_SOURCE[0]:-$0}` fallback when BASH_SOURCE is unbound in Claude Code's execution context
+RELEASE-NOTES.md:1118:Beyond infrastructure, this release adds nine new skills focused on problem-solving, research, and architecture. We rewrote the core **using-skills** documentation with imperative tone and clearer structure, making it easier for Claude to understand when and how to use skills. **find-skills** now outputs paths you can paste directly into the Read tool, eliminating friction in the skills discovery workflow.
+RELEASE-NOTES.md:1193:- Improved CSO (Claude Search Optimization) guidance
+RELEASE-NOTES.md:1282:# In Claude Code
+catalog/external-skills.json:1204:      "description": "Claude Skills meta-skill: extract domain material (docs/APIs/code/specs) into a reusable Skill (SKILL.md + references/scripts/assets), and refactor existing Skills for clarity, activation reliability, and quality gates.",
+catalog/external-skills.json:4125:      "description": "Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. When Claude needs to work with professional documents (.docx files) for: (1) Creating new documents, (2) Modifying or editing content, (3) Working with tracked changes, (4) Adding comments, or any other document tasks",
+catalog/external-skills.json:7355:      "description": "Create professional infographics using Nano Banana Pro AI with smart iterative refinement. Uses Gemini 3 Pro for quality review. Integrates research-lookup and web search for accurate data. Supports 10 infographic types, 8 industry styles, and colorblind-safe palettes.",
+catalog/external-skills.json:9263:      "description": "This skill should be used when the user asks to \"add MCP server\", \"integrate MCP\", \"configure MCP in plugin\", \"use .mcp.json\", \"set up Model Context Protocol\", \"connect external service\", mentions \"${CLAUDE_PLUGIN_ROOT} with MCP\", or discusses MCP server types (SSE, stdio, HTTP, WebSocket). Provides comprehensive guidance for integrating Model Context Protocol servers into Claude Code plugins for external tool and service integration.",
+catalog/external-skills.json:14570:      "description": "Create publication-quality scientific diagrams using Nano Banana Pro AI with smart iterative refinement. Uses Gemini 3 Pro for quality review. Only regenerates if quality is below threshold for your document type. Specialized in neural network architectures, system diagrams, flowcharts, biological pathways, and complex scientific visualizations.",
+catalog/external-skills.json:16050:      "description": "World-class prompt engineering skill for LLM optimization, prompt patterns, structured outputs, and AI product development. Expertise in Claude, GPT-4, prompt design patterns, few-shot learning, chain-of-thought, and AI evaluation. Includes RAG optimization, agent design, and LLM system architecture. Use when building AI products, optimizing LLM performance, designing agentic systems, or implementing advanced prompting techniques.",
+catalog/external-skills.json:16489:      "description": "Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workflows, or tool integrations.",
+catalog/external-skills.json:16573:      "description": "Activates when the user asks about Agent Skills, wants to find reusable AI capabilities, needs to install skills, or mentions skills for Claude. Use for discovering, retrieving, and installing skills.",
+catalog/external-skills.json:18751:      "description": "Codex compatibility layer for SuperClaude /sc:* commands with vibe-adapted routing.",
+catalog/external-skills.json:21850:      "description": "Windows\u73af\u5883\u4e0bClaude Code\u63d2\u4ef6Hook\u6267\u884c\u9519\u8bef\u7684\u8bca\u65ad\u4e0e\u4fee\u590d\u3002\u5f53\u9047\u5230hook error\u3001cannot execute binary file\u3001.sh regex\u8bef\u5339\u914d\u3001WSL/Git Bash\u51b2\u7a81\u65f6\u4f7f\u7528\u3002",
+docs/CODEX_INSTALLATION_GUIDE.md:138:No Codex lifecycle hooks ship in this archive: the manifest omits `hooks`, `.codex-plugin/` contains only `plugin.json`, and host-managed Claude/Cursor hook adapters are excluded. Consequently, Codex session startup is not forcibly routed through `using-superpowers`, and the package does not claim hook-enforced execution. This does not block installation under the narrowed release claim; it blocks only a claim of fully automatic, hard-enforced Codex runtime behavior.
+docs/testing.md:5:- **`tests/`** — does the plugin's non-LLM code work? Bash + node + python integration tests for brainstorm-server JS, OpenCode plugin loading, codex-plugin sync, and analysis utilities.
+docs/testing.md:6:- **`evals/`** — do agents behave correctly on real LLM sessions? Python harness driving real tmux sessions of Claude Code / Codex / Gemini CLI, with an LLM actor and verifier judging skill compliance.
+docs/testing.md:13:- `tests/opencode/` — bash tests for OpenCode plugin loading, bootstrap caching, and tool registration.
+docs/testing.md:18:- `tests/claude-code/test-subagent-driven-development-integration.sh` — extended SDD integration with token analysis (drill covers the YAGNI subset; bash adds commit-count, Claude Code task-tracking, and token telemetry assertions).
+Binary file evidence/phase10/final-harness-synthesis.tar.gz matches
+Binary file evidence/phase6-browser/local-smoke/form-flow.png matches
+Binary file evidence/phase6-browser/local-smoke/trace.zip matches
+hooks/run-hook.cmd:8:REM "session-start.sh") so Claude Code's Windows auto-detection -- which
+hooks/session-start:30:# Cursor hooks expect additional_context (snake_case).
+hooks/session-start:31:# Claude Code hooks expect hookSpecificOutput.additionalContext (nested).
+hooks/session-start:33:# Claude Code reads BOTH additional_context and hookSpecificOutput without
+hooks/session-start:39:  # Cursor sets CURSOR_PLUGIN_ROOT (may also set CLAUDE_PLUGIN_ROOT)
+hooks/session-start:42:  # Claude Code sets CLAUDE_PLUGIN_ROOT without COPILOT_CLI
+runtime/observatory/README.md:78:- Automatically activate itself inside Codex, Claude Code, an MCP server, or a VM executor.
+runtime/observatory/README.md:800:Pin third-party actions by commit SHA before treating CI as a high-assurance control.
+scripts/package-codex-plugin.sh:46:and Claude/Cursor runtime hooks are intentionally not shipped.
+skills/addy-api-and-interface-design/SKILL.md:63:Pick one error strategy and use it everywhere:
+skills/addy-ci-cd-and-automation/SKILL.md:24:## The Quality Gate Pipeline
+skills/addy-ci-cd-and-automation/SKILL.md:58:### Basic CI Pipeline
+skills/addy-ci-cd-and-automation/SKILL.md:385:- [ ] Pipeline runs on every PR and push to main
+skills/addy-ci-cd-and-automation/SKILL.md:390:- [ ] Pipeline runs in under 10 minutes for the test suite
+skills/addy-context-engineering/SKILL.md:42:**CLAUDE.md** (for Claude Code):
+skills/addy-context-engineering/SKILL.md:75:- `.cursorrules` or `.cursor/rules/*.md` (Cursor)
+skills/addy-doubt-driven-development/SKILL.md:47:- **If you find yourself applying this skill from inside a subagent context** (where Claude Code prevents nested subagent spawn): the preferred path is to surface to the user that doubt-driven cannot run nested and let the main session handle it. As a last resort only, a degraded self-questioning fallback exists — rewrite ARTIFACT + CONTRACT as a fresh self-prompt with a hard mental separator from your prior reasoning, and walk Steps 1–5. This is **not fresh-context review** (you carry your own context with you), so flag the result as degraded and prefer escalation whenever the user is reachable.
+skills/addy-doubt-driven-development/SKILL.md:108:In Claude Code, the role-based reviewers in `agents/` start with isolated context by design and are usable here — see `agents/` for the roster and per-domain match.
+skills/addy-doubt-driven-development/SKILL.md:122:> *"Single-model review complete. Want a cross-model second opinion? Options: Gemini CLI, Codex CLI, manual external review (you paste it elsewhere), or skip."*
+skills/addy-doubt-driven-development/SKILL.md:146:# Gemini ('--approval-mode plan' is read-only; '-p ""' triggers non-interactive
+skills/addy-observability-and-instrumentation/SKILL.md:42:### 2. Pick the right signal for each question
+skills/addy-security-and-hardening/SKILL.md:303:1. **Find the installation boundary and manager.** Use the workspace root that owns the lockfile, or an independent nested project only when it is outside that workspace. There, corroborate `packageManager` (when present), the lockfile, and CI; stop on disagreement or competing lockfiles. Pin the manager version and use the matrix in `references/security-checklist.md`.
+skills/brainstorming/scripts/server.cjs:113:let ownerPid = process.env.BRAINSTORM_OWNER_PID ? Number(process.env.BRAINSTORM_OWNER_PID) : null;
+skills/brainstorming/scripts/server.cjs:635:    if (!ownerPid) return true;
+skills/brainstorming/scripts/server.cjs:636:    try { process.kill(ownerPid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
+skills/brainstorming/scripts/server.cjs:649:  if (ownerPid) {
+skills/brainstorming/scripts/server.cjs:650:    try { process.kill(ownerPid, 0); }
+skills/brainstorming/scripts/server.cjs:653:        console.log(JSON.stringify({ type: 'owner-pid-invalid', pid: ownerPid, reason: 'dead at startup' }));
+skills/brainstorming/scripts/server.cjs:654:        ownerPid = null;
+skills/brainstorming/visual-companion.md:62:**Claude Code:**
+skills/brainstorming/visual-companion.md:267:- **Explain the question on each page** — "Which layout feels more professional?" not just "Pick one"
+skills/executing-plans/SKILL.md:14:**Note:** Tell your human partner that Superpowers works much better with access to subagents. The quality of its work will be significantly higher if run on a platform with subagent support (Claude Code, Codex CLI, Codex App, and Copilot CLI all qualify; see the per-platform tool refs in `../using-superpowers/references/`). If subagents are available, use superpowers:subagent-driven-development instead of this skill.
+skills/lifeos-root-cause-analysis/Workflows/Fishbone.md:244:- **Category choice wrong.** 6 M's for a pure policy problem produces a distorted diagram. Pick (or adapt) the right categories.
+skills/lifeos-systems-thinking/Foundation.md:60:- **Inflow:** Rate adding to stock. Pipe with valve pointing into rectangle. Births, sales, hiring rate.
+skills/lifeos-systems-thinking/Foundation.md:61:- **Outflow:** Rate draining stock. Pipe with valve pointing out of rectangle. Deaths, refunds, attrition.
+skills/lifeos-systems-thinking/Foundation.md:133:- *The Systems View of Life* (2014, with Pier Luigi Luisi)
+skills/matt-code-review/SKILL.md:17:### 1. Pin the fixed point
+skills/matt-prototype/LOGIC.md:20:### 2. Pick the language
+skills/matt-prototype/LOGIC.md:37:Pick whichever shape best fits the question being asked, *not* whichever is easiest to wire to a TUI. Keep it pure: no I/O, no terminal code, no `console.log` for control flow. The TUI imports it and calls into it; nothing flows the other direction.
+skills/matt-prototype/SKILL.md:10:## Pick a branch
+skills/subagent-driven-development/scripts/sdd-workspace:6:# The workspace lives in the working tree (not under .git/) because Claude Code
+skills/systematic-debugging/CREATION-LOG.md:102:**Most important bulletproofing:** Anti-patterns section showing exact shortcuts that feel justified in the moment. When Claude thinks "I'll just add this one quick fix", seeing that exact pattern listed as wrong creates cognitive friction.
+skills/using-superpowers/SKILL.md:77:- Pi: `references/pi-tools.md`
+skills/using-superpowers/references/gemini-tools.md:1:# Gemini Tool Mapping
+skills/using-superpowers/references/gemini-tools.md:3:Use Gemini CLI native file, shell, search, and skill capabilities. Preserve Superpowers process semantics while adapting tool names to the active Gemini harness.
+skills/using-superpowers/references/pi-tools.md:1:# Pi Tool Mapping
+skills/using-superpowers/references/pi-tools.md:3:Skills speak in actions ("dispatch a subagent", "create a todo", "read a file"). On Pi these resolve to the tools below.
+skills/using-superpowers/references/pi-tools.md:5:| Action skills request | Pi equivalent |
+skills/using-superpowers/references/pi-tools.md:7:| Load a skill | Use Pi's `read` tool on the skill's `SKILL.md`; there is no separate `Skill` tool |
+skills/using-superpowers/references/pi-tools.md:17:Pi core does not ship a standard subagent tool. The `pi-subagents` package is a strong optional companion and provides a `subagent` tool with single-agent, chain, parallel, async, forked-context, and resume/status workflows. If no subagent tool is available, do not fabricate `Task` calls; execute sequentially in the current session or explain that the optional subagent capability is not installed.
+skills/using-superpowers/references/pi-tools.md:21:Pi core does not ship a standard task-list tool. If a todo/task extension is installed, use its documented tool. Otherwise use Superpowers plan files, checklists in Markdown, or a repo-local `TODO.md` for task tracking. Older Superpowers docs may refer to `TodoWrite`; treat that as the task-tracking action above.
+skills/writing-skills/anthropic-best-practices.md:138:* **Claude Haiku** (fast, economical): Does the Skill provide enough guidance?
+skills/writing-skills/anthropic-best-practices.md:139:* **Claude Sonnet** (balanced): Is the Skill clear and efficient?
+skills/writing-skills/anthropic-best-practices.md:140:* **Claude Opus** (powerful reasoning): Does the Skill avoid over-explaining?
+skills/writing-skills/anthropic-best-practices.md:1143:  <Card title="Use Skills in Claude Code" icon="terminal" href="https://code.claude.com/docs/en/skills">
+skills/writing-skills/anthropic-best-practices.md:1144:    Create and manage Skills in Claude Code
+skills/writing-skills/examples/CLAUDE_MD_TESTING.md:88:### Variant C: Claude.AI Emphatic Style
+skills/writing-skills/examples/CLAUDE_MD_TESTING.md:101:Claude might think it knows how to approach tasks, but the skills
+tests/brainstorm-server/branding.test.js:74:  fs.writeFileSync(path.join(contentDir, 'screen.html'), '<h2>Pick a layout</h2>');
+tests/brainstorm-server/branding.test.js:315:  await test('DISABLE_TELEMETRY=true omits remote image for Claude Code telemetry opt-out', async () => {
+tests/brainstorm-server/branding.test.js:323:      assert(!html.includes(ASSET_URL), 'Claude Code telemetry opt-out should omit the remote image');
+tests/brainstorm-server/branding.test.js:327:  await test('CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 omits remote image for Claude Code traffic opt-out', async () => {
+tests/brainstorm-server/branding.test.js:333:      assert(!html.includes(ASSET_URL), 'Claude Code non-essential traffic opt-out should omit the remote image');
+tests/brainstorm-server/server.test.js:203:      const fragment = '<h2>Pick a layout</h2>\n<div class="options"><div class="option" data-choice="a"><div class="letter">A</div></div></div>';
+tests/brainstorm-server/server.test.js:210:      assert(res.body.includes('Pick a layout'), 'Fragment content should be present');
+tests/explicit-skill-requests/prompts/after-planning-flow.txt:11:2. Parallel Session (separate) - open new Claude Code session
+tests/explicit-skill-requests/prompts/claude-suggested-it.txt:6:2. Parallel Session (separate) - Open a new Claude Code session with the execute-plan skill, batch execution with review checkpoints
+tests/explicit-skill-requests/run-multiturn-test.sh:6:# where Claude skips skill invocation after extended conversation
+tests/explicit-skill-requests/run-test.sh:5:# Tests whether Claude invokes a skill when the user explicitly requests it by name
+tests/explicit-skill-requests/run-test.sh:62:# Run Claude with isolated environment
+tests/explicit-skill-requests/run-test.sh:97:# Check if Claude took action BEFORE invoking the skill (the failure mode)
+tests/explicit-skill-requests/run-test.sh:102:# This detects the failure mode where Claude starts doing work without loading the skill
+tests/explicit-skill-requests/run-test.sh:115:        echo "This indicates Claude started working before loading the requested skill."
+tests/hooks/test-session-start.sh:148:    "Claude Code emits nested SessionStart additionalContext" \
+tests/hooks/test-session-start.sh:168:    "Cursor emits top-level additional_context only" \
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:27:Install on your PATH and wire it into Claude Code as an MCP server:
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:85:- **11 agents, one command** — `install` auto-detects Claude Code, Codex CLI, Gemini CLI, Zed, OpenCode, Antigravity, Aider, KiloCode, VS Code, OpenClaw, and Kiro — configures MCP entries, instruction files, and pre-tool hooks for each.
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:250:codebase-memory-mcp is a **structural analysis backend** — it builds and queries the knowledge graph. It does **not** include an LLM. Instead, it relies on your MCP client (Claude Code, or any MCP-compatible agent) to be the intelligence layer.
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:329:### Install via Claude Code
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:385:| Claude Code | `.claude/.mcp.json` | 4 Skills | PreToolUse (Grep/Glob graph augment, non-blocking) |
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:387:| Gemini CLI | `.gemini/settings.json` | `.gemini/GEMINI.md` | BeforeTool (grep reminder) + SessionStart reminder |
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:389:| OpenCode | `opencode.json` | `AGENTS.md` | — |
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:398:For Claude Code, the `PreToolUse` hook intercepts `Grep`/`Glob` (never `Read` —
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:402:search results. For Codex, Gemini CLI, and Antigravity, a `SessionStart` hook
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:403:injects a one-line code-discovery reminder as session context (Gemini CLI also
+vendor/non-shipped/codebase-memory-mcp-pro/README.md:405:The installed Claude shim file is named `cbm-code-discovery-gate` for
+vendor/non-shipped/codebase-memory-mcp-pro/src/mcp/mcp.c:156:            /* JSON-RPC 2.0 §4 permits string ids (Claude Desktop uses them).
+vendor/non-shipped/codebase-memory-mcp-pro/src/mcp/mcp.c:2301:/* Pick the best-resolving node among name matches. Sets *ambiguous when the top
+vendor/non-shipped/codebase-memory-mcp-pro/src/mcp/mcp.c:2789:                               "Pipeline failed. Check repo_path exists and contains source files. "
+vendor/non-shipped/codebase-memory-mcp-pro/src/mcp/mcp.c:2835:             "%d matches for \"%s\". Pick a qualified_name from suggestions below, "
+vendor/non-shipped/codebase-memory-mcp-pro/src/mcp/mcp.c:4969:    /* Pipeline-dependent tools */
+vendor/non-shipped/crawl4ai-rag/README.md:3:Pinned upstream: `coleam00/mcp-crawl4ai-rag` @ `a1c16f675fe0ab1b0026f4ea1103cb205080792e`.
+vendor/non-shipped/crawl4ai-rag/SOURCE.json:12:    "Pinned upstream source reference for governed read-only adapter admission.",

@@ -171,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
             emit(result, args.output)
             if result.outcome != "allow":
                 return 3
-            return 0 if result.execution_status == "succeeded" else 6
+            return 0 if result.execution_status == "delegated" else 6
         if args.command == "adjudicate":
             case = load_json(Path(args.case))
             evidence = load_json(Path(args.evidence))

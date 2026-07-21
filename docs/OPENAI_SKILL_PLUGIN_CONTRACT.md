@@ -33,3 +33,15 @@ python3 tests/observatory/test_openai_plugin_contract.py
 ```
 
 The deterministic metadata generator truncates only at word boundaries. The validator fails closed on manifest layout drift, unsafe paths, missing skill metadata, duplicate names, or hard-truncated UI descriptions.
+
+<!-- MELLONELAY-CURRENT-STATE -->
+
+## Canonical current state
+
+- Core runtime skills: **62** from `catalog/skills.json` and `skills/`.
+- Governed external Vibe records: **257** records; these are provenance/governance records, not installed runtime skill bodies.
+- Graphify role: advisory repository intelligence only; it is not routing, execution, approval, or completion authority.
+- Second Brain MCP role: memory/context/provenance only; it has no shell, deploy, routing, self-approval, or completion authority.
+- Execution Fabric remains the sole consequential execution authority.
+- Human/quorum gates remain mandatory for merge, release, deployment, destructive operations, credential use, and governance changes.
+

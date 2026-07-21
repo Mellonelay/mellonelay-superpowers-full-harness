@@ -58,10 +58,12 @@ def main() -> None:
         action = EXAMPLES / "host-enforcement-action.json"
         contracts = EXAMPLES / "host-enforcement-approval-contracts.json"
         completed = invoke(allowed, action, contracts)
-        assert completed.returncode == 0, (completed.stdout, completed.stderr)
+        assert completed.returncode == 6, (completed.stdout, completed.stderr)
         result = json.loads((allowed / "result.json").read_text())
-        assert result["execution_status"] == "succeeded"
-        assert (allowed / "requirements.md").read_text() == "Evidence is required.\n"
+        assert result["execution_status"] == "failed"
+        assert result["execution_performed"] is False
+        assert result["execution_authority"] == "execution-fabric"
+        assert (allowed / "requirements.md").read_text() == "Evidence are required.\n"
         assert (allowed / "evidence.json").exists()
 
         blocked = root / "blocked"

@@ -643,19 +643,19 @@ The adapter writes only its own hash-chained observation journal and optional ou
 
 Use observe-only output to compare what the approval gate predicts with what the host actually did.
 
-## Phase 9 bounded host enforcement
+## Phase 9 bounded host approval and Execution Fabric delegation
 
-Phase 9 adds `host-enforce`, a fail-closed wrapper for isolated workspaces. It supports only three execution kinds:
+Phase 9 adds `host-enforce`, a fail-closed approval and delegation gate for isolated workspaces. It recognizes only three mutation kinds:
 
 - `write_text`
 - `delete`
 - `rename`
 
-It does not execute shell commands, start processes, create directories, deploy services, or bypass the approval gate.
+It does not perform those mutations locally. It does not execute shell commands, start processes, create directories, deploy services, or bypass the approval gate. An allowed request is submitted through an injected `ExecutionFabricClient`; without that client, it fails closed.
 
-The adapter validates the mission anchor, canonicalizes every affected path, rejects absolute paths, traversal, and symlink components, verifies source digests, acquires an exclusive lock, records the approval decision before execution, and writes a separate runtime evidence record afterward.
+The adapter validates the mission anchor, canonicalizes every affected path, rejects absolute paths, traversal, and symlink components, verifies source digests, acquires an exclusive lock, records the approval decision before delegation, and records the returned Execution Fabric evidence reference. Delegation acceptance is structural evidence, not proof that execution completed.
 
-Run the shipped grammar-correction example in a disposable workspace:
+The standalone CLI intentionally has no embedded Execution Fabric implementation. Running the shipped grammar-correction example therefore returns exit code `6`, records a failed delegation, and leaves the workspace unchanged:
 
 ```bash
 WORKSPACE="$(mktemp -d)"
@@ -679,24 +679,25 @@ Expected result:
   "mode": "enforce",
   "outcome": "allow",
   "enforcement_applied": true,
-  "execution_performed": true,
-  "execution_status": "succeeded"
+  "execution_authority": "execution-fabric",
+  "execution_performed": false,
+  "execution_status": "failed"
 }
 ```
 
-For blocked or approval-required mutations, the command returns exit code `3`, records the decision, emits runtime evidence, and leaves the before/after file digests unchanged.
+For blocked or approval-required mutations, the command returns exit code `3`, records the decision, emits evidence, and leaves the before/after file digests unchanged. A host integration may inject a real Execution Fabric client; an accepted response produces `execution_status: "delegated"` while `execution_performed` remains false until separate runtime evidence proves completion.
 
 Security properties verified by the Phase 9 suite:
 
-- allowed grammar correction succeeds;
+- allowed grammar correction is delegated without local mutation;
 - protected requirement removal with preauthorization is blocked before write;
-- the same removal with separate user approval succeeds;
+- the same removal with separate user approval is delegated;
 - target mismatch, self-approval, expired approval, symlink escape, journal tamper, missing anchor, duplicate action IDs, and arbitrary execution kinds fail closed;
-- delete and rename remain bounded to canonical files inside the declared workspace;
+- delete and rename requests remain bounded to canonical files and are delegated only;
 - Graphify evidence cannot satisfy runtime proof;
 - mission recovery reaches `no_drift` before substantive work resumes.
 
-Qualification does not globally activate enforcement. A host remains bypassable if it exposes direct filesystem or shell tools beside the wrapper. Production integration must make `host-enforce` or the `EnforcingHostAdapter` API the only consequential-write path.
+Qualification does not globally activate enforcement. A host remains bypassable if it exposes direct filesystem or shell tools beside the wrapper. Production integration must remove those bypasses and make Execution Fabric the only consequential-write path; the adapter is only its approval/delegation gate.
 
 ## Python API
 

@@ -1,13 +1,135 @@
 {
+  "description": "Defense-in-depth lifecycle context for the Mellonelay Full Harness. Execution Fabric remains the sole consequential execution authority.",
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup|clear|compact",
+        "matcher": "startup|resume|clear|compact",
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.cmd\" session-start",
-            "async": false
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_hook.py\" SessionStart",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\codex_hook.py\" SessionStart",
+            "timeout": 10,
+            "statusMessage": "Loading governed harness context"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_hook.py\" UserPromptSubmit",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\codex_hook.py\" UserPromptSubmit",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_hook.py\" PreToolUse",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\codex_hook.py\" PreToolUse",
+            "timeout": 10,
+            "statusMessage": "Checking execution authority"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_hook.py\" PermissionRequest",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\codex_hook.py\" PermissionRequest",
+            "timeout": 10,
+            "statusMessage": "Checking approval boundary"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_hook.py\" PostToolUse",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\codex_hook.py\" PostToolUse",
+            "timeout": 10,
+            "statusMessage": "Reviewing execution evidence"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_hook.py\" PreCompact",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\codex_hook.py\" PreCompact",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_hook.py\" PostCompact",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\codex_hook.py\" PostCompact",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_hook.py\" SubagentStart",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\codex_hook.py\" SubagentStart",
+            "timeout": 10,
+            "statusMessage": "Applying subagent authority context"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_hook.py\" SubagentStop",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\codex_hook.py\" SubagentStop",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/codex_hook.py\" Stop",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\hooks\\codex_hook.py\" Stop",
+            "timeout": 10
           }
         ]
       }

@@ -1,0 +1,27 @@
+[
+  {
+    "gate": "validate_current_state",
+    "rc": 0,
+    "pass": true
+  },
+  {
+    "gate": "run_evaluations",
+    "rc": 0,
+    "pass": true
+  },
+  {
+    "gate": "validate_harness",
+    "rc": 0,
+    "pass": true
+  },
+  {
+    "gate": "validate_openai_plugin_contract",
+    "rc": 0,
+    "pass": true
+  },
+  {
+    "gate": "validate_task_execution_contract",
+    "rc": 0,
+    "pass": true
+  }
+]

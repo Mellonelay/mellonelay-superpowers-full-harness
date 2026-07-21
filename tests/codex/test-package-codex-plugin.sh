@@ -141,7 +141,7 @@ tar_extracted="$TEST_ROOT/tar-extracted"
 write_metadata_fixture "$metadata_source"
 
 archive_without_seed="$TEST_ROOT/superpowers-without-seed.zip"
-if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --output "$archive_without_seed" 2>&1)"; then
+if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --worktree --output "$archive_without_seed" 2>&1)"; then
   pass "package script uses checked-in metadata without a prior package"
 else
   fail "package script uses checked-in metadata without a prior package"
@@ -149,9 +149,9 @@ else
 fi
 
 source_has_hooks="$(python3 -c 'import json; print("hooks" in json.load(open("'"$REPO_ROOT"'/.codex-plugin/plugin.json")))')"
-assert_equals "$source_has_hooks" "False" "source Codex manifest omits unused hooks"
+assert_equals "$source_has_hooks" "False" "source Codex manifest uses default hook discovery"
 
-if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source" --output "$archive" 2>&1)"; then
+if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --worktree --metadata-source "$metadata_source" --output "$archive" 2>&1)"; then
   pass "package script exits successfully"
 else
   fail "package script exits successfully"
@@ -171,14 +171,18 @@ assert_contains "$output" "SHA-256:" "reports archive checksum"
 extract_archive "$archive" "$extracted"
 
 archive_paths="$(list_archive "$archive" | normalize_archive_paths)"
-unexpected_pattern='(^superpowers/|^\.agents/|^hooks/|package\.json$|^\.git|^\.github/|^\.pytest_cache|^\.ruff_cache|^tests/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^graphify-out/|^reports/|^work/|^CLAUDE\.md$|^GEMINI\.md$|^CHANGELOG\.md$)'
+unexpected_pattern='(^superpowers/|^\.agents/|package\.json$|^\.git|^\.github/|^\.pytest_cache|^\.ruff_cache|^tests/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^graphify-out/|^reports/|^work/|^external-skills/vibe/(bundled|skills)/|^CLAUDE\.md$|^GEMINI\.md$|^CHANGELOG\.md$)'
 assert_not_matches "$archive_paths" "$unexpected_pattern" "archive excludes source-only paths"
 assert_contains "$archive_paths" ".codex-plugin/plugin.json" "archive includes Codex manifest"
+assert_contains "$archive_paths" ".mcp.json" "archive includes Second Brain MCP declaration"
 assert_contains "$archive_paths" "skills/brainstorming/SKILL.md" "archive includes skills"
 assert_contains "$archive_paths" "skills/brainstorming/agents/openai.yaml" "archive includes OpenAI skill metadata"
 assert_contains "$archive_paths" "assets/app-icon.png" "archive includes app icon"
 assert_contains "$archive_paths" "assets/superpowers-small.svg" "archive includes composer icon"
 assert_not_matches "$archive_paths" '^\.codex-plugin/hooks\.json$' "archive excludes undeclared Codex hook config"
+assert_contains "$archive_paths" "hooks/hooks.json" "archive includes default lifecycle hook config"
+assert_contains "$archive_paths" "hooks/codex_hook.py" "archive includes deterministic Codex hook dispatcher"
+assert_contains "$archive_paths" "evals/manifest.json" "archive includes evaluation manifest"
 assert_contains "$archive_paths" "AGENTS.md" "archive includes Codex operating policy"
 assert_contains "$archive_paths" "profiles/full.json" "archive includes routing profiles"
 assert_contains "$archive_paths" "catalog/external-skills.json" "archive includes governed external registry"
@@ -237,7 +241,7 @@ PY
 assert_equals "$zip_times" "(1980, 1, 1, 0, 0, 0)" "zip archive normalizes entry timestamps"
 
 repeat_archive="$TEST_ROOT/superpowers-repeat.zip"
-"$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source"   --output "$repeat_archive" >/dev/null
+"$SCRIPT_UNDER_TEST" --allow-dirty --worktree --metadata-source "$metadata_source"   --output "$repeat_archive" >/dev/null
 if cmp -s "$archive" "$repeat_archive"; then
   pass "repeated zip build is byte-for-byte deterministic"
 else
@@ -253,7 +257,7 @@ else
   fail "disposable extraction passes package-contract and router validation"
 fi
 
-if tar_output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_source" --format tar.gz --output "$tar_archive" 2>&1)"; then
+if tar_output="$("$SCRIPT_UNDER_TEST" --allow-dirty --worktree --metadata-source "$metadata_source" --format tar.gz --output "$tar_archive" 2>&1)"; then
   pass "package script writes explicit tar.gz archive"
 else
   fail "package script writes explicit tar.gz archive"
@@ -291,7 +295,7 @@ archive_from_zip_source="$TEST_ROOT/superpowers-from-zip-source.zip"
   zip -X -q -r "$metadata_zip" .
 )
 
-if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_archive" --output "$archive_from_tar_source" 2>&1)"; then
+if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --worktree --metadata-source "$metadata_archive" --output "$archive_from_tar_source" 2>&1)"; then
   pass "package script accepts tarball metadata source"
 else
   fail "package script accepts tarball metadata source"
@@ -304,7 +308,7 @@ else
   fail "tarball metadata source produces identical archive"
 fi
 
-if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$metadata_zip" --output "$archive_from_zip_source" 2>&1)"; then
+if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --worktree --metadata-source "$metadata_zip" --output "$archive_from_zip_source" 2>&1)"; then
   pass "package script accepts zip metadata source"
 else
   fail "package script accepts zip metadata source"
@@ -323,7 +327,7 @@ for promoted in tech-data-and-persistence tech-frontend-implementation tech-depl
   rm -rf "$prior_53_metadata/skills/$promoted"
 done
 archive_from_prior_53="$TEST_ROOT/superpowers-from-prior-53.zip"
-if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --metadata-source "$prior_53_metadata" --output "$archive_from_prior_53" 2>&1)"; then
+if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --worktree --metadata-source "$prior_53_metadata" --output "$archive_from_prior_53" 2>&1)"; then
   pass "53-skill prior package can seed a 62-skill package"
 else
   fail "53-skill prior package can seed a 62-skill package"

@@ -1,0 +1,16 @@
+{
+  "registry_sha256": "abe4c9544b449717bfa7e77428e7fe0367af11d8ad8bf4fb875f02a8ba09d80a",
+  "policy_sha256": "0ee60bf3c4c6dc93b4a8dd45b0b06dd30cf1054fde3cb0ec3b6efef59ba6ec90",
+  "record_count": 257,
+  "external_record_count": 257,
+  "status_counts": {
+    "manual_review": 77,
+    "eligible": 152,
+    "quarantined": 21,
+    "local_authority_alias": 7
+  },
+  "alias_count": 7,
+  "source_bodies_vendored": false,
+  "source_verified_count": 0,
+  "schema_version": 1
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mellonelay-second-brain": {
+      "type": "http",
+      "url": "https://mellonelay-second-brain.melloenfrwrk.workers.dev/mcp",
+      "bearer_token_env_var": "MELLONELAY_SECOND_BRAIN_TOKEN"
+    }
+  }
+}

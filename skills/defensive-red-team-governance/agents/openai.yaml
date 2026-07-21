@@ -1,3 +1,6 @@
+policy:
+  allow_implicit_invocation: false
+
 interface:
   display_name: "Defensive Red-Team Governance"
   short_description: "Use only with explicit authorization to evaluate an agent or application for prompt injection…"

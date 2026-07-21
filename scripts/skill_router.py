@@ -18,6 +18,19 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "catalog" / "skills.json"
 GRAPH_PATH = ROOT / "catalog" / "skill-graph.json"
 PROFILES_ROOT = ROOT / "profiles"
+COMMANDS = {"validate-graph", "suggest", "compile", "external", "validate-route"}
+
+
+def normalize_cli_argv(argv: list[str]) -> tuple[list[str], bool]:
+    """Accept one quoted free-form request as suggestion-only compatibility syntax."""
+    if (
+        len(argv) != 1
+        or argv[0] in COMMANDS
+        or argv[0].startswith("-")
+        or not any(character.isspace() for character in argv[0])
+    ):
+        return argv, False
+    return ["suggest", "--request", argv[0].strip()], True
 
 
 class RoutingError(ValueError):
@@ -502,7 +515,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
-    args = build_parser().parse_args()
+    normalized_argv, shorthand = normalize_cli_argv(sys.argv[1:])
+    args = build_parser().parse_args(normalized_argv)
     try:
         catalog, graph = load_inputs()
         if args.command == "validate-graph":
@@ -513,7 +527,7 @@ def main() -> int:
 
         if args.command == "suggest":
             suggestions = suggest_candidates(args.request, catalog, graph, args.profile)[: max(0, args.limit)]
-            write_output({"request": args.request, "profile": args.profile, "suggestions": suggestions}, None)
+            write_output({"request": args.request, "profile": args.profile, "suggestions": suggestions, "invocation": "natural-language-shorthand" if shorthand else "explicit-subcommand"}, None)
             return 0
 
         if args.command == "compile":

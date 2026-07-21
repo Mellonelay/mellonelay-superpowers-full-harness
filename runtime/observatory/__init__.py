@@ -6,6 +6,7 @@ from .enforcement import (
     EnforcementActionRequest,
     EnforcementResult,
     EnforcingHostAdapter,
+    ExecutionFabricClient,
     HostEnforcementJournal,
 )
 from .evidence import EvidenceRecord, InvariantRequirement, ProofClass
@@ -27,6 +28,7 @@ __all__ = [
     "EnforcementActionRequest",
     "EnforcementResult",
     "EnforcingHostAdapter",
+    "ExecutionFabricClient",
     "EvidenceRecord",
     "GraphSnapshot",
     "HostActionRequest",

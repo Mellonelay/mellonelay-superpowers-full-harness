@@ -30,6 +30,8 @@ description: Selects the smallest sufficient capability graph based on intent, r
 
 Use `scripts/skill_router.py suggest` only as deterministic lexical assistance; semantic candidate selection still evaluates the complete catalog. Use `compile` to expand and order the route. Use `validate-route` to prove the artifact matches the current graph.
 
+Exact syntax: `python3 scripts/skill_router.py suggest --request "$REQUEST" --profile engineering`, followed by `python3 scripts/skill_router.py compile --request "$REQUEST" --use-suggestions --mode <mode> --profile <profile> --stage <stage>`. The request is never the command name.
+
 ## Canonical Owners
 
 Graphify = repository intelligence; Superpowers = engineering execution; Agnix = static harness compliance; Quorum = behavior assurance; Stitch = visual UI; policy hooks/runtime = execution permission.

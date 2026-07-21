@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mellonelay Full Harness Current State",
+  "type": "object",
+  "required": [
+    "core_skills",
+    "external_records",
+    "execution_authority",
+    "completion_authority",
+    "package",
+    "phases"
+  ],
+  "properties": {
+    "core_skills": {
+      "const": 62
+    },
+    "external_records": {
+      "minimum": 257
+    },
+    "execution_authority": {
+      "const": "execution_fabric_only"
+    },
+    "completion_authority": {
+      "type": "string"
+    },
+    "package": {
+      "type": "object"
+    },
+    "phases": {
+      "type": "object"
+    }
+  }
+}

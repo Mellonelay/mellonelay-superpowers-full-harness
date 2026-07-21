@@ -1,0 +1,73 @@
+# Deletion / Archive Manifest
+
+- **DELETE** `scripts/__pycache__/select_external_specialist.cpython-312.pyc` — generated runtime artifact
+- **DELETE** `scripts/__pycache__/skill_router.cpython-312.pyc` — generated runtime artifact
+- **ARCHIVE** `tests/antigravity/run-tests.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/antigravity/test-antigravity-tools.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/claude-code/README.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/claude-code/analyze-token-usage.py` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/claude-code/run-skill-tests.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/claude-code/test-helpers.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/claude-code/test-sdd-workspace.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/claude-code/test-subagent-driven-development-integration.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/claude-code/test-subagent-driven-development.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/claude-code/test-worktree-native-preference.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/claude-code/test-worktree-path-policy.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/opencode/run-tests.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/opencode/setup.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/opencode/test-bootstrap-caching.mjs` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/opencode/test-bootstrap-caching.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/opencode/test-plugin-loading.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/opencode/test-priority.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/opencode/test-tools.sh` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `tests/pi/test-pi-extension.mjs` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/DEVIN_ONBOARDING.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/PHASE9_INSTALLATION_GUIDE.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/README.opencode.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/plans/2025-11-22-opencode-support-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/plans/2025-11-22-opencode-support-implementation.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/plans/2025-11-28-skills-improvements-from-user-feedback.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/plans/2026-01-17-visual-brainstorming.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/plans/2026-07-16-phase11-github-native-remediation.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/porting-to-a-new-harness.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/provenance/AGENT_BEHAVIOR_OBSERVATORY_OBLITERATUS.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/provenance/OBSERVATORY_VNEXT_EVIDENCE_INDEX.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/provenance/PHASE11_CODEX_ACCEPTANCE.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/provenance/PHASE8_CLOSURE.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/provenance/PHASE9_CURRENT_CANDIDATE_ACCEPTANCE.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/provenance/PHASE9_QUALIFICATION.json` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/provenance/PHASE9_QUALIFICATION.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/provenance/README.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/research/GRAPHIFY_CROSS_REPO_ANALYSIS.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-01-22-document-review-system.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-02-19-visual-brainstorming-refactor.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-03-11-zero-dep-brainstorm-server.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-03-23-codex-app-compatibility.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-04-06-worktree-rototill.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-05-06-lift-drill-into-evals.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-05-07-pi-extension-and-evals.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-06-09-sdd-task-scoped-review-dispatch.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-06-09-visual-companion-issues.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-06-10-visual-companion-auth-hardening.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-06-11-visual-companion-final-hardening-fixup.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/plans/2026-07-17-codex-package-readiness.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-01-22-document-review-system-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-02-19-visual-brainstorming-refactor-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-03-23-codex-app-compatibility-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-04-06-worktree-rototill-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-05-05-platform-neutral-config-refs-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-05-05-platform-neutral-prose-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-05-05-platform-neutral-readme-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-05-06-lift-drill-into-evals-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-06-09-sdd-task-scoped-review-dispatch-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-06-10-strict-cost-sdd-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-06-10-visual-companion-auth-hardening-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-06-11-visual-companion-final-hardening-fixup-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/superpowers/specs/2026-07-17-codex-package-readiness-design.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `docs/windows/polyglot-hooks.md` — historical/compatibility/onboarding surface outside current Codex+Kimi authority
+- **ARCHIVE** `.claude-plugin/` — legacy platform compatibility, not current Codex+Kimi primary
+- **ARCHIVE** `.cursor-plugin/` — legacy platform compatibility, not current Codex+Kimi primary
+- **ARCHIVE** `.opencode/` — legacy platform compatibility, not current Codex+Kimi primary
+- **ARCHIVE** `.pi/` — legacy platform compatibility, not current Codex+Kimi primary

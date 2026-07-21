@@ -1,7 +1,6 @@
 ---
 name: tech-deployment-and-infra
 description: Use when preparing CI/CD, Cloudflare, Vercel, containers, infrastructure configuration, environment promotion, rollout, rollback, health checks, monitoring, or production readiness.
-disable-model-invocation: true
 ---
 
 # Deployment and Infrastructure

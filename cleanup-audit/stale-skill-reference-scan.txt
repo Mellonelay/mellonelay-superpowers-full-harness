@@ -1,0 +1,1 @@
+.agents/skills/mellonelay-repository-investigation/SKILL.md:2. **Anchor on the catalog, not the tree.** The 53 skills are enumerated in `catalog/skills.json`; their dependency edges live in `catalog/skill-graph.json`; release policy in `catalog/phase11-release-gate.json`; external specialists in `catalog/external-skills.json` + `catalog/external-skill-policy.json`.
