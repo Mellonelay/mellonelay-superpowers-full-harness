@@ -18,6 +18,7 @@ FORMAT=""
 METADATA_SOURCE=""
 ALLOW_DIRTY=0
 KEEP_STAGE=0
+SOURCE_MODE="ref"
 
 usage() {
   cat <<'EOF'
@@ -35,15 +36,19 @@ Options:
                            lacks checked-in agents/openai.yaml metadata.
                            Default: auto-detect a prior package under ../_tmp when present.
   --ref REF                Git ref to package. Default: HEAD.
-  --allow-dirty            Permit a dirty working tree. The archive still uses --ref.
+  --worktree               Package the current working tree instead of a Git ref.
+  --allow-dirty            Permit a dirty working tree. With --ref, the archive
+                           still uses the ref; combine with --worktree to package
+                           the reviewed current files.
   --keep-stage             Print and keep the temporary staging directory.
   -h, --help               Show this help.
 
 The archive is rootless and includes the Codex manifest, operating policy,
 catalogs, profiles, skills, runtime and integration policies, schemas, provenance,
-external license metadata, root Python runtime/validation scripts, and current
-Codex operator documentation. Tests, evals, work products, other host manifests,
-and Claude/Cursor runtime hooks are intentionally not shipped.
+external license metadata, evaluation cases, lifecycle hooks, MCP configuration,
+root Python runtime/validation scripts, and current Codex operator documentation.
+Tests, work products, other host manifests, generated graphs, external skill
+bodies, and secrets are intentionally not shipped.
 EOF
 }
 
@@ -86,6 +91,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --allow-dirty)
       ALLOW_DIRTY=1
+      shift
+      ;;
+    --worktree)
+      SOURCE_MODE="worktree"
       shift
       ;;
     --keep-stage)
@@ -144,8 +153,10 @@ fi
 
 git -C "$REPO_ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
   die "repo root is not a git checkout: $REPO_ROOT"
-git -C "$REPO_ROOT" rev-parse --verify "$REF^{commit}" >/dev/null ||
-  die "git ref does not resolve to a commit: $REF"
+if [[ "$SOURCE_MODE" == "ref" ]]; then
+  git -C "$REPO_ROOT" rev-parse --verify "$REF^{commit}" >/dev/null ||
+    die "git ref does not resolve to a commit: $REF"
+fi
 
 if [[ "$ALLOW_DIRTY" -ne 1 ]]; then
   dirty_status="$(git -C "$REPO_ROOT" status --porcelain --untracked-files=all)"
@@ -237,6 +248,7 @@ fi
 PACKAGE_PATHS=(
   .agent-prompts
   .codex-plugin
+  .mcp.json
   AGENTS.md
   CODE_OF_CONDUCT.md
   LICENSE
@@ -258,6 +270,8 @@ PACKAGE_PATHS=(
   docs/provenance
   assets
   catalog
+  evals
+  hooks
   profiles
   skills
   runtime
@@ -270,19 +284,43 @@ PACKAGE_PATHS=(
 while IFS= read -r script_path; do
   PACKAGE_PATHS+=("$script_path")
 done < <(
-  git -C "$REPO_ROOT" ls-tree -r --name-only "$REF" -- scripts |
+  if [[ "$SOURCE_MODE" == "worktree" ]]; then
+    find "$REPO_ROOT/scripts" -mindepth 1 -maxdepth 1 -type f |
+      sed "s#^$REPO_ROOT/##"
+  else
+    git -C "$REPO_ROOT" ls-tree -r --name-only "$REF" -- scripts
+  fi |
     grep -E '^scripts/[^/]+\.py$|^scripts/(smoke|lint-shell)\.sh$' |
     grep -vE '^scripts/(observatory_runtime|skill_router|select_external_specialist|validate_harness|validate_observatory_package)\.py$' |
     LC_ALL=C sort
 )
 
-git -C "$REPO_ROOT" archive --format=tar "$REF" -- "${PACKAGE_PATHS[@]}" |
-  tar -xf - -C "$STAGE"
+if [[ "$SOURCE_MODE" == "worktree" ]]; then
+  existing_paths=()
+  for package_path in "${PACKAGE_PATHS[@]}"; do
+    if [[ -e "$REPO_ROOT/$package_path" ]]; then
+      existing_paths+=("$package_path")
+    fi
+  done
+  (cd "$REPO_ROOT" && tar -cf - -- "${existing_paths[@]}") |
+    tar -xf - -C "$STAGE"
+else
+  ref_paths=()
+  for package_path in "${PACKAGE_PATHS[@]}"; do
+    if git -C "$REPO_ROOT" cat-file -e "$REF:$package_path" 2>/dev/null; then
+      ref_paths+=("$package_path")
+    fi
+  done
+  git -C "$REPO_ROOT" archive --format=tar "$REF" -- "${ref_paths[@]}" |
+    tar -xf - -C "$STAGE"
+fi
 
 # The Playwright/Axe executor is a VM-installed qualification runtime, not a
 # portable skills-plugin payload. Keep the Python contracts and evidence
 # normalizers, but exclude its npm project and browser dependencies.
 rm -rf "$STAGE/runtime/browser_executor"
+find "$STAGE" -type d -name __pycache__ -prune -exec rm -rf {} +
+find "$STAGE" -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
 
 VERSION="$(jq -r '.version // empty' "$STAGE/.codex-plugin/plugin.json")"
 [[ -n "$VERSION" ]] || die "could not read version from .codex-plugin/plugin.json"
@@ -385,7 +423,7 @@ esac
 
 unexpected_paths="$(
   printf '%s\n' "$archive_paths" |
-    grep -E '(^superpowers/|^\.agents/|^vendor/|^hooks/|package\.json$|^\.git|^\.github/|^\.pytest_cache|^\.ruff_cache|^tests/|^evals/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^graphify-out/|^reports/|^work/|^CLAUDE\.md$|^GEMINI\.md$|^CHANGELOG\.md$)' || true
+    grep -E '(^superpowers/|^\.agents/|^vendor/|package\.json$|^\.git|^\.github/|^\.pytest_cache|^\.ruff_cache|^tests/|^lib/|^\.claude|^\.cursor|^\.kimi|^\.opencode|^\.pi|^graphify-out/|^reports/|^work/|^CLAUDE\.md$|^GEMINI\.md$|^CHANGELOG\.md$|^external-skills/vibe/(bundled|skills)/)' || true
 )"
 if [[ -n "$unexpected_paths" ]]; then
   printf '%s\n' "$unexpected_paths" | sed 's/^/  /' >&2

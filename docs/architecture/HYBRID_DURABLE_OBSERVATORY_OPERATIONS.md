@@ -38,11 +38,11 @@ No API key, database, daemon, cloud account, or model subscription is required.
 
 The Phase 8 branch includes `.github/workflows/observatory-ci.yml` with read-only repository permissions. Let the workflow pass on the branch and draft PR before separately authorizing a `main` ruleset.
 
-### For host integration: isolated enforcement is qualified
+### For host integration: isolated delegation is qualified
 
-`ObserveOnlyHostAdapter` remains available for prediction-only use. Phase 9 adds `EnforcingHostAdapter` and the `host-enforce` CLI for bounded text writes, deletes, and renames inside an explicit isolated workspace. Non-allow decisions are recorded before execution and leave the target digest unchanged.
+`ObserveOnlyHostAdapter` remains available for prediction-only use. Phase 9 adds `EnforcingHostAdapter` as an approval and Execution Fabric delegation gate for bounded text-write, delete, and rename requests inside an explicit isolated workspace. The adapter never performs those mutations locally. Non-allow decisions and failed delegations leave the target digest unchanged.
 
-This does not automatically protect every Codex or VM write. Global protection requires the surrounding host to remove direct write bypasses and route every consequential mutation through the adapter.
+This does not automatically protect every Codex or VM write. Global protection requires the surrounding host to remove direct write bypasses and route every consequential mutation through Execution Fabric.
 
 ### For production: do not enable yet
 

@@ -91,4 +91,4 @@ DETERMINISTIC_SKILL_ROUTING_PASS
 
 ## Enforcement boundary
 
-This router controls model workflow selection and validates route artifacts. It does not itself intercept shell or filesystem mutations. Consequential writes require the separately qualified Observatory `host-enforce` path when hard execution enforcement is required.
+This router controls model workflow selection and validates route artifacts. It does not itself intercept shell or filesystem mutations. Consequential writes require human approval followed by Execution Fabric delegation; Observatory `host-enforce` is a fail-closed approval/delegation gate and never executes the mutation locally.

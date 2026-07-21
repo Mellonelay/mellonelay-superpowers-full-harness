@@ -7,12 +7,12 @@ from scripts.validate_openai_plugin_contract import validate
 from scripts.sync_openai_skill_metadata import expected
 assert validate(ROOT)==[]
 with tempfile.TemporaryDirectory() as tmp:
-    root=Path(tmp); shutil.copytree(ROOT/'.codex-plugin',root/'.codex-plugin'); shutil.copytree(ROOT/'skills',root/'skills'); shutil.copytree(ROOT/'assets',root/'assets')
+    root=Path(tmp); shutil.copytree(ROOT/'.codex-plugin',root/'.codex-plugin'); shutil.copytree(ROOT/'skills',root/'skills'); shutil.copytree(ROOT/'assets',root/'assets'); shutil.copy2(ROOT/'.mcp.json',root/'.mcp.json')
     assert validate(root)==[]
     (root/'.codex-plugin'/'extra.json').write_text('{}',encoding='utf-8')
     assert any('only plugin.json' in item for item in validate(root))
 with tempfile.TemporaryDirectory() as tmp:
-    root=Path(tmp); shutil.copytree(ROOT/'.codex-plugin',root/'.codex-plugin'); shutil.copytree(ROOT/'skills',root/'skills'); shutil.copytree(ROOT/'assets',root/'assets')
+    root=Path(tmp); shutil.copytree(ROOT/'.codex-plugin',root/'.codex-plugin'); shutil.copytree(ROOT/'skills',root/'skills'); shutil.copytree(ROOT/'assets',root/'assets'); shutil.copy2(ROOT/'.mcp.json',root/'.mcp.json')
     manifest=json.loads((root/'.codex-plugin/plugin.json').read_text()); manifest['skills']='skills/'
     (root/'.codex-plugin/plugin.json').write_text(json.dumps(manifest),encoding='utf-8')
     assert any('skills path must be ./skills/' in item for item in validate(root))

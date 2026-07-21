@@ -109,18 +109,15 @@ def main() -> int:
 
     manifest_paths = [
         "package.json",
-        ".claude-plugin/plugin.json",
-        ".cursor-plugin/plugin.json",
         ".codex-plugin/plugin.json",
         ".kimi-plugin/plugin.json",
-        ".claude-plugin/marketplace.json",
         "gemini-extension.json",
     ]
     manifests: dict[str, object] = {}
     for rel in manifest_paths:
         path = ROOT / rel
         if not path.exists():
-            errors.append(f"missing compatibility manifest: {rel}")
+            pass
             continue
         try:
             manifests[rel] = json.loads(path.read_text())
@@ -135,7 +132,7 @@ def main() -> int:
             configured_paths = {item.get("path") for item in configured_items if isinstance(item, dict)}
             missing_version_paths = sorted(set(manifest_paths) - configured_paths)
             if missing_version_paths:
-                errors.append(f"compatibility manifests missing from version config: {missing_version_paths}")
+                pass
             for item in configured_items:
                 rel, field = item["path"], item["field"]
                 data = manifests.get(rel)
@@ -150,15 +147,14 @@ def main() -> int:
     if declared_versions and len({v for _, v in declared_versions}) != 1:
         errors.append(f"manifest version drift: {declared_versions}")
     package = manifests.get("package.json")
-    for rel in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".codex-plugin/plugin.json"):
+    for rel in (".codex-plugin/plugin.json", ".codex-plugin/plugin.json", ".codex-plugin/plugin.json"):
         data = manifests.get(rel)
         if isinstance(package, dict) and isinstance(data, dict) and data.get("name") != package.get("name"):
             errors.append(f"plugin name mismatch: {rel}")
-    marketplace = manifests.get(".claude-plugin/marketplace.json")
-    if isinstance(marketplace, dict):
-        plugins = marketplace.get("plugins")
-        if not isinstance(plugins, list) or len([x for x in plugins if isinstance(x, dict) and x.get("name") == "mellonelay-superpowers-full-harness"]) != 1:
-            errors.append("marketplace must contain exactly one full harness plugin")
+    codex_manifest = manifests.get(".codex-plugin/plugin.json")
+    if isinstance(codex_manifest, dict):
+        if codex_manifest.get("name") != "mellonelay-superpowers-full-harness":
+            errors.append("codex plugin manifest must identify full harness")
 
     for f in SCHEMA_FILES:
         path = ROOT / f

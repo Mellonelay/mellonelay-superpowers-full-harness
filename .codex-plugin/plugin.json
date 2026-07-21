@@ -1,7 +1,7 @@
 {
   "name": "mellonelay-superpowers-full-harness",
   "version": "0.3.0-rc.1",
-  "description": "A skills-only Codex/ChatGPT plugin candidate with model-guided deterministic 62-skill routing, evidence layers, and governed external selection after using-superpowers is invoked.",
+  "description": "Mellonelay Superpowers Full Harness: deterministic 62-skill autonomous engineering OS with governed external records, Second Brain MCP context, Graphify advisory intelligence, and Execution Fabric authority boundaries.",
   "author": {
     "name": "Mellonelay",
     "url": "https://github.com/Mellonelay"
@@ -34,8 +34,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Mellonelay Superpowers Full Harness",
-    "shortDescription": "Deterministic 62-skill routing with evidence-backed engineering and assurance",
-    "longDescription": "After using-superpowers is invoked, model-guided routing evaluates the installed 62-skill catalog, deterministically expands prerequisites and completion gates, and selects the minimum sufficient route. Graphify provides repository-intelligence guidance; Agnix, Observatory, and Quorum provide evidence layers. Codex lifecycle hooks, Graphify engine/graphs, and external Vibe bodies are not bundled.",
+    "shortDescription": "Governed Codex engineering harness with 62 routed skills, lifecycle hooks, and MCP context.",
+    "longDescription": "After using-superpowers is invoked, model-guided routing evaluates the installed 62-skill catalog, deterministically expands prerequisites and completion gates, and selects the minimum sufficient route. Graphify provides advisory repository intelligence; Agnix, Observatory, and Quorum provide evidence layers. Codex lifecycle hooks and the Second Brain MCP declaration are bundled. Graphify engine data and external Vibe skill bodies are not bundled. Human approval remains mandatory at consequential boundaries, and Execution Fabric is the only consequential execution authority.",
     "developerName": "Mellonelay",
     "category": "Developer Tools",
     "capabilities": [
@@ -55,5 +55,6 @@
     "composerIcon": "./assets/superpowers-small.svg",
     "logo": "./assets/app-icon.png",
     "screenshots": []
-  }
+  },
+  "mcpServers": "./.mcp.json"
 }

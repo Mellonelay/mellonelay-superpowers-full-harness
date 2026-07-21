@@ -1,0 +1,30 @@
+[
+  {
+    "gate": "package_codex_plugin",
+    "rc": "0"
+  },
+  {
+    "gate": "run_evaluations",
+    "rc": "0"
+  },
+  {
+    "gate": "validate_current_state",
+    "rc": "0"
+  },
+  {
+    "gate": "validate_external_registry",
+    "rc": "0"
+  },
+  {
+    "gate": "validate_harness",
+    "rc": "0"
+  },
+  {
+    "gate": "validate_openai_plugin_contract",
+    "rc": "0"
+  },
+  {
+    "gate": "validate_task_execution_contract",
+    "rc": "0"
+  }
+]

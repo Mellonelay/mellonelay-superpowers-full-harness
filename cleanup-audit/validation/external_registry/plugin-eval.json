@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "evidence": "summary.json",
+      "id": "vibe-governed-external-registry",
+      "status": "pass"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "vibe-external-records",
+      "value": 257
+    },
+    {
+      "id": "vibe-external-eligible",
+      "value": 152
+    },
+    {
+      "id": "vibe-external-manual-review",
+      "value": 77
+    },
+    {
+      "id": "vibe-external-quarantined",
+      "value": 21
+    },
+    {
+      "id": "vibe-external-local-aliases",
+      "value": 7
+    },
+    {
+      "id": "vibe-external-core-skills",
+      "value": 62
+    },
+    {
+      "id": "vibe-external-source-files-verified",
+      "value": 0
+    },
+    {
+      "id": "vibe-external-errors",
+      "value": 0
+    }
+  ],
+  "schema_version": 1
+}

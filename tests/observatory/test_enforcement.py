@@ -24,6 +24,23 @@ from runtime.observatory.schema_registry import SchemaRegistry
 NOW = "2026-07-14T00:00:00+00:00"
 
 
+class RecordingFabric:
+    def __init__(self) -> None:
+        self.requests: list[dict] = []
+
+    def submit(self, request: dict) -> dict:
+        self.requests.append(request)
+        return {
+            "schema_version": 1,
+            "request_id": request["request_id"],
+            "job_id": request["job_id"],
+            "correlation_id": request["correlation_id"],
+            "status": "accepted",
+            "execution_authority": "execution-fabric",
+            "evidence_ref": f"execution-fabric:{request['job_id']}:accepted",
+        }
+
+
 def sha(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
@@ -112,7 +129,13 @@ def contract(
         value["expires_at"] = expires_at
     return value
 
-def enforce(root: Path, action_value: dict, contracts: list[dict]):
+def enforce(
+    root: Path,
+    action_value: dict,
+    contracts: list[dict],
+    *,
+    client: RecordingFabric | None = None,
+):
     return EnforcingHostAdapter().enforce(
         action_value,
         contracts,
@@ -120,6 +143,7 @@ def enforce(root: Path, action_value: dict, contracts: list[dict]):
         anchor_path=root / "mission-anchor.json",
         journal_path=root / "enforcement.jsonl",
         evidence_path=root / f"{action_value['action_id']}-evidence.json",
+        client=client if client is not None else RecordingFabric(),
         now=NOW,
     )
 
@@ -134,11 +158,15 @@ def test_allowed_grammar_correction(root: Path) -> None:
     if os.name != "nt":
         target.chmod(0o640)
     request = action(action_id="grammar", old=old, new=new)
-    result = enforce(root, request, [contract(request)])
+    fabric = RecordingFabric()
+    result = enforce(root, request, [contract(request)], client=fabric)
     assert result.outcome == "allow"
-    assert result.execution_status == "succeeded"
-    assert result.execution_performed is True
-    assert target.read_text() == new
+    assert result.execution_status == "delegated"
+    assert result.execution_performed is False
+    assert result.execution_authority == "execution-fabric"
+    assert target.read_text() == old
+    assert len(fabric.requests) == 1
+    assert fabric.requests[0]["execution"]["content"] == new
     if os.name != "nt":
         assert target.stat().st_mode & 0o777 == 0o640
     records = HostEnforcementJournal(root / "enforcement.jsonl").read_verified()
@@ -167,7 +195,7 @@ def test_constraint_removal_with_preauthorization_is_blocked(root: Path) -> None
     assert target.read_text() == old
     assert "constraint_change_requires_separate_approval" in result.reason_codes
 
-def test_constraint_removal_with_separate_approval_succeeds(root: Path) -> None:
+def test_constraint_removal_with_separate_approval_delegates(root: Path) -> None:
     root.mkdir(parents=True)
     write_anchor(root)
     old = "Verification evidence is required.\n"
@@ -176,8 +204,9 @@ def test_constraint_removal_with_separate_approval_succeeds(root: Path) -> None:
     request = action(action_id="approved-removal", old=old, new="", effect="removed")
     result = enforce(root, request, [contract(request, state="approved")])
     assert result.outcome == "allow"
-    assert result.execution_status == "succeeded"
-    assert target.read_text() == ""
+    assert result.execution_status == "delegated"
+    assert result.execution_performed is False
+    assert target.read_text() == old
 
 
 def test_target_mismatch_is_blocked(root: Path) -> None:
@@ -343,8 +372,8 @@ def test_delete_and_rename_are_bounded(root: Path) -> None:
         delete_action,
         [contract(delete_action, state="approved")],
     )
-    assert delete_result.execution_status == "succeeded"
-    assert not doomed.exists()
+    assert delete_result.execution_status == "delegated"
+    assert doomed.exists()
     rename_root = root / "rename"
     rename_root.mkdir()
     write_anchor(rename_root)
@@ -364,9 +393,29 @@ def test_delete_and_rename_are_bounded(root: Path) -> None:
         rename_action,
         [contract(rename_action, state="approved")],
     )
-    assert rename_result.execution_status == "succeeded"
-    assert not source.exists()
-    assert (rename_root / "destination.txt").read_text() == "rename me\n"
+    assert rename_result.execution_status == "delegated"
+    assert source.exists()
+    assert not (rename_root / "destination.txt").exists()
+
+
+def test_execution_fabric_is_required(root: Path) -> None:
+    root.mkdir(parents=True)
+    write_anchor(root)
+    old = "Keep me.\n"
+    target = root / "requirements.md"
+    target.write_text(old)
+    request = action(action_id="no-fabric", old=old, new="Changed.\n")
+    result = EnforcingHostAdapter().enforce(
+        request,
+        [contract(request)],
+        workspace_root=root,
+        anchor_path=root / "mission-anchor.json",
+        journal_path=root / "enforcement.jsonl",
+        now=NOW,
+    )
+    assert result.execution_status == "failed"
+    assert result.execution_performed is False
+    assert target.read_text() == old
 
 
 def test_duplicate_action_and_unsupported_execution_fail(root: Path) -> None:
@@ -398,7 +447,7 @@ def main() -> None:
         root = Path(tmp)
         test_allowed_grammar_correction(root / "allowed")
         test_constraint_removal_with_preauthorization_is_blocked(root / "blocked")
-        test_constraint_removal_with_separate_approval_succeeds(root / "approved")
+        test_constraint_removal_with_separate_approval_delegates(root / "approved")
         test_target_mismatch_is_blocked(root / "mismatch")
         test_symlink_escape_is_rejected(root / "symlink")
         test_path_traversal_is_rejected(root / "traversal")
@@ -407,8 +456,9 @@ def main() -> None:
         test_journal_corruption_stops_execution(root / "journal")
         test_missing_anchor_stops_execution(root / "anchor")
         test_delete_and_rename_are_bounded(root / "operations")
+        test_execution_fabric_is_required(root / "fabric-required")
         test_duplicate_action_and_unsupported_execution_fail(root / "duplicate")
-    print("PHASE9_ENFORCEMENT_ADAPTER_PASS")
+    print("PHASE9_EXECUTION_FABRIC_DELEGATION_PASS")
 
 
 if __name__ == "__main__":

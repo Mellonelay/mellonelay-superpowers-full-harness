@@ -72,7 +72,7 @@ Lexical suggestions only assist discovery. Candidate semantics still come from
 the complete catalog, while dependency expansion, manual authorization, profile
 enforcement, ordering, and stale-route detection remain deterministic.
 
-## Available skills (52)
+## Available core skills (62)
 
 The router selects from this catalog; this table is a practical manual-override index, not an instruction to load every skill.
 
@@ -313,3 +313,15 @@ Upload/install/release/tag/deployment: not performed
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+<!-- MELLONELAY-CURRENT-STATE -->
+
+## Canonical current state
+
+- Core runtime skills: **62** from `catalog/skills.json` and `skills/`.
+- Governed external Vibe records: **257** records; these are provenance/governance records, not installed runtime skill bodies.
+- Graphify role: advisory repository intelligence only; it is not routing, execution, approval, or completion authority.
+- Second Brain MCP role: memory/context/provenance only; it has no shell, deploy, routing, self-approval, or completion authority.
+- Execution Fabric remains the sole consequential execution authority.
+- Human/quorum gates remain mandatory for merge, release, deployment, destructive operations, credential use, and governance changes.
+

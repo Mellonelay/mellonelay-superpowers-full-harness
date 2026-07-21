@@ -1,7 +1,6 @@
 ---
 name: release-reconciliation-hardening
 description: Use when reconciling Phase 4–8 evidence into a final release decision, enforcing authority boundaries, rollback readiness, security closure, package integrity, and human approval.
-disable-model-invocation: true
 ---
 
 # Release Reconciliation and Hardening

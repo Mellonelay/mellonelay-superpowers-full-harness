@@ -1,0 +1,39 @@
+{
+  "task_id": "canonicalization-validator-smoke",
+  "stage": "canonicalization-validation",
+  "objective": "Validate the Mellonelay Full Harness canonicalization pass without merge, deploy, release, secret access, or production mutation.",
+  "required_inputs": [
+    "catalog/current-state.json",
+    "evals/manifest.json",
+    "schemas/current-state.schema.json"
+  ],
+  "expected_outputs": [
+    "cleanup-audit/validation-result.md",
+    "cleanup-audit/deletion-manifest.md",
+    "cleanup-audit/changed-files-list.md",
+    "cleanup-audit/deleted-files-list.md"
+  ],
+  "expected_output_schema": "schemas/current-state.schema.json",
+  "evidence_requirements": [
+    "cleanup-audit/validation-result.json",
+    "cleanup-audit/git-status-final.txt"
+  ],
+  "retry_budget": 1,
+  "approval_gate": "manifest-approved cleanup branch only; no merge release deploy secrets or production mutation",
+  "execution_authority": "execution-fabric",
+  "allowed_tools": [
+    "read_file",
+    "start_process",
+    "read_process_output",
+    "write_file",
+    "move_file"
+  ],
+  "rollback": "Use git checkout on cleanup branch or restore archived paths from archive/canonicalization/.",
+  "forbidden_actions": [
+    "merge",
+    "release",
+    "deploy",
+    "touch_secrets",
+    "production_mutation"
+  ]
+}

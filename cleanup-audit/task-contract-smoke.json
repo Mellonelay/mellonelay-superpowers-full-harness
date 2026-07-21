@@ -1,0 +1,32 @@
+{
+  "task_id": "post-cleanup-verification-smoke",
+  "stage": "verification",
+  "objective": "Verify canonicalization cleanup without production authority.",
+  "required_inputs": [
+    "cleanup_manifest",
+    "current_state"
+  ],
+  "expected_outputs": [
+    "validation_report"
+  ],
+  "expected_output_schema": {
+    "type": "object",
+    "required": [
+      "valid"
+    ]
+  },
+  "evidence_requirements": [
+    "idempotent validation output",
+    "no production authority",
+    "no self approval"
+  ],
+  "retry_budget": 1,
+  "approval_gate": "human checkpoint after validation only",
+  "execution_authority": "execution-fabric",
+  "allowed_tools": [
+    "read",
+    "validate",
+    "package-local"
+  ],
+  "rollback": "No runtime mutation; audit-only validation."
+}

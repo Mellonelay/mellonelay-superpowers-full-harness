@@ -116,7 +116,7 @@
     "native_name": "defensive-red-team-governance",
     "path": "skills/defensive-red-team-governance/SKILL.md",
     "description": "Use only with explicit authorization to evaluate an agent or application for prompt injection, tool poisoning, memory poisoning, dependency risk, secret exposure, and permission-boundary failures.",
-    "sha256": "ef1f70cd80a97321c844dae8b704589c874dbdd74b201735078e656d9d356ad4"
+    "sha256": "bf2e776f273777a79aa659107f8a20e30b6bd79bbab2849f40124c23ee091c7e"
   },
   {
     "id": "dexi-system-design",
@@ -284,7 +284,7 @@
     "native_name": "matt-wayfinder",
     "path": "skills/matt-wayfinder/SKILL.md",
     "description": "Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
-    "sha256": "e87268bff6a5027eb124255bf6289ca822e5c298687dde09389b3394a3f6c336"
+    "sha256": "5f7cd6f0ea28e07b4c2f1245e60dcf84363ef314c2258af867ab8cec67467900"
   },
   {
     "id": "mellonelay-fast-desktop-execution",
@@ -312,7 +312,7 @@
     "native_name": "release-reconciliation-hardening",
     "path": "skills/release-reconciliation-hardening/SKILL.md",
     "description": "Use when reconciling Phase 4–8 evidence into a final release decision, enforcing authority boundaries, rollback readiness, security closure, package integrity, and human approval.",
-    "sha256": "b49830fec3e16e08df62e5ae610e5b76d7e6144d376c8c6fde182b87958809fd"
+    "sha256": "649ec62954ff83187b11fac4b019ba88ba8134cbbab31ef1bff14940277dab01"
   },
   {
     "id": "requesting-code-review",
@@ -382,7 +382,7 @@
     "native_name": "tech-deployment-and-infra",
     "path": "skills/tech-deployment-and-infra/SKILL.md",
     "description": "Use when preparing CI/CD, Cloudflare, Vercel, containers, infrastructure configuration, environment promotion, rollout, rollback, health checks, monitoring, or production readiness.",
-    "sha256": "95ddd598e6a9c020d5e1cd9a618a8a4ca40a0e62f33ad22495bc1f39aca11b02"
+    "sha256": "eed480933ce1012627eae55b79f47a6a0a23c1f9c7b1360f5041588bb166bba3"
   },
   {
     "id": "tech-frontend-implementation",

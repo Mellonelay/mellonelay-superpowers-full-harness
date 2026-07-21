@@ -1,0 +1,8 @@
+{
+  "errors": [],
+  "execution_authority": "execution-fabric",
+  "production_authority": false,
+  "self_approval": false,
+  "task_id": "canonicalization-validator-smoke",
+  "valid": true
+}

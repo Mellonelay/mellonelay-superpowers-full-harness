@@ -51,3 +51,15 @@ CrewAI and MetaGPT are not dependencies and do not receive routing, execution, c
 ## Immediate next action
 
 Phases 7–9 are complete. Run the remaining integrated live campaigns in order: the Phase 4 end-to-end application benchmark, the authorized Phase 5 defensive red-team and remediation retest, and the Phase 6 benchmark-application browser campaign. Merge, tag, user-wide activation, and release remain human approval actions after those campaigns pass.
+
+<!-- MELLONELAY-CURRENT-STATE -->
+
+## Canonical current state
+
+- Core runtime skills: **62** from `catalog/skills.json` and `skills/`.
+- Governed external Vibe records: **257** records; these are provenance/governance records, not installed runtime skill bodies.
+- Graphify role: advisory repository intelligence only; it is not routing, execution, approval, or completion authority.
+- Second Brain MCP role: memory/context/provenance only; it has no shell, deploy, routing, self-approval, or completion authority.
+- Execution Fabric remains the sole consequential execution authority.
+- Human/quorum gates remain mandatory for merge, release, deployment, destructive operations, credential use, and governance changes.
+

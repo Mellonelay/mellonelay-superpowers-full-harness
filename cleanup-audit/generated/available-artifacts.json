@@ -1,0 +1,9 @@
+[
+  "catalog/current-state.json",
+  "evals/manifest.json",
+  "schemas/current-state.schema.json",
+  "cleanup-audit/validation-result.md",
+  "cleanup-audit/deletion-manifest.md",
+  "cleanup-audit/changed-files-list.md",
+  "cleanup-audit/deleted-files-list.md"
+]

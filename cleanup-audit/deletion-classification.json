@@ -1,0 +1,923 @@
+{
+  "branch": "cleanup/current-phase-canonicalization",
+  "categories": {
+    "ARCHIVE_VIOLATION": "Historical/evidence material expected to be moved to archive, but no archive destination detected.",
+    "KEEP_REMOVED": "Generated/disposable material correctly deleted per original plan.",
+    "MANIFEST_MISSING": "Intentional scoped deletion missing from original manifest evidence.",
+    "RESTORE_REQUIRED": "Deleted file still required by runtime/tests/CI/package/docs references."
+  },
+  "counts": {
+    "ARCHIVE_VIOLATION": 0,
+    "KEEP_REMOVED": 71,
+    "MANIFEST_MISSING": 58,
+    "RESTORE_REQUIRED": 0
+  },
+  "deleted_count": 129,
+  "deleted_paths": [
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": ".claude-plugin/marketplace.json",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": ".claude-plugin/plugin.json",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": ".cursor-plugin/plugin.json",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": ".opencode/INSTALL.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": ".opencode/plugins/superpowers.js",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": ".pi/extensions/superpowers.ts",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/DEVIN_ONBOARDING.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/PHASE9_INSTALLATION_GUIDE.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/README.opencode.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/plans/2025-11-22-opencode-support-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/plans/2025-11-22-opencode-support-implementation.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/plans/2025-11-28-skills-improvements-from-user-feedback.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/plans/2026-01-17-visual-brainstorming.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/plans/2026-07-16-phase11-github-native-remediation.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/porting-to-a-new-harness.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/provenance/AGENT_BEHAVIOR_OBSERVATORY_OBLITERATUS.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/provenance/OBSERVATORY_VNEXT_EVIDENCE_INDEX.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/provenance/PHASE11_CODEX_ACCEPTANCE.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/provenance/PHASE8_CLOSURE.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/provenance/PHASE9_CURRENT_CANDIDATE_ACCEPTANCE.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/provenance/PHASE9_QUALIFICATION.json",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/provenance/PHASE9_QUALIFICATION.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/provenance/README.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/research/GRAPHIFY_CROSS_REPO_ANALYSIS.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-01-22-document-review-system.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-02-19-visual-brainstorming-refactor.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-03-11-zero-dep-brainstorm-server.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-03-23-codex-app-compatibility.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-04-06-worktree-rototill.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-05-06-lift-drill-into-evals.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-05-07-pi-extension-and-evals.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-06-09-sdd-task-scoped-review-dispatch.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-06-09-visual-companion-issues.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-06-10-visual-companion-auth-hardening.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-06-11-visual-companion-final-hardening-fixup.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/plans/2026-07-17-codex-package-readiness.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-01-22-document-review-system-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-02-19-visual-brainstorming-refactor-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-03-23-codex-app-compatibility-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-04-06-worktree-rototill-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-05-05-platform-neutral-config-refs-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-05-05-platform-neutral-prose-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-05-05-platform-neutral-readme-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-05-06-lift-drill-into-evals-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-06-09-sdd-task-scoped-review-dispatch-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-06-10-positive-instruction-redesign-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-06-10-strict-cost-sdd-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-06-10-visual-companion-auth-hardening-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-06-11-visual-companion-final-hardening-fixup-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/superpowers/specs/2026-07-17-codex-package-readiness-design.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "docs/windows/polyglot-hooks.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "graphify-out/.graphify_labels.json",
+      "reason": "generated Graphify output removed from active tree; refreshed later, not active package surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "graphify-out/.graphify_root",
+      "reason": "generated Graphify output removed from active tree; refreshed later, not active package surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "graphify-out/GRAPH_REPORT.md",
+      "reason": "generated Graphify output removed from active tree; refreshed later, not active package surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "graphify-out/graph.json",
+      "reason": "generated Graphify output removed from active tree; refreshed later, not active package surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "graphify-out/manifest.json",
+      "reason": "generated Graphify output removed from active tree; refreshed later, not active package surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/BUILD_SUMMARY.json",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/CLOUD_BASELINE_RECOVERY.md",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/FINAL_VALIDATION.md",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/agnix-final.json",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/agnix-findings-classified.json",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/agnix-flattened.json",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/agnix-pass2.json",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/agnix-release.json",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/agnix.json",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/agnix.stderr",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/graphify-routing-query.txt",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/graphify-update-flattened.txt",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/graphify-update.txt",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/native-tests/codex-marketplace.txt",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/native-tests/codex-package.txt",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/native-tests/hooks-session.txt",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/native-tests/shell-lint.txt",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/npm-test.txt",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/package-zip.txt",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "reports/smoke-final.txt",
+      "reason": "historical reports removed from active surface and retained under archive/canonicalization when available"
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/antigravity/run-tests.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/antigravity/test-antigravity-tools.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/claude-code/README.md",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/claude-code/analyze-token-usage.py",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/claude-code/run-skill-tests.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/claude-code/test-helpers.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/claude-code/test-sdd-workspace.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/claude-code/test-subagent-driven-development-integration.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/claude-code/test-subagent-driven-development.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/claude-code/test-worktree-native-preference.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/claude-code/test-worktree-path-policy.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/opencode/run-tests.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/opencode/setup.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/opencode/test-bootstrap-caching.mjs",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/opencode/test-bootstrap-caching.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/opencode/test-plugin-loading.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/opencode/test-priority.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/opencode/test-tools.sh",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": true,
+      "archive_destination_detected": true,
+      "category": "KEEP_REMOVED",
+      "path": "tests/pi/test-pi-extension.mjs",
+      "reason": "Covered by existing deletion manifest or folder-level manifest entry."
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/INTENT.yaml",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/ISC.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/MISSION_ANCHOR.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/SKILL_ROUTE.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/approval-tests.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/baseline-isolated.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/baseline-tests.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/harness-source-reconciled.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/manifest-red.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/manifest-validation.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/package-red.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/plugin-creator-validation.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/precommit-focused.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/precommit-source-reconciled.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/routing-red.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/routing-tests-source-reconciled.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/routing-tests.txt",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/security-precommit.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase11-codex-package-readiness/evidence/source-reconciliation.md",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-9-integrated/technical-debt-progress.md",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/INTENT.yaml",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/ISC.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/MISSION_ANCHOR.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/SKILL_ROUTE.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/evidence/ci-remediation.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/evidence/codex-behavioral-evals.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/evidence/git-and-scope.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/evidence/governance-invariants.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/evidence/package-qualification.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/evidence/qualification-matrix.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/evidence/route-summary.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/evidence/skill-and-tdd.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    },
+    {
+      "approved_manifest_match": false,
+      "archive_destination_detected": true,
+      "category": "MANIFEST_MISSING",
+      "path": "work/phase4-tech-backend-service-design/evidence/static-analysis.json",
+      "reason": "temporary phase work products removed from active tree; not runtime/package/CI surface"
+    }
+  ],
+  "generated_at": "2026-07-21T10:33:55.380050+00:00",
+  "repository": "/root/mellonelay-superpowers-full-harness"
+}

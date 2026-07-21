@@ -1,3 +1,6 @@
+policy:
+  allow_implicit_invocation: false
+
 interface:
   display_name: "Release Reconciliation and Hardening"
   short_description: "Use when reconciling Phase 4–8 evidence into a final release decision, enforcing authority…"

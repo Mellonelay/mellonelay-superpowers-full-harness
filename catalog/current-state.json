@@ -1,0 +1,51 @@
+{
+  "$schema": "../schemas/current-state.schema.json",
+  "name": "mellonelay-superpowers-full-harness",
+  "branch": "cleanup/current-phase-canonicalization",
+  "core_skills": 62,
+  "external_records": 257,
+  "external_records_role": "governed_provenance_records_not_installed_skill_bodies",
+  "graphify_role": "advisory_repository_intelligence_only",
+  "second_brain_role": "memory_context_mcp_without_shell_deploy_or_self_approval_authority",
+  "execution_authority": "execution_fabric_only",
+  "completion_authority": "quorum_and_human_approval",
+  "package": {
+    "codex_skills": true,
+    "kimi_compatibility": true,
+    "mcp_contract": true,
+    "hooks_contract": true,
+    "embed_secrets": false
+  },
+  "phases": {
+    "4": {
+      "capability": "preserved",
+      "implementation": "present",
+      "verification": "requires_current_gate"
+    },
+    "5": {
+      "capability": "preserved",
+      "implementation": "present",
+      "verification": "requires_current_gate"
+    },
+    "6": {
+      "capability": "preserved",
+      "implementation": "present",
+      "verification": "requires_current_gate"
+    },
+    "7": {
+      "capability": "preserved",
+      "implementation": "present",
+      "verification": "requires_current_gate"
+    },
+    "8": {
+      "capability": "preserved",
+      "implementation": "present",
+      "verification": "requires_current_gate"
+    },
+    "9": {
+      "capability": "preserved",
+      "implementation": "present",
+      "verification": "requires_current_gate"
+    }
+  }
+}
