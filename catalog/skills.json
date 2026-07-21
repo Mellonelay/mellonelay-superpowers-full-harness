@@ -186,7 +186,7 @@
     "native_name": "kernel-capability-router",
     "path": "skills/kernel-capability-router/SKILL.md",
     "description": "Selects the smallest sufficient capability graph based on intent, risk, phase, context cost, tool availability, and required evidence.",
-    "sha256": "91f84d818988684652801f1dd1673f72499cb19131f92920f3e5c954093f22df"
+    "sha256": "2021b393cf83ccb3c0eacee2a5b95e8e4108223b3983decad0eb2f9d2762b9de"
   },
   {
     "id": "kernel-evidence-memory",
@@ -207,7 +207,7 @@
     "native_name": "kernel-using-full-harness",
     "path": "skills/kernel-using-full-harness/SKILL.md",
     "description": "Mandatory entry router for the Mellonelay Superpowers Full Harness. Classifies response mode, creates an intent contract, validates capability selection, and routes to the smallest sufficient skill graph.",
-    "sha256": "cb8677544f7311b53e40da8ba6f28d8602d2397a88e3d9784d3e4549257afccf"
+    "sha256": "0334e1c5c1cd829b7be1861d1f7241a08a05f297dda3cd93bdc0e5a6e7fbc765"
   },
   {
     "id": "lifeos-first-principles",
@@ -333,7 +333,7 @@
     "native_name": "second-brain-orchestration",
     "path": "skills/second-brain-orchestration/SKILL.md",
     "description": "Use when retrieving, deduplicating, recording, and handing off codebase, web, documentation, runtime, CI, or database knowledge with provenance and no execution authority.",
-    "sha256": "c8c0a84ca0ac2059a183896c6c1edf01985f6af5eee51f078e323fe1c671c424"
+    "sha256": "38bab2bc15c448ec01ac4df003cd77d77e6c9d22e97ef45d3f0e0aaf1bfbb1c5"
   },
   {
     "id": "security-lab-hack-agent-systems",
@@ -410,7 +410,7 @@
     "native_name": "using-superpowers",
     "path": "skills/using-superpowers/SKILL.md",
     "description": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
-    "sha256": "011cf79aa9c46277d462db6b61717f43c2883bcf222331275f1cbff4de5e0a99"
+    "sha256": "d453a6c514fafea61e9774b5abaacdf1146575dea98dd7f9c6e1341a421f808e"
   },
   {
     "id": "verification-before-completion",

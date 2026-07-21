@@ -18,6 +18,12 @@ with tempfile.TemporaryDirectory() as tmp:
     assert any('skills path must be ./skills/' in item for item in validate(root))
 
 with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp); shutil.copytree(ROOT/'.codex-plugin',root/'.codex-plugin'); shutil.copytree(ROOT/'skills',root/'skills'); shutil.copytree(ROOT/'assets',root/'assets'); shutil.copy2(ROOT/'.mcp.json',root/'.mcp.json')
+    mcp=json.loads((root/'.mcp.json').read_text()); mcp['mcpServers']['mellonelay-second-brain']['bearer_token_env_var']='MCP_TOKEN'
+    (root/'.mcp.json').write_text(json.dumps(mcp),encoding='utf-8')
+    assert any('MELLONELAY_SECOND_BRAIN_TOKEN' in item for item in validate(root))
+
+with tempfile.TemporaryDirectory() as tmp:
     skill=Path(tmp)/"manual-skill"; (skill/"agents").mkdir(parents=True)
     (skill/"SKILL.md").write_text("---\nname: manual-skill\ndescription: Use when a manual-only workflow must preserve explicit invocation policy while refreshing metadata.\n---\n\n# Manual\n",encoding="utf-8")
     (skill/"agents/openai.yaml").write_text("policy:\n  allow_implicit_invocation: false\n\ninterface:\n  display_name: \"Manual Skill\"\n  short_description: \"old\"\n",encoding="utf-8")

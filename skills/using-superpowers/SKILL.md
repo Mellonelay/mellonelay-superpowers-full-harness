@@ -29,6 +29,17 @@ For every request that is not a bounded subagent task:
 8. In `full` mode, persist `work/<id>/SKILL_ROUTE.json` and validate it with `scripts/skill_router.py validate-route` before the first consequential action.
 9. Recompile the route when the objective, phase, profile, available tools, or risk changes.
 
+### Exact router CLI contract
+
+Use a real subcommand before the request text:
+
+```bash
+python3 scripts/skill_router.py suggest --request "$REQUEST" --profile engineering
+python3 scripts/skill_router.py compile --request "$REQUEST" --use-suggestions --mode iteration --profile engineering --stage discovery
+```
+
+Do not use the request as the command name. A single quoted free-form request is accepted only as a suggestion-only compatibility path; it never substitutes for `compile`. `suggest` discovers candidates, while `compile` performs the required dependency closure and ordering.
+
 Do not route from memory when the catalog and graph are available. A selected manual-only skill requires explicit user approval. A missing, stale, cyclic, profile-invalid, or otherwise unverifiable graph blocks full-mode execution.
 
 ## The Rule

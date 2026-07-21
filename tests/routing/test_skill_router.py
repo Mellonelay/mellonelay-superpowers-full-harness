@@ -132,6 +132,22 @@ class SkillRouterTests(unittest.TestCase):
         self.assertEqual("mellonelay-fast-desktop-execution", suggestions[0]["id"])
         self.assertIn("desktop commander repository work", suggestions[0]["matched_triggers"])
 
+    def test_free_form_request_shorthand_returns_suggestions(self) -> None:
+        command = [
+            sys.executable,
+            str(ROOT / "scripts" / "skill_router.py"),
+            "Second Brain MCP connection check",
+        ]
+        payload = json.loads(subprocess.check_output(command, text=True))
+        self.assertEqual("natural-language-shorthand", payload["invocation"])
+        self.assertEqual("second-brain-orchestration", payload["suggestions"][0]["id"])
+
+    def test_unknown_single_token_remains_an_invalid_subcommand(self) -> None:
+        command = [sys.executable, str(ROOT / "scripts" / "skill_router.py"), "compiel"]
+        completed = subprocess.run(command, text=True, capture_output=True, check=False)
+        self.assertEqual(2, completed.returncode)
+        self.assertIn("invalid choice", completed.stderr)
+
     def test_manual_only_skill_requires_explicit_approval(self) -> None:
         with self.assertRaisesRegex(RoutingError, "manual-only skill lacks explicit approval"):
             compile_route(

@@ -44,7 +44,7 @@ assert_equal(
     "plugin policy",
 )
 assert_equal(plugin.get("category"), "Developer Tools", "plugin category")
-assert_equal(plugin.get("version"), "0.3.0-rc.1", "release-candidate version")
+assert_equal(plugin.get("version"), "0.3.0-rc.2", "release-candidate version")
 
 plugin_manifest = repo_root / ".codex-plugin" / "plugin.json"
 if not plugin_manifest.exists():

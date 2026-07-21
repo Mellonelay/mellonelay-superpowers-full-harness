@@ -11,6 +11,14 @@ Compose existing read-only memory and RAG providers into a dedicated knowledge c
 
 **AUTHORITY:** The deterministic router selects this skill. Desktop Commander or other tools are transports only. Consequential execution remains delegated to Execution Fabric. Human approval remains mandatory for production, destructive work, credentials, and release.
 
+## Connectivity and authentication contract
+
+- The bundled direct server is `mellonelay-second-brain` at the Worker `/mcp` endpoint. It reads the exact parent-process variable `MELLONELAY_SECOND_BRAIN_TOKEN`. A variable named only `MCP_TOKEN` is not consumed by this declaration.
+- Export or alias the namespaced variable before launching Codex. Setting a variable inside a later tool subprocess does not modify the environment of an already-running Codex or MCP transport.
+- `codex mcp get mellonelay-second-brain` proves configuration only. Runtime proof requires MCP `tools/list` or a read-only tool call such as `memory_health`.
+- `list_mcp_resources` is not a universal server-discovery test. This server exposes tools and may expose zero resources, so absence from a resource list is not evidence of disconnection.
+- The Cloudflare portal at `second-brain.mloneslot99.com/mcp` is a separate OAuth aggregation endpoint. Do not silently replace the direct bearer-token endpoint with the portal; configure it as a separately named MCP server and complete `codex mcp login` when portal OAuth is desired.
+
 ## Required workflow
 
 1. Classify the knowledge request as codebase, web, docs, runtime, CI, database, decision, or failure memory.
