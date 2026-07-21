@@ -90,6 +90,9 @@ jobs:
       - name: Refresh and verify structural graph
         run: |
           export PATH="$HOME/.local/bin:$PATH"
+          # CI must build a disposable graph from the checked-out source tree.
+          # Reusing a committed snapshot can trigger Graphify's shrink guard.
+          rm -rf graphify-out
           graphify update . --no-cluster
           python3 scripts/verify_observatory_graph.py graphify-out/graph.json
           python3 scripts/verify_nanobot_authority_graph.py             graphify-out/graph.json             --output /tmp/nanobot-authority-graph.json

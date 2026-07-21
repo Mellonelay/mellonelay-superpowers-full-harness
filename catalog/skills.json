@@ -430,7 +430,7 @@
     "id": "writing-skills",
     "native_name": "writing-skills",
     "path": "skills/writing-skills/SKILL.md",
-    "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
-    "sha256": "6b8d08fe863318be8480ae8428e169640309fa9208df84bb0510012764454146"
+    "description": "Use when creating or editing Codex skills, or checking a skill before deployment.",
+    "sha256": "1572b70cc42b90a5ad62a58baa522d90427b6da35b0142fd69e7efb9d0196e1d"
   }
 ]

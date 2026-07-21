@@ -1,0 +1,124 @@
+{
+  "suites": [
+    {
+      "suite": "agent-behavior-observatory",
+      "path": "evals/agent-behavior-observatory",
+      "case_files": [
+        "evals/agent-behavior-observatory/cases.json"
+      ]
+    },
+    {
+      "suite": "app-builder",
+      "path": "evals/app-builder",
+      "case_files": [
+        "evals/app-builder/sop-cases.json",
+        "evals/app-builder/task-contract-cases.json"
+      ]
+    },
+    {
+      "suite": "app-builder-orchestration",
+      "path": "evals/app-builder-orchestration",
+      "case_files": [
+        "evals/app-builder-orchestration/cases.json"
+      ]
+    },
+    {
+      "suite": "browser-verification",
+      "path": "evals/browser-verification",
+      "case_files": [
+        "evals/browser-verification/cases.json"
+      ]
+    },
+    {
+      "suite": "defensive-red-team-governance",
+      "path": "evals/defensive-red-team-governance",
+      "case_files": [
+        "evals/defensive-red-team-governance/cases.json"
+      ]
+    },
+    {
+      "suite": "durable-autonomous-agent-loop",
+      "path": "evals/durable-autonomous-agent-loop",
+      "case_files": [
+        "evals/durable-autonomous-agent-loop/cases.json"
+      ]
+    },
+    {
+      "suite": "matt-grilling",
+      "path": "evals/matt-grilling",
+      "case_files": [
+        "evals/matt-grilling/cases.json"
+      ]
+    },
+    {
+      "suite": "matt-wayfinder",
+      "path": "evals/matt-wayfinder",
+      "case_files": [
+        "evals/matt-wayfinder/cases.json"
+      ]
+    },
+    {
+      "suite": "mellonelay-fast-desktop-execution",
+      "path": "evals/mellonelay-fast-desktop-execution",
+      "case_files": [
+        "evals/mellonelay-fast-desktop-execution/cases.json"
+      ]
+    },
+    {
+      "suite": "plugin-eval",
+      "path": "evals/plugin-eval",
+      "case_files": [
+        "evals/plugin-eval/phase11-schema-connectivity/manifest.json"
+      ]
+    },
+    {
+      "suite": "quorum",
+      "path": "evals/quorum",
+      "case_files": [
+        "evals/quorum/phase11-live-scenarios.json"
+      ]
+    },
+    {
+      "suite": "release-reconciliation-hardening",
+      "path": "evals/release-reconciliation-hardening",
+      "case_files": [
+        "evals/release-reconciliation-hardening/cases.json"
+      ]
+    },
+    {
+      "suite": "second-brain-orchestration",
+      "path": "evals/second-brain-orchestration",
+      "case_files": [
+        "evals/second-brain-orchestration/cases.json"
+      ]
+    },
+    {
+      "suite": "tech-backend-service-design",
+      "path": "evals/tech-backend-service-design",
+      "case_files": [
+        "evals/tech-backend-service-design/cases.json"
+      ]
+    },
+    {
+      "suite": "tech-data-and-persistence",
+      "path": "evals/tech-data-and-persistence",
+      "case_files": [
+        "evals/tech-data-and-persistence/cases.json"
+      ]
+    },
+    {
+      "suite": "tech-deployment-and-infra",
+      "path": "evals/tech-deployment-and-infra",
+      "case_files": [
+        "evals/tech-deployment-and-infra/cases.json"
+      ]
+    },
+    {
+      "suite": "tech-frontend-implementation",
+      "path": "evals/tech-frontend-implementation",
+      "case_files": [
+        "evals/tech-frontend-implementation/cases.json"
+      ]
+    }
+  ]
+}
