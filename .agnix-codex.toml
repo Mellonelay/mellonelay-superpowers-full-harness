@@ -1,0 +1,13 @@
+# CI profile: validate the shipped Codex surface without enabling other clients.
+severity = "Warning"
+tools = ["codex"]
+max_files_to_validate = 10000
+exclude = [
+  "node_modules/**",
+  ".git/**",
+  "target/**",
+  "graphify-out/cache/**",
+  "graphify-out/20??-??-??/**",
+  "archive/**",
+  "cleanup-audit/**",
+]

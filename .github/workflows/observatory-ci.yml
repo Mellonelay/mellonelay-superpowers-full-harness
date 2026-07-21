@@ -138,6 +138,7 @@ jobs:
         with:
           path: .
           target: codex
+          config: .agnix-codex.toml
           strict: "false"
           format: json
           version: "v0.40.0"
@@ -146,7 +147,7 @@ jobs:
         env:
           AGNIX_ERRORS: ${{ steps.agnix.outputs.errors }}
           AGNIX_WARNINGS: ${{ steps.agnix.outputs.warnings }}
-          AGNIX_BASELINE_ERRORS: "1"
+          AGNIX_BASELINE_ERRORS: "0"
         run: |
           python3 - <<'PY'
           import os
@@ -174,8 +175,7 @@ jobs:
               stream.write(f"- Warnings: `{warnings}`\n")
               stream.write(f"- Allowed error ceiling: `{baseline}`\n")
               stream.write(
-                  "- Known baseline: `CC-SK-006` in "
-                  "`addy-shipping-and-launch`\n"
+                  "- Codex-only validation profile: `.agnix-codex.toml`\n"
               )
           PY
 
