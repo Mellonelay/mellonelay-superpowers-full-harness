@@ -52,6 +52,25 @@ CrewAI and MetaGPT are not dependencies and do not receive routing, execution, c
 
 Phases 7–9 are complete. Run the remaining integrated live campaigns in order: the Phase 4 end-to-end application benchmark, the authorized Phase 5 defensive red-team and remediation retest, and the Phase 6 benchmark-application browser campaign. Merge, tag, user-wide activation, and release remain human approval actions after those campaigns pass.
 
+## Proposed Phase 10–11 extension
+
+The next canonical operating phases are documented in
+[Phase 10–11 Roadmap](PHASE10_PHASE11_ROADMAP.md).
+
+This extension deliberately distinguishes the current 62-skill Full Harness
+roadmap from the older frozen-plan artifacts under `evidence/phase10/` and the
+historical Phase 11 remediation issues. It does not change
+`catalog/full-harness-roadmap.json` or activate Phase 10 execution by itself.
+Those machine-readable state changes require a reviewed implementation PR and
+passing roadmap tests.
+
+At this planning boundary:
+
+- Phase 10 closes integrated live qualification gaps, Second Brain runtime
+  proof, Execution Fabric attestation, and same-head evidence;
+- Phase 11 governs release-candidate promotion, installation verification,
+  authority invariants, continuity updates, and explicit human release gates.
+
 <!-- MELLONELAY-CURRENT-STATE -->
 
 ## Canonical current state
@@ -62,4 +81,3 @@ Phases 7–9 are complete. Run the remaining integrated live campaigns in order:
 - Second Brain MCP role: memory/context/provenance only; it has no shell, deploy, routing, self-approval, or completion authority.
 - Execution Fabric remains the sole consequential execution authority.
 - Human/quorum gates remain mandatory for merge, release, deployment, destructive operations, credential use, and governance changes.
-
