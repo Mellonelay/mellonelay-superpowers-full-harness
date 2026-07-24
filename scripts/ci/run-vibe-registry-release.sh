@@ -18,6 +18,8 @@ rm -rf "$ARTIFACT_ROOT"
 mkdir -p "$ARTIFACT_ROOT"
 
 git init --quiet "$VIBE_ROOT"
+git -C "$VIBE_ROOT" config core.autocrlf false
+git -C "$VIBE_ROOT" config core.eol lf
 git -C "$VIBE_ROOT" remote add origin https://github.com/foryourhealth111-pixel/Vibe-Skills.git
 git -C "$VIBE_ROOT" fetch --quiet --depth 1 origin "$VIBE_COMMIT"
 git -C "$VIBE_ROOT" checkout --quiet --detach FETCH_HEAD

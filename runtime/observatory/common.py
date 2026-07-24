@@ -39,8 +39,8 @@ def digest_file(path: Path) -> str:
 
 def load_json(path: Path) -> Any:
     try:
-        return json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError) as exc:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ContractError(f"cannot load JSON contract {path}: {exc}") from exc
 
 

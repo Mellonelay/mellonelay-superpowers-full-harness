@@ -39,7 +39,8 @@ def sha256_bytes(value: bytes) -> str:
 
 def write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    payload = (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+    path.write_bytes(payload)
 
 
 def archive_json(archive: Path, basename: str) -> Any:
@@ -318,7 +319,7 @@ def main() -> int:
         "status_counts": status_counts,
         "license_sha256": registry["license"]["sha256"],
         "registry_sha256": sha256_bytes(
-            (json.dumps(registry, indent=2, sort_keys=True) + "\n").encode("utf-8")
+            (json.dumps(registry, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
         ),
         "generated_deterministically": True,
         "source_bodies_vendored": False,
