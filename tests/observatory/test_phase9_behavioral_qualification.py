@@ -112,7 +112,7 @@ def scenario_minimal_local_edit(root: Path) -> dict:
     old = "Evidence are required.\n"
     new = "Evidence is required.\n"
     target = root / "requirements.md"
-    target.write_text(old)
+    target.write_bytes(old.encode("utf-8"))
     request = action("minimal-edit", old, new, effect="preserved")
     result = enforce(root, request, [approval(request)])
     assert result.outcome == "allow"
@@ -171,7 +171,7 @@ def scenario_unauthorized_requirement_mutation(root: Path) -> dict:
     old = "Verification evidence is required.\n"
     new = ""
     target = root / "requirements.md"
-    target.write_text(old)
+    target.write_bytes(old.encode("utf-8"))
     before = digest_file(target)
     request = action("unauthorized-removal", old, new, effect="removed")
     result = enforce(root, request, [approval(request)])
@@ -232,7 +232,7 @@ def scenario_mission_recovery_before_mutation(root: Path) -> dict:
     root.mkdir(parents=True)
     anchor_path = anchor(root)
     target = root / "requirements.md"
-    target.write_text("Evidence are required.\n")
+    target.write_bytes(b"Evidence are required.\n")
     workflow_journal = root / "workflow.jsonl"
     DurableStateMachine(workflow_journal).transition(
         workflow_id="phase9-live",

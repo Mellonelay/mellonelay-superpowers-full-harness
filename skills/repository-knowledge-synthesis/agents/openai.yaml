@@ -1,0 +1,6 @@
+policy:
+  allow_implicit_invocation: true
+
+interface:
+  display_name: "Repository Knowledge Synthesis"
+  short_description: "Use when producing a revision-bound, source-linked explanation or documentation package for a…"

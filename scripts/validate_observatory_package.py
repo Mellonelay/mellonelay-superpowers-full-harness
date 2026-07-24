@@ -49,6 +49,30 @@ REQUIRED = {
     "schemas/release-hardening-report.schema.json",
     "provenance/imports.json",
     "requirements-observatory.txt",
+    "ruff.toml",
+    "docs/architecture/FULLSTACK_APP_BUILDER_RC3.md",
+    "docs/architecture/MELLONELAY_FULL_HARNESS_RC3_COMPLETE_USAGE_GUIDE.md",
+    "docs/workflows/CODEBASE_ANALYSIS_AND_DOCUMENTATION.md",
+    "docs/workflows/CODE_ANALYSIS_AND_CLEANUP.md",
+    "docs/workflows/CONTEXT_ENGINEERING.md",
+    "docs/templates/progress/codebase-analysis-progress.md",
+    "docs/templates/progress/code-analysis-progress.md",
+    "docs/templates/progress/context-engineering-progress.md",
+    "profiles/codebase-analysis-documentation.json",
+    "profiles/conservative-code-analysis-cleanup.json",
+    "profiles/project-context-engineering.json",
+    "profiles/regulated-fullstack-app-builder.json",
+    "runtime/hardening_contracts.py",
+    "schemas/agent-skill-evaluation-campaign.schema.json",
+    "schemas/agent-skill-source-governance.schema.json",
+    "schemas/repository-knowledge-package.schema.json",
+    "schemas/technical-debt-assessment.schema.json",
+    "schemas/termination-contract.schema.json",
+    "schemas/typed-handoff.schema.json",
+    "skills/agent-skill-evaluation-engineering/SKILL.md",
+    "skills/agent-skill-source-governance/SKILL.md",
+    "skills/repository-knowledge-synthesis/SKILL.md",
+    "skills/technical-debt-assessment/SKILL.md",
     "runtime/observatory/README.md",
     "runtime/observatory/approval_gate.py",
     "runtime/observatory/enforcement.py",
@@ -78,7 +102,15 @@ REQUIRED = {
     "scripts/select_external_specialist.py",
     "scripts/skill_router.py",
 }
-ALLOWED_DOCS = ("docs/CODEX_INSTALLATION_GUIDE.md", "docs/OPENAI_SKILL_PLUGIN_CONTRACT.md", "docs/ROADMAP.md", "docs/architecture", "docs/provenance")
+ALLOWED_DOCS = (
+    "docs/CODEX_INSTALLATION_GUIDE.md",
+    "docs/OPENAI_SKILL_PLUGIN_CONTRACT.md",
+    "docs/ROADMAP.md",
+    "docs/architecture",
+    "docs/workflows",
+    "docs/templates",
+    "docs/provenance",
+)
 FORBIDDEN_PREFIXES = (
     ".git/", ".github/", ".devcontainer/", "tests/", "work/",
     "graphify-out/", ".observatory/", "__pycache__/",
@@ -136,7 +168,7 @@ def main() -> int:
         not missing
         and not forbidden
         and not duplicates
-        and len(skill_roots) == len(metadata) == 62
+        and len(skill_roots) == len(metadata) == 66
     )
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0 if result["passed"] else 1

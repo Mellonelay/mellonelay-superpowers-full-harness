@@ -1,10 +1,86 @@
 {
-  "schema_version": 1,
-  "workflow_id": "fullstack-app-builder-target-v1",
+  "schema_version": 2,
+  "workflow_id": "fullstack-app-builder-target-v2",
   "current_phase": 9,
   "execution_authority": "execution-fabric",
   "completion_authority": "quorum-and-human",
+  "supports_non_git_workspace": true,
+  "operating_modes": [
+    "design-only",
+    "mvp-build",
+    "production-hardening",
+    "regulated-high-assurance"
+  ],
+  "profiles": [
+    "profiles/fullstack-app-builder.json",
+    "profiles/regulated-fullstack-app-builder.json"
+  ],
+  "phase_flow": [
+    {
+      "phase": 1,
+      "name": "intent-and-approval",
+      "artifacts": [
+        "intent-contract",
+        "mission-anchor",
+        "authority-profile"
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "repository-knowledge-and-source-lineage",
+      "artifacts": [
+        "repository-knowledge-package",
+        "source-lineage",
+        "coverage-ledger"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "product-domain-and-architecture",
+      "artifacts": [
+        "product-requirements",
+        "domain-model",
+        "system-design",
+        "threat-model"
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "artifact-gated-implementation",
+      "sop": "catalog/app-builder-sop.json"
+    },
+    {
+      "phase": 5,
+      "name": "defensive-red-team",
+      "skill": "defensive-red-team-governance"
+    },
+    {
+      "phase": 6,
+      "name": "browser-and-runtime-verification",
+      "skill": "browser-verification"
+    },
+    {
+      "phase": 7,
+      "name": "governed-continuity",
+      "skill": "second-brain-orchestration"
+    },
+    {
+      "phase": 8,
+      "name": "durable-bounded-loop",
+      "skill": "durable-autonomous-agent-loop",
+      "termination_schema": "schemas/termination-contract.schema.json"
+    },
+    {
+      "phase": 9,
+      "name": "release-reconciliation",
+      "skill": "release-reconciliation-hardening",
+      "human_approval": true
+    }
+  ],
   "task_contract": {
+    "schema": "schemas/task-execution-contract.schema.json",
+    "typed_handoff_schema": "schemas/typed-handoff.schema.json",
+    "termination_schema": "schemas/termination-contract.schema.json",
     "required_fields": [
       "task_id",
       "stage",
@@ -25,227 +101,73 @@
       "self_approval_allowed": false,
       "direct_production_authority_allowed": false,
       "tool_scope_must_be_explicit": true
-    },
-    "schema": "schemas/task-execution-contract.schema.json"
+    }
   },
+  "implementation_status": "rc3-candidate",
+  "production_execution_allowed": false,
   "stages": [
     {
       "order": 1,
       "id": "intent-and-mission-anchor",
       "phase": 1,
-      "requires": [
-        "user-mission"
-      ],
-      "produces": [
-        "intent-contract",
-        "mission-anchor"
-      ]
+      "skill": "kernel-intent-contract"
     },
     {
       "order": 2,
-      "id": "research-and-source-plan",
-      "phase": 4,
-      "requires": [
-        "intent-contract"
-      ],
-      "produces": [
-        "source-plan",
-        "evidence-ledger"
-      ]
+      "id": "repository-knowledge-and-source-lineage",
+      "phase": 2,
+      "skill": "repository-knowledge-synthesis"
     },
     {
       "order": 3,
-      "id": "product-and-system-architecture",
-      "phase": 4,
-      "requires": [
-        "intent-contract",
-        "source-plan"
-      ],
-      "produces": [
-        "architecture-decision",
-        "system-design"
-      ]
+      "id": "product-domain-and-architecture",
+      "phase": 3,
+      "skill": "dexi-system-design"
     },
     {
       "order": 4,
-      "id": "backend-implementation",
+      "id": "artifact-gated-implementation",
       "phase": 4,
-      "skill": "tech-backend-service-design",
-      "requires": [
-        "system-design",
-        "task-execution-contract"
-      ],
-      "produces": [
-        "backend-code",
-        "backend-tests",
-        "runtime-evidence"
-      ]
-    },
-    {
-      "order": 5,
-      "id": "data-and-persistence",
-      "phase": 4,
-      "skill": "tech-data-and-persistence",
-      "requires": [
-        "system-design",
-        "backend-contracts",
-        "task-execution-contract"
-      ],
-      "produces": [
-        "data-model",
-        "migrations",
-        "persistence-tests"
-      ]
-    },
-    {
-      "order": 6,
-      "id": "frontend-implementation",
-      "phase": 4,
-      "skill": "tech-frontend-implementation",
-      "requires": [
-        "product-design",
-        "api-contracts",
-        "task-execution-contract"
-      ],
-      "produces": [
-        "frontend-code",
-        "frontend-tests",
-        "accessibility-evidence"
-      ]
-    },
-    {
-      "order": 7,
-      "id": "deployment-preparation",
-      "phase": 4,
-      "skill": "tech-deployment-and-infra",
-      "requires": [
-        "backend-code",
-        "data-model",
-        "frontend-code",
-        "task-execution-contract"
-      ],
-      "produces": [
-        "deployment-plan",
-        "rollback-plan",
-        "staging-config"
-      ]
-    },
-    {
-      "order": 8,
-      "id": "integrated-verification",
-      "phase": 4,
-      "requires": [
-        "backend-tests",
-        "persistence-tests",
-        "frontend-tests",
-        "deployment-plan"
-      ],
-      "produces": [
-        "integration-evidence",
-        "completion-candidate"
-      ],
       "skill": "app-builder-orchestration"
     },
     {
-      "order": 9,
+      "order": 5,
       "id": "defensive-red-team",
       "phase": 5,
-      "requires": [
-        "completion-candidate",
-        "authorization-scope"
-      ],
-      "produces": [
-        "findings",
-        "remediation-evidence"
-      ],
       "skill": "defensive-red-team-governance"
     },
     {
-      "order": 10,
+      "order": 6,
       "id": "browser-verification",
       "phase": 6,
-      "requires": [
-        "frontend-code",
-        "staging-runtime"
-      ],
-      "produces": [
-        "browser-evidence",
-        "source-linked-findings"
-      ],
       "skill": "browser-verification"
     },
     {
-      "order": 11,
+      "order": 7,
       "id": "second-brain-record-and-retrieve",
       "phase": 7,
-      "requires": [
-        "evidence-ledger"
-      ],
-      "produces": [
-        "decision-memory",
-        "failure-memory",
-        "handoff"
-      ],
       "skill": "second-brain-orchestration"
     },
     {
-      "order": 12,
+      "order": 8,
       "id": "durable-agent-loop",
       "phase": 8,
-      "requires": [
-        "approved-plan",
-        "task-execution-contracts"
-      ],
-      "produces": [
-        "checkpointed-workflow",
-        "retry-and-escalation-history"
-      ],
       "skill": "durable-autonomous-agent-loop"
     },
     {
-      "order": 13,
-      "id": "human-release-approval",
-      "phase": 1,
-      "mandatory": true,
-      "requires": [
-        "integration-evidence",
-        "required-phase-evidence"
-      ],
-      "produces": [
-        "approval-record"
-      ]
-    },
-    {
-      "order": 14,
+      "order": 9,
       "id": "execution-fabric-release",
       "phase": 9,
-      "requires": [
-        "approval-record"
-      ],
-      "produces": [
-        "deployment-evidence",
-        "rollback-state"
-      ],
       "skill": "release-reconciliation-hardening"
     }
   ],
-  "phase_4_pr_workflow": [
-    "branch-from-current-main",
-    "persist-intent-and-route",
-    "write-red-tests",
-    "implement-one-bounded-unit",
-    "run-graphify-impact-analysis",
-    "run-agnix-static-validation",
-    "run-routing-observatory-package-and-security-tests",
-    "open-draft-pr",
-    "review-complete-diff-and-ci",
-    "human-merge-decision"
-  ],
-  "implementation_status": "complete",
+  "phase_4_sop": "catalog/app-builder-sop.json",
   "sop_schema": "schemas/app-builder-sop.schema.json",
   "implementation_artifacts": [
     "profiles/fullstack-app-builder.json",
+    "profiles/regulated-fullstack-app-builder.json",
     "runtime/app_builder.py",
+    "runtime/hardening_contracts.py",
     "runtime/red_team.py",
     "runtime/browser_verification.py",
     "runtime/integrations/second_brain.py",
@@ -254,6 +176,5 @@
     "catalog/app-builder-sop.json",
     "scripts/compile_app_builder_sop.py",
     "scripts/validate_task_execution_contract.py"
-  ],
-  "phase_4_sop": "catalog/app-builder-sop.json"
+  ]
 }

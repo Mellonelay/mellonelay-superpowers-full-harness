@@ -32,11 +32,19 @@ def evaluate_stage(
     if missing_evidence:
         errors.append("missing_evidence:" + ",".join(missing_evidence))
     transition = stage.get("approval_transition", "none")
+    approval_requirements = {
+        "human-design-approval": ("human-design-approval", "human_design_approval_required"),
+        "human-architecture-approval": ("human-architecture-approval", "human_architecture_approval_required"),
+        "human-plan-approval": ("human-plan-approval", "human_plan_approval_required"),
+        "human-release-approval": ("human-release-approval", "human_release_approval_required"),
+    }
     if transition == "human-before-production" and target_environment == "production":
         if "human-production-approval" not in approvals:
             errors.append("human_production_approval_required")
-    if transition == "human-release-approval" and "human-release-approval" not in approvals:
-        errors.append("human_release_approval_required")
+    elif transition in approval_requirements:
+        required_approval, error_code = approval_requirements[transition]
+        if required_approval not in approvals:
+            errors.append(error_code)
     if errors:
         raise ValueError(";".join(errors))
     return {

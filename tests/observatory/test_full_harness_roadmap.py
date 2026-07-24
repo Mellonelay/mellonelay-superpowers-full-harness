@@ -47,14 +47,15 @@ for rejected in ("crewai-as-runtime", "metagpt-as-runtime", "parallel-execution-
     assert rejected in roadmap["explicit_rejections"]
 
 sop = json.loads((ROOT / "catalog/app-builder-sop.json").read_text())
-assert [stage["order"] for stage in sop["stages"]] == list(range(1, 10))
+assert [stage["order"] for stage in sop["stages"]] == list(range(1, 13))
 assert next(stage for stage in sop["stages"] if stage["id"] == "task-contract-compilation")["produces"] == [
-    "backend-task-contract", "data-task-contract", "frontend-task-contract", "deployment-task-contract"
+    "backend-task-contract", "data-task-contract", "frontend-task-contract", "deployment-task-contract",
+    "verification-task-contract", "termination-contract"
 ]
 profile = json.loads((ROOT / "profiles/fullstack-app-builder.json").read_text())
-assert profile["scope"] == "phase-4-only"
+assert profile["scope"] == "phases-1-through-9"
 assert "tech-backend-service-design" in profile["skills"]
-assert "defensive-red-team-governance" not in profile["skills"]
+assert "defensive-red-team-governance" in profile["skills"]
 full = json.loads((ROOT / "profiles/engineering-os-full.json").read_text())
 assert full["scope"] == "phase-4-through-9-integration"
 assert "defensive-red-team-governance" in full["skills"]

@@ -1,0 +1,6 @@
+policy:
+  allow_implicit_invocation: false
+
+interface:
+  display_name: "Agent Skill Source Governance"
+  short_description: "Use when evaluating, importing, installing, advertising, loading, authenticating, invoking, or…"

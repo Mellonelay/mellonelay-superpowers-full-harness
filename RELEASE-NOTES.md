@@ -1,5 +1,18 @@
 # Superpowers Release Notes
 
+## 0.3.0-rc.3 — Hardened App Builder and governed knowledge contracts (2026-07-23)
+
+- Expand the deterministic core from 62 to 66 skills with `agent-skill-source-governance`, `agent-skill-evaluation-engineering`, `repository-knowledge-synthesis`, and `technical-debt-assessment`.
+- Add Draft 2020-12 contracts for source governance, evaluation campaigns, repository knowledge packages, technical-debt findings, typed handoffs, and composable termination.
+- Replace the Phase 4 App Builder SOP with a twelve-stage source-lineage, security, integrity, runtime-wiring, browser, and Quorum-gated workflow.
+- Add generic `fullstack-app-builder` and `regulated-fullstack-app-builder` profiles with non-Git workspace support.
+- Preserve Graphify and Codebase Memory as advisory, Second Brain as continuity-only, Execution Fabric as sole consequential executor, and Quorum plus human approval as completion authority.
+- Add explicit controls for privileged-admin separation, audit evidence, transaction atomicity, ledger invariants, external-data provenance, configurable product rules, and prohibition of fabricated production fallback data.
+- Add reason-specific termination for repeated errors, no progress, resource budgets, cancellation, human stop, and authority violations.
+- Update lifecycle context, Codebase Memory read-only tooling, evaluations, documentation, and 66-skill package metadata.
+
+RC3 is a candidate until the complete validators, tests, packaging checks, fresh-session hook/config discovery, MCP authentication, and an end-to-end App Builder demonstration are verified. No deployment, release, merge, or production activation is authorized by this note.
+
 ## 0.3.0-rc.2 — Router and Second Brain MCP runtime repair (2026-07-21)
 
 - Accept one quoted free-form router request as a suggestion-only compatibility path while preserving strict errors for unknown single-token subcommands.

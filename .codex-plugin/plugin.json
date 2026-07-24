@@ -1,7 +1,7 @@
 {
   "name": "mellonelay-superpowers-full-harness",
-  "version": "0.3.0-rc.2",
-  "description": "Mellonelay Superpowers Full Harness: deterministic 62-skill autonomous engineering OS with governed external records, Second Brain MCP context, Graphify advisory intelligence, and Execution Fabric authority boundaries.",
+  "version": "0.3.0-rc.3",
+  "description": "Mellonelay Superpowers Full Harness RC3: deterministic 66-skill engineering OS with hardened full-stack App Builder, source governance, evaluation engineering, repository synthesis, technical-debt assessment, Second Brain continuity, and Execution Fabric authority boundaries.",
   "author": {
     "name": "Mellonelay",
     "url": "https://github.com/Mellonelay"
@@ -34,8 +34,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Mellonelay Superpowers Full Harness",
-    "shortDescription": "Governed Codex engineering harness with 62 routed skills, lifecycle hooks, and MCP context.",
-    "longDescription": "After using-superpowers is invoked, model-guided routing evaluates the installed 62-skill catalog, deterministically expands prerequisites and completion gates, and selects the minimum sufficient route. Graphify provides advisory repository intelligence; Agnix, Observatory, and Quorum provide evidence layers. Codex lifecycle hooks and the Second Brain MCP declaration are bundled. Graphify engine data and external Vibe skill bodies are not bundled. Human approval remains mandatory at consequential boundaries, and Execution Fabric is the only consequential execution authority.",
+    "shortDescription": "Governed Codex engineering harness with 66 routed skills and hardened App Builder.",
+    "longDescription": "After using-superpowers is invoked, model-guided routing evaluates the installed 66-skill catalog, deterministically expands prerequisites and completion gates, and selects the minimum sufficient route. RC3 adds source governance, reproducible skill evaluation, revision-bound repository synthesis, technical-debt assessment, typed handoffs, composable termination contracts, and regulated high-assurance App Builder profiles. Graphify and Codebase Memory remain advisory; Second Brain provides governed continuity; Execution Fabric remains the sole consequential execution authority; Observatory and Quorum provide evidence and independent review; human approval remains mandatory at consequential boundaries.",
     "developerName": "Mellonelay",
     "category": "Developer Tools",
     "capabilities": [

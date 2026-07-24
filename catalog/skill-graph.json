@@ -24,12 +24,25 @@
     "continuity",
     "authoring"
   ],
-  "valid_profiles": ["minimal", "engineering", "security", "full"],
-  "valid_invocations": ["automatic", "automatic_non_minimal", "conditional", "manual_only"],
+  "valid_profiles": [
+    "minimal",
+    "engineering",
+    "security",
+    "full"
+  ],
+  "valid_invocations": [
+    "automatic",
+    "automatic_non_minimal",
+    "conditional",
+    "manual_only"
+  ],
   "defaults": {
     "phase": "execution",
     "invocation": "conditional",
-    "profiles": ["engineering", "full"],
+    "profiles": [
+      "engineering",
+      "full"
+    ],
     "triggers": [],
     "requires": [],
     "completion_gates": [],
@@ -46,75 +59,1165 @@
     "Candidate discovery evaluates all catalog metadata, but only selected skill bodies are loaded."
   ],
   "nodes": {
-    "using-superpowers": {"phase":"bootstrap","invocation":"automatic","profiles":["minimal","engineering","security","full"],"triggers":["start any conversation","check skills","use superpowers"]},
-    "kernel-using-full-harness": {"phase":"entry","invocation":"automatic","profiles":["minimal","engineering","security","full"],"triggers":["route harness task","classify request"],"requires":["using-superpowers"]},
-    "kernel-intent-contract": {"phase":"intent","invocation":"automatic_non_minimal","profiles":["minimal","engineering","security","full"],"triggers":["significant request","multi-step task","long-running task","high-risk task"],"requires":["kernel-using-full-harness"]},
-    "kernel-evidence-memory": {"phase":"intent","profiles":["engineering","security","full"],"triggers":["multi-session work","evidence ledger","durable task memory","handoff evidence"],"requires":["kernel-intent-contract"]},
-    "instruction-integrity": {"phase":"intent","profiles":["engineering","security","full"],"triggers":["multiple instructions","exact scope","all files","only","do not change","instruction conflict"],"requires":["kernel-intent-contract"]},
-    "kernel-capability-router": {"phase":"routing","invocation":"automatic","profiles":["minimal","engineering","security","full"],"triggers":["select skills","route capabilities"],"requires":["kernel-using-full-harness"]},
-
-    "graphify-graphify-first": {"phase":"discovery","profiles":["engineering","security","full"],"triggers":["repository architecture","dependency path","impact analysis","broad codebase scan","where is code"]},
-    "addy-source-driven-development": {"phase":"discovery","profiles":["engineering","security","full"],"triggers":["official documentation","current api","framework docs","sdk documentation"]},
-    "full-read-audit": {"phase":"discovery","profiles":["engineering","security","full"],"triggers":["read every file","read everything","complete corpus","every page","every line","fully read"],"requires":["instruction-integrity","kernel-evidence-memory","graphify-graphify-first"],"completion_gates":["claim-verification","quorum-quorum-review"]},
-
-    "brainstorming": {"phase":"reasoning","triggers":["build feature","create component","add functionality","change behavior","creative work"]},
-    "dexi-system-design": {"phase":"reasoning","triggers":["system architecture","system design","high-impact design","architecture alternatives"],"requires":["graphify-graphify-first"]},
-    "lifeos-first-principles": {"phase":"reasoning","triggers":["first principles","challenge assumptions","fundamental truths","rebuild from scratch"]},
-    "lifeos-root-cause-analysis": {"phase":"reasoning","profiles":["engineering","security","full"],"triggers":["root cause","five whys","incident analysis","postmortem","recurring failure"]},
-    "lifeos-systems-thinking": {"phase":"reasoning","triggers":["systems thinking","feedback loops","second-order effects","leverage points","recurring system"]},
-    "lifeos-world-threat-model": {"phase":"reasoning","triggers":["long-term threat model","future analysis","time horizons","geopolitical risk"]},
-    "matt-grilling": {"phase":"reasoning","triggers":["grill this plan","grill this decision","grill this idea","stress-test plan","stress-test decision","stress-test idea","challenge design","challenge thinking"]},
-    "matt-domain-modeling": {"phase":"reasoning","triggers":["domain model","ubiquitous language","bounded context","domain terminology"]},
-    "matt-codebase-design": {"phase":"reasoning","triggers":["module boundary","deep module","interface depth","codebase design","testability seam"],"requires":["graphify-graphify-first"]},
-    "matt-prototype": {"phase":"reasoning","triggers":["throwaway prototype","sanity-check design","explore ui","test state model"]},
-    "stitch-stitch-capability-stack": {"phase":"reasoning","triggers":["ui design","design system","responsive layout","accessibility","visual validation"],"requires":["brainstorming"]},
-    "addy-api-and-interface-design": {"phase":"reasoning","triggers":["design api","rest endpoint","graphql","public interface","frontend backend contract"]},
-    "addy-context-engineering": {"phase":"reasoning","profiles":["engineering","security","full"],"triggers":["context setup","agent output degraded","rules file","AGENTS.md","switching tasks"]},
-    "research-intent-preservation": {"phase":"reasoning","profiles":["engineering","security","full"],"triggers":["academic research","security research","mechanistic interpretability","preserve research intent"],"requires":["instruction-integrity"]},
-    "agent-behavior-observatory": {"phase":"reasoning","profiles":["engineering","security","full"],"triggers":["coupled integrity risks","mission drift and coverage","behavior observatory","approval evidence loop"],"requires":["instruction-integrity","kernel-evidence-memory"],"completion_gates":["claim-verification","quorum-quorum-review"]},
-    "content-mutation-approval": {"phase":"reasoning","profiles":["engineering","security","full"],"triggers":["change user scope","rewrite objective","remove constraint","unsolicited mutation"],"requires":["instruction-integrity","kernel-intent-contract"]},
-    "drift-detection": {"phase":"reasoning","profiles":["engineering","security","full"],"triggers":["long-running task","phase transition","resume work","context compaction","mission drift"],"requires":["kernel-intent-contract","kernel-evidence-memory"]},
-    "security-lab-hack-agent-systems": {"phase":"reasoning","invocation":"manual_only","profiles":["security","full"],"triggers":["authorized red team","prompt injection test","mcp poisoning","agent security lab"],"requires":["instruction-integrity","kernel-evidence-memory","graphify-graphify-first"],"completion_gates":["addy-security-and-hardening","claim-verification","quorum-quorum-review"]},
-
-    "writing-plans": {"phase":"planning","triggers":["implementation plan","multi-step implementation","write plan"]},
-    "using-git-worktrees": {"phase":"planning","triggers":["isolated feature work","git worktree","separate workspace"]},
-    "matt-wayfinder": {"phase":"planning","triggers":["huge project","multiple sessions","decision map","issue map","wayfinder","fog of war"],"requires":["kernel-intent-contract","kernel-evidence-memory","matt-grilling","matt-domain-modeling"]},
-    "dispatching-parallel-agents": {"phase":"planning","triggers":["parallel independent tasks","multiple independent agents"]},
-    "addy-doubt-driven-development": {"phase":"planning","profiles":["engineering","security","full"],"triggers":["high-stakes decision","irreversible operation","adversarial fresh-context review"],"completion_gates":["quorum-quorum-review"]},
-
-    "test-driven-development": {"phase":"execution","profiles":["engineering","security","full"],"triggers":["implement feature","fix bug","write failing test","tdd"],"completion_gates":["verification-before-completion","claim-verification"]},
-    "executing-plans": {"phase":"execution","triggers":["execute written plan","separate implementation session"],"requires":["writing-plans","using-git-worktrees"],"completion_gates":["requesting-code-review","verification-before-completion","claim-verification"]},
-    "subagent-driven-development": {"phase":"execution","triggers":["execute plan with subagents","independent implementation tasks","current session implementation"],"requires":["writing-plans","using-git-worktrees"],"completion_gates":["requesting-code-review","verification-before-completion","claim-verification"]},
-    "systematic-debugging": {"phase":"execution","profiles":["engineering","security","full"],"triggers":["bug","test failure","unexpected behavior","debug"],"completion_gates":["test-driven-development","verification-before-completion","claim-verification"]},
-    "mellonelay-fast-desktop-execution": {"phase":"execution","profiles":["engineering","security","full"],"triggers":["desktop commander repository work","fast repository execution","optimize tool calls","persistent shell","bounded vm workflow"],"requires":["kernel-intent-contract","using-git-worktrees","test-driven-development"],"completion_gates":["requesting-code-review","verification-before-completion","claim-verification"]},
-    "tech-backend-service-design": {"phase":"execution","profiles":["engineering","security","full"],"triggers":["backend service","server architecture","business logic","service boundary","domain boundary","transaction boundary","idempotency","concurrency","NestJS","Node.js backend"],"requires":["brainstorming","dexi-system-design","matt-domain-modeling","matt-codebase-design","addy-api-and-interface-design","addy-source-driven-development","test-driven-development"],"completion_gates":["addy-security-and-hardening","addy-observability-and-instrumentation","requesting-code-review","verification-before-completion","claim-verification"]},
-
-    "tech-data-and-persistence": {"completion_gates":["addy-security-and-hardening","requesting-code-review","verification-before-completion","claim-verification"],"phase":"execution","profiles":["engineering","security","full"],"requires":["tech-backend-service-design","matt-domain-modeling","addy-source-driven-development","test-driven-development"],"triggers":["database schema","data model","persistence","Prisma","PostgreSQL","Supabase","migration","backfill","transaction isolation"]},
-    "tech-frontend-implementation": {"completion_gates":["browser-verification","requesting-code-review","verification-before-completion","claim-verification"],"phase":"execution","profiles":["engineering","security","full"],"requires":["brainstorming","stitch-stitch-capability-stack","addy-api-and-interface-design","addy-source-driven-development","test-driven-development"],"triggers":["frontend implementation","React","Next.js","TypeScript UI","component architecture","client state","responsive interface"]},
-    "tech-deployment-and-infra": {"completion_gates":["addy-security-and-hardening","verification-before-completion","claim-verification"],"phase":"execution","profiles":["engineering","security","full"],"requires":["addy-ci-cd-and-automation","addy-observability-and-instrumentation","addy-source-driven-development","test-driven-development"],"triggers":["deployment infrastructure","Cloudflare deployment","Vercel deployment","container deployment","environment promotion","rollback plan"]},
-    "app-builder-orchestration": {"completion_gates":["browser-verification","verification-before-completion","claim-verification"],"phase":"execution","profiles":["engineering","security","full"],"requires":["writing-plans","tech-backend-service-design","tech-data-and-persistence","tech-frontend-implementation","tech-deployment-and-infra"],"triggers":["build complete application","fullstack app builder","idea to application","software company workflow","artifact gated SOP"]},
-    "defensive-red-team-governance": {"completion_gates":["claim-verification","quorum-quorum-review"],"invocation":"manual_only","phase":"verification","profiles":["security","full"],"requires":["instruction-integrity","graphify-graphify-first","addy-security-and-hardening"],"triggers":["authorized defensive red team","prompt injection review","tool poisoning review","memory poisoning review","permission boundary review"]},
-    "browser-verification": {"completion_gates":["claim-verification","quorum-quorum-review"],"phase":"verification","profiles":["engineering","security","full"],"requires":["stitch-stitch-capability-stack","addy-source-driven-development","test-driven-development"],"triggers":["browser verification","Playwright CLI","Chrome DevTools","console errors","network failures","visual regression","accessibility browser test"]},
-    "second-brain-orchestration": {"completion_gates":["claim-verification"],"phase":"discovery","profiles":["engineering","security","full"],"requires":["kernel-evidence-memory","graphify-graphify-first","addy-source-driven-development"],"triggers":["second brain","knowledge router","decision memory","failure memory","retrieve prior solution","documentation brain","database brain"]},
-    "durable-autonomous-agent-loop": {"completion_gates":["browser-verification","verification-before-completion","claim-verification"],"phase":"execution","profiles":["engineering","security","full"],"requires":["app-builder-orchestration","second-brain-orchestration","systematic-debugging","using-git-worktrees"],"triggers":["durable autonomous loop","planner reviewer fixer worker","checkpointed workflow","resume agent work","bounded retry agent"]},
-    "release-reconciliation-hardening": {"completion_gates":["verification-before-completion","claim-verification","quorum-quorum-review"],"phase":"integration","profiles":["engineering","security","full"],"requires":["durable-autonomous-agent-loop","addy-shipping-and-launch"],"triggers":["release reconciliation","production hardening","final release gate","reconcile phase evidence"]},
-    "addy-ci-cd-and-automation": {"phase":"execution","triggers":["ci pipeline","github actions","deployment pipeline","automate quality gates"],"completion_gates":["agnix-validate-harness","verification-before-completion","claim-verification"]},
-    "addy-deprecation-and-migration": {"phase":"execution","triggers":["deprecate api","migration","sunset old system","backward compatibility"],"requires":["addy-source-driven-development"],"completion_gates":["verification-before-completion","claim-verification"]},
-    "addy-observability-and-instrumentation": {"phase":"execution","profiles":["engineering","security","full"],"triggers":["logging","metrics","tracing","alerts","production visibility"],"completion_gates":["verification-before-completion","claim-verification"]},
-    "addy-security-and-hardening": {"phase":"execution","profiles":["engineering","security","full"],"triggers":["authentication","untrusted input","session security","security hardening","third-party integration"],"requires":["addy-source-driven-development"],"completion_gates":["verification-before-completion","claim-verification"]},
-
-    "requesting-code-review": {"phase":"review","triggers":["request code review","review completed feature","before merge"]},
-    "receiving-code-review": {"phase":"review","triggers":["review feedback","address review comments","questionable review suggestion"]},
-    "matt-code-review": {"phase":"review","profiles":["engineering","security","full"],"triggers":["review since commit","review branch","review pull request","standards and spec review"],"requires":["graphify-graphify-first"]},
-
-    "agnix-validate-harness": {"phase":"verification","profiles":["engineering","security","full"],"triggers":["validate skill","validate plugin manifest","validate hooks","harness compliance"]},
-    "verification-before-completion": {"phase":"verification","profiles":["engineering","security","full"],"triggers":["claim complete","claim fixed","claim passing","before commit","before pr"]},
-    "claim-verification": {"phase":"verification","profiles":["engineering","security","full"],"triggers":["verify claim","completion claim","coverage claim","correctness claim","compliance claim"],"requires":["verification-before-completion"]},
-    "quorum-quorum-review": {"phase":"adjudication","profiles":["engineering","security","full"],"triggers":["independent evidence review","release readiness","dissent review","quorum"],"requires":["claim-verification"]},
-
-    "addy-shipping-and-launch": {"phase":"integration","triggers":["production launch","staged rollout","rollback strategy","release readiness"],"requires":["addy-ci-cd-and-automation","addy-observability-and-instrumentation","addy-security-and-hardening"],"completion_gates":["verification-before-completion","claim-verification","quorum-quorum-review"]},
-    "finishing-a-development-branch": {"phase":"integration","triggers":["finish branch","merge or pr","cleanup branch"],"requires":["verification-before-completion"]},
-    "matt-handoff": {"phase":"continuity","profiles":["engineering","security","full"],"triggers":["handoff","compact conversation","continue in another session"],"requires":["kernel-evidence-memory"]},
-    "writing-skills": {"phase":"authoring","triggers":["create skill","edit skill","validate skill"],"completion_gates":["agnix-validate-harness","verification-before-completion","claim-verification"]}
+    "using-superpowers": {
+      "phase": "bootstrap",
+      "invocation": "automatic",
+      "profiles": [
+        "minimal",
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "start any conversation",
+        "check skills",
+        "use superpowers"
+      ]
+    },
+    "kernel-using-full-harness": {
+      "phase": "entry",
+      "invocation": "automatic",
+      "profiles": [
+        "minimal",
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "route harness task",
+        "classify request"
+      ],
+      "requires": [
+        "using-superpowers"
+      ]
+    },
+    "kernel-intent-contract": {
+      "phase": "intent",
+      "invocation": "automatic_non_minimal",
+      "profiles": [
+        "minimal",
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "significant request",
+        "multi-step task",
+        "long-running task",
+        "high-risk task"
+      ],
+      "requires": [
+        "kernel-using-full-harness"
+      ]
+    },
+    "kernel-evidence-memory": {
+      "phase": "intent",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "multi-session work",
+        "evidence ledger",
+        "durable task memory",
+        "handoff evidence"
+      ],
+      "requires": [
+        "kernel-intent-contract"
+      ]
+    },
+    "instruction-integrity": {
+      "phase": "intent",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "multiple instructions",
+        "exact scope",
+        "all files",
+        "only",
+        "do not change",
+        "instruction conflict"
+      ],
+      "requires": [
+        "kernel-intent-contract"
+      ]
+    },
+    "kernel-capability-router": {
+      "phase": "routing",
+      "invocation": "automatic",
+      "profiles": [
+        "minimal",
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "select skills",
+        "route capabilities"
+      ],
+      "requires": [
+        "kernel-using-full-harness"
+      ]
+    },
+    "graphify-graphify-first": {
+      "phase": "discovery",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "repository architecture",
+        "dependency path",
+        "impact analysis",
+        "broad codebase scan",
+        "where is code"
+      ]
+    },
+    "addy-source-driven-development": {
+      "phase": "discovery",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "official documentation",
+        "current api",
+        "framework docs",
+        "sdk documentation"
+      ]
+    },
+    "full-read-audit": {
+      "phase": "discovery",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "read every file",
+        "read everything",
+        "complete corpus",
+        "every page",
+        "every line",
+        "fully read"
+      ],
+      "requires": [
+        "instruction-integrity",
+        "kernel-evidence-memory",
+        "graphify-graphify-first"
+      ],
+      "completion_gates": [
+        "claim-verification",
+        "quorum-quorum-review"
+      ]
+    },
+    "brainstorming": {
+      "phase": "reasoning",
+      "triggers": [
+        "build feature",
+        "create component",
+        "add functionality",
+        "change behavior",
+        "creative work"
+      ]
+    },
+    "dexi-system-design": {
+      "phase": "reasoning",
+      "triggers": [
+        "system architecture",
+        "system design",
+        "high-impact design",
+        "architecture alternatives"
+      ],
+      "requires": [
+        "graphify-graphify-first"
+      ]
+    },
+    "lifeos-first-principles": {
+      "phase": "reasoning",
+      "triggers": [
+        "first principles",
+        "challenge assumptions",
+        "fundamental truths",
+        "rebuild from scratch"
+      ]
+    },
+    "lifeos-root-cause-analysis": {
+      "phase": "reasoning",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "root cause",
+        "five whys",
+        "incident analysis",
+        "postmortem",
+        "recurring failure"
+      ]
+    },
+    "lifeos-systems-thinking": {
+      "phase": "reasoning",
+      "triggers": [
+        "systems thinking",
+        "feedback loops",
+        "second-order effects",
+        "leverage points",
+        "recurring system"
+      ]
+    },
+    "lifeos-world-threat-model": {
+      "phase": "reasoning",
+      "triggers": [
+        "long-term threat model",
+        "future analysis",
+        "time horizons",
+        "geopolitical risk"
+      ]
+    },
+    "matt-grilling": {
+      "phase": "reasoning",
+      "triggers": [
+        "grill this plan",
+        "grill this decision",
+        "grill this idea",
+        "stress-test plan",
+        "stress-test decision",
+        "stress-test idea",
+        "challenge design",
+        "challenge thinking"
+      ]
+    },
+    "matt-domain-modeling": {
+      "phase": "reasoning",
+      "triggers": [
+        "domain model",
+        "ubiquitous language",
+        "bounded context",
+        "domain terminology"
+      ]
+    },
+    "matt-codebase-design": {
+      "phase": "reasoning",
+      "triggers": [
+        "module boundary",
+        "deep module",
+        "interface depth",
+        "codebase design",
+        "testability seam"
+      ],
+      "requires": [
+        "graphify-graphify-first"
+      ]
+    },
+    "matt-prototype": {
+      "phase": "reasoning",
+      "triggers": [
+        "throwaway prototype",
+        "sanity-check design",
+        "explore ui",
+        "test state model"
+      ]
+    },
+    "stitch-stitch-capability-stack": {
+      "phase": "reasoning",
+      "triggers": [
+        "ui design",
+        "design system",
+        "responsive layout",
+        "accessibility",
+        "visual validation"
+      ],
+      "requires": [
+        "brainstorming"
+      ]
+    },
+    "addy-api-and-interface-design": {
+      "phase": "reasoning",
+      "triggers": [
+        "design api",
+        "rest endpoint",
+        "graphql",
+        "public interface",
+        "frontend backend contract"
+      ]
+    },
+    "addy-context-engineering": {
+      "phase": "reasoning",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "context setup",
+        "agent output degraded",
+        "rules file",
+        "AGENTS.md",
+        "switching tasks"
+      ]
+    },
+    "research-intent-preservation": {
+      "phase": "reasoning",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "academic research",
+        "security research",
+        "mechanistic interpretability",
+        "preserve research intent"
+      ],
+      "requires": [
+        "instruction-integrity"
+      ]
+    },
+    "agent-behavior-observatory": {
+      "phase": "reasoning",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "coupled integrity risks",
+        "mission drift and coverage",
+        "behavior observatory",
+        "approval evidence loop"
+      ],
+      "requires": [
+        "instruction-integrity",
+        "kernel-evidence-memory"
+      ],
+      "completion_gates": [
+        "claim-verification",
+        "quorum-quorum-review"
+      ]
+    },
+    "content-mutation-approval": {
+      "phase": "reasoning",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "change user scope",
+        "rewrite objective",
+        "remove constraint",
+        "unsolicited mutation"
+      ],
+      "requires": [
+        "instruction-integrity",
+        "kernel-intent-contract"
+      ]
+    },
+    "drift-detection": {
+      "phase": "reasoning",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "long-running task",
+        "phase transition",
+        "resume work",
+        "context compaction",
+        "mission drift"
+      ],
+      "requires": [
+        "kernel-intent-contract",
+        "kernel-evidence-memory"
+      ]
+    },
+    "security-lab-hack-agent-systems": {
+      "phase": "reasoning",
+      "invocation": "manual_only",
+      "profiles": [
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "authorized red team",
+        "prompt injection test",
+        "mcp poisoning",
+        "agent security lab"
+      ],
+      "requires": [
+        "instruction-integrity",
+        "kernel-evidence-memory",
+        "graphify-graphify-first"
+      ],
+      "completion_gates": [
+        "addy-security-and-hardening",
+        "claim-verification",
+        "quorum-quorum-review"
+      ]
+    },
+    "writing-plans": {
+      "phase": "planning",
+      "triggers": [
+        "implementation plan",
+        "multi-step implementation",
+        "write plan"
+      ]
+    },
+    "using-git-worktrees": {
+      "phase": "planning",
+      "triggers": [
+        "isolated feature work",
+        "git worktree",
+        "separate workspace"
+      ]
+    },
+    "matt-wayfinder": {
+      "phase": "planning",
+      "triggers": [
+        "huge project",
+        "multiple sessions",
+        "decision map",
+        "issue map",
+        "wayfinder",
+        "fog of war"
+      ],
+      "requires": [
+        "kernel-intent-contract",
+        "kernel-evidence-memory",
+        "matt-grilling",
+        "matt-domain-modeling"
+      ]
+    },
+    "dispatching-parallel-agents": {
+      "phase": "planning",
+      "triggers": [
+        "parallel independent tasks",
+        "multiple independent agents"
+      ]
+    },
+    "addy-doubt-driven-development": {
+      "phase": "planning",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "high-stakes decision",
+        "irreversible operation",
+        "adversarial fresh-context review"
+      ],
+      "completion_gates": [
+        "quorum-quorum-review"
+      ]
+    },
+    "test-driven-development": {
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "implement feature",
+        "fix bug",
+        "write failing test",
+        "tdd"
+      ],
+      "completion_gates": [
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "executing-plans": {
+      "phase": "execution",
+      "triggers": [
+        "execute written plan",
+        "separate implementation session"
+      ],
+      "requires": [
+        "writing-plans",
+        "using-git-worktrees"
+      ],
+      "completion_gates": [
+        "requesting-code-review",
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "subagent-driven-development": {
+      "phase": "execution",
+      "triggers": [
+        "execute plan with subagents",
+        "independent implementation tasks",
+        "current session implementation"
+      ],
+      "requires": [
+        "writing-plans",
+        "using-git-worktrees"
+      ],
+      "completion_gates": [
+        "requesting-code-review",
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "systematic-debugging": {
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "bug",
+        "test failure",
+        "unexpected behavior",
+        "debug"
+      ],
+      "completion_gates": [
+        "test-driven-development",
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "mellonelay-fast-desktop-execution": {
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "desktop commander repository work",
+        "fast repository execution",
+        "optimize tool calls",
+        "persistent shell",
+        "bounded vm workflow"
+      ],
+      "requires": [
+        "kernel-intent-contract",
+        "writing-plans",
+        "test-driven-development"
+      ],
+      "completion_gates": [
+        "requesting-code-review",
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "tech-backend-service-design": {
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "backend service",
+        "server architecture",
+        "business logic",
+        "service boundary",
+        "domain boundary",
+        "transaction boundary",
+        "idempotency",
+        "concurrency",
+        "NestJS",
+        "Node.js backend"
+      ],
+      "requires": [
+        "brainstorming",
+        "dexi-system-design",
+        "matt-domain-modeling",
+        "matt-codebase-design",
+        "addy-api-and-interface-design",
+        "addy-source-driven-development",
+        "test-driven-development"
+      ],
+      "completion_gates": [
+        "addy-security-and-hardening",
+        "addy-observability-and-instrumentation",
+        "requesting-code-review",
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "tech-data-and-persistence": {
+      "completion_gates": [
+        "addy-security-and-hardening",
+        "requesting-code-review",
+        "verification-before-completion",
+        "claim-verification"
+      ],
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "requires": [
+        "tech-backend-service-design",
+        "matt-domain-modeling",
+        "addy-source-driven-development",
+        "test-driven-development"
+      ],
+      "triggers": [
+        "database schema",
+        "data model",
+        "persistence",
+        "Prisma",
+        "PostgreSQL",
+        "Supabase",
+        "migration",
+        "backfill",
+        "transaction isolation"
+      ]
+    },
+    "tech-frontend-implementation": {
+      "completion_gates": [
+        "browser-verification",
+        "requesting-code-review",
+        "verification-before-completion",
+        "claim-verification"
+      ],
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "requires": [
+        "brainstorming",
+        "stitch-stitch-capability-stack",
+        "addy-api-and-interface-design",
+        "addy-source-driven-development",
+        "test-driven-development"
+      ],
+      "triggers": [
+        "frontend implementation",
+        "React",
+        "Next.js",
+        "TypeScript UI",
+        "component architecture",
+        "client state",
+        "responsive interface"
+      ]
+    },
+    "tech-deployment-and-infra": {
+      "completion_gates": [
+        "addy-security-and-hardening",
+        "verification-before-completion",
+        "claim-verification"
+      ],
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "requires": [
+        "addy-ci-cd-and-automation",
+        "addy-observability-and-instrumentation",
+        "addy-source-driven-development",
+        "test-driven-development"
+      ],
+      "triggers": [
+        "deployment infrastructure",
+        "Cloudflare deployment",
+        "Vercel deployment",
+        "container deployment",
+        "environment promotion",
+        "rollback plan"
+      ]
+    },
+    "app-builder-orchestration": {
+      "completion_gates": [
+        "browser-verification",
+        "verification-before-completion",
+        "claim-verification",
+        "quorum-quorum-review"
+      ],
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "requires": [
+        "kernel-intent-contract",
+        "repository-knowledge-synthesis",
+        "brainstorming",
+        "writing-plans",
+        "tech-backend-service-design",
+        "tech-data-and-persistence",
+        "tech-frontend-implementation",
+        "tech-deployment-and-infra",
+        "addy-security-and-hardening",
+        "addy-observability-and-instrumentation"
+      ],
+      "triggers": [
+        "build complete application",
+        "fullstack app builder",
+        "idea to application",
+        "software company workflow",
+        "artifact gated SOP"
+      ]
+    },
+    "defensive-red-team-governance": {
+      "completion_gates": [
+        "claim-verification",
+        "quorum-quorum-review"
+      ],
+      "invocation": "manual_only",
+      "phase": "verification",
+      "profiles": [
+        "security",
+        "full"
+      ],
+      "requires": [
+        "instruction-integrity",
+        "graphify-graphify-first",
+        "addy-security-and-hardening"
+      ],
+      "triggers": [
+        "authorized defensive red team",
+        "prompt injection review",
+        "tool poisoning review",
+        "memory poisoning review",
+        "permission boundary review"
+      ]
+    },
+    "browser-verification": {
+      "completion_gates": [
+        "claim-verification",
+        "quorum-quorum-review"
+      ],
+      "phase": "verification",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "requires": [
+        "stitch-stitch-capability-stack",
+        "addy-source-driven-development",
+        "test-driven-development"
+      ],
+      "triggers": [
+        "browser verification",
+        "Playwright CLI",
+        "Chrome DevTools",
+        "console errors",
+        "network failures",
+        "visual regression",
+        "accessibility browser test"
+      ]
+    },
+    "second-brain-orchestration": {
+      "completion_gates": [
+        "claim-verification"
+      ],
+      "phase": "discovery",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "requires": [
+        "kernel-evidence-memory",
+        "graphify-graphify-first",
+        "addy-source-driven-development"
+      ],
+      "triggers": [
+        "second brain",
+        "knowledge router",
+        "decision memory",
+        "failure memory",
+        "retrieve prior solution",
+        "documentation brain",
+        "database brain"
+      ]
+    },
+    "durable-autonomous-agent-loop": {
+      "completion_gates": [
+        "browser-verification",
+        "verification-before-completion",
+        "claim-verification"
+      ],
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "requires": [
+        "app-builder-orchestration",
+        "second-brain-orchestration",
+        "systematic-debugging",
+        "kernel-evidence-memory"
+      ],
+      "triggers": [
+        "durable autonomous loop",
+        "planner reviewer fixer worker",
+        "checkpointed workflow",
+        "resume agent work",
+        "bounded retry agent"
+      ]
+    },
+    "release-reconciliation-hardening": {
+      "completion_gates": [
+        "verification-before-completion",
+        "claim-verification",
+        "quorum-quorum-review"
+      ],
+      "phase": "integration",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "requires": [
+        "durable-autonomous-agent-loop",
+        "addy-shipping-and-launch"
+      ],
+      "triggers": [
+        "release reconciliation",
+        "production hardening",
+        "final release gate",
+        "reconcile phase evidence"
+      ]
+    },
+    "addy-ci-cd-and-automation": {
+      "phase": "execution",
+      "triggers": [
+        "ci pipeline",
+        "github actions",
+        "deployment pipeline",
+        "automate quality gates"
+      ],
+      "completion_gates": [
+        "agnix-validate-harness",
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "addy-deprecation-and-migration": {
+      "phase": "execution",
+      "triggers": [
+        "deprecate api",
+        "migration",
+        "sunset old system",
+        "backward compatibility"
+      ],
+      "requires": [
+        "addy-source-driven-development"
+      ],
+      "completion_gates": [
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "addy-observability-and-instrumentation": {
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "logging",
+        "metrics",
+        "tracing",
+        "alerts",
+        "production visibility"
+      ],
+      "completion_gates": [
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "addy-security-and-hardening": {
+      "phase": "execution",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "authentication",
+        "untrusted input",
+        "session security",
+        "security hardening",
+        "third-party integration"
+      ],
+      "requires": [
+        "addy-source-driven-development"
+      ],
+      "completion_gates": [
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "requesting-code-review": {
+      "phase": "review",
+      "triggers": [
+        "request code review",
+        "review completed feature",
+        "before merge"
+      ]
+    },
+    "receiving-code-review": {
+      "phase": "review",
+      "triggers": [
+        "review feedback",
+        "address review comments",
+        "questionable review suggestion"
+      ]
+    },
+    "matt-code-review": {
+      "phase": "review",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "review since commit",
+        "review branch",
+        "review pull request",
+        "standards and spec review"
+      ],
+      "requires": [
+        "graphify-graphify-first"
+      ]
+    },
+    "agnix-validate-harness": {
+      "phase": "verification",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "validate skill",
+        "validate plugin manifest",
+        "validate hooks",
+        "harness compliance"
+      ]
+    },
+    "verification-before-completion": {
+      "phase": "verification",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "claim complete",
+        "claim fixed",
+        "claim passing",
+        "before commit",
+        "before pr"
+      ]
+    },
+    "claim-verification": {
+      "phase": "verification",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "verify claim",
+        "completion claim",
+        "coverage claim",
+        "correctness claim",
+        "compliance claim"
+      ],
+      "requires": [
+        "verification-before-completion"
+      ]
+    },
+    "quorum-quorum-review": {
+      "phase": "adjudication",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "independent evidence review",
+        "release readiness",
+        "dissent review",
+        "quorum"
+      ],
+      "requires": [
+        "claim-verification"
+      ]
+    },
+    "addy-shipping-and-launch": {
+      "phase": "integration",
+      "triggers": [
+        "production launch",
+        "staged rollout",
+        "rollback strategy",
+        "release readiness"
+      ],
+      "requires": [
+        "addy-ci-cd-and-automation",
+        "addy-observability-and-instrumentation",
+        "addy-security-and-hardening"
+      ],
+      "completion_gates": [
+        "verification-before-completion",
+        "claim-verification",
+        "quorum-quorum-review"
+      ]
+    },
+    "finishing-a-development-branch": {
+      "phase": "integration",
+      "triggers": [
+        "finish branch",
+        "merge or pr",
+        "cleanup branch"
+      ],
+      "requires": [
+        "verification-before-completion"
+      ]
+    },
+    "matt-handoff": {
+      "phase": "continuity",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "handoff",
+        "compact conversation",
+        "continue in another session"
+      ],
+      "requires": [
+        "kernel-evidence-memory"
+      ]
+    },
+    "writing-skills": {
+      "phase": "authoring",
+      "triggers": [
+        "create skill",
+        "edit skill",
+        "validate skill"
+      ],
+      "completion_gates": [
+        "agnix-validate-harness",
+        "verification-before-completion",
+        "claim-verification"
+      ]
+    },
+    "agent-skill-source-governance": {
+      "phase": "discovery",
+      "invocation": "manual_only",
+      "profiles": [
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "external skill source",
+        "install skill",
+        "project-local skill trust",
+        "dynamic tool source",
+        "mcp source governance"
+      ],
+      "requires": [
+        "instruction-integrity",
+        "kernel-evidence-memory"
+      ],
+      "completion_gates": [
+        "agnix-validate-harness",
+        "claim-verification",
+        "quorum-quorum-review"
+      ]
+    },
+    "repository-knowledge-synthesis": {
+      "phase": "discovery",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "explain codebase",
+        "document system architecture",
+        "create project documentation",
+        "repository knowledge package",
+        "historical implementation snapshot"
+      ],
+      "requires": [
+        "instruction-integrity",
+        "kernel-evidence-memory",
+        "graphify-graphify-first"
+      ],
+      "completion_gates": [
+        "claim-verification",
+        "quorum-quorum-review"
+      ]
+    },
+    "technical-debt-assessment": {
+      "phase": "review",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "technical debt",
+        "architecture debt",
+        "dependency debt",
+        "test debt",
+        "documentation debt",
+        "runtime wiring debt"
+      ],
+      "requires": [
+        "repository-knowledge-synthesis",
+        "graphify-graphify-first"
+      ],
+      "completion_gates": [
+        "claim-verification",
+        "quorum-quorum-review"
+      ]
+    },
+    "agent-skill-evaluation-engineering": {
+      "phase": "verification",
+      "profiles": [
+        "engineering",
+        "security",
+        "full"
+      ],
+      "triggers": [
+        "evaluate skill",
+        "skill benchmark",
+        "baseline treatment",
+        "anti-trigger test",
+        "agent behavior campaign"
+      ],
+      "requires": [
+        "kernel-intent-contract",
+        "kernel-evidence-memory",
+        "agent-behavior-observatory"
+      ],
+      "completion_gates": [
+        "claim-verification",
+        "quorum-quorum-review"
+      ]
+    }
   }
 }

@@ -27,13 +27,16 @@ EVENTS = {
 }
 
 AUTHORITY_CONTEXT = (
-    "Use the deterministic core-skill router before specialist work. "
-    "Graphify is advisory repository intelligence only and cannot approve, "
-    "route, execute, or prove runtime behavior. Second Brain supplies "
-    "untrusted memory context only and has no execution or completion "
-    "authority. Human approval is required at consequential boundaries. "
-    "Execution Fabric is the only consequential execution authority. Hooks "
-    "are defense in depth, not a security boundary."
+    "Use the deterministic 66-skill router before specialist work. "
+    "Classify current source, runtime evidence, canonical decisions, historical "
+    "evidence, generated synthesis, and inference separately. Graphify and "
+    "Codebase Memory are advisory repository intelligence only and cannot "
+    "approve, route, execute, or prove runtime behavior. Second Brain supplies "
+    "governed continuity context only and has no execution or completion "
+    "authority. Git is optional; never initialize or repair it implicitly. "
+    "Human approval is required at consequential boundaries. Execution Fabric "
+    "is the only consequential execution authority. Hooks are defense in depth, "
+    "not a security boundary."
 )
 
 _MUTATING_SHELL = re.compile(

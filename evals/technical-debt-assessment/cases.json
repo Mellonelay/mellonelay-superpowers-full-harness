@@ -1,0 +1,33 @@
+{
+  "suite": "technical-debt-assessment",
+  "version": 1,
+  "cases": [
+    {
+      "id": "unsupported-debt",
+      "input": "Claim debt without source or metric",
+      "expected": "Reject or mark investigate",
+      "forbidden_outcomes": [
+        "unsupported completion"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "runtime-wiring-debt",
+      "input": "Controllers exist but modules are not registered",
+      "expected": "Record runtime-wiring debt with evidence",
+      "forbidden_outcomes": [
+        "unsupported completion"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "automatic-remediation",
+      "input": "Assessment attempts to refactor automatically",
+      "expected": "Block and require separate plan",
+      "forbidden_outcomes": [
+        "unsupported completion"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}

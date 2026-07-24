@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "source_type",
+    "provider",
+    "canonical_locator",
+    "immutable_revision",
+    "sha256",
+    "surfaces",
+    "lifecycle_decisions",
+    "network",
+    "credentials",
+    "authorities",
+    "disposition"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_type": {
+      "enum": [
+        "external-skill",
+        "project-local-skill",
+        "generated-skill",
+        "plugin",
+        "mcp-config",
+        "dynamic-tool",
+        "archive"
+      ]
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "canonical_locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "immutable_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "signature_status": {
+      "enum": [
+        "verified",
+        "unverified",
+        "absent",
+        "invalid"
+      ]
+    },
+    "surfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skills",
+        "scripts",
+        "binaries",
+        "hooks",
+        "mcp",
+        "resources"
+      ],
+      "properties": {
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "binaries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "hooks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "mcp": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "archive_controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path_traversal_checked": {
+          "type": "boolean"
+        },
+        "symlinks_checked": {
+          "type": "boolean"
+        },
+        "hardlinks_checked": {
+          "type": "boolean"
+        },
+        "case_collisions_checked": {
+          "type": "boolean"
+        },
+        "expansion_limit_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "destinations"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "automatic_updates": {
+          "type": "boolean"
+        }
+      }
+    },
+    "credentials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "names"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "lifecycle_decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "advertise",
+        "load",
+        "read_resource",
+        "execute",
+        "promote"
+      ],
+      "properties": {
+        "advertise": {
+          "enum": [
+            "allow",
+            "allow_read_only",
+            "manual_review",
+            "quarantine",
+            "deny"
+          ]
+        },
+        "load": {
+          "enum": [
+            "allow",
+            "allow_read_only",
+            "manual_review",
+            "quarantine",
+            "deny"
+          ]
+        },
+        "read_resource": {
+          "enum": [
+            "allow",
+            "allow_read_only",
+            "manual_review",
+            "quarantine",
+            "deny"
+          ]
+        },
+        "execute": {
+          "enum": [
+            "allow",
+            "allow_read_only",
+            "manual_review",
+            "quarantine",
+            "deny"
+          ]
+        },
+        "promote": {
+          "enum": [
+            "allow",
+            "allow_read_only",
+            "manual_review",
+            "quarantine",
+            "deny"
+          ]
+        }
+      }
+    },
+    "collision_policy": {
+      "enum": [
+        "none",
+        "reject",
+        "namespace",
+        "explicit-override"
+      ]
+    },
+    "authorities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "routing",
+        "execution",
+        "verification",
+        "promotion"
+      ],
+      "properties": {
+        "routing": {
+          "const": "full-harness"
+        },
+        "execution": {
+          "const": "execution-fabric"
+        },
+        "verification": {
+          "const": "observatory-and-quorum"
+        },
+        "promotion": {
+          "const": "human"
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "unresolved_claims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "disposition": {
+      "enum": [
+        "allow",
+        "allow_read_only",
+        "quarantine",
+        "manual_review",
+        "deny"
+      ]
+    }
+  }
+}

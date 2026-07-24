@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "project-context-engineering",
+  "mode": "incremental-documentation",
+  "max_phases": 3,
+  "progress_file": "docs/context/context-engineering-progress.md",
+  "skills": [
+    "using-superpowers",
+    "kernel-using-full-harness",
+    "kernel-intent-contract",
+    "addy-context-engineering",
+    "repository-knowledge-synthesis",
+    "matt-domain-modeling",
+    "matt-codebase-design",
+    "kernel-evidence-memory",
+    "claim-verification"
+  ],
+  "phases": [
+    "discovery-and-planning",
+    "core-documentation",
+    "integration-and-maintenance"
+  ],
+  "documentation_root": "docs/context",
+  "overwrite_requires_approval": true,
+  "runtime_truth_authority": "current-source-tests-and-runtime"
+}

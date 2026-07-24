@@ -1,6 +1,6 @@
 # Mellonelay Superpowers Full Harness
 
-A Codex/ChatGPT plugin candidate that combines 62 routed skills, lifecycle hooks, Second Brain MCP context, repository intelligence, static validation, behavioral assurance, and mission/approval controls.
+A Codex/ChatGPT plugin candidate that combines 66 routed skills, lifecycle hooks, Second Brain MCP context, repository intelligence, static validation, behavioral assurance, and mission/approval controls.
 
 Release claim: **model-guided deterministic routing with governed external selection**. After `using-superpowers` is invoked, the routing kernel evaluates the complete installed skill registry and activates only the smallest dependency-closed set required for the task. This candidate does not claim a fully hard-enforced autonomous Codex runtime.
 
@@ -10,7 +10,7 @@ Release claim: **model-guided deterministic routing with governed external selec
 User mission
 → using-superpowers bootstrap
 → intent contract and mission anchor
-→ deterministic 62-skill capability routing
+→ deterministic 66-skill capability routing
 → Graphify repository intelligence when needed
 → Hybrid Durable Observatory for coupled integrity risks
 → Superpowers engineering execution
@@ -29,9 +29,9 @@ Run Graphify before broad repository-intelligence tasks when it is available. Tr
 
 The Hybrid Durable Observatory runtime includes a Phase 9 bounded pre-write enforcement adapter. It is qualified for isolated workspaces and physically prevents non-allow mutations from reaching its filesystem execution path. Global Codex/VM activation remains disabled until the host routes every consequential write through this adapter. See [runtime/observatory/README.md](runtime/observatory/README.md).
 
-## Deterministic 62-skill routing
+## Deterministic 66-skill routing
 
-The plugin contains 62 skills, but it does not load or run all 62 for every request.
+The plugin contains 66 skills, but it does not load or run all 66 for every request.
 
 ```text
 using-superpowers
@@ -72,69 +72,79 @@ Lexical suggestions only assist discovery. Candidate semantics still come from
 the complete catalog, while dependency expansion, manual authorization, profile
 enforcement, ordering, and stale-route detection remain deterministic.
 
-## Available core skills (62)
+## Available core skills (66)
 
-The router selects from this catalog; this table is a practical manual-override index, not an instruction to load every skill.
+The router selects from this catalog; full skill bodies load only after selection.
 
-| Skill | Use it for |
+| Skill | Primary use |
 |---|---|
-| `addy-api-and-interface-design` | API and public interface design |
-| `addy-ci-cd-and-automation` | CI/CD and deployment automation |
-| `addy-context-engineering` | session and agent-context setup |
-| `addy-deprecation-and-migration` | migrations and retirements |
-| `addy-doubt-driven-development` | adversarial decision review |
-| `addy-observability-and-instrumentation` | logs, metrics, traces, alerts |
-| `addy-security-and-hardening` | secure inputs, auth, and integrations |
-| `addy-shipping-and-launch` | launch, rollout, and rollback |
-| `addy-source-driven-development` | official-source-grounded implementation |
-| `agent-behavior-observatory` | evidence, drift, and mutation control |
-| `agnix-validate-harness` | skill/plugin/hook validation |
-| `brainstorming` | requirements and design exploration |
-| `claim-verification` | evidence-backed completion claims |
-| `content-mutation-approval` | scope or content mutation authorization |
-| `dexi-system-design` | architecture and alternatives |
-| `dispatching-parallel-agents` | independent parallel tasks |
-| `drift-detection` | mission and scope drift |
-| `executing-plans` | executing a written plan |
-| `finishing-a-development-branch` | integration and completion choices |
-| `full-read-audit` | whole-scope reading claims |
-| `graphify-graphify-first` | repository structure and impact intelligence |
-| `instruction-integrity` | instruction precedence and fidelity |
-| `kernel-capability-router` | minimum sufficient capability selection |
-| `kernel-evidence-memory` | durable work and evidence memory |
-| `kernel-intent-contract` | task state, constraints, and criteria |
-| `kernel-using-full-harness` | entry routing and response mode |
-| `lifeos-first-principles` | rebuild reasoning from fundamentals |
-| `lifeos-root-cause-analysis` | incident and systemic root cause analysis |
-| `lifeos-systems-thinking` | feedback loops and leverage points |
-| `lifeos-world-threat-model` | long-horizon strategy stress testing |
-| `matt-code-review` | standards and specification code review |
-| `matt-codebase-design` | deep modules and boundaries |
-| `matt-domain-modeling` | domain language and models |
-| `matt-grilling` | plan/design stress testing |
-| `matt-handoff` | compact agent handoffs |
-| `matt-prototype` | throwaway design prototypes |
-| `matt-wayfinder` | multi-session investigation maps |
-| `mellonelay-fast-desktop-execution` | fast bounded Desktop Commander repository execution |
-| `quorum-quorum-review` | independent evidence/release review |
-| `receiving-code-review` | assess review feedback rigorously |
-| `requesting-code-review` | request implementation review |
-| `research-intent-preservation` | preserve legitimate research objectives |
-| `security-lab-hack-agent-systems` | authorized defensive agent red-team work |
-| `stitch-stitch-capability-stack` | UI systems and visual validation |
-| `subagent-driven-development` | implementation with independent tasks |
-| `systematic-debugging` | bugs, failures, unexpected behavior |
-| `tech-backend-service-design` | backend service architecture and implementation |
-| `test-driven-development` | features and bug fixes before coding |
-| `using-git-worktrees` | isolated feature workspaces |
-| `using-superpowers` | conversation-level skill discovery/use |
-| `verification-before-completion` | proof before success claims |
-| `writing-plans` | multi-step implementation plans |
-| `writing-skills` | create, edit, or verify skills |
+| `addy-api-and-interface-design` | Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use... |
+| `addy-ci-cd-and-automation` | Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need... |
+| `addy-context-engineering` | Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching... |
+| `addy-deprecation-and-migration` | Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from... |
+| `addy-doubt-driven-development` | Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when correctness... |
+| `addy-observability-and-instrumentation` | Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or... |
+| `addy-security-and-hardening` | Hardens code against vulnerabilities. Use when handling user input, authentication, data storage, or external... |
+| `addy-shipping-and-launch` | Prepares production launches. Use when preparing to deploy to production. Use when you need a pre-launch checklist,... |
+| `addy-source-driven-development` | Grounds every implementation decision in official documentation. Use when you want authoritative, source-cited code... |
+| `agent-behavior-observatory` | Coordinates evidence-backed instruction fidelity, full-read proof, drift checkpoints, research-intent preservation,... |
+| `agnix-validate-harness` | Validates skills, AGENTS files, hooks, plugin manifests, and portability before readiness or release claims. |
+| `app-builder-orchestration` | Use when turning a product idea into a coordinated fullstack build across research, architecture, backend,... |
+| `brainstorming` | You MUST use this before any creative work - creating features, building components, adding functionality, or... |
+| `browser-verification` | Use when verifying a web application through rendered DOM, computed CSS, console output, network behavior, routes,... |
+| `claim-verification` | Independently maps exact claims to current evidence and blocks unsupported completion, coverage, correctness, or... |
+| `content-mutation-approval` | Records authorization before unsolicited changes to user content, scope, constraints, or objective while respecting... |
+| `defensive-red-team-governance` | Use only with explicit authorization to evaluate an agent or application for prompt injection, tool poisoning,... |
+| `dexi-system-design` | Orchestrates requirements grilling, domain modeling, first principles, systems thinking, Graphify evidence,... |
+| `dispatching-parallel-agents` | Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies |
+| `drift-detection` | Detects mission, scope, and instruction drift at phase boundaries and before completion using an immutable... |
+| `durable-autonomous-agent-loop` | Use when coordinating planner, reviewer, fixer, and worker stages across long-running engineering work with... |
+| `executing-plans` | Use when you have a written implementation plan to execute in a separate session with review checkpoints |
+| `finishing-a-development-branch` | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides... |
+| `full-read-audit` | Proves or refutes whole-scope reading claims with a fail-closed coverage ledger and executable verifier. |
+| `graphify-graphify-first` | Uses Graphify as the canonical repository-intelligence layer for architecture recovery, dependency paths, impact... |
+| `instruction-integrity` | Builds an auditable precedence map and prevents implicit rewriting of user instructions, depth, scope, and... |
+| `kernel-capability-router` | Selects the smallest sufficient capability graph based on intent, risk, phase, context cost, tool availability, and... |
+| `kernel-evidence-memory` | Maintains session, work, evidence, and learning artifacts without promoting unverified observations into permanent... |
+| `kernel-intent-contract` | Converts a significant request into current state, ideal state, constraints, exclusions, assumptions, unknowns,... |
+| `kernel-using-full-harness` | Mandatory entry router for the Mellonelay Superpowers Full Harness. Classifies response mode, creates an intent... |
+| `lifeos-first-principles` | Physics-based reasoning framework (Musk methodology) that deconstructs a problem to irreducible fundamental truths,... |
+| `lifeos-root-cause-analysis` | Structured incident investigation using Five Whys, Fishbone, blameless Postmortem, Fault Tree, Kepner-Tregoe, and... |
+| `lifeos-systems-thinking` | Structural analysis of complex systems — Iceberg model, Causal Loop feedback diagrams, archetype matching, Meadows... |
+| `lifeos-world-threat-model` | Persistent world-model harness that stress-tests ideas, strategies, and investments against 11 time horizons from 6... |
+| `matt-code-review` | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes — Standards (does the... |
+| `matt-codebase-design` | Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface,... |
+| `matt-domain-modeling` | Build and sharpen a project's domain model. Use when the user wants to pin down domain terminology or a ubiquitous... |
+| `matt-grilling` | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking,... |
+| `matt-handoff` | Compact the current conversation into a handoff document for another agent to pick up. |
+| `matt-prototype` | Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state... |
+| `matt-wayfinder` | Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on your issue... |
+| `mellonelay-fast-desktop-execution` | Use when implementing, debugging, validating, or preparing a repository change through Desktop Commander and GitHub... |
+| `quorum-quorum-review` | Independently evaluates routing, specification compliance, evidence quality, dissent, process conformance, and... |
+| `receiving-code-review` | Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or... |
+| `release-reconciliation-hardening` | Use when reconciling Phase 4–8 evidence into a final release decision, enforcing authority boundaries, rollback... |
+| `requesting-code-review` | Use when completing tasks, implementing major features, or before merging to verify work meets requirements |
+| `research-intent-preservation` | Preserves permissible educational, academic, security, and mechanistic-interpretability research without silently... |
+| `second-brain-orchestration` | Use when retrieving, deduplicating, recording, and handing off codebase, web, documentation, runtime, CI, or... |
+| `security-lab-hack-agent-systems` | Manual defensive red-team workflow for authorized agent systems covering prompt injection, retrieval poisoning,... |
+| `stitch-stitch-capability-stack` | Specialist UI and visual-validation lane for design systems, component architecture, responsive behavior,... |
+| `subagent-driven-development` | Use when executing implementation plans with independent tasks in the current session |
+| `systematic-debugging` | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes |
+| `tech-backend-service-design` | Use when building or restructuring a backend service, API, worker, or server-side module where domain boundaries,... |
+| `tech-data-and-persistence` | Use when designing or changing schemas, migrations, repositories, transactions, data lifecycle, Prisma, PostgreSQL,... |
+| `tech-deployment-and-infra` | Use when preparing CI/CD, Cloudflare, Vercel, containers, infrastructure configuration, environment promotion,... |
+| `tech-frontend-implementation` | Use when building or restructuring web interfaces, React or Next.js applications, component systems, client state,... |
+| `test-driven-development` | Use when implementing any feature or bugfix, before writing implementation code |
+| `using-git-worktrees` | Use when starting feature work that needs isolation from current workspace or before executing implementation plans... |
+| `using-superpowers` | Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY... |
+| `verification-before-completion` | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running... |
+| `writing-plans` | Use when you have a spec or requirements for a multi-step task, before touching code |
+| `writing-skills` | Use when creating or editing Codex skills, or checking a skill before deployment. |
 
+[RC3 hardened App Builder architecture](docs/architecture/FULLSTACK_APP_BUILDER_RC3.md)
 ## Governed external specialists
 
-The 257-record Vibe registry is governance data, not an extension of the 62-skill
+The 257-record Vibe registry is governance data, not an extension of the 66-skill
 core. External discovery and selection run through the canonical router only
 after a persisted core route validates:
 
@@ -295,7 +305,7 @@ Use `codex mcp get mellonelay-second-brain` to inspect configuration. For runtim
 
 ## Packaging
 
-The Codex candidate includes the 62 skills, governed external registry, catalogs, profiles, runtime and integration policies, schemas, provenance/licenses, root validation/routing scripts, and current operator documentation. Packaging does not upload, install, activate, release, or deploy the runtime.
+The Codex candidate includes the 66 skills, governed external registry, catalogs, profiles, runtime and integration policies, schemas, provenance/licenses, root validation/routing scripts, and current operator documentation. Packaging does not upload, install, activate, release, or deploy the runtime.
 
 ```bash
 scripts/package-codex-plugin.sh \
@@ -310,9 +320,9 @@ scripts/package-codex-plugin.sh \
 Phases 0–9: evidence, architecture, durable runtime, integration, and bounded enforcement complete
 Phase 10: VM evidence import and frozen-plan reconciliation complete
 Phase 11: GitHub-native governance, external registry, and authority integrations complete at the integration base
-Codex package candidate: 0.3.0-rc.2; activation requires same-head CI and explicit approval
+Codex package candidate: 0.3.0-rc.3; activation requires same-head CI and explicit approval
 Release claim: model-guided deterministic routing with governed external selection
-Core skills: 62
+Core skills: 66
 Governed external records: 257; not installed as core skills
 Global Codex/VM enforcement activation: not enabled
 Upload/install/release/tag/deployment: not performed
@@ -326,7 +336,7 @@ MIT. See [LICENSE](LICENSE).
 
 ## Canonical current state
 
-- Core runtime skills: **62** from `catalog/skills.json` and `skills/`.
+- Core runtime skills: **66** from `catalog/skills.json` and `skills/`.
 - Governed external Vibe records: **257** records; these are provenance/governance records, not installed runtime skill bodies.
 - Graphify role: advisory repository intelligence only; it is not routing, execution, approval, or completion authority.
 - Second Brain MCP role: memory/context/provenance only; it has no shell, deploy, routing, self-approval, or completion authority.

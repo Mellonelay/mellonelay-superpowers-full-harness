@@ -7,11 +7,13 @@
     "sop_id",
     "execution_authority",
     "completion_authority",
-    "stages"
+    "stages",
+    "supports_non_git_workspace",
+    "source_authority_order"
   ],
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "sop_id": {
       "type": "string",
@@ -99,6 +101,9 @@
           "approval_transition": {
             "enum": [
               "none",
+              "human-design-approval",
+              "human-architecture-approval",
+              "human-plan-approval",
               "human-before-production",
               "human-release-approval"
             ]
@@ -109,6 +114,18 @@
           }
         }
       }
+    },
+    "supports_non_git_workspace": {
+      "const": true
+    },
+    "source_authority_order": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
     }
   }
 }

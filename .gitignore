@@ -41,6 +41,14 @@ evals/*
 !evals/matt-grilling/*.json
 !evals/matt-wayfinder/
 !evals/matt-wayfinder/*.json
+!evals/agent-skill-source-governance/
+!evals/agent-skill-source-governance/*.json
+!evals/agent-skill-evaluation-engineering/
+!evals/agent-skill-evaluation-engineering/*.json
+!evals/repository-knowledge-synthesis/
+!evals/repository-knowledge-synthesis/*.json
+!evals/technical-debt-assessment/
+!evals/technical-debt-assessment/*.json
 
 # Generated Graphify artifacts
 graphify-out/cache/

@@ -4,6 +4,7 @@ import json
 import subprocess
 import tempfile
 import unittest
+import sys
 from pathlib import Path
 
 
@@ -25,7 +26,7 @@ class AgnixCodexPolicyTests(unittest.TestCase):
                 target.write_text(metadata, encoding="utf-8")
             return subprocess.run(
                 [
-                    "python3",
+                    sys.executable,
                     str(SCRIPT),
                     str(report),
                     "--repo-root",

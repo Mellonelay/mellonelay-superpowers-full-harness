@@ -5,7 +5,8 @@ Use this operating prompt for bounded repository implementation through Desktop 
 ## Authority
 
 - Read `AGENTS.md` before mutation.
-- GitHub `main` is source authority; work only on a feature branch and draft PR.
+- In Git mode, GitHub `main` is source authority; work only on a feature branch and draft PR.
+- In intentional non-Git mode, the approved absolute root and source manifest/digest define source identity; never initialize or repair Git implicitly.
 - Execution Fabric remains the intended consequential execution authority.
 - Desktop Commander is the current VM transport, not an authority escalation.
 - A human owns merge, deployment, release, credentials, and governance changes.
@@ -14,9 +15,10 @@ Use this operating prompt for bounded repository implementation through Desktop 
 
 1. Call `get_config` once and cache OS, shell, tools, blocked commands, and path policy.
 2. Verify current `main` and PR state through the GitHub connector.
-3. Preserve dirty source checkouts and create one clean Git worktree from `origin/main`.
-4. Use one persistent shell per worktree for multi-step commands.
-5. Record hostname, absolute worktree path, branch, base SHA, and initial status.
+3. Select one workspace mode: Git or intentional non-Git.
+4. In Git mode, preserve dirty source checkouts and create one clean worktree from `origin/main`. In non-Git mode, record the approved absolute root, source manifest/digest, allowed paths, and output paths.
+5. Use one persistent shell per workspace for multi-step commands.
+6. Record hostname, workspace mode, absolute workspace path, initial status, and either branch/base SHA or the non-Git source identity.
 
 ## Repository discovery
 
@@ -78,14 +80,15 @@ Repeat the full gate only when later changes affect shipped content, authority c
 - Read only new output or the last relevant lines; do not create duplicate jobs.
 - Diagnose the actual terminal error before retrying.
 - Do not poll GitHub Actions through the VM.
-- Use the GitHub connector for PR creation, workflow state, changed files, and failure logs.
-- Commit once after exact-head validation and push once unless a verified defect requires repair.
+- In Git mode, use the GitHub connector for PR creation, workflow state, changed files, and failure logs.
+- In Git mode, commit once after exact-head validation and push once unless a verified defect requires repair.
+- In non-Git mode, do not create Git state; preserve a bounded change/evidence ledger instead.
 
 ## Stop conditions
 
 Stop and report rather than improvising when:
 
-- the worktree or branch already exists unexpectedly;
+- the selected workspace, worktree, or branch conflicts with recorded source identity;
 - authority files conflict;
 - the requested change would reorder the locked roadmap;
 - a command requires destructive or production authority;
@@ -93,4 +96,4 @@ Stop and report rather than improvising when:
 - tests cannot establish a trustworthy baseline;
 - the complete diff contains unrelated changes.
 
-Open a draft pull request, provide exact-head evidence, and stop for human approval. Never mark ready, merge, deploy, release, or change global configuration autonomously.
+In Git mode, open a draft pull request and provide exact-head evidence. In non-Git mode, provide the bounded change/evidence ledger. Stop for human approval. Never mark ready, merge, deploy, release, initialize Git, or change global configuration autonomously.

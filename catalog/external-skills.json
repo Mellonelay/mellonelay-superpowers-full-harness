@@ -9,7 +9,7 @@
     "claim-verification",
     "quorum"
   ],
-  "core_skill_count": 62,
+  "core_skill_count": 66,
   "license": {
     "path": "external-skills/vibe/LICENSE",
     "sha256": "c91896da341b5b88aa8c8454e1824a299d9a6822355153c73aae98b65bdbc2af",
@@ -1813,7 +1813,7 @@
         "risk_score": 1,
         "source_decision": "candidate-add-specialist"
       },
-      "description": "Git\u63d0\u4ea4\u4e0e\u8c03\u8bd5\u53cd\u601d\u62a5\u544a\u751f\u6210\u6280\u80fd\u3002\u7528\u4e8e\u5206\u6790\u5f00\u53d1\u8fc7\u7a0b\u4e2d\u7684\u9519\u8bef\u3001\u8c03\u8bd5\u6b65\u9aa4\u548c\u89e3\u51b3\u65b9\u6848,\u751f\u6210\u7ed3\u6784\u5316\u7684\u4e2d\u6587\u53cd\u601d\u62a5\u544a,\u5e76\u521b\u5efa\u5305\u542b\u62a5\u544a\u5f15\u7528\u7684Git\u63d0\u4ea4\u3002\u663e\u5f0f\u8bf7\u6c42\u8bcd:\u53cd\u601d\u63d0\u4ea4\u3001\u667a\u80fd\u63d0\u4ea4\u3001\u751f\u6210\u8c03\u8bd5\u62a5\u544a\u3001commit with reflection\u3002",
+      "description": "Git提交与调试反思报告生成技能。用于分析开发过程中的错误、调试步骤和解决方案,生成结构化的中文反思报告,并创建包含报告引用的Git提交。显式请求词:反思提交、智能提交、生成调试报告、commit with reflection。",
       "discoverable": true,
       "frontier_mapping": {
         "match_count": 0,
@@ -4207,7 +4207,7 @@
         "risk_score": 1,
         "source_decision": "candidate-add-specialist"
       },
-      "description": "Reply to comments (\u6279\u6ce8) in Word .docx/.doc files: extract comment context, draft replies, write threaded replies back, and validate OOXML.",
+      "description": "Reply to comments (批注) in Word .docx/.doc files: extract comment context, draft replies, write threaded replies back, and validate OOXML.",
       "discoverable": true,
       "frontier_mapping": {
         "match_count": 0,
@@ -7614,7 +7614,7 @@
         "risk_score": 3,
         "source_decision": "review"
       },
-      "description": "AI\u5de5\u4f5c\u7ecf\u9a8c\u77e5\u8bc6\u5e93\u7ba1\u7406\u3002\u9002\u7528\u4e8e\u7528\u6237\u660e\u786e\u8981\u6c42'\u4fdd\u5b58\u5230Obsidian'\u3001'\u8bb0\u5f55\u8fd9\u4e2a'\u3001'save this insight'\u3001'memo this'\u3001'capture this'\u7b49\u77e5\u8bc6\u6c89\u6dc0\u573a\u666f\u3002\u5c06\u5bf9\u8bdd\u4e2d\u7684\u63d0\u793a\u8bcd\u3001\u6a21\u5f0f\u3001\u95ee\u9898\u4fee\u590d\u3001\u60f3\u6cd5\u548c\u6548\u7387\u4f18\u5316\u4fdd\u5b58\u5230Obsidian\u77e5\u8bc6\u5e93\uff0c\u5e76\u81ea\u52a8\u540c\u6b65\u5230GitHub\u3002",
+      "description": "AI工作经验知识库管理。适用于用户明确要求'保存到Obsidian'、'记录这个'、'save this insight'、'memo this'、'capture this'等知识沉淀场景。将对话中的提示词、模式、问题修复、想法和效率优化保存到Obsidian知识库，并自动同步到GitHub。",
       "discoverable": true,
       "frontier_mapping": {
         "match_count": 0,
@@ -8392,7 +8392,7 @@
         "risk_score": 1,
         "source_decision": "candidate-add-specialist"
       },
-      "description": "Comprehensive markdown and Mermaid diagram writing skill that establishes text-based diagrams as the DEFAULT documentation standard. Use this skill when creating ANY scientific document, report, analysis, or visualization \u2014 it ensures all outputs are in version-controlled, token-efficient markdown with embedded Mermaid diagrams as the source of truth, with clear pathways to downstream Python or AI-generated images. Includes full style guides (markdown + mermaid), 24 diagram type references, and 9 document templates ready to use.",
+      "description": "Comprehensive markdown and Mermaid diagram writing skill that establishes text-based diagrams as the DEFAULT documentation standard. Use this skill when creating ANY scientific document, report, analysis, or visualization — it ensures all outputs are in version-controlled, token-efficient markdown with embedded Mermaid diagrams as the source of truth, with clear pathways to downstream Python or AI-generated images. Includes full style guides (markdown + mermaid), 24 diagram type references, and 9 document templates ready to use.",
       "discoverable": true,
       "frontier_mapping": {
         "match_count": 0,
@@ -13517,7 +13517,7 @@
         "risk_score": 1,
         "source_decision": "candidate-add-specialist"
       },
-      "description": "\u9ad8\u7ea7\u62a5\u544a\u751f\u6210\u4e13\u5bb6\uff0c\u652f\u6301\u591a\u683c\u5f0f\u8f93\u51fa\u3001\u6570\u636e\u53ef\u89c6\u5316\u548c\u4ea4\u4e92\u5f0f\u62a5\u544a\u751f\u6210\u3002",
+      "description": "高级报告生成专家，支持多格式输出、数据可视化和交互式报告生成。",
       "discoverable": true,
       "frontier_mapping": {
         "match_count": 0,
@@ -14395,7 +14395,7 @@
         "risk_score": 1,
         "source_decision": "candidate-add-specialist"
       },
-      "description": "\u26a0\ufe0f CRITICAL USER EXPERIENCE-BASED SKILL - ALWAYS CONSULT BEFORE DATA PREPROCESSING \u26a0\ufe0f Prevents catastrophic errors (88.9% error rate in V1.0 case study) through multi-level feature analysis, data leakage detection, and semantic validation. MANDATORY for: data preprocessing, feature engineering, standardization, normalization, interpolation, missing value handling, feature selection, or ANY data transformation task. Covers grouped time-series, cross-sectional, panel data. Detects: time travel leakage, causal inversion, ID misuse, semantic-numeric fallacies, distribution blindness. User's hard-won lessons from real project failures.",
+      "description": "⚠️ CRITICAL USER EXPERIENCE-BASED SKILL - ALWAYS CONSULT BEFORE DATA PREPROCESSING ⚠️ Prevents catastrophic errors (88.9% error rate in V1.0 case study) through multi-level feature analysis, data leakage detection, and semantic validation. MANDATORY for: data preprocessing, feature engineering, standardization, normalization, interpolation, missing value handling, feature selection, or ANY data transformation task. Covers grouped time-series, cross-sectional, panel data. Detects: time travel leakage, causal inversion, ID misuse, semantic-numeric fallacies, distribution blindness. User's hard-won lessons from real project failures.",
       "discoverable": true,
       "frontier_mapping": {
         "match_count": 0,
@@ -19454,7 +19454,7 @@
         "risk_score": 5,
         "source_decision": "quarantine-manual-review"
       },
-      "description": "Zero-shot time series forecasting with Google's TimesFM foundation model. Use this skill when forecasting ANY univariate time series \u2014 sales, sensor readings, stock prices, energy demand, patient vitals, weather, or scientific measurements \u2014 without training a custom model. Automatically checks system RAM/GPU before loading the model, supports CSV/DataFrame/array inputs, and returns point forecasts with calibrated prediction intervals. Includes a preflight system checker script that MUST be run before first use to verify the machine can load the model. For classical statistical time series models (ARIMA, SARIMAX, VAR) use statsmodels; for time series classification/clustering use aeon.",
+      "description": "Zero-shot time series forecasting with Google's TimesFM foundation model. Use this skill when forecasting ANY univariate time series — sales, sensor readings, stock prices, energy demand, patient vitals, weather, or scientific measurements — without training a custom model. Automatically checks system RAM/GPU before loading the model, supports CSV/DataFrame/array inputs, and returns point forecasts with calibrated prediction intervals. Includes a preflight system checker script that MUST be run before first use to verify the machine can load the model. For classical statistical time series models (ARIMA, SARIMAX, VAR) use statsmodels; for time series classification/clustering use aeon.",
       "discoverable": true,
       "frontier_mapping": {
         "match_count": 0,
@@ -21418,7 +21418,7 @@
         "risk_score": 2,
         "source_decision": "candidate-add-specialist"
       },
-      "description": "Use when the user asks to create or edit videos end-to-end (script\u2192video, auto-cut/jumpcut, captions/subtitles, polishing for Shorts/Reels/TikTok). Current implemented backend: local FFmpeg (probe/render/jumpcut/burn-subtitles/polish). Planned/optional backends: Remotion (motion graphics templates), VectCutAPI (CapCut/\u526a\u6620 timeline editing), and video-audio-mcp (MCP tool wrapper) when available. Produces a finished video artifact (MP4 by default) from assets + copy + a design/storyboard plan.",
+      "description": "Use when the user asks to create or edit videos end-to-end (script→video, auto-cut/jumpcut, captions/subtitles, polishing for Shorts/Reels/TikTok). Current implemented backend: local FFmpeg (probe/render/jumpcut/burn-subtitles/polish). Planned/optional backends: Remotion (motion graphics templates), VectCutAPI (CapCut/剪映 timeline editing), and video-audio-mcp (MCP tool wrapper) when available. Produces a finished video artifact (MP4 by default) from assets + copy + a design/storyboard plan.",
       "discoverable": true,
       "frontier_mapping": {
         "match_count": 0,
@@ -21847,7 +21847,7 @@
         "risk_score": 0,
         "source_decision": "candidate-add-specialist"
       },
-      "description": "Windows\u73af\u5883\u4e0bClaude Code\u63d2\u4ef6Hook\u6267\u884c\u9519\u8bef\u7684\u8bca\u65ad\u4e0e\u4fee\u590d\u3002\u5f53\u9047\u5230hook error\u3001cannot execute binary file\u3001.sh regex\u8bef\u5339\u914d\u3001WSL/Git Bash\u51b2\u7a81\u65f6\u4f7f\u7528\u3002",
+      "description": "Windows环境下Claude Code插件Hook执行错误的诊断与修复。当遇到hook error、cannot execute binary file、.sh regex误匹配、WSL/Git Bash冲突时使用。",
       "discoverable": true,
       "frontier_mapping": {
         "match_count": 0,

@@ -1,22 +1,55 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "name": "fullstack-app-builder",
-  "scope": "phase-4-only",
+  "scope": "phases-1-through-9",
   "execution_authority": "execution-fabric",
   "completion_authority": "quorum-and-human",
   "bounded_retry_budget": 5,
   "production_deployment": false,
   "human_release_approval": true,
+  "git_required": false,
+  "operating_modes": [
+    "design-only",
+    "mvp-build",
+    "production-hardening",
+    "regulated-high-assurance"
+  ],
+  "repository_intelligence": {
+    "graphify": "advisory",
+    "codebase_memory": "advisory",
+    "direct_source": "authoritative"
+  },
+  "continuity": {
+    "second_brain": "governed-context-only"
+  },
   "skills": [
+    "using-superpowers",
+    "kernel-using-full-harness",
     "kernel-intent-contract",
-    "addy-source-driven-development",
+    "instruction-integrity",
+    "kernel-evidence-memory",
+    "repository-knowledge-synthesis",
+    "brainstorming",
     "dexi-system-design",
+    "matt-domain-modeling",
+    "addy-api-and-interface-design",
+    "writing-plans",
+    "app-builder-orchestration",
     "tech-backend-service-design",
     "tech-data-and-persistence",
     "tech-frontend-implementation",
     "tech-deployment-and-infra",
-    "app-builder-orchestration",
+    "addy-security-and-hardening",
+    "addy-observability-and-instrumentation",
+    "addy-ci-cd-and-automation",
     "systematic-debugging",
-    "verification-before-completion"
+    "browser-verification",
+    "defensive-red-team-governance",
+    "verification-before-completion",
+    "claim-verification",
+    "quorum-quorum-review",
+    "second-brain-orchestration",
+    "durable-autonomous-agent-loop",
+    "release-reconciliation-hardening"
   ]
 }

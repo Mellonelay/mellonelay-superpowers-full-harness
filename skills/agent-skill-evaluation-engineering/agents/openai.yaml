@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agent Skill Evaluation Engineering"
+  short_description: "Use when designing or running reproducible behavioral evaluations for skills, prompts, agents…"

@@ -1,6 +1,6 @@
 ---
 name: mellonelay-fast-desktop-execution
-description: Use when implementing, debugging, validating, or preparing a repository change through Desktop Commander and GitHub where execution speed, bounded tool calls, isolated worktrees, exact evidence, and human approval matter.
+description: Use when implementing, debugging, validating, or preparing a bounded repository change through Desktop Commander where execution speed, low tool overhead, explicit workspace identity, exact evidence, and human approval matter. Supports Git and intentionally non-Git workspaces.
 ---
 
 # Mellonelay Fast Desktop Execution
@@ -9,23 +9,24 @@ description: Use when implementing, debugging, validating, or preparing a reposi
 
 Execute bounded repository work quickly without weakening isolation, validation, or approval boundaries. Use Desktop Commander native filesystem, search, editing, and persistent-process actions deliberately; use the GitHub connector for remote repository and CI state.
 
-**REQUIRED SUB-SKILLS:** Use `kernel-intent-contract`, `using-git-worktrees`, `test-driven-development`, and `verification-before-completion`. Add `systematic-debugging` after a failure and `writing-skills` when changing a skill.
+**REQUIRED SUB-SKILLS:** Use `kernel-intent-contract`, `writing-plans`, `test-driven-development`, and `verification-before-completion`. Add `using-git-worktrees` only when Git isolation is explicitly selected and healthy. Add `systematic-debugging` after a failure and `writing-skills` when changing a skill.
 
 Read `.agent-prompts/mellonelay-fast-repo-execution.md` at task start. It is the canonical operational prompt for this skill.
 
 ## Authority Contract
 
-- `AGENTS.md` and current `origin/main` are authoritative.
-- Desktop Commander is the VM transport for filesystem and local command work.
+- `AGENTS.md`, current canonical sources, and the selected workspace identity are authoritative.
+- Desktop Commander is the transport for filesystem and local command work.
 - The deterministic router selects skills; this skill does not self-route.
-- Execution Fabric remains the intended consequential execution authority.
-- GitHub is the branch, pull-request, and CI source of truth.
-- Human approval is mandatory for merge, deployment, release, credentials, and governance changes.
-- Open agent-created pull requests as drafts and stop before merge.
+- Execution Fabric remains the consequential execution authority.
+- Git and GitHub are optional evidence and publication systems, not mandatory local root authority.
+- In non-Git mode, bind work to an absolute root, source manifest/digest, allowed paths, and output paths.
+- Human approval is mandatory for merge, publication, deployment, release, credentials, and governance changes.
+- When GitHub publication is selected, open agent-created pull requests as drafts and stop before merge.
 
 ## Performance Objective
 
-Reduce avoidable round trips while retaining fresh evidence. Target one environment inspection, one clean worktree, one persistent shell, batched reads, streaming searches, surgical edits, one quick gate per implementation batch, and one full gate before the final commit.
+Reduce avoidable round trips while retaining fresh evidence. Target one environment inspection, one explicitly identified workspace, one persistent shell, batched reads, streaming searches, surgical edits, one quick gate per implementation batch, and one full gate before the final completion candidate.
 
 ## Tool Selection
 
@@ -52,7 +53,7 @@ Capture objective, bounded scope, exclusions, base branch, expected artifacts, v
 
 ### 2. Bootstrap once
 
-Run `scripts/agent/bootstrap-worktree.sh` or its equivalent. Preserve dirty source checkouts. Create a new feature branch from current `origin/main`, print exact state, and use absolute paths thereafter.
+Select and record one workspace mode. In Git mode, run `scripts/agent/bootstrap-worktree.sh` or its equivalent and preserve dirty source checkouts. In non-Git mode, record the absolute root, source manifest/digest, allowed paths, output paths, and current file-state evidence. Never initialize or repair Git implicitly. Use absolute paths thereafter.
 
 ### 3. Load context in batches
 
@@ -78,15 +79,15 @@ Use `write_file` for new artifacts. For existing files, read the exact range and
 
 ### 6. Run the quick gate
 
-Use `scripts/agent/run-quick-gate.sh` with targeted test paths. It must run the targeted tests, harness validation, graph validation, routing tests, and `git diff --check`. Fix failures before expanding scope.
+Run targeted tests, harness validation, graph validation, routing tests, and workspace integrity checks. In Git mode include `git diff --check`; in non-Git mode compare the approved path set and source manifest. Fix failures before expanding scope.
 
 ### 7. Run the full gate once
 
-Use `scripts/agent/run-full-gate.sh` after implementation stabilizes. It runs the complete Observatory suite, package regression, security scan, Agnix policy verification, Graphify structural verification, and package validation. Generated Graphify cache changes are not source changes unless explicitly approved.
+After implementation stabilizes, run the complete Observatory suite, package regression, security scan, Agnix policy verification, Graphify structural verification, and package validation. Use the repository scripts when their environment assumptions are satisfied; otherwise run their equivalent commands directly and record the substitution. Generated Graphify cache changes are not source changes unless explicitly approved.
 
-### 8. Review and publish
+### 8. Review and optionally publish
 
-Use `scripts/agent/collect-pr-evidence.sh` to summarize branch, head, diff, counts, and validation artifacts. Review the complete diff, commit once, push the feature branch, and use the GitHub connector to open a draft PR and monitor same-head checks.
+Review every changed file and the complete evidence set. In Git mode, collect branch/head/diff evidence and open a draft pull request only when publication is requested. In non-Git mode, produce a final file manifest, changed-path list, validation receipts, and typed handoff. Publication remains a separate human-approved action.
 
 ## Persistent Shell Pattern
 
@@ -124,9 +125,9 @@ Report evidence separately:
 - **Implementation:** targeted and regression tests.
 - **Behavior:** scenario or agent evaluations.
 - **Security:** secret, permission and package-boundary scans.
-- **Remote CI:** exact-head GitHub workflow results.
+- **Remote CI:** exact-head GitHub workflow results when GitHub publication is in scope.
 
-A passing local gate does not replace GitHub CI, and green CI does not replace complete human diff review.
+A passing local gate does not replace requested remote CI, and green CI does not replace complete human review.
 
 ## Efficiency Guardrails
 
@@ -139,17 +140,16 @@ A passing local gate does not replace GitHub CI, and green CI does not replace c
 
 ## Completion Checklist
 
-- [ ] Authority and bounded scope recorded.
-- [ ] Clean worktree created from current `origin/main`.
+- [ ] Authority, bounded scope, workspace mode, and source identity recorded.
+- [ ] Git worktree or non-Git manifest/path isolation established as selected.
 - [ ] RED test failed for the intended reason.
 - [ ] Native read/search/edit actions were preferred where suitable.
 - [ ] Quick gate passed after implementation.
 - [ ] Full gate passed on the final source state.
-- [ ] Complete diff contains no unrelated changes or secrets.
-- [ ] Exact head SHA and evidence summary recorded.
-- [ ] Feature branch pushed without force.
-- [ ] Draft pull request opened through GitHub.
-- [ ] Human review and merge remain pending.
+- [ ] Changed paths contain no unrelated changes or secrets.
+- [ ] Git head or non-Git source/final manifest and evidence summary recorded.
+- [ ] Typed handoff records findings, validation, open questions, and unchecked scope.
+- [ ] Publication, pull request, merge, and deployment remain separate human-approved actions.
 
 ## Stop Conditions
 

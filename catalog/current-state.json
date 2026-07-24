@@ -1,8 +1,8 @@
 {
   "$schema": "../schemas/current-state.schema.json",
   "name": "mellonelay-superpowers-full-harness",
-  "branch": "cleanup/current-phase-canonicalization",
-  "core_skills": 62,
+  "branch": "release/v0.3.0-rc.3",
+  "core_skills": 66,
   "external_records": 257,
   "external_records_role": "governed_provenance_records_not_installed_skill_bodies",
   "graphify_role": "advisory_repository_intelligence_only",
@@ -47,5 +47,8 @@
       "implementation": "present",
       "verification": "requires_current_gate"
     }
-  }
+  },
+  "source_revision_before_rc3": "5b87ad764db3534dc6eea0b2859127a486de039d",
+  "candidate_version": "0.3.0-rc.3",
+  "app_builder_role": "hardened_artifact_gated_fullstack_and_regulated_high_assurance_profiles"
 }

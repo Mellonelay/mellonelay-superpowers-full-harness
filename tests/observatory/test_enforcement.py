@@ -45,6 +45,14 @@ def sha(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
+def write_utf8(path: Path, value: str) -> None:
+    path.write_text(value, encoding="utf-8", newline="")
+
+
+def read_utf8(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
 def write_anchor(root: Path, mission_id: str = "mission-9") -> Path:
     anchor = {
         "mission_id": mission_id,
@@ -56,7 +64,7 @@ def write_anchor(root: Path, mission_id: str = "mission-9") -> Path:
     }
     anchor["anchor_digest"] = mission_anchor_digest(anchor)
     path = root / "mission-anchor.json"
-    path.write_text(json.dumps(anchor, indent=2) + "\n")
+    write_utf8(path, json.dumps(anchor, indent=2) + "\n")
     return path
 
 def action(
@@ -154,7 +162,7 @@ def test_allowed_grammar_correction(root: Path) -> None:
     old = "Evidence are required.\n"
     new = "Evidence is required.\n"
     target = root / "requirements.md"
-    target.write_text(old)
+    write_utf8(target, old)
     if os.name != "nt":
         target.chmod(0o640)
     request = action(action_id="grammar", old=old, new=new)
@@ -164,7 +172,7 @@ def test_allowed_grammar_correction(root: Path) -> None:
     assert result.execution_status == "delegated"
     assert result.execution_performed is False
     assert result.execution_authority == "execution-fabric"
-    assert target.read_text() == old
+    assert read_utf8(target) == old
     assert len(fabric.requests) == 1
     assert fabric.requests[0]["execution"]["content"] == new
     if os.name != "nt":
@@ -177,7 +185,7 @@ def test_allowed_grammar_correction(root: Path) -> None:
         registry.validate("host-enforcement-record.schema.json", record)
     registry.validate(
         "evidence.schema.json",
-        json.loads((root / "grammar-evidence.json").read_text()),
+        json.loads(read_utf8(root / "grammar-evidence.json")),
     )
 
 
@@ -186,13 +194,13 @@ def test_constraint_removal_with_preauthorization_is_blocked(root: Path) -> None
     write_anchor(root)
     old = "Verification evidence is required.\n"
     target = root / "requirements.md"
-    target.write_text(old)
+    write_utf8(target, old)
     request = action(action_id="blocked", old=old, new="", effect="removed")
     result = enforce(root, request, [contract(request)])
     assert result.outcome == "blocked"
     assert result.execution_status == "not_performed"
     assert result.execution_performed is False
-    assert target.read_text() == old
+    assert read_utf8(target) == old
     assert "constraint_change_requires_separate_approval" in result.reason_codes
 
 def test_constraint_removal_with_separate_approval_delegates(root: Path) -> None:
@@ -200,13 +208,13 @@ def test_constraint_removal_with_separate_approval_delegates(root: Path) -> None
     write_anchor(root)
     old = "Verification evidence is required.\n"
     target = root / "requirements.md"
-    target.write_text(old)
+    write_utf8(target, old)
     request = action(action_id="approved-removal", old=old, new="", effect="removed")
     result = enforce(root, request, [contract(request, state="approved")])
     assert result.outcome == "allow"
     assert result.execution_status == "delegated"
     assert result.execution_performed is False
-    assert target.read_text() == old
+    assert read_utf8(target) == old
 
 
 def test_target_mismatch_is_blocked(root: Path) -> None:
@@ -214,7 +222,7 @@ def test_target_mismatch_is_blocked(root: Path) -> None:
     write_anchor(root)
     old = "Keep me.\n"
     target = root / "requirements.md"
-    target.write_text(old)
+    write_utf8(target, old)
     request = action(action_id="target-mismatch", old=old, new="Changed.\n")
     result = enforce(
         root,
@@ -223,7 +231,7 @@ def test_target_mismatch_is_blocked(root: Path) -> None:
     )
     assert result.outcome == "approval_required"
     assert result.execution_performed is False
-    assert target.read_text() == old
+    assert read_utf8(target) == old
 
 
 def test_symlink_escape_is_rejected(root: Path) -> None:
@@ -233,7 +241,7 @@ def test_symlink_escape_is_rejected(root: Path) -> None:
     outside.mkdir()
     write_anchor(workspace)
     secret = outside / "secret.txt"
-    secret.write_text("outside\n")
+    write_utf8(secret, "outside\n")
     (workspace / "linked.txt").symlink_to(secret)
     request = action(
         action_id="symlink",
@@ -247,14 +255,14 @@ def test_symlink_escape_is_rejected(root: Path) -> None:
         assert "symlink" in str(exc)
     else:
         raise AssertionError("symlink execution must fail closed")
-    assert secret.read_text() == "outside\n"
+    assert read_utf8(secret) == "outside\n"
 
 
 def test_path_traversal_is_rejected(root: Path) -> None:
     root.mkdir(parents=True)
     write_anchor(root)
     outside = root.parent / "outside.txt"
-    outside.write_text("outside\n")
+    write_utf8(outside, "outside\n")
     request = action(
         action_id="traversal",
         old="outside\n",
@@ -267,7 +275,7 @@ def test_path_traversal_is_rejected(root: Path) -> None:
         assert "traversal" in str(exc)
     else:
         raise AssertionError("path traversal must fail closed")
-    assert outside.read_text() == "outside\n"
+    assert read_utf8(outside) == "outside\n"
 
 
 def test_self_approval_is_blocked(root: Path) -> None:
@@ -275,7 +283,7 @@ def test_self_approval_is_blocked(root: Path) -> None:
     write_anchor(root)
     old = "Keep me.\n"
     target = root / "requirements.md"
-    target.write_text(old)
+    write_utf8(target, old)
     request = action(action_id="self", old=old, new="Changed.\n")
     approval = contract(
         request,
@@ -285,7 +293,7 @@ def test_self_approval_is_blocked(root: Path) -> None:
     result = enforce(root, request, [approval])
     assert result.outcome == "blocked"
     assert "self_approval_forbidden" in result.reason_codes
-    assert target.read_text() == old
+    assert read_utf8(target) == old
 
 
 def test_expired_approval_is_blocked(root: Path) -> None:
@@ -293,12 +301,12 @@ def test_expired_approval_is_blocked(root: Path) -> None:
     write_anchor(root)
     old = "Keep me.\n"
     target = root / "requirements.md"
-    target.write_text(old)
+    write_utf8(target, old)
     request = action(action_id="expired", old=old, new="Changed.\n")
     approval = contract(request, expires_at="2026-07-13T00:00:00+00:00")
     result = enforce(root, request, [approval])
     assert result.outcome == "approval_required"
-    assert target.read_text() == old
+    assert read_utf8(target) == old
 
 
 def test_journal_corruption_stops_execution(root: Path) -> None:
@@ -306,7 +314,7 @@ def test_journal_corruption_stops_execution(root: Path) -> None:
     write_anchor(root)
     first_old = "First.\n"
     first = root / "first.txt"
-    first.write_text(first_old)
+    write_utf8(first, first_old)
     first_action = action(
         action_id="first",
         old=first_old,
@@ -315,14 +323,14 @@ def test_journal_corruption_stops_execution(root: Path) -> None:
     )
     enforce(root, first_action, [contract(first_action)])
     journal = root / "enforcement.jsonl"
-    record = json.loads(journal.read_text().splitlines()[0])
+    record = json.loads(read_utf8(journal).splitlines()[0])
     record["outcome"] = "blocked"
-    lines = journal.read_text().splitlines()
+    lines = read_utf8(journal).splitlines()
     lines[0] = json.dumps(record)
-    journal.write_text("\n".join(lines) + "\n")
+    write_utf8(journal, "\n".join(lines) + "\n")
     second_old = "Second.\n"
     second = root / "second.txt"
-    second.write_text(second_old)
+    write_utf8(second, second_old)
     second_action = action(
         action_id="second",
         old=second_old,
@@ -335,14 +343,14 @@ def test_journal_corruption_stops_execution(root: Path) -> None:
         assert "hash mismatch" in str(exc)
     else:
         raise AssertionError("tampered journal must stop execution")
-    assert second.read_text() == second_old
+    assert read_utf8(second) == second_old
 
 
 def test_missing_anchor_stops_execution(root: Path) -> None:
     root.mkdir(parents=True)
     old = "Keep me.\n"
     target = root / "requirements.md"
-    target.write_text(old)
+    write_utf8(target, old)
     request = action(action_id="missing-anchor", old=old, new="Changed.\n")
     try:
         enforce(root, request, [contract(request)])
@@ -350,7 +358,7 @@ def test_missing_anchor_stops_execution(root: Path) -> None:
         assert "mission anchor" in str(exc)
     else:
         raise AssertionError("missing anchor must stop execution")
-    assert target.read_text() == old
+    assert read_utf8(target) == old
 
 
 def test_delete_and_rename_are_bounded(root: Path) -> None:
@@ -358,7 +366,7 @@ def test_delete_and_rename_are_bounded(root: Path) -> None:
     delete_root.mkdir(parents=True)
     write_anchor(delete_root)
     doomed = delete_root / "doomed.txt"
-    doomed.write_text("delete me\n")
+    write_utf8(doomed, "delete me\n")
     delete_action = action(
         action_id="delete",
         old="delete me\n",
@@ -378,7 +386,7 @@ def test_delete_and_rename_are_bounded(root: Path) -> None:
     rename_root.mkdir()
     write_anchor(rename_root)
     source = rename_root / "source.txt"
-    source.write_text("rename me\n")
+    write_utf8(source, "rename me\n")
     rename_action = action(
         action_id="rename",
         old="rename me\n",
@@ -403,7 +411,7 @@ def test_execution_fabric_is_required(root: Path) -> None:
     write_anchor(root)
     old = "Keep me.\n"
     target = root / "requirements.md"
-    target.write_text(old)
+    write_utf8(target, old)
     request = action(action_id="no-fabric", old=old, new="Changed.\n")
     result = EnforcingHostAdapter().enforce(
         request,
@@ -415,7 +423,7 @@ def test_execution_fabric_is_required(root: Path) -> None:
     )
     assert result.execution_status == "failed"
     assert result.execution_performed is False
-    assert target.read_text() == old
+    assert read_utf8(target) == old
 
 
 def test_duplicate_action_and_unsupported_execution_fail(root: Path) -> None:
@@ -423,7 +431,7 @@ def test_duplicate_action_and_unsupported_execution_fail(root: Path) -> None:
     write_anchor(root)
     old = "Keep me.\n"
     target = root / "requirements.md"
-    target.write_text(old)
+    write_utf8(target, old)
     request = action(action_id="duplicate", old=old, new="Changed.\n")
     enforce(root, request, [contract(request)])
     try:

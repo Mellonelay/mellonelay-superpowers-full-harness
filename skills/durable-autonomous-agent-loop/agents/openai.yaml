@@ -1,3 +1,3 @@
 interface:
   display_name: "Durable Autonomous Agent Loop"
-  short_description: "Use when coordinating planner, reviewer, fixer, and worker stages across long-running engineering…"
+  short_description: "Use when coordinating planner, worker, reviewer, and fixer stages across long-running engineering…"

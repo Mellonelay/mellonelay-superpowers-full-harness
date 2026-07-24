@@ -70,6 +70,20 @@
     "sha256": "5c7eb9bcec8e1b61ae7e6a8621ecb8b915bafce67d51682c2a1746404b75b70b"
   },
   {
+    "id": "agent-skill-evaluation-engineering",
+    "native_name": "agent-skill-evaluation-engineering",
+    "path": "skills/agent-skill-evaluation-engineering/SKILL.md",
+    "description": "Use when designing or running reproducible behavioral evaluations for skills, prompts, agents, tool contracts, routing decisions, or harness changes. Requires source-bound identity, baselines, repeated trials, calibrated graders, budgets, replay, and human-controlled promotion.",
+    "sha256": "0f9e9ce902aa98620946f711414ac434cd969aec00a98399a292286702634ad7"
+  },
+  {
+    "id": "agent-skill-source-governance",
+    "native_name": "agent-skill-source-governance",
+    "path": "skills/agent-skill-source-governance/SKILL.md",
+    "description": "Use when evaluating, importing, installing, advertising, loading, authenticating, invoking, or promoting an external, project-local, dynamically discovered, or generated skill source. Produces a source-bound governance decision without granting execution, approval, or promotion authority.",
+    "sha256": "ad12687f5d8102123ba7c1d54a089f907a7c3780bf7c13b7f4f1f7197de19d36"
+  },
+  {
     "id": "agnix-validate-harness",
     "native_name": "agnix-validate-harness",
     "path": "skills/agnix-validate-harness/SKILL.md",
@@ -80,8 +94,8 @@
     "id": "app-builder-orchestration",
     "native_name": "app-builder-orchestration",
     "path": "skills/app-builder-orchestration/SKILL.md",
-    "description": "Use when turning a product idea into a coordinated fullstack build across research, architecture, backend, persistence, frontend, deployment, verification, and approval stages.",
-    "sha256": "f72fde4637a5489de9b5cb850726bb0c6bb79648120c689129e6f6742c73e8c6"
+    "description": "Use when turning a product idea, existing application, or historical implementation evidence into a coordinated full-stack build across source classification, requirements, architecture, backend, persistence, frontend, deployment, security, runtime verification, continuity, and release approval.",
+    "sha256": "e2e021f4bfc2625be171ea5118b74c269d2aeaa4404c50cd3b704a087b0eb3e1"
   },
   {
     "id": "brainstorming",
@@ -143,8 +157,8 @@
     "id": "durable-autonomous-agent-loop",
     "native_name": "durable-autonomous-agent-loop",
     "path": "skills/durable-autonomous-agent-loop/SKILL.md",
-    "description": "Use when coordinating planner, reviewer, fixer, and worker stages across long-running engineering work with checkpoints, bounded retries, isolated worktrees, recovery, and human approval.",
-    "sha256": "290dd95e086f7c44f0bbbd809ea60061b743ab76730d8df2585ee4c0124fc8fb"
+    "description": "Use when coordinating planner, worker, reviewer, and fixer stages across long-running engineering work with durable checkpoints, typed handoffs, bounded retries, composable termination, recovery, and human approval. Supports Git and explicitly governed non-Git workspaces.",
+    "sha256": "a209caf5d905d8393064422a4817a5533595fd5d2292cbb0c8d4c18f98aa2bad"
   },
   {
     "id": "executing-plans",
@@ -269,8 +283,8 @@
     "id": "matt-handoff",
     "native_name": "matt-handoff",
     "path": "skills/matt-handoff/SKILL.md",
-    "description": "Compact the current conversation into a handoff document for another agent to pick up.",
-    "sha256": "d0b9bb9f51f7396f401ba0a12818a45626dbf002f280c2be6480a465eb50e3cf"
+    "description": "Create a compact, evidence-linked, typed handoff so another agent or session can continue without inventing state, losing uncertainty, or treating the handoff as execution or verification authority.",
+    "sha256": "099d5563703626ce2ed156686f49133bf452c8173b66a443e96dce61481c64bf"
   },
   {
     "id": "matt-prototype",
@@ -290,8 +304,8 @@
     "id": "mellonelay-fast-desktop-execution",
     "native_name": "mellonelay-fast-desktop-execution",
     "path": "skills/mellonelay-fast-desktop-execution/SKILL.md",
-    "description": "Use when implementing, debugging, validating, or preparing a repository change through Desktop Commander and GitHub where execution speed, bounded tool calls, isolated worktrees, exact evidence, and human approval matter.",
-    "sha256": "0a8cc64f3639adbdc73d5ff63dc4baaddb10106e3fff3184db23c98f19d93a0f"
+    "description": "Use when implementing, debugging, validating, or preparing a bounded repository change through Desktop Commander where execution speed, low tool overhead, explicit workspace identity, exact evidence, and human approval matter. Supports Git and intentionally non-Git workspaces.",
+    "sha256": "283c4598caae07ffb410479cfc766a8ad5f164fa45f347b677b5e5a90a8a7f41"
   },
   {
     "id": "quorum-quorum-review",
@@ -313,6 +327,13 @@
     "path": "skills/release-reconciliation-hardening/SKILL.md",
     "description": "Use when reconciling Phase 4–8 evidence into a final release decision, enforcing authority boundaries, rollback readiness, security closure, package integrity, and human approval.",
     "sha256": "649ec62954ff83187b11fac4b019ba88ba8134cbbab31ef1bff14940277dab01"
+  },
+  {
+    "id": "repository-knowledge-synthesis",
+    "native_name": "repository-knowledge-synthesis",
+    "path": "skills/repository-knowledge-synthesis/SKILL.md",
+    "description": "Use when producing a revision-bound, source-linked explanation or documentation package for a repository, architecture, subsystem, or historical implementation snapshot. Coordinates Graphify, Codebase Memory, direct source reading, Observatory, Quorum, and Second Brain without replacing their authority.",
+    "sha256": "49eedb4f77889d3a335f66457f69d24b91c0accd9e0267682c571388d07d6f23"
   },
   {
     "id": "requesting-code-review",
@@ -390,6 +411,13 @@
     "path": "skills/tech-frontend-implementation/SKILL.md",
     "description": "Use when building or restructuring web interfaces, React or Next.js applications, component systems, client state, API integration, accessibility, performance, or user-visible failure handling.",
     "sha256": "d85bb0e1b7d5d9c47f381174a72eb62a0464fd2b06f9b7c43e148f53af552531"
+  },
+  {
+    "id": "technical-debt-assessment",
+    "native_name": "technical-debt-assessment",
+    "path": "skills/technical-debt-assessment/SKILL.md",
+    "description": "Use when identifying, classifying, measuring, prioritizing, or planning remediation for code, architecture, dependency, test, documentation, infrastructure, security, data-integrity, or operational debt. Produces evidence-bound findings without automatically changing the repository.",
+    "sha256": "fb6bdc68c132b162f2e717f3c80d62c2f2377a28925237eb891807730ca4aa15"
   },
   {
     "id": "test-driven-development",

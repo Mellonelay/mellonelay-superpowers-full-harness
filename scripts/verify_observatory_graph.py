@@ -53,7 +53,7 @@ def main() -> int:
     parser.add_argument("graph")
     args = parser.parse_args()
     path = Path(args.graph)
-    graph = json.loads(path.read_text())
+    graph = json.loads(path.read_text(encoding="utf-8"))
     nodes = graph.get("nodes", [])
     links = graph.get("links", graph.get("edges", []))
     by_label: dict[str, list[str]] = {}
