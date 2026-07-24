@@ -1,0 +1,6 @@
+policy:
+  allow_implicit_invocation: true
+
+interface:
+  display_name: "Technical Debt Assessment"
+  short_description: "Use when identifying, classifying, measuring, prioritizing, or planning remediation for code…"

@@ -168,6 +168,7 @@ def main() -> int:
         "runtime/red_team.py",
         "runtime/browser_verification.py",
         "runtime/autonomous_loop.py",
+        "runtime/hardening_contracts.py",
         "runtime/release_hardening.py",
         "runtime/integrations/second_brain.py",
         "runtime/observatory/state_machine.py",

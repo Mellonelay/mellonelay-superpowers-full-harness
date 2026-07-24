@@ -56,7 +56,7 @@ def main() -> int:
 
     catalog = load_json(ROOT / "catalog" / "skills.json")
     entries = [item for item in catalog if item.get("id") == SKILL_ID]
-    require(len(catalog) == 62, f"expected 62 catalog skills, got {len(catalog)}", errors)
+    require(len(catalog) == 66, f"expected 62 catalog skills, got {len(catalog)}", errors)
     require(len(entries) == 1, f"expected one catalog entry for {SKILL_ID}, got {len(entries)}", errors)
     if entries and SKILL.is_file():
         entry = entries[0]
@@ -65,7 +65,7 @@ def main() -> int:
         require(entry.get("sha256") == hashlib.sha256(SKILL.read_bytes()).hexdigest(), "catalog sha256 mismatch", errors)
 
     release_gate = load_json(ROOT / "catalog" / "phase11-release-gate.json")
-    require(release_gate.get("core_skill_count") == 62, "release gate core count must be 62", errors)
+    require(release_gate.get("core_skill_count") == 66, "release gate core count must be 66", errors)
     checks = release_gate.get("required_check_ids", [])
     require(len(release_gate.get("required_workflows", [])) == 3, "consolidated release workflow count must remain 3", errors)
     require(len(checks) == 16, "required check count must remain 16", errors)
@@ -73,12 +73,12 @@ def main() -> int:
     require("core-52-authority-preserved" not in checks, "stale core-52 authority check", errors)
     external_registry = load_json(ROOT / "catalog" / "external-skills.json")
     external_policy = load_json(ROOT / "catalog" / "external-skill-policy.json")
-    require(external_registry.get("core_skill_count") == 62, "external registry core count must be 62", errors)
-    require(external_policy.get("core_skill_count") == 62, "external policy core count must be 62", errors)
+    require(external_registry.get("core_skill_count") == 66, "external registry core count must be 66", errors)
+    require(external_policy.get("core_skill_count") == 66, "external policy core count must be 66", errors)
 
     graph = load_json(ROOT / "catalog" / "skill-graph.json")
     nodes = graph.get("nodes", {})
-    require(len(nodes) == 62, f"expected 62 graph nodes, got {len(nodes)}", errors)
+    require(len(nodes) == 66, f"expected 62 graph nodes, got {len(nodes)}", errors)
     node = nodes.get(SKILL_ID, {})
     require(node.get("phase") == "execution", "backend skill must be in execution phase", errors)
     expected_requires = {

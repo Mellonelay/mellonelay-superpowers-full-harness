@@ -1,23 +1,28 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "system_id": "codebase-memory",
   "authority": "none",
   "self_routing": false,
   "execution_authority": false,
   "completion_authority": false,
   "network_access": false,
+  "source_role": "advisory-structural-code-intelligence",
   "allow_tools": [
-    "rag-query",
-    "source-listing",
-    "code-example-search"
+    "search_graph",
+    "trace_path",
+    "detect_changes",
+    "query_graph",
+    "get_graph_schema",
+    "get_code_snippet",
+    "get_architecture",
+    "search_code"
   ],
   "deny_tools": [
     "index_repository",
-    "crawl",
-    "crawl_repository",
-    "write",
-    "manage_adr",
     "delete_project",
+    "manage_adr",
     "ingest_traces"
-  ]
+  ],
+  "verification_rule": "Confirm consequential structural findings in current source and prove behavior through tests, logs, browser, database, or runtime evidence.",
+  "non_git_rule": "Git-dependent change detection may be unavailable; do not treat watcher configuration as freshness proof."
 }

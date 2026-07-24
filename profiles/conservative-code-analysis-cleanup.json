@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "name": "conservative-code-analysis-cleanup",
+  "mode": "analysis-first",
+  "max_phases": 5,
+  "progress_file": "analysis/code-analysis-progress.md",
+  "skills": [
+    "using-superpowers",
+    "kernel-using-full-harness",
+    "kernel-intent-contract",
+    "repository-knowledge-synthesis",
+    "technical-debt-assessment",
+    "systematic-debugging",
+    "writing-plans",
+    "test-driven-development",
+    "verification-before-completion",
+    "claim-verification"
+  ],
+  "phases": [
+    "discovery",
+    "scanning",
+    "dependency-and-impact-analysis",
+    "review-and-approval",
+    "incremental-cleanup-and-verification"
+  ],
+  "cleanup_requires_exact_approval": true,
+  "batch_verification_required": true
+}

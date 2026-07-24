@@ -18,35 +18,75 @@
     "records"
   ],
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {
+      "const": 1
+    },
     "registry_id": {
       "const": "vibe.external.34429a82c37a2105d9a3802052d88850a3eb2790"
     },
-    "source_repository": {"const": "foryourhealth111-pixel/Vibe-Skills"},
-    "source_commit": {"const": "34429a82c37a2105d9a3802052d88850a3eb2790"},
-    "source_tree": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "source_repository": {
+      "const": "foryourhealth111-pixel/Vibe-Skills"
+    },
+    "source_commit": {
+      "const": "34429a82c37a2105d9a3802052d88850a3eb2790"
+    },
+    "source_tree": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
     "license": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["spdx", "path", "source_path", "sha256"],
+      "required": [
+        "spdx",
+        "path",
+        "source_path",
+        "sha256"
+      ],
       "properties": {
-        "spdx": {"const": "Apache-2.0"},
-        "path": {"const": "external-skills/vibe/LICENSE"},
-        "source_path": {"const": "LICENSE"},
-        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        "spdx": {
+          "const": "Apache-2.0"
+        },
+        "path": {
+          "const": "external-skills/vibe/LICENSE"
+        },
+        "source_path": {
+          "const": "LICENSE"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
       }
     },
-    "core_skill_count": {"const": 62},
-    "record_count": {"const": 257},
+    "core_skill_count": {
+      "const": 66
+    },
+    "record_count": {
+      "const": 257
+    },
     "status_counts": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["eligible", "manual_review", "quarantined", "local_authority_alias"],
+      "required": [
+        "eligible",
+        "manual_review",
+        "quarantined",
+        "local_authority_alias"
+      ],
       "properties": {
-        "eligible": {"const": 152},
-        "manual_review": {"const": 77},
-        "quarantined": {"const": 21},
-        "local_authority_alias": {"const": 7}
+        "eligible": {
+          "const": 152
+        },
+        "manual_review": {
+          "const": 77
+        },
+        "quarantined": {
+          "const": 21
+        },
+        "local_authority_alias": {
+          "const": 7
+        }
       }
     },
     "authority_chain": {
@@ -65,7 +105,9 @@
       "type": "array",
       "minItems": 257,
       "maxItems": 257,
-      "items": {"type": "object"}
+      "items": {
+        "type": "object"
+      }
     }
   }
 }

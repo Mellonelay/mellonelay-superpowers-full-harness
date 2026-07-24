@@ -1,21 +1,26 @@
 # Codex Package Guide
 
-Version: `0.3.0-rc.2`
+Version: `0.3.0-rc.3`
 Status: release candidate; verify same-head CI before activation
 Activation: local developer marketplace installation is supported; restart Codex after each version change
 
-Release claim: **model-guided deterministic routing with governed external selection**. After `using-superpowers` is invoked, the candidate provides a schema-valid 62-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository-intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection. It does not claim a fully hard-enforced autonomous Codex runtime.
+Release claim: **model-guided deterministic routing with governed external selection**. After `using-superpowers` is invoked, the candidate provides a schema-valid 66-skill capability graph, intent contract, mission anchor, route artifact, Graphify-informed repository-intelligence guidance, Agnix/Observatory/Quorum evidence layers, and governed external Vibe selection. It does not claim a fully hard-enforced autonomous Codex runtime.
 
 This guide covers building and validating the Mellonelay Superpowers Full Harness
 Codex archive. Upload, installation, workspace availability, and activation remain
 separate approval-gated actions.
+
+
+## RC3 App Builder and workspace modes
+
+RC3 adds four governed core skills, typed handoff and termination contracts, a twelve-stage App Builder SOP, and generic full-stack plus regulated-high-assurance profiles. Active development may use an explicitly identified non-Git workspace; Git remains required only for the current packaging script and any selected Git publication workflow. See `docs/architecture/FULLSTACK_APP_BUILDER_RC3.md`.
 
 ## Package contract
 
 The archive contains:
 
 - the Codex manifest, icons, and AGENTS policy;
-- exactly 62 core skills plus their OpenAI agent metadata;
+- exactly 66 core skills plus their OpenAI agent metadata;
 - deterministic routing catalogs and profiles;
 - the governed 257-record external registry and policy;
 - Observatory runtime, integration policies, schemas, and provenance;
@@ -42,7 +47,7 @@ From the repository root:
 scripts/package-codex-plugin.sh \
   --ref HEAD \
   --metadata-source /path/to/prior/official/package \
-  --output /tmp/mellonelay-superpowers-0.3.0-rc.2.zip
+  --output /tmp/mellonelay-superpowers-0.3.0-rc.3.zip
 ```
 
 For the deterministic tarball form:
@@ -52,7 +57,7 @@ scripts/package-codex-plugin.sh \
   --ref HEAD \
   --metadata-source /path/to/prior/official/package \
   --format tar.gz \
-  --output /tmp/mellonelay-superpowers-0.3.0-rc.2.tar.gz
+  --output /tmp/mellonelay-superpowers-0.3.0-rc.3.tar.gz
 ```
 
 The packager refuses a dirty worktree by default and always archives the resolved
@@ -62,7 +67,7 @@ commit, not uncommitted filesystem content.
 
 ```bash
 python3 scripts/validate_observatory_package.py \
-  /tmp/mellonelay-superpowers-0.3.0-rc.2.zip
+  /tmp/mellonelay-superpowers-0.3.0-rc.3.zip
 bash tests/codex/test-marketplace-manifest.sh
 bash tests/codex/test-package-codex-plugin.sh
 agnix --target codex --format json .
@@ -72,7 +77,7 @@ For a disposable extraction:
 
 ```bash
 tmpdir="$(mktemp -d)"
-unzip -q /tmp/mellonelay-superpowers-0.3.0-rc.2.zip -d "$tmpdir"
+unzip -q /tmp/mellonelay-superpowers-0.3.0-rc.3.zip -d "$tmpdir"
 (
   cd "$tmpdir"
   python3 scripts/validate_harness.py
@@ -138,4 +143,4 @@ The archive ships ten lifecycle hook events in `hooks/hooks.json`. Codex auto-di
 
 ## Remaining hard-enforcement milestone
 
-Investigate host-wide interception of every consequential path, explicit route-artifact enforcement before execution, optional Graphify query integration, degraded mode when Graphify is unavailable, authenticated Second Brain runtime verification, and context-budget optimization for the 62 skills.
+Investigate host-wide interception of every consequential path, explicit route-artifact enforcement before execution, optional Graphify query integration, degraded mode when Graphify is unavailable, authenticated Second Brain runtime verification, and context-budget optimization for the 66 skills.

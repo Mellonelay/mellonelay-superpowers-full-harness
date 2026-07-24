@@ -12,7 +12,7 @@
   ],
   "properties": {
     "core_skills": {
-      "const": 62
+      "const": 66
     },
     "external_records": {
       "minimum": 257

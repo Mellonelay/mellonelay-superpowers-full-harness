@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from .common import ContractError, digest_file, digest_json, load_json, utc_now
-from .models import DriftStatus, WorkflowState
+from .models import DriftStatus
 from .state_machine import DurableStateMachine
 
 

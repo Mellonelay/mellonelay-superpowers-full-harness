@@ -148,7 +148,7 @@ else
   printf '%s\n' "$output" | sed 's/^/      /'
 fi
 
-source_has_hooks="$(python3 -c 'import json; print("hooks" in json.load(open("'"$REPO_ROOT"'/.codex-plugin/plugin.json")))')"
+source_has_hooks="$(python3 -c 'import json,sys; print("hooks" in json.load(open(sys.argv[1], encoding="utf-8")))' "$REPO_ROOT/.codex-plugin/plugin.json")"
 assert_equals "$source_has_hooks" "False" "source Codex manifest uses default hook discovery"
 
 if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --worktree --metadata-source "$metadata_source" --output "$archive" 2>&1)"; then
@@ -184,6 +184,26 @@ assert_contains "$archive_paths" "hooks/hooks.json" "archive includes default li
 assert_contains "$archive_paths" "hooks/codex_hook.py" "archive includes deterministic Codex hook dispatcher"
 assert_contains "$archive_paths" "evals/manifest.json" "archive includes evaluation manifest"
 assert_contains "$archive_paths" "AGENTS.md" "archive includes Codex operating policy"
+assert_contains "$archive_paths" "ruff.toml" "archive includes repository Ruff policy"
+assert_contains "$archive_paths" "skills/agent-skill-source-governance/SKILL.md" "archive includes source-governance skill"
+assert_contains "$archive_paths" "skills/agent-skill-evaluation-engineering/SKILL.md" "archive includes evaluation-engineering skill"
+assert_contains "$archive_paths" "skills/repository-knowledge-synthesis/SKILL.md" "archive includes repository-synthesis skill"
+assert_contains "$archive_paths" "skills/technical-debt-assessment/SKILL.md" "archive includes technical-debt skill"
+assert_contains "$archive_paths" "profiles/regulated-fullstack-app-builder.json" "archive includes regulated App Builder profile"
+assert_contains "$archive_paths" "runtime/hardening_contracts.py" "archive includes RC3 hardening runtime"
+assert_contains "$archive_paths" "schemas/termination-contract.schema.json" "archive includes termination contract schema"
+assert_contains "$archive_paths" "schemas/typed-handoff.schema.json" "archive includes typed handoff schema"
+assert_contains "$archive_paths" "docs/architecture/FULLSTACK_APP_BUILDER_RC3.md" "archive includes RC3 App Builder architecture"
+assert_contains "$archive_paths" "docs/architecture/MELLONELAY_FULL_HARNESS_RC3_COMPLETE_USAGE_GUIDE.md" "archive includes complete RC3 usage guide"
+assert_contains "$archive_paths" "docs/workflows/CODEBASE_ANALYSIS_AND_DOCUMENTATION.md" "archive includes codebase-analysis workflow"
+assert_contains "$archive_paths" "docs/workflows/CODE_ANALYSIS_AND_CLEANUP.md" "archive includes cleanup workflow"
+assert_contains "$archive_paths" "docs/workflows/CONTEXT_ENGINEERING.md" "archive includes context-engineering workflow"
+assert_contains "$archive_paths" "docs/templates/progress/codebase-analysis-progress.md" "archive includes codebase-analysis progress template"
+assert_contains "$archive_paths" "docs/templates/progress/code-analysis-progress.md" "archive includes cleanup progress template"
+assert_contains "$archive_paths" "docs/templates/progress/context-engineering-progress.md" "archive includes context progress template"
+assert_contains "$archive_paths" "profiles/codebase-analysis-documentation.json" "archive includes codebase-analysis profile"
+assert_contains "$archive_paths" "profiles/conservative-code-analysis-cleanup.json" "archive includes cleanup profile"
+assert_contains "$archive_paths" "profiles/project-context-engineering.json" "archive includes context-engineering profile"
 assert_contains "$archive_paths" "profiles/full.json" "archive includes routing profiles"
 assert_contains "$archive_paths" "catalog/external-skills.json" "archive includes governed external registry"
 assert_contains "$archive_paths" "schemas/external-skill-approval.schema.json" "archive includes approval contract schema"
@@ -216,7 +236,7 @@ for explicit_skill in addy-shipping-and-launch matt-handoff matt-wayfinder secur
 done
 
 manifest_summary="$(read_archive_file "$archive" .codex-plugin/plugin.json | python3 -c 'import json,sys; data=json.load(sys.stdin); print("\t".join([data["name"], data["version"], data["skills"], str("hooks" in data)]))')"
-expected_version="$(python3 -c 'import json; print(json.load(open("'"$REPO_ROOT"'/.codex-plugin/plugin.json"))["version"])')"
+expected_version="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["version"])' "$REPO_ROOT/.codex-plugin/plugin.json")"
 expected_manifest_summary="$(printf '%s\t%s\t%s\t%s' 'mellonelay-superpowers-full-harness' "$expected_version" './skills/' 'False')"
 assert_equals "$manifest_summary" "$expected_manifest_summary" "archive manifest preserves hook omission"
 
@@ -323,20 +343,20 @@ fi
 
 prior_53_metadata="$TEST_ROOT/prior-53-metadata"
 cp -a "$metadata_source" "$prior_53_metadata"
-for promoted in tech-data-and-persistence tech-frontend-implementation tech-deployment-and-infra app-builder-orchestration defensive-red-team-governance browser-verification second-brain-orchestration durable-autonomous-agent-loop release-reconciliation-hardening; do
+for promoted in tech-data-and-persistence tech-frontend-implementation tech-deployment-and-infra app-builder-orchestration defensive-red-team-governance browser-verification second-brain-orchestration durable-autonomous-agent-loop release-reconciliation-hardening agent-skill-source-governance agent-skill-evaluation-engineering repository-knowledge-synthesis technical-debt-assessment; do
   rm -rf "$prior_53_metadata/skills/$promoted"
 done
 archive_from_prior_53="$TEST_ROOT/superpowers-from-prior-53.zip"
 if output="$("$SCRIPT_UNDER_TEST" --allow-dirty --worktree --metadata-source "$prior_53_metadata" --output "$archive_from_prior_53" 2>&1)"; then
-  pass "53-skill prior package can seed a 62-skill package"
+  pass "53-skill prior package can seed a 66-skill package"
 else
-  fail "53-skill prior package can seed a 62-skill package"
+  fail "53-skill prior package can seed a 66-skill package"
   printf '%s\n' "$output" | sed 's/^/      /'
 fi
 if cmp -s "$archive" "$archive_from_prior_53"; then
-  pass "53-to-62 metadata promotion preserves deterministic package bytes"
+  pass "53-to-66 metadata promotion preserves deterministic package bytes"
 else
-  fail "53-to-62 metadata promotion preserves deterministic package bytes"
+  fail "53-to-66 metadata promotion preserves deterministic package bytes"
 fi
 promoted_metadata="$(read_archive_file "$archive_from_prior_53" "skills/app-builder-orchestration/agents/openai.yaml")"
 assert_contains "$promoted_metadata" "Artifact-Gated App Builder Orchestration" "promoted skills use checked-in metadata"

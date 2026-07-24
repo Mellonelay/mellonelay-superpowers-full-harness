@@ -3,27 +3,51 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-from runtime.observatory.common import ContractError
-from runtime.observatory.read_coverage import ReadCoverageVerifier
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from runtime.observatory.common import ContractError
+from runtime.observatory.read_coverage import ReadCoverageVerifier
 SCRIPT = ROOT / "scripts" / "verify_read_coverage.py"
 FIXTURES = ROOT / "tests" / "observatory" / "fixtures"
 
 
 def run(path: Path) -> tuple[int, dict]:
+    environment = os.environ.copy()
+    inherited = environment.get("PYTHONPATH")
+    environment["PYTHONPATH"] = (
+        str(ROOT) if not inherited else str(ROOT) + os.pathsep + inherited
+    )
     process = subprocess.run(
         [sys.executable, str(SCRIPT), str(path)],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
+        errors="strict",
         check=False,
+        cwd=ROOT,
+        env=environment,
     )
     return process.returncode, json.loads(process.stdout)
+
+
+def load_valid_ledger() -> dict:
+    return json.loads(
+        (FIXTURES / "valid-full-read.json").read_text(encoding="utf-8")
+    )
+
+
+@pytest.fixture
+def valid_ledger() -> dict:
+    return load_valid_ledger()
 
 
 REGRESSIONS = {
@@ -85,9 +109,7 @@ def test_schema_invalid_nested_shapes_are_structurally_blocked(
 
 
 def main() -> None:
-    valid_ledger = json.loads(
-        (FIXTURES / "valid-full-read.json").read_text(encoding="utf-8")
-    )
+    valid_ledger = load_valid_ledger()
     return_code, result = run(FIXTURES / "valid-full-read.json")
     assert return_code == 0 and result["valid"], result
     assert result["claim_state"] == "verified", result

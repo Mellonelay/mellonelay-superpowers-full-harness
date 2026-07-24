@@ -22,6 +22,12 @@ NEW_SKILLS = (
     "durable-autonomous-agent-loop",
     "release-reconciliation-hardening",
 )
+RC3_SKILLS = (
+    "agent-skill-source-governance",
+    "agent-skill-evaluation-engineering",
+    "repository-knowledge-synthesis",
+    "technical-debt-assessment",
+)
 
 
 def load(path: str):
@@ -29,7 +35,7 @@ def load(path: str):
 
 
 def main() -> None:
-    for skill_id in NEW_SKILLS:
+    for skill_id in NEW_SKILLS + RC3_SKILLS:
         assert (ROOT / "skills" / skill_id / "SKILL.md").is_file(), skill_id
         assert (ROOT / "skills" / skill_id / "agents" / "openai.yaml").is_file(), skill_id
         assert (ROOT / "evals" / skill_id / "cases.json").is_file(), skill_id
@@ -37,10 +43,10 @@ def main() -> None:
     catalog = load("catalog/skills.json")
     graph = load("catalog/skill-graph.json")
     ownership = load("catalog/ownership.json")["skill-ownership"]
-    assert len(catalog) == len(graph["nodes"]) == 62
-    assert set(NEW_SKILLS) <= {item["id"] for item in catalog}
-    assert set(NEW_SKILLS) <= set(graph["nodes"])
-    assert all(skill_id in ownership for skill_id in NEW_SKILLS)
+    assert len(catalog) == len(graph["nodes"]) == 66
+    assert set(NEW_SKILLS + RC3_SKILLS) <= {item["id"] for item in catalog}
+    assert set(NEW_SKILLS + RC3_SKILLS) <= set(graph["nodes"])
+    assert all(skill_id in ownership for skill_id in NEW_SKILLS + RC3_SKILLS)
 
     roadmap = load("catalog/full-harness-roadmap.json")
     assert roadmap["current_phase"] == 9
@@ -51,9 +57,9 @@ def main() -> None:
     profile = load("profiles/fullstack-app-builder.json")
     assert profile["execution_authority"] == "execution-fabric"
     assert profile["human_release_approval"] is True
-    assert profile["scope"] == "phase-4-only"
+    assert profile["scope"] == "phases-1-through-9"
     assert "tech-backend-service-design" in profile["skills"]
-    assert "defensive-red-team-governance" not in profile["skills"]
+    assert "defensive-red-team-governance" in profile["skills"]
     full_profile = load("profiles/engineering-os-full.json")
     assert set(full_profile["skills"]) == {"defensive-red-team-governance", "browser-verification", "second-brain-orchestration", "durable-autonomous-agent-loop", "release-reconciliation-hardening"}
 
@@ -120,7 +126,7 @@ def main() -> None:
     else:
         raise AssertionError("unbounded retry budget accepted")
 
-    sop = AppBuilderSOP.from_file(ROOT / "catalog/app-builder-workflow.json")
+    sop = AppBuilderSOP.from_file(ROOT / "catalog/app-builder-sop.json")
     result = sop.validate_artifacts({
         "user-mission", "intent-contract", "mission-anchor", "source-plan",
         "evidence-ledger", "architecture-decision", "system-design",

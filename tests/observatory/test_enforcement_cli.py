@@ -51,7 +51,7 @@ def main() -> None:
         root = Path(tmp)
         allowed = root / "allowed"
         allowed.mkdir()
-        (allowed / "requirements.md").write_text("Evidence are required.\n")
+        (allowed / "requirements.md").write_bytes(b"Evidence are required.\n")
         (allowed / "anchor.json").write_text(
             (EXAMPLES / "phase9-mission-anchor.json").read_text()
         )
@@ -69,7 +69,7 @@ def main() -> None:
         blocked = root / "blocked"
         blocked.mkdir()
         old = "Verification evidence is required.\n"
-        (blocked / "requirements.md").write_text(old)
+        (blocked / "requirements.md").write_bytes(old.encode("utf-8"))
         anchor_value = json.loads((EXAMPLES / "phase9-mission-anchor.json").read_text())
         anchor_value["mission_id"] = "blocked-mission"
         from runtime.observatory.recovery import mission_anchor_digest

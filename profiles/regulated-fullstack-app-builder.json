@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "name": "regulated-fullstack-app-builder",
+  "scope": "phases-1-through-9",
+  "execution_authority": "execution-fabric",
+  "completion_authority": "quorum-and-human",
+  "bounded_retry_budget": 5,
+  "production_deployment": false,
+  "human_release_approval": true,
+  "git_required": false,
+  "operating_modes": [
+    "design-only",
+    "mvp-build",
+    "production-hardening",
+    "regulated-high-assurance"
+  ],
+  "repository_intelligence": {
+    "graphify": "advisory",
+    "codebase_memory": "advisory",
+    "direct_source": "authoritative"
+  },
+  "continuity": {
+    "second_brain": "governed-context-only"
+  },
+  "skills": [
+    "using-superpowers",
+    "kernel-using-full-harness",
+    "kernel-intent-contract",
+    "instruction-integrity",
+    "kernel-evidence-memory",
+    "repository-knowledge-synthesis",
+    "brainstorming",
+    "dexi-system-design",
+    "matt-domain-modeling",
+    "addy-api-and-interface-design",
+    "writing-plans",
+    "app-builder-orchestration",
+    "tech-backend-service-design",
+    "tech-data-and-persistence",
+    "tech-frontend-implementation",
+    "tech-deployment-and-infra",
+    "addy-security-and-hardening",
+    "addy-observability-and-instrumentation",
+    "addy-ci-cd-and-automation",
+    "systematic-debugging",
+    "browser-verification",
+    "defensive-red-team-governance",
+    "verification-before-completion",
+    "claim-verification",
+    "quorum-quorum-review",
+    "second-brain-orchestration",
+    "durable-autonomous-agent-loop",
+    "release-reconciliation-hardening"
+  ],
+  "assurance_controls": [
+    "identity-and-access-boundaries",
+    "privileged-admin-separation",
+    "immutable-audit-receipts",
+    "transaction-atomicity",
+    "ledger-invariants",
+    "idempotency",
+    "runtime-module-wiring",
+    "trusted-market-or-external-data",
+    "no-fabricated-production-fallbacks",
+    "configurable-product-rules",
+    "data-retention-and-privacy",
+    "incident-observability",
+    "rollback-and-compensation"
+  ],
+  "mandatory_evidence": [
+    "authorization-negative-tests",
+    "admin-action-audit-evidence",
+    "transaction-concurrency-tests",
+    "ledger-reconciliation-evidence",
+    "runtime-wiring-evidence",
+    "external-data-provenance",
+    "browser-console-network-evidence",
+    "security-review",
+    "quorum-verdict",
+    "human-release-approval"
+  ]
+}

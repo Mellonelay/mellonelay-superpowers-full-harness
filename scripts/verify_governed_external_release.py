@@ -51,7 +51,7 @@ def main() -> int:
         "local_authority_alias": 7,
     }
     require(registry["record_count"] == 257, "registry total is not 257")
-    require(registry["core_skill_count"] == 62, "core skill count drift")
+    require(registry["core_skill_count"] == 66, "core skill count drift")
     core_skill_count = registry["core_skill_count"]
     require(registry["status_counts"] == expected, "classification count drift")
     require(validation.get("passed") is True and not validation.get("errors"), "registry validation failed")

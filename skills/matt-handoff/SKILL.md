@@ -1,15 +1,29 @@
 ---
 name: matt-handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
-argument-hint: "What will the next session be used for?"
+description: Create a compact, evidence-linked, typed handoff so another agent or session can continue without inventing state, losing uncertainty, or treating the handoff as execution or verification authority.
+metadata:
+  argument-hint: "What will the next session be used for?"
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS - not the current workspace.
+# Typed Handoff
 
-Include a "suggested skills" section in the document, which suggests skills that the agent should invoke.
+Create a handoff conforming to `schemas/typed-handoff.schema.json`.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+Include:
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
+- mission and source identity;
+- from-stage and intended next stage;
+- completed findings;
+- evidence references;
+- edge cases considered;
+- validation performed;
+- open questions;
+- explicitly unchecked surfaces;
+- current status: `ready`, `blocked`, `partial`, or `failed`;
+- suggested skills for the next route.
 
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+Do not duplicate specs, plans, ADRs, code, diffs, test logs, or repository packages. Link them by path, digest, or URL.
+
+Redact secrets and sensitive data. Separate current facts, historical evidence, inference, and proposed next actions. A handoff is continuity evidence only; it cannot approve, execute, verify, or declare completion.
+
+Save to the user-approved handoff location. Use the operating-system temporary directory only when no project or continuity destination has been authorized.

@@ -8,6 +8,20 @@
       ]
     },
     {
+      "suite": "agent-skill-evaluation-engineering",
+      "path": "evals/agent-skill-evaluation-engineering",
+      "case_files": [
+        "evals/agent-skill-evaluation-engineering/cases.json"
+      ]
+    },
+    {
+      "suite": "agent-skill-source-governance",
+      "path": "evals/agent-skill-source-governance",
+      "case_files": [
+        "evals/agent-skill-source-governance/cases.json"
+      ]
+    },
+    {
       "suite": "app-builder",
       "path": "evals/app-builder",
       "case_files": [
@@ -86,6 +100,13 @@
       ]
     },
     {
+      "suite": "repository-knowledge-synthesis",
+      "path": "evals/repository-knowledge-synthesis",
+      "case_files": [
+        "evals/repository-knowledge-synthesis/cases.json"
+      ]
+    },
+    {
       "suite": "second-brain-orchestration",
       "path": "evals/second-brain-orchestration",
       "case_files": [
@@ -118,6 +139,13 @@
       "path": "evals/tech-frontend-implementation",
       "case_files": [
         "evals/tech-frontend-implementation/cases.json"
+      ]
+    },
+    {
+      "suite": "technical-debt-assessment",
+      "path": "evals/technical-debt-assessment",
+      "case_files": [
+        "evals/technical-debt-assessment/cases.json"
       ]
     }
   ]

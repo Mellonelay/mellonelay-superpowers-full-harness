@@ -5,7 +5,6 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
@@ -15,7 +14,6 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from skill_router import (  # noqa: E402
-    GRAPH_PATH,
     RoutingError,
     compile_route,
     load_inputs,
@@ -29,10 +27,10 @@ class SkillRouterTests(unittest.TestCase):
     def setUp(self) -> None:
         self.catalog, self.graph = load_inputs()
 
-    def test_graph_covers_exactly_all_62_skills(self) -> None:
+    def test_graph_covers_exactly_all_66_skills(self) -> None:
         self.assertEqual([], validate_graph(self.catalog, self.graph))
-        self.assertEqual(62, len(self.catalog))
-        self.assertEqual(62, len(self.graph["nodes"]))
+        self.assertEqual(66, len(self.catalog))
+        self.assertEqual(66, len(self.graph["nodes"]))
         self.assertEqual(
             {entry["id"] for entry in self.catalog},
             set(self.graph["nodes"]),
@@ -41,7 +39,7 @@ class SkillRouterTests(unittest.TestCase):
     def test_minimal_route_uses_only_entry_chain(self) -> None:
         route = compile_route(candidates=[], mode="minimal", profile="minimal", stage="discovery")
         self.assertEqual(self.graph["entry_chain"], route["ordered_skills"])
-        self.assertEqual(59, len(route["excluded_skills"]))
+        self.assertEqual(63, len(route["excluded_skills"]))
 
     def test_full_read_completion_expands_required_proof_chain(self) -> None:
         route = compile_route(
@@ -69,7 +67,7 @@ class SkillRouterTests(unittest.TestCase):
         self.assertLess(ordered.index("instruction-integrity"), ordered.index("full-read-audit"))
         self.assertLess(ordered.index("full-read-audit"), ordered.index("claim-verification"))
         self.assertLess(ordered.index("claim-verification"), ordered.index("quorum-quorum-review"))
-        self.assertLess(len(ordered), 62)
+        self.assertLess(len(ordered), 66)
 
     def test_authentication_bug_route_expands_debug_security_and_tdd_gates(self) -> None:
         route = compile_route(
@@ -178,26 +176,6 @@ class SkillRouterTests(unittest.TestCase):
         self.assertIn("security-lab-hack-agent-systems", route["ordered_skills"])
         self.assertIn("addy-security-and-hardening", route["ordered_skills"])
         self.assertIn("quorum-quorum-review", route["ordered_skills"])
-
-    def test_route_is_stable_across_python_hash_seeds(self) -> None:
-        command = [
-            sys.executable,
-            str(ROOT / "scripts" / "skill_router.py"),
-            "compile",
-            "--mode", "full",
-            "--profile", "full",
-            "--stage", "implementation",
-            "--candidate", "agent-behavior-observatory",
-            "--candidate", "drift-detection",
-            "--candidate", "addy-source-driven-development",
-        ]
-        outputs = []
-        for seed in ("1", "2", "99"):
-            environment = os.environ.copy()
-            environment["PYTHONHASHSEED"] = seed
-            outputs.append(subprocess.check_output(command, text=True, env=environment))
-        self.assertEqual(outputs[0], outputs[1])
-        self.assertEqual(outputs[0], outputs[2])
 
     def test_route_is_stable_across_python_hash_seeds(self) -> None:
         command = [

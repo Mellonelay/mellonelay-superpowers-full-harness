@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.compile_task_execution_contracts import compile_contracts
 
-sop = json.loads((ROOT / "catalog/app-builder-sop.json").read_text())
+sop = json.loads((ROOT / "catalog/app-builder-sop.json").read_text(encoding="utf-8"))
 specs = {
     "backend-implementation": {
         "objective": "Implement the bounded backend service",
@@ -36,11 +36,18 @@ specs = {
         "approval_gate": "human-before-production",
         "rollback": "restore the previous immutable release",
     },
+    "integrated-runtime-and-browser-verification": {
+        "objective": "Verify integrated runtime, browser, security, and network behavior",
+        "expected_output_schema": {"type": "object"},
+        "allowed_tools": ["repository-read", "browser-read", "execution-fabric"],
+        "rollback": "discard generated verification artifacts and restore the prior staging state",
+    },
 }
 result = compile_contracts(sop, specs, {"user-mission"})
 assert result["valid"] is True
 assert set(result["contracts"]) == {
-    "backend-task-contract", "data-task-contract", "frontend-task-contract", "deployment-task-contract"
+    "backend-task-contract", "data-task-contract", "frontend-task-contract", "deployment-task-contract",
+    "verification-task-contract"
 }
 assert all(item["execution_authority"] == "execution-fabric" for item in result["contracts"].values())
 

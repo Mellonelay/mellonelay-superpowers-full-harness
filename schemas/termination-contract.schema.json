@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "max_iterations",
+    "max_tokens",
+    "max_wall_seconds",
+    "max_cost_usd",
+    "max_consecutive_errors",
+    "max_no_progress_cycles",
+    "external_stop_enabled",
+    "terminal_reasons",
+    "authority"
+  ],
+  "properties": {
+    "contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "max_iterations": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_tokens": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_wall_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_consecutive_errors": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_no_progress_cycles": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "external_stop_enabled": {
+      "const": true
+    },
+    "terminal_reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "completed",
+          "blocked",
+          "cancelled",
+          "timeout",
+          "token_budget",
+          "cost_budget",
+          "iteration_budget",
+          "repeated_error",
+          "no_progress",
+          "human_stop",
+          "authority_violation"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "authority": {
+      "const": "execution-fabric-and-human"
+    }
+  }
+}

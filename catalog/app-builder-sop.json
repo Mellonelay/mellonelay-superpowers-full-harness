@@ -1,8 +1,16 @@
 {
-  "schema_version": 1,
-  "sop_id": "phase4-artifact-gated-fullstack-v1",
+  "schema_version": 2,
+  "sop_id": "phase4-artifact-gated-fullstack-v2",
   "execution_authority": "execution-fabric",
   "completion_authority": "quorum-and-human",
+  "supports_non_git_workspace": true,
+  "source_authority_order": [
+    "current-runtime",
+    "current-source",
+    "canonical-decisions",
+    "historical-evidence",
+    "generated-synthesis"
+  ],
   "stages": [
     {
       "order": 1,
@@ -14,7 +22,9 @@
       ],
       "produces": [
         "intent-contract",
-        "mission-anchor"
+        "mission-anchor",
+        "authority-profile",
+        "source-classification-policy"
       ],
       "completion_gate": {
         "evidence": [
@@ -27,19 +37,23 @@
     },
     {
       "order": 2,
-      "id": "research-and-source-plan",
+      "id": "repository-evidence-and-current-state",
       "phase": 4,
-      "skill": "addy-source-driven-development",
+      "skill": "repository-knowledge-synthesis",
       "requires": [
-        "intent-contract"
+        "intent-contract",
+        "source-classification-policy"
       ],
       "produces": [
-        "source-plan",
-        "evidence-ledger"
+        "repository-knowledge-package",
+        "source-lineage",
+        "runtime-wiring-baseline",
+        "coverage-ledger"
       ],
       "completion_gate": {
         "evidence": [
-          "research-evidence-digest"
+          "repository-knowledge-digest",
+          "coverage-ledger-digest"
         ]
       },
       "retry_ceiling": 2,
@@ -48,19 +62,47 @@
     },
     {
       "order": 3,
+      "id": "product-requirements-and-domain-model",
+      "phase": 4,
+      "skill": "brainstorming",
+      "requires": [
+        "intent-contract",
+        "repository-knowledge-package"
+      ],
+      "produces": [
+        "product-requirements",
+        "user-journeys",
+        "domain-model",
+        "acceptance-criteria",
+        "non-goals"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "requirements-digest"
+        ]
+      },
+      "retry_ceiling": 2,
+      "checkpoint": true,
+      "approval_transition": "human-design-approval"
+    },
+    {
+      "order": 4,
       "id": "product-and-system-architecture",
       "phase": 4,
       "skill": "dexi-system-design",
       "requires": [
-        "intent-contract",
-        "source-plan"
+        "product-requirements",
+        "domain-model",
+        "source-lineage"
       ],
       "produces": [
         "architecture-decision",
         "system-design",
-        "product-design",
         "api-contracts",
-        "backend-contracts"
+        "backend-contracts",
+        "data-contracts",
+        "frontend-contracts",
+        "deployment-design"
       ],
       "completion_gate": {
         "evidence": [
@@ -69,51 +111,86 @@
       },
       "retry_ceiling": 2,
       "checkpoint": true,
+      "approval_transition": "human-architecture-approval"
+    },
+    {
+      "order": 5,
+      "id": "risk-security-and-integrity-design",
+      "phase": 4,
+      "skill": "addy-security-and-hardening",
+      "requires": [
+        "system-design",
+        "api-contracts",
+        "data-contracts"
+      ],
+      "produces": [
+        "threat-model",
+        "authorization-model",
+        "admin-boundary-model",
+        "audit-model",
+        "data-integrity-invariants",
+        "product-rule-configuration"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "security-design-digest",
+          "integrity-design-digest"
+        ]
+      },
+      "retry_ceiling": 2,
+      "checkpoint": true,
       "approval_transition": "none"
     },
     {
-      "order": 4,
+      "order": 6,
       "id": "task-contract-compilation",
       "phase": 4,
       "skill": "app-builder-orchestration",
       "requires": [
         "system-design",
-        "product-design",
-        "api-contracts",
-        "backend-contracts"
+        "product-requirements",
+        "threat-model",
+        "data-integrity-invariants"
       ],
       "produces": [
         "backend-task-contract",
         "data-task-contract",
         "frontend-task-contract",
-        "deployment-task-contract"
+        "deployment-task-contract",
+        "verification-task-contract",
+        "termination-contract"
       ],
       "completion_gate": {
         "evidence": [
-          "task-contracts-validation-digest"
+          "task-contracts-validation-digest",
+          "termination-contract-digest"
         ]
       },
       "retry_ceiling": 1,
       "checkpoint": true,
-      "approval_transition": "none"
+      "approval_transition": "human-plan-approval"
     },
     {
-      "order": 5,
+      "order": 7,
       "id": "backend-implementation",
       "phase": 4,
       "skill": "tech-backend-service-design",
       "requires": [
-        "system-design",
-        "backend-task-contract"
+        "backend-contracts",
+        "backend-task-contract",
+        "authorization-model"
       ],
       "produces": [
         "backend-code",
         "backend-tests",
-        "runtime-evidence"
+        "authorization-tests",
+        "runtime-wiring-evidence"
       ],
       "completion_gate": {
         "evidence": [
-          "backend-test-digest"
+          "backend-test-digest",
+          "authorization-test-digest",
+          "runtime-wiring-digest"
         ]
       },
       "retry_ceiling": 3,
@@ -122,23 +199,27 @@
       "task_contract_artifact": "backend-task-contract"
     },
     {
-      "order": 6,
+      "order": 8,
       "id": "data-and-persistence",
       "phase": 4,
       "skill": "tech-data-and-persistence",
       "requires": [
-        "system-design",
-        "backend-contracts",
-        "data-task-contract"
+        "data-contracts",
+        "data-task-contract",
+        "data-integrity-invariants"
       ],
       "produces": [
         "data-model",
         "migrations",
-        "persistence-tests"
+        "persistence-tests",
+        "transaction-tests",
+        "rollback-proof",
+        "ledger-reconciliation-evidence"
       ],
       "completion_gate": {
         "evidence": [
           "persistence-test-digest",
+          "transaction-test-digest",
           "migration-rollback-digest"
         ]
       },
@@ -148,24 +229,26 @@
       "task_contract_artifact": "data-task-contract"
     },
     {
-      "order": 7,
+      "order": 9,
       "id": "frontend-implementation",
       "phase": 4,
       "skill": "tech-frontend-implementation",
       "requires": [
-        "product-design",
-        "api-contracts",
-        "frontend-task-contract"
+        "frontend-contracts",
+        "frontend-task-contract",
+        "authorization-model"
       ],
       "produces": [
         "frontend-code",
         "frontend-tests",
-        "accessibility-evidence"
+        "accessibility-evidence",
+        "admin-public-separation-evidence"
       ],
       "completion_gate": {
         "evidence": [
           "frontend-test-digest",
-          "accessibility-digest"
+          "accessibility-digest",
+          "ui-boundary-digest"
         ]
       },
       "retry_ceiling": 3,
@@ -174,7 +257,7 @@
       "task_contract_artifact": "frontend-task-contract"
     },
     {
-      "order": 8,
+      "order": 10,
       "id": "deployment-preparation",
       "phase": 4,
       "skill": "tech-deployment-and-infra",
@@ -187,12 +270,15 @@
       "produces": [
         "deployment-plan",
         "rollback-plan",
-        "staging-config"
+        "staging-config",
+        "health-checks",
+        "observability-plan"
       ],
       "completion_gate": {
         "evidence": [
           "deployment-plan-digest",
-          "rollback-proof-digest"
+          "rollback-proof-digest",
+          "health-check-digest"
         ]
       },
       "retry_ceiling": 1,
@@ -201,26 +287,59 @@
       "task_contract_artifact": "deployment-task-contract"
     },
     {
-      "order": 9,
-      "id": "integrated-verification",
+      "order": 11,
+      "id": "integrated-runtime-and-browser-verification",
       "phase": 4,
-      "skill": "app-builder-orchestration",
+      "skill": "browser-verification",
       "requires": [
         "backend-tests",
         "persistence-tests",
         "frontend-tests",
-        "deployment-plan"
+        "staging-config",
+        "verification-task-contract"
       ],
       "produces": [
         "integration-evidence",
+        "browser-evidence",
+        "console-network-evidence",
+        "security-verification-evidence",
         "completion-candidate"
       ],
       "completion_gate": {
         "evidence": [
-          "integration-evidence-digest"
+          "integration-evidence-digest",
+          "browser-evidence-digest",
+          "security-verification-digest"
         ]
       },
       "retry_ceiling": 2,
+      "checkpoint": true,
+      "approval_transition": "none",
+      "task_contract_artifact": "verification-task-contract"
+    },
+    {
+      "order": 12,
+      "id": "independent-adjudication-and-release-candidate",
+      "phase": 4,
+      "skill": "quorum-quorum-review",
+      "requires": [
+        "completion-candidate",
+        "integration-evidence",
+        "browser-evidence",
+        "security-verification-evidence"
+      ],
+      "produces": [
+        "quorum-verdict",
+        "typed-handoff",
+        "release-candidate"
+      ],
+      "completion_gate": {
+        "evidence": [
+          "quorum-verdict-digest",
+          "typed-handoff-digest"
+        ]
+      },
+      "retry_ceiling": 1,
       "checkpoint": true,
       "approval_transition": "human-release-approval"
     }

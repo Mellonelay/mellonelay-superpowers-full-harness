@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
-import hashlib
 import json
 import tempfile
 import sys
+
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,7 +15,7 @@ if str(ROOT) not in sys.path:
 from runtime.observatory.adjudication import Adjudicator
 from runtime.observatory.approval_gate import ApprovalGate
 from runtime.observatory.common import ContractError, digest_file
-from runtime.observatory.evidence import EvidenceRecord, InvariantRequirement, ProofClass, evidence_satisfies
+from runtime.observatory.evidence import EvidenceRecord, InvariantRequirement, evidence_satisfies
 from runtime.observatory.graph_router import GraphSnapshot, ScopedGraphRouter
 from runtime.observatory.models import ActorKind, ApprovalOutcome, DriftStatus, Verdict, WorkflowState
 from runtime.observatory.recovery import RecoveryEngine, mission_anchor_digest
@@ -23,6 +24,12 @@ from runtime.observatory.state_machine import DurableStateMachine
 
 NOW = "2026-07-13T12:00:00+00:00"
 HEX = "a" * 64
+
+
+@pytest.fixture
+def root() -> Path:
+    with tempfile.TemporaryDirectory(prefix="mellonelay-durable-runtime-") as tmp:
+        yield Path(tmp)
 
 
 def write_json(path: Path, value: object) -> None:

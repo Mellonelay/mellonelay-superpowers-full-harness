@@ -26,10 +26,18 @@
     "release-reconciliation-hardening": "superpowers",
     "defensive-red-team-governance": "agent-security-lab",
     "browser-verification": "stitch-ui",
-    "second-brain-orchestration": "core-kernel"
+    "second-brain-orchestration": "core-kernel",
+    "agent-skill-source-governance": "core-kernel",
+    "agent-skill-evaluation-engineering": "quorum-assurance",
+    "repository-knowledge-synthesis": "core-kernel",
+    "technical-debt-assessment": "superpowers"
   },
   "durable-observatory-runtime": "core-kernel",
   "fullstack-app-builder": "superpowers",
   "dedicated-second-brain": "core-kernel",
-  "durable-agent-loop": "core-kernel"
+  "durable-agent-loop": "core-kernel",
+  "source-governance": "core-kernel",
+  "evaluation-engineering": "quorum-assurance",
+  "repository-knowledge-synthesis": "core-kernel",
+  "technical-debt-assessment": "superpowers"
 }

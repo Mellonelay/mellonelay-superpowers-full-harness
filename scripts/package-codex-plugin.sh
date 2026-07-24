@@ -146,8 +146,8 @@ command -v jq >/dev/null || die "jq not found in PATH"
 command -v tar >/dev/null || die "tar not found in PATH"
 command -v gzip >/dev/null || die "gzip not found in PATH"
 command -v shasum >/dev/null || die "shasum not found in PATH"
+command -v python3 >/dev/null || die "python3 not found in PATH"
 if [[ "$FORMAT" == "zip" ]]; then
-  command -v zip >/dev/null || die "zip not found in PATH"
   command -v unzip >/dev/null || die "unzip not found in PATH"
 fi
 
@@ -256,6 +256,7 @@ PACKAGE_PATHS=(
   RELEASE-NOTES.md
   THIRD_PARTY_NOTICES.md
   requirements-observatory.txt
+  ruff.toml
   scripts/agent
   scripts/observatory_runtime.py
   scripts/package-codex-plugin.sh
@@ -267,6 +268,8 @@ PACKAGE_PATHS=(
   docs/OPENAI_SKILL_PLUGIN_CONTRACT.md
   docs/ROADMAP.md
   docs/architecture
+  docs/workflows
+  docs/templates
   docs/provenance
   assets
   catalog
@@ -388,13 +391,52 @@ metadata_count="$(find "$STAGE/skills" -path '*/agents/openai.yaml' -type f | wc
 
 case "$FORMAT" in
   zip)
-    # ZIP cannot represent dates earlier than 1980.
-    TZ=UTC find "$STAGE" -exec touch -t 198001010000 {} +
-    (
-      cd "$STAGE"
-      rm -f "$OUTPUT"
-      COPYFILE_DISABLE=1 zip -X -q - -@ <"$ARCHIVE_LIST" >"$OUTPUT"
-    )
+    archive_tmp="$WORK_DIR/package.zip"
+    rm -f "$archive_tmp" "$OUTPUT"
+    python3 - "$STAGE" "$ARCHIVE_LIST" "$archive_tmp" <<'PY'
+from __future__ import annotations
+
+import stat
+import sys
+import zipfile
+from pathlib import Path
+
+stage = Path(sys.argv[1])
+archive_list = Path(sys.argv[2])
+output = Path(sys.argv[3])
+
+with zipfile.ZipFile(
+    output,
+    mode="w",
+    compression=zipfile.ZIP_DEFLATED,
+    compresslevel=9,
+    strict_timestamps=True,
+) as archive:
+    for relative in archive_list.read_text(encoding="utf-8").splitlines():
+        if not relative:
+            continue
+        source = stage / relative
+        is_directory = source.is_dir()
+        member_name = relative.rstrip("/") + ("/" if is_directory else "")
+        info = zipfile.ZipInfo(member_name, date_time=(1980, 1, 1, 0, 0, 0))
+        info.create_system = 3
+        mode = 0o755 if is_directory or source.stat().st_mode & 0o111 else 0o644
+        file_type = stat.S_IFDIR if is_directory else stat.S_IFREG
+        info.external_attr = (file_type | mode) << 16
+        if is_directory:
+            info.external_attr |= 0x10
+            info.compress_type = zipfile.ZIP_STORED
+            archive.writestr(info, b"")
+        else:
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(
+                info,
+                source.read_bytes(),
+                compress_type=zipfile.ZIP_DEFLATED,
+                compresslevel=9,
+            )
+PY
+    mv "$archive_tmp" "$OUTPUT"
     ;;
   tar.gz)
     # Match the prior official archive's deterministic tar entry metadata.

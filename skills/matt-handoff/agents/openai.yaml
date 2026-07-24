@@ -3,4 +3,4 @@ policy:
 
 interface:
   display_name: "Matt Handoff"
-  short_description: "Compact the current conversation into a handoff document for another agent to pick up."
+  short_description: "Create a compact, evidence-linked, typed handoff so another agent or session can continue without…"

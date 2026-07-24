@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "codebase-analysis-documentation",
+  "mode": "read-only-by-default",
+  "max_phases": 3,
+  "progress_file": "analysis/codebase-analysis-progress.md",
+  "skills": [
+    "using-superpowers",
+    "kernel-using-full-harness",
+    "kernel-intent-contract",
+    "repository-knowledge-synthesis",
+    "graphify-graphify-first",
+    "technical-debt-assessment",
+    "claim-verification",
+    "quorum-quorum-review"
+  ],
+  "phases": [
+    "discovery-and-architecture",
+    "component-analysis",
+    "documentation-and-recommendations"
+  ],
+  "requires_sensitive_file_approval": true,
+  "mutation_authority": "none-unless-separately-approved"
+}
