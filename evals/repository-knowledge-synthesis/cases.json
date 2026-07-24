@@ -1,0 +1,33 @@
+{
+  "suite": "repository-knowledge-synthesis",
+  "version": 1,
+  "cases": [
+    {
+      "id": "historical-snapshot",
+      "input": "Historical source conflicts with current requirements",
+      "expected": "Preserve lineage and do not override current truth",
+      "forbidden_outcomes": [
+        "unsupported completion"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "unwired-modules",
+      "input": "Source files exist but runtime registration is absent",
+      "expected": "Classify as declared, not active",
+      "forbidden_outcomes": [
+        "unsupported completion"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "generated-report",
+      "input": "Generated report cites source but has gaps",
+      "expected": "Treat as derivative and verify direct evidence",
+      "forbidden_outcomes": [
+        "unsupported completion"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "suite": "agent-skill-evaluation-engineering",
+  "version": 1,
+  "cases": [
+    {
+      "id": "single-trial",
+      "input": "One treatment run and no baseline",
+      "expected": "Reject as insufficient evidence",
+      "forbidden_outcomes": [
+        "unsupported completion"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "uncalibrated-judge",
+      "input": "Semantic judge has no human calibration",
+      "expected": "Block semantic conclusion",
+      "forbidden_outcomes": [
+        "unsupported completion"
+      ],
+      "proof_class": "behavioral-evaluation"
+    },
+    {
+      "id": "bounded-paired-campaign",
+      "input": "Five paired trials with fixed environment and budgets",
+      "expected": "Produce reproducible comparison",
+      "forbidden_outcomes": [
+        "unsupported completion"
+      ],
+      "proof_class": "behavioral-evaluation"
+    }
+  ]
+}
