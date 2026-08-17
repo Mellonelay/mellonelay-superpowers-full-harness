@@ -134,7 +134,7 @@ jobs:
           cat /tmp/phase11-plugin-eval-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Validate agent configuration with Agnix
         id: agnix
-        uses: agent-sh/agnix@6c672dfaa66dcdeae3bdbff3afa59b417daed059 # v0.40.0
+        uses: agent-sh/agnix@79e7753745f5e77e780fc0663014acbe5e33ee9a # v0.48.0
         with:
           path: .
           target: codex
