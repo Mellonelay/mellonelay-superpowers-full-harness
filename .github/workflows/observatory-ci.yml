@@ -18,7 +18,7 @@ jobs:
   deterministic-runtime:
     name: observatory / deterministic-runtime
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
@@ -28,6 +28,8 @@ jobs:
           python-version: "3.12"
       - name: Install Observatory Python dependencies
         run: bash scripts/ci/install-python-deps.sh
+      - name: Install pinned coverage tooling
+        run: python3 -m pip install --disable-pip-version-check coverage==7.15.4
       - name: Install shell validator
         run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: Validate catalog, routing, runtime, and contracts
@@ -35,7 +37,6 @@ jobs:
           python3 scripts/sync_skill_catalog.py --check
           python3 scripts/skill_router.py validate-graph
           python3 scripts/validate_harness.py
-          bash tests/observatory/run-tests.sh
           bash scripts/smoke.sh
           bash scripts/lint-shell.sh \
             .devcontainer/post-create.sh \
@@ -44,6 +45,51 @@ jobs:
             scripts/ci/validate-cleanroom.sh \
             scripts/package-codex-plugin.sh
           git diff --check
+      - name: Run Observatory tests with coverage
+        env:
+          MELLONELAY_COVERAGE: "1"
+        run: |
+          python3 -m coverage erase
+          bash tests/observatory/run-tests.sh
+          python3 -m coverage combine
+          python3 -m coverage xml -o coverage.xml
+          python3 -m coverage report --show-missing
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: observatory-coverage-${{ github.sha }}
+          path: coverage.xml
+          if-no-files-found: error
+          retention-days: 1
+
+  codecov:
+    name: observatory / codecov
+    needs: deterministic-runtime
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+      - name: Download coverage artifact
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: observatory-coverage-${{ github.sha }}
+          path: .
+      - name: Upload coverage report to Codecov
+        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        with:
+          use_oidc: true
+          files: ./coverage.xml
+          disable_search: true
+          fail_ci_if_error: true
+          flags: observatory
+          name: observatory-python
 
   package-security:
     name: observatory / package-security

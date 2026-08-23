@@ -1,0 +1,21 @@
+[run]
+branch = True
+parallel = True
+relative_files = True
+source = .
+patch =
+    subprocess
+omit =
+    tests/*
+    archive/*
+    vendor/*
+    graphify-out/*
+    external-skills/*
+    .venv/*
+
+[report]
+show_missing = True
+precision = 2
+
+[xml]
+output = coverage.xml
