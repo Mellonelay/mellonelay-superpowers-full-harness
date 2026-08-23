@@ -69,3 +69,8 @@ graphify-out/reflections/
 __pycache__/
 *.py[cod]
 .venv/
+# Python coverage artifacts
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
